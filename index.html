@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121114">
+<title>مِسطرة — فين بيتقطع السطر العربي</title>
+<meta name="description" content="مِسطرة: تلصق نص عربي، تختار العرض، وتشوف السطر بيتقطع فين وإيه اللي بيطلع غلط — من غير أي مكتبات.">
+<link rel="canonical" href="https://gamal215.github.io/mistara/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مِسطرة">
+<meta property="og:title" content="مِسطرة — فين بيتقطع السطر العربي">
+<meta property="og:description" content="أداة بتوريك كل سطر في نص عربي بيتقطع فين، وتقولك إيه اللي بيطلع غلط: كلمة لوحدها، رقم منفصل عن وحدته، أو قوس اتفتح في آخر السطر.">
+<meta property="og:url" content="https://gamal215.github.io/mistara/">
+<meta property="og:locale" content="ar">
+<style>
+:root{
+  --bg:#121114; --surface:#151619; --surface2:#1F2220; --line:#2E2D2C;
+  --dim:#686C5A; --text:#FFFFFF; --accent:#D3FD37;
+  --font:"Segoe UI","Noto Naskh Arabic","Amiri",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+body{font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 6px}
+h1{margin:0;font-size:30px;letter-spacing:.5px}
+h1 .dot{color:var(--accent)}
+.sub{margin:6px 0 0;color:var(--dim);font-size:14px;max-width:52ch}
+.mono{font-variant-numeric:tabular-nums}
+main{padding:18px 0 40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card + .card{margin-top:14px}
+label.fld{display:block;font-size:13px;color:var(--dim);margin:0 0 6px}
+textarea{width:100%;min-height:132px;resize:vertical;background:var(--surface2);color:var(--text);
+  border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--font);font-size:15px;line-height:1.7}
+textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:12px}
+.row > div{flex:1 1 170px}
+select{width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--line);
+  border-radius:10px;padding:9px 10px;font-family:var(--font);font-size:14px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.val{color:var(--accent);font-size:13px}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:10px;
+  padding:10px 14px;font-family:var(--font);font-size:14px;cursor:pointer}
+button.primary{background:var(--accent);color:#121114;border-color:var(--accent);font-weight:700}
+button:active{transform:translateY(1px)}
+h2{font-size:15px;margin:0 0 10px;color:var(--dim);font-weight:600}
+.stageBox{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto}
+#stage{margin:0 auto;color:var(--text);font-size:16px;line-height:1.9;text-align:right;
+  word-break:normal;overflow-wrap:break-word;position:relative}
+#stage .w{white-space:nowrap}
+#stage .ln{position:relative}
+#stage mark{background:transparent;color:inherit}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--dim)}
+.badge.ok{color:#121114;background:var(--accent);border-color:var(--accent);font-weight:700}
+.badge.bad{color:var(--text);border-color:var(--accent)}
+ol.findings{list-style:none;margin:0;padding:0}
+ol.findings li{border-top:1px solid var(--line);padding:10px 0;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+ol.findings li:first-child{border-top:0}
+.n{flex:0 0 auto;min-width:26px;height:26px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);
+  color:var(--accent);font-size:12px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.what b{color:var(--text);font-weight:600}
+.what span{color:var(--dim)}
+.q{color:var(--dim);font-size:13px;margin-top:3px}
+.empty{color:var(--dim);font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0 34px;color:var(--dim);font-size:12.5px}
+footer a{color:var(--dim)}
+.hint{font-size:12.5px;color:var(--dim);margin:8px 0 0}
+@media (max-width:520px){h1{font-size:25px}.row > div{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>مِسطرة<span class="dot">.</span></h1>
+  <p class="sub">تلصق نص عربي، تختار عرض الشاشة، وتشوف السطر بيتقطع فين — وإيه اللي بيطلع غلط في القطع.</p>
+</header>
+
+<main>
+  <section class="card">
+    <label class="fld" for="src">النص</label>
+    <textarea id="src" spellcheck="false">اللغة العربية بتتكتب من اليمين للشمال، وكل حرف بيتوصل باللي بعده، فالسطر لما بيتقطع في مكان غلط بيبان كأنه كلمة مقطوعة. المسطرة بتوريك القطع الحقيقي عند كل عرض، وبتقولك لو سطر خلص بكلمة لوحدها أو برقم سايب وحدته، أو قوس اتفتح وما اتقفلش في نفس السطر. جرّب تغيّر العرض وشوف الفرق بنفسك.</textarea>
+    <div class="row">
+      <div>
+        <label class="fld" for="w">عرض النص <span class="val" id="wv">320</span> بكسل</label>
+        <input type="range" id="w" min="200" max="560" step="10" value="320">
+      </div>
+      <div>
+        <label class="fld" for="fs">حجم الخط</label>
+        <select id="fs">
+          <option value="15">١٥ بكسل</option>
+          <option value="16" selected>١٦ بكسل</option>
+          <option value="18">١٨ بكسل</option>
+          <option value="20">٢٠ بكسل</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint">العرض ده هو عرض الصندوق اللي النص بيتعرض جواه — على الموبايل جرّب ٣٠٠ أو أقل.</p>
+  </section>
+
+  <section class="card">
+    <h2>القطع الفعلي <span class="badge" id="badge">—</span></h2>
+    <div class="stageBox"><div id="stage"></div></div>
+    <div class="row">
+      <div style="flex:0 0 auto"><button class="primary" id="copy">انسخ التقرير</button></div>
+      <div style="flex:0 0 auto"><button id="clear">فضّي النص</button></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>الملاحظات</h2>
+    <ol class="findings" id="findings"></ol>
+    <p class="empty" id="noFind" hidden>مفيش ملاحظات عند العرض ده. جرّب تضيّق العرض شوية.</p>
+  </section>
+</main>
+
+<footer>
+  © جمال أيمن — أداة عربية بتشتغل في المتصفح، من غير أي مكتبات ولا رفع للنص لأي سيرفر.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var src = document.getElementById('src');
+  var stage = document.getElementById('stage');
+  var findingsEl = document.getElementById('findings');
+  var badge = document.getElementById('badge');
+  var noFind = document.getElementById('noFind');
+  var wEl = document.getElementById('w'), wv = document.getElementById('wv');
+  var fsEl = document.getElementById('fs');
+
+  var UNITS = ['%','٪','ريال','جنيه','دولار','كجم','كم','متر','سم','مل','لتر','جرام','ساعة','دقيقة','ثانية','سنة','شهر','يوم','مليون','مليار','ألف','الف'];
+  var OPENERS = ['«','(','[','“','{'];
+  var CLOSERS = ['»',')',']','”','}'];
+  function countIn(t, chars){ var n = 0; for(var i=0;i<t.length;i++){ if(chars.indexOf(t.charAt(i)) !== -1) n++; } return n; }
+  var AR = /[\u0600-\u06FF]/;
+
+  function isNum(t){
+    return /^[0-9\u0660-\u0669\u06F0-\u06F9]+([.,،\/:\u066B\u066C-][0-9\u0660-\u0669\u06F0-\u06F9]+)*[%٪]?$/.test(t);
+  }
+  function clean(t){ return t.replace(/[\u064B-\u0652\u0670\u0640]/g,''); }
+
+  // build the measuring stage: every word a nowrap span
+  function build(){
+    stage.style.width = wEl.value + 'px';
+    stage.style.fontSize = fsEl.value + 'px';
+    var text = src.value.replace(/\r/g,'');
+    stage.innerHTML = '';
+    var frag = document.createDocumentFragment();
+    text.split(/\n/).forEach(function(para, pi){
+      var p = document.createElement('p');
+      p.style.margin = '0 0 .6em';
+      var parts = para.split(/(\s+)/);
+      parts.forEach(function(part){
+        if(!part) return;
+        if(/^\s+$/.test(part)){ p.appendChild(document.createTextNode(' ')); return; }
+        var s = document.createElement('span');
+        s.className = 'w';
+        s.textContent = part;
+        p.appendChild(s);
+      });
+      frag.appendChild(p);
+    });
+    stage.appendChild(frag);
+  }
+
+  function lines(){
+    var out = [], cur = null, curTop = null;
+    var ws = stage.querySelectorAll('.w');
+    for(var i=0;i<ws.length;i++){
+      var w = ws[i], top = w.offsetTop + (w.offsetParent ? 0 : 0);
+      if(curTop === null || Math.abs(top - curTop) > 2){
+        cur = { top: top, words: [] };
+        out.push(cur);
+        curTop = top;
+      }
+      cur.words.push(w.textContent);
+    }
+    return out;
+  }
+
+  function analyse(){
+    var L = lines(), finds = [];
+    for(var i=0;i<L.length;i++){
+      var words = L[i].words, n = words.length;
+      if(!n) continue;
+      var last = words[n-1], first = words[0];
+      var lineNo = i+1;
+      // 1. lone short word at end of a line (orphan)
+      if(n >= 4 && clean(last).length <= 2){
+        finds.push({line:lineNo, kind:'orphan',
+          what:'السطر خلص بكلمة قصيرة لوحدها: «'+last+'»',
+          why:'الكلمة دي بتتعلّق بالسطر اللي بعدها، فقعدت لوحدها في الآخر شكلها مقطوعة.'});
+      }
+      // 2. line ends with a number, next line starts with its unit
+      if(i+1 < L.length){
+        var nextFirst = L[i+1].words[0] || '';
+        if(isNum(last) && UNITS.indexOf(clean(nextFirst)) !== -1){
+          finds.push({line:lineNo, kind:'number',
+            what:'الرقم «'+last+'» في آخر السطر ووحدته «'+nextFirst+'» في أول اللي بعده',
+            why:'الرقم بوحدته حاجة واحدة، ولازم ينزلوا سطر واحد. زوّد العرض شوية أو حط مسافة غير قابلة للقطع بينهم.'});
+        }
+        // 3. opening bracket left open at end of line
+        var lineTxt = words.join(' ');
+        if(countIn(lineTxt, OPENERS) > countIn(lineTxt, CLOSERS)){
+          finds.push({line:lineNo, kind:'bracket',
+            what:'قوس اتفتح في السطر وما اتقفلش: «'+last+'»',
+            why:'القوس لازم يقفل في نفس السطر اللي اتفتح فيه، وإلا القاري بيضيع. قرّب العرض أو قصّر الجملة اللي جوه القوس.'});
+        }
+        // 4. a lone conjunction waw / clitic at line end
+        if(n >= 3 && (last === 'و' || last === 'ب' || last === 'ل')){
+          finds.push({line:lineNo, kind:'clitic',
+            what:'حرف «'+last+'» لوحده في آخر السطر',
+            why:'ده حرف جر أو واو عطف بيتلزق بالكلمة اللي بعده؛ لوحده بيبان غلط إملائي.'});
+        }
+        // 5. direction jump: line starts with latin while the line is mostly arabic
+        if(/^[A-Za-z0-9]/.test(first) && words.slice(1).some(function(x){ return AR.test(x); })){
+          finds.push({line:lineNo, kind:'bidi',
+            what:'السطر بيبدأ بكلام لاتيني: «'+first+'»',
+            why:'في نص عربي، القطع قبل الكلمة اللاتينية بيخليها تبان كأنها في مكان تاني. لو ده مش مقصود، لفّها بـ dir="ltr" أو غيّر مكانها.'});
+        }
+      }
+      // 6. very short last line of a paragraph handled below via paragraph map
+    }
+    // paragraphs: last line with a single word
+    var paras = stage.querySelectorAll('p');
+    var idx = 0;
+    for(var p=0;p<paras.length;p++){
+      var ws = paras[p].querySelectorAll('.w');
+      if(ws.length < 3) continue;
+      var lastTop = ws[ws.length-1].offsetTop;
+      var sameLine = 0;
+      for(var k=ws.length-1;k>=0;k--){ if(Math.abs(ws[k].offsetTop - lastTop) <= 2) sameLine++; else break; }
+      if(sameLine === 1){
+        var word = ws[ws.length-1].textContent;
+        finds.push({line:null, kind:'widow',
+          what:'آخر سطر في الفقرة فيه كلمة واحدة: «'+word+'»',
+          why:'ده سطر ميّت في آخر الفقرة. قصر النص أو العرض شوية عشان الكلمة ترجع مع اللي قبلها.'});
+      }
+    }
+    return {lines:L, finds:finds};
+  }
+
+  function render(){
+    build();
+    var r = analyse();
+    findingsEl.innerHTML = '';
+    if(!r.finds.length){
+      noFind.hidden = false;
+      badge.textContent = 'سليم';
+      badge.className = 'badge ok';
+    } else {
+      noFind.hidden = true;
+      badge.textContent = r.finds.length === 1 ? 'ملاحظة واحدة' : r.finds.length + ' ملاحظات';
+      badge.className = 'badge bad';
+      r.finds.forEach(function(f, i){
+        var li = document.createElement('li');
+        var n = document.createElement('span'); n.className = 'n'; n.textContent = i+1;
+        var box = document.createElement('div'); box.className = 'what';
+        var b = document.createElement('b'); b.textContent = f.what;
+        var s = document.createElement('span'); s.textContent = ' — ' + (f.line ? 'السطر ' + f.line : 'آخر الفقرة');
+        box.appendChild(b); box.appendChild(s);
+        var q = document.createElement('div'); q.className = 'q'; q.textContent = f.why;
+        box.appendChild(q);
+        li.appendChild(n); li.appendChild(box);
+        findingsEl.appendChild(li);
+      });
+    }
+    window.__mistara = { lines: r.lines, finds: r.finds, width: +wEl.value, fontSize: +fsEl.value };
+  }
+
+  function report(){
+    var r = window.__mistara;
+    var t = 'مِسطرة — عرض ' + r.width + ' بكسل، ' + r.lines.length + ' سطر\n';
+    t += (r.finds.length ? r.finds.length + ' ملاحظات:\n' : 'مفيش ملاحظات.\n');
+    r.finds.forEach(function(f,i){ t += (i+1) + ') ' + f.what + (f.line ? ' (السطر ' + f.line + ')' : '') + '\n'; });
+    return t;
+  }
+
+  wEl.addEventListener('input', function(){ wv.textContent = wEl.value; render(); });
+  fsEl.addEventListener('change', render);
+  src.addEventListener('input', function(){ clearTimeout(src._t); src._t = setTimeout(render, 160); });
+  document.getElementById('clear').addEventListener('click', function(){ src.value = ''; render(); src.focus(); });
+  document.getElementById('copy').addEventListener('click', function(){
+    var btn = this, txt = report();
+    function done(ok){ btn.textContent = ok ? 'اتنسخ ✓' : 'مقدرتش أنسخ'; setTimeout(function(){ btn.textContent = 'انسخ التقرير'; }, 1600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(false); });
+    } else { done(false); }
+  });
+  window.addEventListener('resize', function(){ clearTimeout(window._rt); window._rt = setTimeout(render, 200); });
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+  else render();
+})();
+</script>
+</body>
+</html>
