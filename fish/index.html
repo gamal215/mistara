@@ -111,7 +111,12 @@ function buildMap(){
   for(var y=0;y<MAP;y++){ var row=[];
     for(var x=0;x<MAP;x++){
       var d=Math.hypot(x-cx,(y-cy)*1.05)+(rnd(x*7.3+y*3.1)-0.5)*0.85;
-      var t=0; if(d<IS.r) t=2; else if(d<IS.sr) t=1;
+      var ang=Math.atan2(y-cy,x-cx), mod=1;
+      if(IS.shape==='jagged') mod=1+0.30*Math.sin(3*ang+0.7)+0.17*Math.sin(7*ang);
+      var dd=d/mod, t=0;
+      if(dd<IS.r) t=2; else if(dd<IS.sr) t=1;
+      if(IS.shape==='jagged' && t===1 && rnd(x*4.1+y*6.7)>0.45) t=5;
+      if(IS.shape==='bay'){ var bdx=x-IS.bay[0], bdy=(y-IS.bay[1])*0.9; if(Math.hypot(bdx,bdy)<IS.bayR) t=0; }
       row.push(t);
     } G.push(row);
   }
@@ -185,30 +190,33 @@ var ISLES=[
         {id:'cap',  x:7,y:5,lvl:9,name:'الكابتن',c:'#2F5E6E',h:'#F2C97E'}],
   fish:[0,1,2,3,4,5,6,7,8,9]},
 
- {id:'rock',name:'جزيرة الصخر',sub:'صخور وشلالات ومية غامقة',unlock:5,r:3.15,sr:4.30,trees:1,cliff:2,
+ {id:'rock',name:'جزيرة الصخر',sub:'ساحل صخري وفنار طويل',unlock:5,r:3.35,sr:4.20,trees:1,cliff:0,shape:'jagged',landmark:'tower',
   pal:{water:'#3E9E96',water2:'#2F8F8A',deep:'#54B2A6',foam:'#E4F4EE',
        sand:'#CFC7B0',sand2:'#DED7C2',sandWet:'#B3AB94',
        grass:'#5F7256',grass2:'#55674E',grass3:'#3C4A38',grassLit:'#8FA47C',
-       rock:'#9AA0A2',rock2:'#7C8486',thatch:'#C9A97E',thatch2:'#A88B62'},
-  rocks:[[1.2,5.6,1.1],[8.8,2.0,1.2],[2.2,2.6,1.0],[8.2,7.4,0.9],[4.4,8.6,0.8]],
-  bld:[{id:'market',x:6,y:4,lvl:1,name:'سوق الصخر'},
-       {id:'house2',x:3,y:6,lvl:1,name:'بيت حجري'},
-       {id:'light', x:7,y:3,lvl:1,name:'فنار الصخر'},
-       {id:'house3',x:6,y:7,lvl:2,name:'بيت الصيّاد'}],
-  npcs:[{id:'trade',x:6,y:5,lvl:1,name:'تاجر الصخر',c:'#6E5A8C',h:'#CFC7B0'},
-        {id:'old',  x:4,y:4,lvl:1,name:'شيخ الصخر',c:'#4A5A48',h:'#9AA0A2'},
-        {id:'cap',  x:7,y:5,lvl:1,name:'الكابتن',c:'#2F5E6E',h:'#F2C97E'}],
+       rock:'#9AA0A2',rock2:'#7C8486',thatch:'#C9A97E',thatch2:'#A88B62',
+       wood:'#8E8A80',wood2:'#A5A196',woodDark:'#6B6A63'},
+  rocks:[[1.2,5.6,1.1],[8.8,2.0,1.2],[2.2,2.6,1.0],[8.2,7.4,0.9],[4.4,8.6,0.8],[1.8,4.0,0.9]],
+  mis:[{k:10,need:2,rew:60,t:'اصطد ٢ سمكة صخر'},{k:11,need:1,rew:80,t:'طلع الأنقليس الكهربائي'},{k:6,need:1,rew:90,t:'اصطد سمكة ذهبية'}],
+  bld:[{id:'stone',x:3,y:3,lvl:1,name:'بيت حجري'},
+       {id:'stone',x:6,y:3,lvl:1,name:'بيت حجري'},
+       {id:'market',x:4,y:6,lvl:1,name:'سوق الصخر'},
+       {id:'stone',x:7,y:6,lvl:2,name:'بيت الصيّاد'}],
+  npcs:[{id:'trade',x:5,y:5,lvl:1,name:'تاجر الصخر',c:'#6E5A8C',h:'#CFC7B0'},
+        {id:'old',  x:2,y:5,lvl:1,name:'شيخ الصخر',c:'#4A5A48',h:'#9AA0A2'},
+        {id:'cap',  x:6,y:6,lvl:1,name:'الكابتن',c:'#2F5E6E',h:'#F2C97E'}],
   fish:[0,2,4,6,10,11]},
 
- {id:'tropic',name:'الجزيرة الاستوائية',sub:'غابة ومية فيروزية',unlock:9,r:3.85,sr:4.45,trees:9,cliff:0,
+ {id:'tropic',name:'الجزيرة الاستوائية',sub:'خليج هلالي وأكواخ على المية',unlock:9,r:3.55,sr:4.05,trees:7,cliff:0,shape:'bay',bay:[5,8.6],bayR:2.3,landmark:'cave',
   pal:{water:'#5FD6C0',water2:'#4FCBB6',deep:'#7BE0CE',foam:'#F0FBF5',
        sand:'#F1E3BD',sand2:'#F8EDD2',sandWet:'#D6C79C',
        grass:'#4F8C42',grass2:'#468038',grass3:'#2F5C2A',grassLit:'#9CCF6E'},
   rocks:[[2.0,7.0,0.9],[8.4,6.6,0.8]],
-  bld:[{id:'market',x:6,y:4,lvl:1,name:'سوق الجزيرة'},
-       {id:'boats',x:3,y:6,lvl:1,name:'ورشة القوارب'},
-       {id:'house2',x:7,y:6,lvl:1,name:'كوخ'},
-       {id:'house4',x:6,y:7,lvl:2,name:'بيت كبير'}],
+  mis:[{k:12,need:2,rew:60,t:'اصطد ٢ سمكة ببغاء'},{k:13,need:1,rew:120,t:'طلع القرش الصغير'},{k:1,need:4,rew:50,t:'اصطد ٤ أسماك ملوّنة'}],
+  bld:[{id:'stilt',x:2,y:4,lvl:1,name:'كوخ على المية'},
+       {id:'stilt',x:3,y:8,lvl:1,name:'كوخ على المية'},
+       {id:'market',x:6,y:4,lvl:1,name:'سوق الجزيرة'},
+       {id:'stilt',x:8,y:4,lvl:2,name:'كوخ كبير'}],
   npcs:[{id:'fish',x:4,y:4,lvl:1,name:'بياع السمك',c:'#3E6FA8',h:'#E8A07A'},
         {id:'kid', x:4,y:6,lvl:1,name:'العيل',c:'#D9744F',h:'#E3D3A8'},
         {id:'net', x:2,y:5,lvl:1,name:'الست اللي بتصلّح الشبك',c:'#B0568A',h:'#E3D3A8'},
@@ -225,6 +233,7 @@ var MISSIONS=[
   {k:6,need:1,rew:90,t:'اصطد سمكة ذهبية'}
 ];
 var mission={i:0,have:0};
+function misList(){ var m=ISLES[cur].mis; return m&&m.length?m:MISSIONS; }
 var t=0,last=0,started=false,toastT=0,floats=[];
 var STATIC=null,SX=0,SY=0,CX=0,CY=0;
 var audioCtx=null;
@@ -459,8 +468,119 @@ function drawBld(b){
   else if(b.id==='boats') drawWorkshop(b);
   else if(b.id==='light') drawLighthouse(b);
   else if(b.id==='house3') drawHouse(b,'#B98E6A');
-  else if(b.id==='stone') drawHouse(b,'#BDB6A4');
+  else if(b.id==='stone') drawStoneHouse(b);
+  else if(b.id==='stilt') drawStilt(b);
   else drawHouse(b,'#C0A07A');
+}
+
+
+/* ---------- أشكال خاصة بكل جزيرة ---------- */
+function drawHutV(){
+  if(cur===1) return drawHutStone();
+  if(cur===2) return drawHutStilt();
+  return drawHut();
+}
+function drawHutStone(){
+  var p=iso(4,3), q=w2s(p.x,p.y), s=CAM.s, lv=hut.level;
+  var w=(38+lv*2.6)*s, h=(24+lv*1.4)*s;
+  X.save(); X.globalAlpha=0.18; X.fillStyle='#3C4A38'; X.filter='blur('+(5*s)+'px)';
+  X.beginPath(); X.ellipse(q.x,q.y+TH*s*0.55,w*0.8,h*0.34,0,0,7); X.fill(); X.restore();
+  // جدران حجرية
+  X.fillStyle='#C3BCAA'; X.fillRect(q.x-w*0.5,q.y-h,w,h);
+  X.fillStyle='#ADA694';
+  for(var r=0;r<4;r++) X.fillRect(q.x-w*0.5,q.y-h+r*h*0.25,w,1.4*s);
+  X.fillStyle='#9A9384';
+  for(var c=0;c<5;c++) X.fillRect(q.x-w*0.5+c*w*0.2+(r%2?w*0.05:0),q.y-h,1.2*s,h*0.5);
+  // سقف مسطح + حافة
+  X.fillStyle='#7C8486'; X.fillRect(q.x-w*0.56,q.y-h-4*s,w*1.12,5*s);
+  X.fillStyle='#9AA0A2'; X.fillRect(q.x-w*0.56,q.y-h-6*s,w*1.12,2.4*s);
+  // باب ونوافذ
+  X.fillStyle='#4A4038'; X.fillRect(q.x-w*0.13,q.y-h*0.5,w*0.26,h*0.5);
+  X.fillStyle='#F2C97E'; X.fillRect(q.x+w*0.24,q.y-h*0.72,w*0.12,h*0.12);
+  X.fillStyle='#3C4A38'; X.fillRect(q.x-w*0.40,q.y-h*0.74,w*0.13,h*0.13);
+}
+function drawHutStilt(){
+  var p=iso(4,3), q=w2s(p.x,p.y), s=CAM.s, lv=hut.level;
+  var w=(36+lv*2.2)*s, h=(22+lv*1.5)*s, lift=h*0.42;
+  X.save(); X.globalAlpha=0.16; X.fillStyle='#2F5C2A'; X.filter='blur('+(5*s)+'px)';
+  X.beginPath(); X.ellipse(q.x,q.y+TH*s*0.5,w*0.8,h*0.32,0,0,7); X.fill(); X.restore();
+  // ركائز
+  X.fillStyle='#8A6A3C';
+  X.fillRect(q.x-w*0.42,q.y-h*0.10,3*s,lift);
+  X.fillRect(q.x+w*0.36,q.y-h*0.10,3*s,lift);
+  X.fillRect(q.x-2*s,q.y+h*0.02,3*s,lift*0.9);
+  // أرضية
+  X.fillStyle='#B08A57'; X.fillRect(q.x-w*0.52,q.y-h*0.18-lift,w*1.04,5*s);
+  // جسم الكوخ
+  X.fillStyle='#C9A97E'; X.fillRect(q.x-w*0.46,q.y-h*0.95-lift,w*0.92,h*0.78);
+  X.fillStyle='#A88B62';
+  for(var i=0;i<4;i++) X.fillRect(q.x-w*0.46,q.y-h*0.88-lift+i*h*0.18,w*0.92,1.4*s);
+  // سقف قش
+  var rx=w*0.72, peak=q.y-h*1.85-lift;
+  X.fillStyle='#B9924F'; X.beginPath();
+  X.moveTo(q.x-rx,q.y-h*0.95-lift); X.lineTo(q.x,peak); X.lineTo(q.x,q.y-h*0.86-lift); X.closePath(); X.fill();
+  X.fillStyle='#D9B173'; X.beginPath();
+  X.moveTo(q.x,q.y-h*0.86-lift); X.lineTo(q.x,peak); X.lineTo(q.x+rx,q.y-h*0.95-lift); X.closePath(); X.fill();
+  X.fillStyle='#4A3524'; X.fillRect(q.x-w*0.12,q.y-h*0.42-lift,w*0.24,h*0.24);
+}
+function drawStoneHouse(b){
+  var p=iso(b.x,b.y), q=w2s(p.x,p.y), s=CAM.s, w=30*s, h=18*s;
+  X.save(); X.globalAlpha=0.16; X.fillStyle='#3C4A38'; X.filter='blur('+(4*s)+'px)';
+  X.beginPath(); X.ellipse(q.x,q.y+TH*s*0.5,w*0.72,h*0.30,0,0,7); X.fill(); X.restore();
+  X.fillStyle='#BDB6A4'; X.fillRect(q.x-w*0.5,q.y-h,w,h);
+  X.fillStyle='#A29B8B'; X.fillRect(q.x-w*0.5,q.y-h*0.55,w,1.3*s);
+  X.fillStyle='#8E8778'; X.fillRect(q.x-w*0.58,q.y-h-3.4*s,w*1.16,3.6*s);
+  X.fillStyle='#4A4038'; X.fillRect(q.x-w*0.12,q.y-h*0.52,w*0.24,h*0.52);
+  X.fillStyle='#F2C97E'; X.fillRect(q.x+w*0.22,q.y-h*0.74,w*0.11,h*0.11);
+}
+function drawStilt(b){
+  var p=iso(b.x,b.y), q=w2s(p.x,p.y), s=CAM.s, w=26*s, h=15*s, lift=h*0.5;
+  X.fillStyle='#8A6A3C';
+  X.fillRect(q.x-w*0.40,q.y-h*0.08,2.6*s,lift);
+  X.fillRect(q.x+w*0.34,q.y-h*0.08,2.6*s,lift);
+  X.fillStyle='#B08A57'; X.fillRect(q.x-w*0.50,q.y-h*0.16-lift,w,4*s);
+  X.fillStyle='#C9A97E'; X.fillRect(q.x-w*0.44,q.y-h*0.90-lift,w*0.88,h*0.74);
+  X.fillStyle='#A88B62'; X.fillRect(q.x-w*0.44,q.y-h*0.58-lift,w*0.88,1.3*s);
+  var rx=w*0.66, peak=q.y-h*1.62-lift;
+  X.fillStyle='#B9924F'; X.beginPath();
+  X.moveTo(q.x-rx,q.y-h*0.90-lift); X.lineTo(q.x,peak); X.lineTo(q.x,q.y-h*0.82-lift); X.closePath(); X.fill();
+  X.fillStyle='#D9B173'; X.beginPath();
+  X.moveTo(q.x,q.y-h*0.82-lift); X.lineTo(q.x,peak); X.lineTo(q.x+rx,q.y-h*0.90-lift); X.closePath(); X.fill();
+  X.fillStyle='#4A3524'; X.fillRect(q.x-w*0.10,q.y-h*0.40-lift,w*0.20,h*0.22);
+}
+function drawBigTower(){
+  var p=iso(5,1.2), q=w2s(p.x,p.y), s=CAM.s, w=30*s, h=118*s;
+  // جرف تحت الفنار
+  X.fillStyle='#7C8486'; X.beginPath();
+  X.moveTo(q.x-w*1.5,q.y+8*s); X.lineTo(q.x-w*0.7,q.y-h*0.34);
+  X.lineTo(q.x+w*0.7,q.y-h*0.30); X.lineTo(q.x+w*1.5,q.y+8*s); X.closePath(); X.fill();
+  X.fillStyle='#9AA0A2'; X.beginPath();
+  X.moveTo(q.x-w*1.2,q.y+6*s); X.lineTo(q.x-w*0.5,q.y-h*0.30);
+  X.lineTo(q.x+w*0.2,q.y-h*0.26); X.lineTo(q.x+w*0.6,q.y+6*s); X.closePath(); X.fill();
+  // البرج
+  X.fillStyle='#F2E9DA'; X.beginPath();
+  X.moveTo(q.x-w*0.62,q.y-h*0.30); X.lineTo(q.x+w*0.62,q.y-h*0.30);
+  X.lineTo(q.x+w*0.34,q.y-h); X.lineTo(q.x-w*0.34,q.y-h); X.closePath(); X.fill();
+  X.fillStyle='#C05A46';
+  for(var i=0;i<4;i++){
+    var t0=0.10+i*0.22, t1=t0+0.10;
+    var y0=q.y-h*0.30-h*0.70*t0, y1=q.y-h*0.30-h*0.70*t1;
+    var w0=w*(0.62-0.28*t0), w1=w*(0.62-0.28*t1);
+    X.beginPath(); X.moveTo(q.x-w0,y0); X.lineTo(q.x+w0,y0); X.lineTo(q.x+w1,y1); X.lineTo(q.x-w1,y1); X.closePath(); X.fill();
+  }
+  X.fillStyle='#4A4038'; X.fillRect(q.x-w*0.40,q.y-h-w*0.12,w*0.80,w*0.24);
+  X.fillStyle='#F2C97E'; X.fillRect(q.x-w*0.26,q.y-h-w*0.07,w*0.52,w*0.30);
+  var g=X.createRadialGradient(q.x,q.y-h-w*0.05,1,q.x,q.y-h-w*0.05,52*s);
+  g.addColorStop(0,'#F6D79A88'); g.addColorStop(1,'rgba(246,215,154,0)');
+  X.fillStyle=g; X.beginPath(); X.arc(q.x,q.y-h-w*0.05,52*s,0,7); X.fill();
+}
+function drawCave(){
+  var p=iso(5,1.6), q=w2s(p.x,p.y), s=CAM.s, w=78*s, h=40*s;
+  X.fillStyle='#3F6B36'; X.beginPath(); X.ellipse(q.x,q.y,w,h*1.05,0,0,7); X.fill();
+  X.fillStyle='#4E8B3E'; X.beginPath(); X.ellipse(q.x-w*0.14,q.y-h*0.10,w*0.82,h*0.86,0,0,7); X.fill();
+  X.fillStyle='#2F5C2A'; X.beginPath(); X.ellipse(q.x,q.y+h*0.06,w*0.36,h*0.52,0,0,7); X.fill();
+  X.fillStyle='#22301F'; X.beginPath(); X.ellipse(q.x,q.y+h*0.02,w*0.20,h*0.34,0,0,7); X.fill();
+  drawPalm(3.6,2.0,1.25); drawPalm(6.4,2.0,1.15);
 }
 
 function drawPierPosts(){
@@ -522,11 +642,11 @@ function buildStatic(){
     if(props[k].kind==='tree') drawPalm(props[k].o.x,props[k].o.y,props[k].o.s);
     else if(props[k].kind==='bld') drawBld(props[k].o);
     else if(props[k].kind==='npc') drawNpc(props[k].o);
-    else drawHut();
+    else drawHutV();
   }
   // ترقيات ظاهرة مع المستوى
-  if(hut.level>=3) drawPalm(2.2,4.2,0.95);
-  if(hut.level>=5) drawPalm(6.4,3.2,0.9);
+  if(cur===0&&hut.level>=3) drawPalm(2.2,4.2,0.95);
+  if(cur===0&&hut.level>=5) drawPalm(6.4,3.2,0.9);
   if(hut.level>=4){
     var fp=iso(4,3), fq=w2s(fp.x,fp.y), fs=CAM.s;
     X.fillStyle=PAL.woodDark; X.fillRect(fq.x+fs*26,fq.y-fs*86,2.4*fs,52*fs);
@@ -534,6 +654,8 @@ function buildStatic(){
     X.moveTo(fq.x+fs*26,fq.y-fs*86); X.lineTo(fq.x+fs*26-18*fs,fq.y-fs*78);
     X.lineTo(fq.x+fs*26,fq.y-fs*70); X.closePath(); X.fill();
   }
+  if(ISLES[cur].landmark==='tower') drawBigTower();
+  if(ISLES[cur].landmark==='cave') drawCave();
   X=oldX; OFF.x=0; OFF.y=0;
   SX=minX-12; SY=minY-12;
 }
@@ -861,11 +983,11 @@ function reel(){
   hut.prog+=val; coins+=1; caught++;
   if(caught%5===0){ fever.on=true; fever.left=12; showToast('موسم السمك — القيمة مضاعفة ١٢ ثانية'); }
   var isNew=!seen[fish.kind]; seen[fish.kind]=1;
-  var m=MISSIONS[mission.i];
+  var ml=misList(); if(mission.i>=ml.length){mission.i=0;mission.have=0;} var m=ml[mission.i];
   if(fish.kind===m.k){ mission.have++; if(mission.have>=m.need){
       coins+=m.rew; setTimeout(function(){ showToast('المهمة خلصت! +'+m.rew+' عملة'); },1500);
-      mission.i=(mission.i+1)%MISSIONS.length; mission.have=0;
-      setTimeout(function(){ showToast('مهمة جديدة: '+MISSIONS[mission.i].t); },3200);
+      mission.i=(mission.i+1)%ml.length; mission.have=0;
+      setTimeout(function(){ showToast('مهمة جديدة: '+misList()[mission.i].t); },3200);
       blip(920,0.14,0.06);
   } }
   var sc=0; for(var kk in seen) if(seen[kk]) sc++;
@@ -912,7 +1034,7 @@ function syncHud(){
   document.getElementById('lvln').textContent=hut.level+'/'+hut.maxLevel;
   var sc=0; for(var k in seen) if(seen[k]) sc++;
   document.getElementById('albn').textContent=sc+'/'+FISHES.length;
-  var mm=MISSIONS[mission.i];
+  var ml2=misList(); if(mission.i>=ml2.length){mission.i=0;mission.have=0;} var mm=ml2[mission.i];
   document.getElementById('mist').textContent=mm.t+' ('+mission.have+'/'+mm.need+')';
   var rb=document.getElementById('rnd'), rn=document.getElementById('rndn');
   rb.classList.toggle('live',round.on);
