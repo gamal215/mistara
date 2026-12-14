@@ -392,17 +392,27 @@ function drawFar(){
 }
 function drawSeaLife(){
   var s=CAM.s;
-  for(var i=0;i<10;i++){
+  for(var i=0;i<12;i++){
     var sp=0.05+rnd(i*5.3)*0.10, ph=rnd(i*2.7)*6.28;
     var wx=(rnd(i*3.9)*MAP+t*sp)%MAP;
     var wy=(rnd(i*8.1)*MAP+t*sp*0.35+ph)%MAP;
     if(!isWater(Math.floor(wx),Math.floor(wy))) continue;
     var p=iso(wx,wy), q=w2s(p.x,p.y);
-    var k=(0.55+rnd(i*1.7)*1.15)*s;
+    var k=(0.55+rnd(i*1.7)*1.05)*s, kind=i%3;
     X.save(); X.translate(q.x,q.y); X.rotate(Math.sin(t*0.9+i)*0.14);
-    X.fillStyle='rgba(70,92,74,0.20)';
-    X.beginPath(); X.ellipse(0,0,11*k,4.2*k,0,0,7); X.fill();
-    X.beginPath(); X.moveTo(-10*k,0); X.lineTo(-18*k,-4.6*k); X.lineTo(-18*k,4.6*k); X.closePath(); X.fill();
+    X.fillStyle='rgba(70,92,74,0.22)';
+    if(kind===0){
+      X.beginPath(); X.ellipse(0,0,10*k,5*k,0,0,7); X.fill();
+      X.beginPath(); X.moveTo(-9*k,0); X.lineTo(-16*k,-4*k); X.lineTo(-16*k,4*k); X.closePath(); X.fill();
+    } else if(kind===1){
+      X.beginPath(); X.ellipse(0,0,15*k,3.6*k,0,0,7); X.fill();
+      X.beginPath(); X.moveTo(-14*k,0); X.lineTo(-21*k,-5*k); X.lineTo(-21*k,5*k); X.closePath(); X.fill();
+    } else {
+      k*=0.62;
+      X.beginPath(); X.moveTo(0,-9*k); X.quadraticCurveTo(9*k,0,0,9*k);
+      X.quadraticCurveTo(-9*k,0,0,-9*k); X.fill();
+      X.beginPath(); X.moveTo(0,9*k); X.lineTo(-2*k,15*k); X.lineTo(2*k,15*k); X.closePath(); X.fill();
+    }
     X.restore();
   }
 }
