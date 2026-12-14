@@ -22,6 +22,17 @@
     box-shadow:0 8px 22px #6E563B44;touch-action:manipulation;cursor:pointer}
   #rnd.live{background:#F7E7C6;border-color:#D9B173}
   #rnd:active{transform:scale(.96)}
+  #trav{position:fixed;bottom:90px;left:14px;height:48px;min-width:122px;display:flex;gap:7px;
+    align-items:center;justify-content:center;border-radius:18px;border:2px solid #C9B98C;
+    background:#F2E9DA;color:#5E472E;font-size:14px;font-weight:600;font-family:inherit;
+    box-shadow:0 8px 22px #6E563B44;touch-action:manipulation;cursor:pointer}
+  #trav:active{transform:scale(.96)}
+  #arrive{position:fixed;inset:0;background:#324934;display:flex;flex-direction:column;gap:10px;
+    align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .55s;z-index:20}
+  #arrive.on{opacity:1}
+  #arrive b{color:#F6E9CF;font-size:27px;font-weight:700;letter-spacing:.5px}
+  #arrive i{color:#D9B173;font-size:14px;font-style:normal}
+  #arrive s{color:#9CBC74;font-size:12px;text-decoration:none;letter-spacing:3px}
   .bar{width:40px;height:5px;border-radius:3px;background:#C9B98C66;overflow:hidden}
   .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#9CBC74,#567E47);transition:width .35s}
   #act{position:fixed;bottom:20px;right:14px;min-width:184px;height:78px;
@@ -65,9 +76,11 @@
   <div class="hud" id="alb"><span>🐟</span><b id="albn">0/6</b></div>
   <div class="hud" id="fev" style="display:none"><span>⚡</span><b id="fevn">12</b></div>
 </div>
+<button id="trav"><span>⛵</span><b>الجزر</b></button>
 <button id="rnd"><span>⏱</span><b id="rndn">45</b></button>
 <button id="act">ارمي السنارة</button>
 <div id="toast"></div>
+<div id="arrive"><s>رحلة بالمركب</s><b>الجزيرة</b><i></i></div>
 <div id="panel" class="hide"><div id="pcard">
   <h2 id="ptit">السوق</h2><p id="pdesc"></p><div id="pbody"></div>
   <button id="pclose">قفل</button>
@@ -93,20 +106,21 @@ function rnd(s){var x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x);
 var G=[],TREES=[],CLIFF=[];
 function buildMap(){
   G=[];TREES=[];CLIFF=[];
+  var IS=ISLES[cur];
   var cx=(MAP-1)/2, cy=(MAP-1)/2;
   for(var y=0;y<MAP;y++){ var row=[];
     for(var x=0;x<MAP;x++){
       var d=Math.hypot(x-cx,(y-cy)*1.05)+(rnd(x*7.3+y*3.1)-0.5)*0.85;
-      var t=0; if(d<3.55) t=2; else if(d<4.15) t=1;
+      var t=0; if(d<IS.r) t=2; else if(d<IS.sr) t=1;
       row.push(t);
     } G.push(row);
   }
   G[3][4]=4;                       // العش
   for(var i=5;i<=8;i++) G[i][5]=3; // الميناء
   // جرف صخري في الطرف الشمالي + شلال
-  var cl=[[4,1],[5,1],[4,2],[5,2],[3,2]];
+  var cl=IS.cliff===2?[[2,2],[3,1],[4,1],[5,1],[6,2],[2,3],[6,3]]:(IS.cliff?[[4,1],[5,1],[4,2],[5,2],[3,2]]:[]);
   for(var c=0;c<cl.length;c++){ var p=cl[c]; if(G[p[1]]&&G[p[1]][p[0]]!==0){ G[p[1]][p[0]]=5; CLIFF.push({x:p[0],y:p[1]}); } }
-  for(var k=0;k<4;k++){
+  for(var k=0;k<IS.trees;k++){
     var tx=1+Math.floor(rnd(k*3.7)*9), ty=1+Math.floor(rnd(k*8.1)*9);
     if(G[ty]&&G[ty][tx]===2&&!(tx===4&&ty===3)) TREES.push({x:tx,y:ty,s:0.85+rnd(k*5.3)*0.45});
   }
@@ -131,19 +145,7 @@ var fish={state:'idle',t:0,wait:0,tx:0,ty:0,kind:0,val:0};
 var seen={},parts=[],rings=[],jump=null,shake=0,castAnim=0;
 var round={on:false,left:0,score:0,best:0,price:45};
 var basket=0, bait={on:false,left:0};
-var BLD=[{id:'market',x:6,y:4,lvl:1,name:'السوق'},
-         {id:'boats', x:3,y:6,lvl:3,name:'ورشة القوارب'},
-         {id:'house2',x:7,y:6,lvl:5,name:'بيت العجوز'},
-         {id:'house3',x:3,y:4,lvl:7,name:'بيت البحّار'},
-         {id:'light', x:7,y:3,lvl:9,name:'الفنار'},
-         {id:'house4',x:6,y:7,lvl:11,name:'بيت كبير'}];
-var NPCS=[{id:'trade',x:6,y:5,lvl:1,name:'التاجر',c:'#7A5CA8',h:'#D9B173'},
-          {id:'fish', x:4,y:4,lvl:1,name:'بياع السمك',c:'#3E6FA8',h:'#E8A07A'},
-          {id:'kid',  x:4,y:6,lvl:1,name:'العيل',c:'#D9744F',h:'#E3D3A8'},
-          {id:'boat', x:3,y:5,lvl:3,name:'بنّاء المراكب',c:'#8C6A4A',h:'#F2C97E'},
-          {id:'old',  x:6,y:3,lvl:5,name:'الصياد العجوز',c:'#4D6547',h:'#C9B98C'},
-          {id:'net',  x:2,y:5,lvl:7,name:'الست اللي بتصلّح الشبك',c:'#B0568A',h:'#E3D3A8'},
-          {id:'cap',  x:7,y:5,lvl:9,name:'الكابتن',c:'#2F5E6E',h:'#F2C97E'}];
+var BLD=[],NPCS=[];
 var streak=0,pred={ang:0.6,speed:0.30,r:5.1,tx:0,ty:0};
 var fever={on:false,left:0};
 var STAGES=['شط الرمل','الميناء القديم','الصخر','غابة النخل','وسط الجزيرة','تحت الجرف','بحر الضباب','قمة الجزيرة','القرية الكبيرة','بيت الفنار','سوق السمك','جزيرة الصياد'];
@@ -157,8 +159,63 @@ var FISHES=[
   {n:'سمكة ذهبية',c:'#F2C14E',lo:80,hi:120,p:0.06,sz:'نادرة',rar:'نادر'},
   {n:'صندوق غريق',c:'#C9A15E',lo:150,hi:230,p:0.04,sz:'كنز',rar:'نادر'},
   {n:'سمكة قمرية',c:'#DCE3F0',lo:200,hi:300,p:0.02,sz:'ضخمة',rar:'أسطوري'},
-  {n:'سمكة التاج',c:'#F2A0A0',lo:300,hi:450,p:0.01,sz:'ملكية',rar:'أسطوري'}
+  {n:'سمكة التاج',c:'#F2A0A0',lo:300,hi:450,p:0.01,sz:'ملكية',rar:'أسطوري'},
+  {n:'سمكة الصخر',c:'#8E9BA6',lo:70,hi:110,p:0.06,sz:'ثقيلة',rar:'نادر'},
+  {n:'أنقليس كهربائي',c:'#C6D96A',lo:120,hi:180,p:0.04,sz:'خطير',rar:'نادر'},
+  {n:'سمكة ببغاء',c:'#62C4A8',lo:90,hi:140,p:0.06,sz:'ملوّنة',rar:'غير شائع'},
+  {n:'قرش صغير',c:'#7E8FA0',lo:260,hi:380,p:0.02,sz:'مفترس',rar:'أسطوري'}
 ];
+
+/* ---------- الجزر ---------- */
+var ISLES=[
+ {id:'home',name:'الجزيرة الرملية',sub:'بيتك الأول',unlock:1,r:3.55,sr:4.15,trees:4,cliff:1,
+  pal:{}, rocks:[[1.4,6.2,0.9],[8.4,2.2,1.0],[2.0,2.4,0.8]],
+  bld:[{id:'market',x:6,y:4,lvl:1,name:'السوق'},
+       {id:'boats', x:3,y:6,lvl:3,name:'ورشة القوارب'},
+       {id:'house2',x:7,y:6,lvl:5,name:'بيت العجوز'},
+       {id:'house3',x:3,y:4,lvl:7,name:'بيت البحّار'},
+       {id:'light', x:7,y:3,lvl:9,name:'الفنار'},
+       {id:'house4',x:6,y:7,lvl:11,name:'بيت كبير'}],
+  npcs:[{id:'trade',x:6,y:5,lvl:1,name:'التاجر',c:'#7A5CA8',h:'#D9B173'},
+        {id:'fish', x:4,y:4,lvl:1,name:'بياع السمك',c:'#3E6FA8',h:'#E8A07A'},
+        {id:'kid',  x:4,y:6,lvl:1,name:'العيل',c:'#D9744F',h:'#E3D3A8'},
+        {id:'boat', x:3,y:5,lvl:3,name:'بنّاء المراكب',c:'#8C6A4A',h:'#F2C97E'},
+        {id:'old',  x:6,y:3,lvl:5,name:'الصياد العجوز',c:'#4D6547',h:'#C9B98C'},
+        {id:'net',  x:2,y:5,lvl:7,name:'الست اللي بتصلّح الشبك',c:'#B0568A',h:'#E3D3A8'},
+        {id:'cap',  x:7,y:5,lvl:9,name:'الكابتن',c:'#2F5E6E',h:'#F2C97E'}],
+  fish:[0,1,2,3,4,5,6,7,8,9]},
+
+ {id:'rock',name:'جزيرة الصخر',sub:'صخور وشلالات ومية غامقة',unlock:5,r:3.15,sr:4.30,trees:1,cliff:2,
+  pal:{water:'#3E9E96',water2:'#2F8F8A',deep:'#54B2A6',foam:'#E4F4EE',
+       sand:'#CFC7B0',sand2:'#DED7C2',sandWet:'#B3AB94',
+       grass:'#5F7256',grass2:'#55674E',grass3:'#3C4A38',grassLit:'#8FA47C',
+       rock:'#9AA0A2',rock2:'#7C8486',thatch:'#C9A97E',thatch2:'#A88B62'},
+  rocks:[[1.2,5.6,1.1],[8.8,2.0,1.2],[2.2,2.6,1.0],[8.2,7.4,0.9],[4.4,8.6,0.8]],
+  bld:[{id:'market',x:6,y:4,lvl:1,name:'سوق الصخر'},
+       {id:'house2',x:3,y:6,lvl:1,name:'بيت حجري'},
+       {id:'light', x:7,y:3,lvl:1,name:'فنار الصخر'},
+       {id:'house3',x:6,y:7,lvl:2,name:'بيت الصيّاد'}],
+  npcs:[{id:'trade',x:6,y:5,lvl:1,name:'تاجر الصخر',c:'#6E5A8C',h:'#CFC7B0'},
+        {id:'old',  x:4,y:4,lvl:1,name:'شيخ الصخر',c:'#4A5A48',h:'#9AA0A2'},
+        {id:'cap',  x:7,y:5,lvl:1,name:'الكابتن',c:'#2F5E6E',h:'#F2C97E'}],
+  fish:[0,2,4,6,10,11]},
+
+ {id:'tropic',name:'الجزيرة الاستوائية',sub:'غابة ومية فيروزية',unlock:9,r:3.85,sr:4.45,trees:9,cliff:0,
+  pal:{water:'#5FD6C0',water2:'#4FCBB6',deep:'#7BE0CE',foam:'#F0FBF5',
+       sand:'#F1E3BD',sand2:'#F8EDD2',sandWet:'#D6C79C',
+       grass:'#4F8C42',grass2:'#468038',grass3:'#2F5C2A',grassLit:'#9CCF6E'},
+  rocks:[[2.0,7.0,0.9],[8.4,6.6,0.8]],
+  bld:[{id:'market',x:6,y:4,lvl:1,name:'سوق الجزيرة'},
+       {id:'boats',x:3,y:6,lvl:1,name:'ورشة القوارب'},
+       {id:'house2',x:7,y:6,lvl:1,name:'كوخ'},
+       {id:'house4',x:6,y:7,lvl:2,name:'بيت كبير'}],
+  npcs:[{id:'fish',x:4,y:4,lvl:1,name:'بياع السمك',c:'#3E6FA8',h:'#E8A07A'},
+        {id:'kid', x:4,y:6,lvl:1,name:'العيل',c:'#D9744F',h:'#E3D3A8'},
+        {id:'net', x:2,y:5,lvl:1,name:'الست اللي بتصلّح الشبك',c:'#B0568A',h:'#E3D3A8'},
+        {id:'boat',x:3,y:5,lvl:1,name:'بنّاء المراكب',c:'#8C6A4A',h:'#F2C97E'}],
+  fish:[1,3,5,7,9,12,13]}
+];
+var cur=0, ROCKS=ISLES[0].rocks, BASE_PAL=null;
 var MISSIONS=[
   {k:1,need:3,rew:40,t:'اصطد ٣ أسماك ملوّنة'},
   {k:4,need:2,rew:50,t:'اصطد ٢ شعاع'},
@@ -345,9 +402,9 @@ function drawHouse(b,col){
   X.fillStyle=col||'#C0A07A'; X.fillRect(q.x-w*0.5,q.y-h*0.9,w,h*0.9);
   X.fillStyle='#6E563B'; X.fillRect(q.x-w*0.5,q.y-h*0.24,w,h*0.05);
   var rx=w*0.74, peak=q.y-h*1.82;
-  X.fillStyle='#B9924F'; X.beginPath();
+  X.fillStyle=PAL.thatch2; X.beginPath();
   X.moveTo(q.x-rx,q.y-h*0.88); X.lineTo(q.x,peak); X.lineTo(q.x,q.y-h*0.80); X.closePath(); X.fill();
-  X.fillStyle='#D9B173'; X.beginPath();
+  X.fillStyle=PAL.thatch; X.beginPath();
   X.moveTo(q.x,q.y-h*0.80); X.lineTo(q.x,peak); X.lineTo(q.x+rx,q.y-h*0.88); X.closePath(); X.fill();
   X.fillStyle='#4A3524'; X.fillRect(q.x-w*0.15,q.y-h*0.50,w*0.30,h*0.50);
   X.fillStyle='#F2C97E'; X.fillRect(q.x+w*0.24,q.y-h*0.68,w*0.13,h*0.13);
@@ -402,6 +459,7 @@ function drawBld(b){
   else if(b.id==='boats') drawWorkshop(b);
   else if(b.id==='light') drawLighthouse(b);
   else if(b.id==='house3') drawHouse(b,'#B98E6A');
+  else if(b.id==='stone') drawHouse(b,'#BDB6A4');
   else drawHouse(b,'#C0A07A');
 }
 
@@ -417,6 +475,7 @@ function drawPierPosts(){
 
 /* ---------- الطبقة الثابتة ---------- */
 function buildStatic(){
+  if(!G.length) return;
   CX=0; CY=(MAP-1)*TH/2;
   var minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
   for(var y=0;y<MAP;y++) for(var x=0;x<MAP;x++){
@@ -517,7 +576,7 @@ function drawWater(){
   // غسيل المية الشفاف
   X.save(); X.globalAlpha=0.74;
   var wg=X.createLinearGradient(0,0,0,H);
-  wg.addColorStop(0,'#4CCDB0'); wg.addColorStop(0.5,'#55C6A7'); wg.addColorStop(1,'#71C5A1');
+  wg.addColorStop(0,PAL.water2); wg.addColorStop(0.5,PAL.water); wg.addColorStop(1,PAL.deep);
   X.fillStyle=wg; X.fillRect(0,0,W,H); X.restore();
   // شبكة انعكاس ضوء تتحرك ببطء
   X.save(); X.globalAlpha=0.13; X.strokeStyle='#F2FBF4'; X.lineWidth=1.5;
@@ -684,7 +743,7 @@ function drawBoat(){
   X.restore();
 }
 function drawRocks(){
-  var rocks=[[1.4,6.2,0.9],[8.4,2.2,1.0],[2.0,2.4,0.8]];
+  var rocks=ROCKS;
   for(var i=0;i<rocks.length;i++){
     var p=iso(rocks[i][0],rocks[i][1]), q=w2s(p.x,p.y), k=CAM.s*rocks[i][2];
     X.fillStyle='#0A6E63'; X.beginPath(); X.ellipse(q.x,q.y+7*k,16*k,6*k,0,0,7); X.fill();
@@ -775,9 +834,11 @@ function rodTip(){
   return {x:q.x+Math.cos(ang)*30*S0, y:by+Math.sin(ang)*17*S0};
 }
 function pickFish(){
-  var r=rnd(t*13.7+caught*3.1), acc=0;
-  for(var i=0;i<FISHES.length;i++){ acc+=FISHES[i].p; if(r<=acc) return i; }
-  return 0;
+  var pool=ISLES[cur].fish, tot=0, i;
+  for(i=0;i<pool.length;i++) tot+=FISHES[pool[i]].p;
+  var r=rnd(t*13.7+caught*3.1)*tot, acc=0;
+  for(i=0;i<pool.length;i++){ acc+=FISHES[pool[i]].p; if(r<=acc) return pool[i]; }
+  return pool[0];
 }
 function cast(){
   var w=nearWater();
@@ -863,6 +924,45 @@ function syncHud(){
 }
 
 
+/* ---------- الجزر والسفر ---------- */
+function applyIsle(i){
+  cur=i;
+  var I=ISLES[i];
+  if(BASE_PAL) for(var k in BASE_PAL) PAL[k]=BASE_PAL[k];
+  if(I.pal) for(var k2 in I.pal) PAL[k2]=I.pal[k2];
+  BLD=I.bld; NPCS=I.npcs; ROCKS=I.rocks;
+  buildMap();
+  P.x=5;P.y=4;P.px=5;P.py=4;P.path=[];P.moving=false;P.autoCast=false;
+  fish.state='idle'; jump=null; parts=[]; rings=[];
+  CAM.x=0; CAM.y=(MAP-1)*TH/2;
+  buildStatic(); syncHud();
+}
+function openTravel(){
+  document.getElementById('ptit').textContent='المركب — الجزر';
+  document.getElementById('pdesc').textContent='تسافر لجزيرة تانية بمركبك. كل جزيرة ليها سمكها وأهلها.';
+  var body=document.getElementById('pbody'); body.innerHTML='';
+  for(var i=0;i<ISLES.length;i++){
+    (function(idx){
+      var I=ISLES[idx], here=(idx===cur), open=hut.level>=I.unlock;
+      var label=(here?'إنت هنا — ':open?'سافر — ':'بتفتح في المستوى '+I.unlock+' — ')+I.name+' ('+I.sub+')';
+      pBtn(label, !here && open, function(){ travelTo(idx); });
+    })(i);
+  }
+  document.getElementById('panel').classList.remove('hide');
+  window.__panelT=performance.now();
+}
+function travelTo(i){
+  if(hut.level<ISLES[i].unlock){ showToast('الجزيرة دي بتفتح في المستوى '+ISLES[i].unlock); return; }
+  document.getElementById('panel').classList.add('hide');
+  var a=document.getElementById('arrive');
+  a.querySelector('b').textContent=ISLES[i].name;
+  a.querySelector('i').textContent=ISLES[i].sub;
+  a.classList.add('on');
+  blip(280,0.30,0.07); setTimeout(function(){blip(460,0.34,0.06);},260);
+  setTimeout(function(){ applyIsle(i); save(); }, 800);
+  setTimeout(function(){ a.classList.remove('on'); showToast('وصلت '+ISLES[i].name); blip(700,0.18,0.06); }, 2200);
+}
+
 /* ---------- القرية: سوق وشخصيات ---------- */
 function hitEntity(sx,sy){
   var s=CAM.s,i,list=[];
@@ -944,8 +1044,14 @@ function openEntity(h){
   if(h.o.id==='market'){ openMarket(); return; }
   if(h.o.id==='boats'){ showToast(hut.level>=3?'ورشة القوارب — بتصلّح الشبكة والصنارة':'ورشة القوارب — هتفتح في المستوى ٣'); return; }
   if(h.o.id==='light'){ showToast('الفنار — بيضوي للمراكب بالليل'); return; }
+  if(h.o.id==='travel'){ openTravel(); return; }
   showToast(h.o.name+' — بيت من بيوت القرية');
 }
+document.getElementById('trav').onclick=function(){
+  if(!started) return;
+  if(fish.state!=='idle') return;
+  openTravel();
+};
 document.getElementById('pclose').onclick=function(){ document.getElementById('panel').classList.add('hide'); };
 document.getElementById('panel').onclick=function(e){ if(e.target===this && performance.now()-(window.__panelT||0)>400) this.classList.add('hide'); };
 
@@ -959,13 +1065,13 @@ document.getElementById('rnd').onclick=function(){
 /* ---------- حفظ ---------- */
 function save(){
   try{ localStorage.setItem('fish.save.v1',JSON.stringify({prog:hut.prog,target:hut.target,
-    level:hut.level,coins:coins,caught:caught,seen:seen,mi:mission.i,mh:mission.have,st:streak,bs:basket,bt:bait.left})); }catch(e){}
+    level:hut.level,coins:coins,caught:caught,seen:seen,mi:mission.i,mh:mission.have,st:streak,bs:basket,bt:bait.left,il:cur})); }catch(e){}
 }
 function load(){
   try{
     var s=JSON.parse(localStorage.getItem('fish.save.v1')||'null');
     if(s){ hut.prog=s.prog||0; hut.target=s.target||150; hut.level=s.level||1;
-      coins=s.coins||0; caught=s.caught||0; seen=s.seen||{}; mission.i=s.mi||0; mission.have=s.mh||0; streak=s.st||0; basket=s.bs||0; bait.left=s.bt||0; bait.on=bait.left>0; }
+      coins=s.coins||0; caught=s.caught||0; seen=s.seen||{}; mission.i=s.mi||0; mission.have=s.mh||0; streak=s.st||0; basket=s.bs||0; bait.left=s.bt||0; bait.on=bait.left>0; cur=s.il||0; if(cur>=ISLES.length) cur=0; }
   }catch(e){}
 }
 
@@ -1138,7 +1244,7 @@ function draw(){
   drawPred();
   drawIslandShadow();
   drawStatic();
-  drawWaterfall();
+  if(ISLES[cur].cliff) drawWaterfall();
   drawRocks();
   drawBoat();
   drawFx();
@@ -1193,7 +1299,7 @@ window.addEventListener('keydown',function(e){
   if(k==='arrowdown') stepTo(P.x,Math.min(MAP-1,P.y+1));
 });
 
-buildMap(); load(); resize(); buildStatic(); syncHud(); last=performance.now();
+BASE_PAL=JSON.parse(JSON.stringify(PAL)); load(); buildMap(); resize(); applyIsle(cur); syncHud(); last=performance.now();
 requestAnimationFrame(frame);
 window.__st=function(){return {r:round.on,rl:round.left,rs:round.score,hut:hut.prog,level:hut.level,coins:coins,fish:fish.state,
   px:Math.round(P.px*10)/10,py:Math.round(P.py*10)/10,water:!!nearWater(),saved:!!localStorage.getItem('fish.save.v1')};};
