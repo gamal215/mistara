@@ -97,7 +97,7 @@ function buildMap(){
   for(var y=0;y<MAP;y++){ var row=[];
     for(var x=0;x<MAP;x++){
       var d=Math.hypot(x-cx,(y-cy)*1.05)+(rnd(x*7.3+y*3.1)-0.5)*0.85;
-      var t=0; if(d<3.05) t=2; else if(d<3.65) t=1;
+      var t=0; if(d<3.55) t=2; else if(d<4.15) t=1;
       row.push(t);
     } G.push(row);
   }
@@ -106,7 +106,7 @@ function buildMap(){
   // جرف صخري في الطرف الشمالي + شلال
   var cl=[[4,1],[5,1],[4,2],[5,2],[3,2]];
   for(var c=0;c<cl.length;c++){ var p=cl[c]; if(G[p[1]]&&G[p[1]][p[0]]!==0){ G[p[1]][p[0]]=5; CLIFF.push({x:p[0],y:p[1]}); } }
-  for(var k=0;k<7;k++){
+  for(var k=0;k<4;k++){
     var tx=1+Math.floor(rnd(k*3.7)*9), ty=1+Math.floor(rnd(k*8.1)*9);
     if(G[ty]&&G[ty][tx]===2&&!(tx===4&&ty===3)) TREES.push({x:tx,y:ty,s:0.85+rnd(k*5.3)*0.45});
   }
@@ -475,22 +475,6 @@ function buildStatic(){
     X.moveTo(fq.x+fs*26,fq.y-fs*86); X.lineTo(fq.x+fs*26-18*fs,fq.y-fs*78);
     X.lineTo(fq.x+fs*26,fq.y-fs*70); X.closePath(); X.fill();
   }
-  if(hut.level>=6){
-    var lp=iso(3.2,2.2), lq=w2s(lp.x,lp.y), ls=CAM.s;
-    X.fillStyle=PAL.woodDark; X.fillRect(lq.x,lq.y-ls*30,2.6*ls,30*ls);
-    X.fillStyle='#F2C97E'; X.beginPath(); X.arc(lq.x+1.3*ls,lq.y-ls*33,4*ls,0,7); X.fill();
-  }
-  if(hut.level>=8){ var cq=w2s(iso(6,4).x,iso(6,4).y); drawCrates(cq,CAM.s); }
-  if(hut.level>=10){
-    var ln=[[5,5],[5,7],[5,9]];
-    for(var li=0;li<ln.length;li++){
-      var lq=w2s(iso(ln[li][0],ln[li][1]).x,iso(ln[li][0],ln[li][1]).y), lss=CAM.s;
-      var gg2=X.createRadialGradient(lq.x,lq.y-18*lss,1,lq.x,lq.y-18*lss,20*lss);
-      gg2.addColorStop(0,'#F6D79A88'); gg2.addColorStop(1,'rgba(246,215,154,0)');
-      X.fillStyle=gg2; X.beginPath(); X.arc(lq.x,lq.y-18*lss,20*lss,0,7); X.fill();
-      X.fillStyle='#F2C97E'; X.beginPath(); X.arc(lq.x,lq.y-18*lss,3.2*lss,0,7); X.fill();
-    }
-  }
   X=oldX; OFF.x=0; OFF.y=0;
   SX=minX-12; SY=minY-12;
 }
@@ -700,7 +684,7 @@ function drawBoat(){
   X.restore();
 }
 function drawRocks(){
-  var rocks=[[1.4,6.2,0.9],[8.4,2.2,1.0],[2.0,2.4,0.8],[8.6,7.0,0.7],[9.2,5.2,0.6]];
+  var rocks=[[1.4,6.2,0.9],[8.4,2.2,1.0],[2.0,2.4,0.8]];
   for(var i=0;i<rocks.length;i++){
     var p=iso(rocks[i][0],rocks[i][1]), q=w2s(p.x,p.y), k=CAM.s*rocks[i][2];
     X.fillStyle='#0A6E63'; X.beginPath(); X.ellipse(q.x,q.y+7*k,16*k,6*k,0,0,7); X.fill();
@@ -1014,7 +998,7 @@ function resize(){
   W=C.clientWidth; H=C.clientHeight;
   C.width=Math.round(W*DPR); C.height=Math.round(H*DPR);
   X.setTransform(DPR,0,0,DPR,0,0);
-  CAM.s=Math.max(1.3,Math.min(2.4,(W/260)));
+  CAM.s=Math.max(1.25,Math.min(2.4,(W/260)));
   CAM.x=0; CAM.y=(MAP-1)*TH/2;
   if(panelsReady()) buildStatic();
 }
