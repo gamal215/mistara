@@ -87,14 +87,14 @@ function isWater(x,y){ return x<0||y<0||x>=MAP||y>=MAP||G[y][x]===0; }
 /* ---------- إسقاط ---------- */
 var CAM={x:0,y:0,s:1}, OFF={x:0,y:0};
 function iso(x,y){ return {x:(x-y)*TW/2,y:(x+y)*TH/2}; }
-function w2s(wx,wy){ return {x:(wx-CAM.x)*CAM.s+W/2+OFF.x, y:(wy-CAM.y)*CAM.s+H*0.46+OFF.y}; }
+function w2s(wx,wy){ return {x:(wx-CAM.x)*CAM.s+W/2+OFF.x, y:(wy-CAM.y)*CAM.s+H*0.50+OFF.y}; }
 function s2tile(sx,sy){
-  var wx=(sx-W/2)/CAM.s+CAM.x, wy=(sy-H*0.46)/CAM.s+CAM.y;
+  var wx=(sx-W/2)/CAM.s+CAM.x, wy=(sy-H*0.50)/CAM.s+CAM.y;
   return {x:Math.round((wy/TH+wx/TW)/2), y:Math.round((wy/TH-wx/TW)/2)};
 }
 
 /* ---------- الحالة ---------- */
-var P={x:5,y:4,px:5,py:4,moving:false,path:[],phase:0};
+var P={x:5,y:4,px:5,py:4,moving:false,path:[],phase:0,autoCast:false};
 var hut={prog:0,target:150,level:1,maxLevel:8};
 var coins=0,caught=0;
 var fish={state:'idle',t:0,wait:0,tx:0,ty:0,kind:0,val:0};
@@ -133,6 +133,11 @@ function drawTile(x,y,type,shade){
   else if(type===5) c = shade>0.5?PAL.rock:PAL.rock2;
   else c = PAL.grass3;
   tilePath(q,hw,hh); X.fillStyle=c; X.fill();
+  if(type!==3&&type!==5){
+    X.globalAlpha=0.06+shade*0.06;
+    X.fillStyle=(shade>0.5?'#FFFFFF':'#000000');
+    X.fill(); X.globalAlpha=1;
+  }
   X.strokeStyle='#00000012'; X.lineWidth=1; X.stroke();
   // حواف رطبة للرمل الملاصق للماية
   if(type===1){
@@ -190,12 +195,22 @@ function drawHut(){
   X.fillStyle='#B08A5A'; X.fillRect(q.x-w*0.5,q.y-h*0.95,w,h*0.95);
   X.fillStyle='#9A7448'; X.fillRect(q.x-w*0.5,q.y-h*0.95,w*0.2,h*0.95);
   X.fillStyle='#7A5A36'; X.fillRect(q.x-w*0.5,q.y-h*0.30,w,h*0.06);
-  X.fillStyle=PAL.thatch; X.beginPath();
-  X.moveTo(q.x-w*0.74,q.y-h*0.90); X.lineTo(q.x,q.y-h*1.85);
-  X.lineTo(q.x+w*0.74,q.y-h*0.90); X.closePath(); X.fill();
+  // سقف هرمي بأربع جهات
+  var rx=w*0.78, ry=h*0.95, peak=q.y-h*1.95;
   X.fillStyle=PAL.thatch2; X.beginPath();
-  X.moveTo(q.x-w*0.74,q.y-h*0.90); X.lineTo(q.x,q.y-h*1.85);
-  X.lineTo(q.x,q.y-h*1.70); X.lineTo(q.x-w*0.56,q.y-h*0.90); X.closePath(); X.fill();
+  X.moveTo(q.x-rx,q.y-ry); X.lineTo(q.x,peak); X.lineTo(q.x,q.y-h*0.86); X.closePath(); X.fill();
+  X.fillStyle=PAL.thatch; X.beginPath();
+  X.moveTo(q.x,q.y-h*0.86); X.lineTo(q.x,peak); X.lineTo(q.x+rx,q.y-ry); X.closePath(); X.fill();
+  X.strokeStyle='#8A6A3C'; X.lineWidth=1.1*s; X.globalAlpha=0.55;
+  for(var r=1;r<=3;r++){
+    var t2=r/4;
+    X.beginPath();
+    X.moveTo(q.x-rx*(1-t2),q.y-ry-(peak-(q.y-ry))*t2*0.55);
+    X.lineTo(q.x+rx*(1-t2),q.y-ry-(peak-(q.y-ry))*t2*0.55); X.stroke();
+  }
+  X.globalAlpha=1;
+  // شرفة خشب
+  X.fillStyle=PAL.wood2; X.fillRect(q.x-w*0.56,q.y-h*0.30,w*1.12,h*0.07);
   X.fillStyle='#4A3524'; X.fillRect(q.x-w*0.17,q.y-h*0.56,w*0.34,h*0.52);
   X.fillStyle='#F0D9A8'; X.fillRect(q.x+w*0.26,q.y-h*0.72,w*0.14,h*0.14);
   X.fillStyle='#F3EEDC'; X.font='bold '+(10*s+7)+'px sans-serif'; X.textAlign='center';
@@ -296,6 +311,61 @@ function drawGlints(){
   }
   X.restore();
 }
+function palmSil(x,y,k,col){
+  X.strokeStyle=col; X.lineWidth=2.6*k; X.lineCap='round';
+  X.beginPath(); X.moveTo(x,y); X.quadraticCurveTo(x+2*k,y-14*k,x+4*k,y-24*k); X.stroke();
+  X.fillStyle=col;
+  for(var i=0;i<5;i++){
+    var a=-2.6+i*0.62;
+    X.beginPath(); X.moveTo(x+4*k,y-24*k);
+    X.quadraticCurveTo(x+4*k+Math.cos(a)*11*k,y-24*k+Math.sin(a)*7*k-3*k,x+4*k+Math.cos(a)*17*k,y-24*k+Math.sin(a)*10*k+2*k);
+    X.quadraticCurveTo(x+4*k+Math.cos(a)*9*k,y-24*k+Math.sin(a)*5*k+3*k,x+4*k,y-22*k);
+    X.fill();
+  }
+}
+function drawFar(){
+  var s=CAM.s;
+  // جزيرة بعيدة أعلى الشاشة
+  var cx=W*0.5, cy=H*0.175, w=W*0.92;
+  X.save();
+  X.fillStyle='rgba(12,120,106,0.55)';
+  X.beginPath(); X.ellipse(cx,cy+6*s,w*0.50,18*s,0,0,7); X.fill();
+  X.fillStyle='#2E6B4F';
+  X.beginPath(); X.moveTo(cx-w*0.34,cy+2*s); X.quadraticCurveTo(cx-w*0.12,cy-26*s,cx-w*0.02,cy-24*s);
+  X.quadraticCurveTo(cx+w*0.16,cy-22*s,cx+w*0.30,cy+2*s); X.closePath(); X.fill();
+  X.fillStyle='#3E7F5B';
+  X.beginPath(); X.moveTo(cx-w*0.30,cy+4*s); X.quadraticCurveTo(cx-w*0.10,cy-16*s,cx+w*0.02,cy-14*s);
+  X.quadraticCurveTo(cx+w*0.14,cy-14*s,cx+w*0.26,cy+4*s); X.closePath(); X.fill();
+  X.fillStyle='#D9CF9E';
+  X.beginPath(); X.ellipse(cx-w*0.02,cy+5*s,w*0.26,6*s,0,0,7); X.fill();
+  for(var i=0;i<6;i++) palmSil(cx-w*0.22+i*w*0.085,cy+2*s,0.55+((i*37)%5)/12,'#215440');
+  // جزيرة صغيرة أسفل يسار
+  var bx=W*0.80, by=H*0.775, bw=W*0.26;
+  X.fillStyle='rgba(10,110,98,0.5)';
+  X.beginPath(); X.ellipse(bx,by+4*s,bw*0.55,10*s,0,0,7); X.fill();
+  X.fillStyle='#C5BE88';
+  X.beginPath(); X.ellipse(bx,by,bw*0.5,12*s,0,0,7); X.fill();
+  X.fillStyle='#3E7F5B';
+  X.beginPath(); X.ellipse(bx,by-2*s,bw*0.40,9*s,0,0,7); X.fill();
+  palmSil(bx-bw*0.12,by-2*s,0.85,'#245C46'); palmSil(bx+bw*0.16,by-1*s,0.7,'#245C46');
+  X.restore();
+}
+function drawSeaLife(){
+  var s=CAM.s;
+  for(var i=0;i<10;i++){
+    var sp=0.05+rnd(i*5.3)*0.10, ph=rnd(i*2.7)*6.28;
+    var wx=(rnd(i*3.9)*MAP+t*sp)%MAP;
+    var wy=(rnd(i*8.1)*MAP+t*sp*0.35+ph)%MAP;
+    if(!isWater(Math.floor(wx),Math.floor(wy))) continue;
+    var p=iso(wx,wy), q=w2s(p.x,p.y);
+    var k=(0.55+rnd(i*1.7)*1.15)*s;
+    X.save(); X.translate(q.x,q.y); X.rotate(Math.sin(t*0.9+i)*0.14);
+    X.fillStyle='rgba(9,66,60,0.26)';
+    X.beginPath(); X.ellipse(0,0,11*k,4.2*k,0,0,7); X.fill();
+    X.beginPath(); X.moveTo(-10*k,0); X.lineTo(-18*k,-4.6*k); X.lineTo(-18*k,4.6*k); X.closePath(); X.fill();
+    X.restore();
+  }
+}
 function drawWaterfall(){
   var p=iso(4.5,2.15), q=w2s(p.x,p.y), s=CAM.s;
   var top=q.y-2*s, bot=q.y+TH*s*1.5;
@@ -310,9 +380,21 @@ function drawWaterfall(){
   X.lineTo(q.x+8*s,top-4*s); X.lineTo(q.x+12*s,top+3*s);
   X.lineTo(q.x+8*s,top+9*s); X.lineTo(q.x-9*s,top+9*s); X.closePath(); X.fill();
   // الماء
-  X.fillStyle='#BFF2E8'; X.beginPath();
-  X.moveTo(q.x-4*s,top+6*s); X.lineTo(q.x+4*s,top+6*s);
-  X.lineTo(q.x+9*s,bot); X.lineTo(q.x-9*s,bot); X.closePath(); X.fill();
+  X.fillStyle='#A8E6DA'; X.beginPath();
+  X.moveTo(q.x-5*s,top+6*s); X.lineTo(q.x+5*s,top+6*s);
+  X.lineTo(q.x+11*s,bot); X.lineTo(q.x-11*s,bot); X.closePath(); X.fill();
+  X.fillStyle='#E9FBF6';
+  for(var wi=0;wi<3;wi++){
+    var off=((t*1.6+wi*0.33)%1);
+    var yy=top+8*s+off*(bot-top-8*s);
+    X.globalAlpha=0.85*(1-off*0.5);
+    X.beginPath(); X.ellipse(q.x+(-4+wi*4)*s,yy,(1.6+wi*0.3)*s,(bot-top)*0.16,0,0,7); X.fill();
+  }
+  X.globalAlpha=1;
+  X.fillStyle='#FFFFFF';
+  X.beginPath(); X.ellipse(q.x,bot,10*s+Math.sin(t*3)*1.5*s,3.4*s,0,0,7); X.fill();
+  X.globalAlpha=0.55;
+  X.beginPath(); X.ellipse(q.x,bot,15*s+Math.sin(t*2.2)*2*s,5*s,0,0,7); X.stroke();
   X.globalAlpha=0.55; X.fillStyle='#EAFBF6';
   for(var i=0;i<6;i++){
     var off=((t*44+i*10)%(bot-top-6*s));
@@ -425,7 +507,8 @@ function pickFish(){
 }
 function cast(){
   var w=nearWater();
-  if(!w){ showToast('قف عند حد الشط أو آخر الميناء'); return; }
+  if(!w){ if(P.moving){ P.autoCast=true; setAct('رايح يرمي…',false); return; }
+          showToast('قف عند حد الشط أو آخر الميناء'); return; }
   fish.state='cast'; fish.t=0; fish.tx=w.x; fish.ty=w.y;
   fish.wait=0.9+rnd(t*3.3)*1.7; fish.kind=pickFish();
   blip(420,0.12,0.05);
@@ -511,7 +594,7 @@ function resize(){
   W=C.clientWidth; H=C.clientHeight;
   C.width=Math.round(W*DPR); C.height=Math.round(H*DPR);
   X.setTransform(DPR,0,0,DPR,0,0);
-  CAM.s=Math.max(0.9,Math.min(1.7,(W/380)));
+  CAM.s=Math.max(1.3,Math.min(2.4,(W/260)));
   CAM.x=0; CAM.y=(MAP-1)*TH/2;
   if(panelsReady()) buildStatic();
 }
@@ -524,7 +607,8 @@ function update(dt){
   if(P.moving&&P.path.length){
     var n=P.path[0], dx=n.x-P.px, dy=n.y-P.py, d=Math.hypot(dx,dy), sp=3.6*dt;
     if(d<=sp){ P.px=n.x; P.py=n.y; P.x=n.x; P.y=n.y; P.path.shift();
-      if(!P.path.length){ P.moving=false; syncHud(); } }
+      if(!P.path.length){ P.moving=false; syncHud();
+        if(P.autoCast){ P.autoCast=false; if(fish.state==='idle') cast(); } } }
     else { P.px+=dx/d*sp; P.py+=dy/d*sp; P.phase+=dt; }
   }
   var cp=iso(P.px,P.py), cy=(MAP-1)*TH/2;
@@ -572,7 +656,7 @@ function draw(){
   drawDistant();
   drawSeaFish();
   drawFoam();
-  drawGlints();
+  drawGlints(); drawSeaLife(); drawFar();
   drawIslandShadow();
   drawStatic();
   drawWaterfall();
@@ -600,7 +684,14 @@ C.addEventListener('pointerdown',function(e){
   if(fish.state!=='idle') return;
   var tl=s2tile(sx,sy);
   if(walkable(tl.x,tl.y)) stepTo(tl.x,tl.y);
-  else if(isWater(tl.x,tl.y)&&nearWater()) cast();
+  else if(isWater(tl.x,tl.y)){
+    var best=null,bd=99;
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){
+      var nx=tl.x+d[0], ny=tl.y+d[1];
+      if(walkable(nx,ny)){ var dd=Math.abs(nx-P.x)+Math.abs(ny-P.y); if(dd<bd){bd=dd;best={x:nx,y:ny};} }
+    });
+    if(best){ P.autoCast=true; if(!stepTo(best.x,best.y)) P.autoCast=false; }
+  }
 });
 document.getElementById('act').addEventListener('click',function(){
   if(fish.state==='idle') cast(); else if(fish.state==='bite') reel();
