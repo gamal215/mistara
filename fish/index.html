@@ -254,7 +254,16 @@ function buildStatic(){
     if(G[y2][x2]===0) continue;
     drawTile(x2,y2,G[y2][x2],rnd(x2*3.7+y2*5.1));
   }
+  for(var py2=9;py2<=10;py2++) drawTile(5,py2,3,0.55);
   drawPierPosts();
+  (function(){
+    for(var yy=9;yy<=10;yy++){
+      var p2=iso(5,yy), q2=w2s(p2.x,p2.y), s2=CAM.s;
+      X.fillStyle=PAL.woodDark;
+      X.fillRect(q2.x-TW*0.44*s2,q2.y+TH*s2*0.30,3*s2,11*s2);
+      X.fillRect(q2.x+TW*0.40*s2,q2.y+TH*s2*0.30,3*s2,11*s2);
+    }
+  })();
   (function(){
     var p=iso(5,8), q=w2s(p.x,p.y), s=CAM.s;
     var lx=q.x+TW*0.40*s, ly=q.y+TH*s*0.30;
