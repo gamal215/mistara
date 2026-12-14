@@ -1,0 +1,172 @@
+{
+  "note": "مكتبة أنماط — مفيش نمط أساس إجباري",
+  "presets": [
+    {
+      "id": "coast",
+      "name": "شط ونخيل",
+      "desc": "ميل ٥٨° • مية تركواز • رمل كريمي",
+      "camera": {
+        "tileW": 52,
+        "tileH": 40,
+        "elevationDeg": 58,
+        "characterPctOfHeight": 5
+      },
+      "palette": {
+        "water": [
+          "#4CCDB0",
+          "#55C6A7",
+          "#71C5A1"
+        ],
+        "sand": [
+          "#E3D3A8",
+          "#EDE0BC",
+          "#C9B98C"
+        ],
+        "grass": [
+          "#567E47",
+          "#4D6547",
+          "#324934"
+        ],
+        "wood": [
+          "#9A7548",
+          "#B08A57",
+          "#6E563B"
+        ],
+        "thatch": [
+          "#D9B173",
+          "#B9924F"
+        ],
+        "accent": "#F2C97E",
+        "uiChip": "#F2E9DA",
+        "uiText": "#5E472E"
+      },
+      "shadow": {
+        "color": "#6E563B",
+        "alpha": 0.17,
+        "blurPx": [
+          3,
+          5
+        ]
+      },
+      "water": {
+        "seabed": true,
+        "washAlpha": 0.74,
+        "reflectionAlpha": 0.13,
+        "foam": "#EAF6EF"
+      },
+      "usedIn": [
+        "fish/"
+      ]
+    },
+    {
+      "id": "land",
+      "name": "بر وغابة",
+      "desc": "ميل ٥٨° • أخضر غابة • مية هادية",
+      "camera": {
+        "tileW": 52,
+        "tileH": 40,
+        "elevationDeg": 58,
+        "characterPctOfHeight": 5
+      },
+      "palette": {
+        "water": [
+          "#8EBD96",
+          "#A5C49E",
+          "#7FB08C"
+        ],
+        "sand": [
+          "#D8CFA0",
+          "#E5DDB6",
+          "#C2B98C"
+        ],
+        "grass": [
+          "#567E47",
+          "#4D6547",
+          "#324934"
+        ],
+        "wood": [
+          "#8B6B45",
+          "#A5825A",
+          "#4A3B2A"
+        ],
+        "thatch": [
+          "#C9A15E",
+          "#A9824A"
+        ],
+        "accent": "#E8B27A",
+        "uiChip": "#EDE7DA",
+        "uiText": "#4A3B2A"
+      },
+      "shadow": {
+        "color": "#4A3B2A",
+        "alpha": 0.18,
+        "blurPx": [
+          3,
+          5
+        ]
+      },
+      "water": {
+        "seabed": true,
+        "washAlpha": 0.66,
+        "reflectionAlpha": 0.1,
+        "foam": "#EFF6E9"
+      },
+      "usedIn": []
+    },
+    {
+      "id": "dusk",
+      "name": "غروب دافي",
+      "desc": "ميل ٤٥° • مية غامقة • ضوء برتقالي",
+      "camera": {
+        "tileW": 52,
+        "tileH": 32,
+        "elevationDeg": 45,
+        "characterPctOfHeight": 6
+      },
+      "palette": {
+        "water": [
+          "#2E8B7A",
+          "#37917F",
+          "#3F9A85"
+        ],
+        "sand": [
+          "#E8C79A",
+          "#F0D6B0",
+          "#C9A87C"
+        ],
+        "grass": [
+          "#4E6B45",
+          "#5C7A4C",
+          "#33452F"
+        ],
+        "wood": [
+          "#7E5B3A",
+          "#966E45",
+          "#4A3226"
+        ],
+        "thatch": [
+          "#D89A5E",
+          "#B4763F"
+        ],
+        "accent": "#F2C97E",
+        "uiChip": "#F2E9DA",
+        "uiText": "#4A3226"
+      },
+      "shadow": {
+        "color": "#4A3226",
+        "alpha": 0.2,
+        "blurPx": [
+          3,
+          6
+        ]
+      },
+      "water": {
+        "seabed": true,
+        "washAlpha": 0.8,
+        "reflectionAlpha": 0.16,
+        "foam": "#F7E9CF"
+      },
+      "usedIn": []
+    }
+  ]
+}
