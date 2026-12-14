@@ -292,6 +292,20 @@
         { t:'جائزة سلطان العويس', s:'جوايز أدبية وثقافية عربية في الشعر والقصة والنقد.', u:'https://www.alowaisnet.org/', tag:'أدب عربي', k:'مسابقة' },
         { t:'جائزة الملتقى للقصة القصيرة', s:'مسابقة سنوية للقصة القصيرة العربية من الكويت.', u:'https://www.almultaqa.net/', tag:'قصة قصيرة', k:'مسابقة' }
       ]},
+    // فرص ومنح
+    { section:'فرص ومنح ووظايف', note:'المواعيد بتتغير كل سنة — راجع صفحة كل برنامج قبل ما تقدّم',
+      items:[
+        { t:'إيراسموس مونديوس (منح دراسية)', s:'منح ماجستير ودكتوراه ممولة بالكامل في أوروبا، والتقديم مجاني.', u:'https://erasmus-plus.ec.europa.eu/', tag:'منح', k:'فرصة' },
+        { t:'منح DAAD الألمانية', s:'منح دراسة وبحث في ألمانيا للطلاب والباحثين من كل الدول.', u:'https://www.daad.de/en/', tag:'منح', k:'فرصة' },
+        { t:'فولبرايت', s:'برامج تبادل دراسي وبحثي ممولة بين أمريكا ودول العالم.', u:'https://foreign.fulbrightonline.org/', tag:'منح', k:'فرصة' },
+        { t:'وظايف الأمم المتحدة', s:'الوظايف والتدريب في منظمات الأمم المتحدة، بتتحدّث باستمرار.', u:'https://careers.un.org/', tag:'وظايف', k:'فرصة' }
+      ]},
+    // عروض فنادق وسياحة
+    { section:'عروض فنادق وسياحة', note:'عروض حقيقية من المتاجر نفسها — مش كلها مجانية، والأسعار بتتغير كل يوم',
+      items:[
+        { t:'أسعار الفنادق ومقارنتها', s:'Google Hotels: يقارن أسعار الفنادق من كل المواقع ويوريك الأرخص.', u:'https://www.google.com/travel/hotels', tag:'فنادق', k:'فندق' },
+        { t:'إقامة عند الناس', s:'Airbnb: شقق وغرف بسعر أقل من الفنادق، وتقدر تفلتر بالميزانية.', u:'https://www.airbnb.com/', tag:'إقامة', k:'فندق' }
+      ]},
     // متاجر التطبيقات
     { section:'متاجر التطبيقات — روابط رسمية', note:'جوجل بلاي مش بيدي API عام، فدي اللينكات الرسمية بتتحدّث من عندهم',
       items:[
@@ -525,6 +539,21 @@
         });
       } },
 
+    { key:'jobs', section:'وظايف وشغل عن بعد', note:'وظايف معلنة دلوقتي · Remotive', kind:'opp',
+      load:function(){
+        return fetchJSON('https://remotive.com/api/remote-jobs?limit=24').then(function(j){
+          return ((j && j.jobs) || []).slice(0,20).map(function(x){
+            var d = x.publication_date ? new Date(x.publication_date) : null;
+            return { id:'job'+x.id, kind:'opp', type:'job', src:'remotive',
+              title:x.title, sub:(x.company_name||'') + ' · ' + (x.candidate_required_location || 'عن بعد'),
+              img:x.company_logo || '', url:x.url,
+              end:null, value:0, published:d && !isNaN(d.getTime()) ? d.getTime() : 0,
+              plats:[], tags:['شغل عن بعد'].concat(d && !isNaN(d.getTime()) ? ['نُشرت ' + d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})] : []),
+              cta:'شوف الوظيفة' };
+          });
+        });
+      } },
+
     { key:'books', section:'كتب وروايات مجانية', note:'عربي وإنجليزي · ويكي مصدر وأرشيف الإنترنت و Open Library', kind:'book',
       load:function(){
         var jobs = [];
@@ -624,7 +653,8 @@
     {k:'soft', n:'برامج'},
     {k:'compete', n:'مسابقات'},
     {k:'travel', n:'سفر'},
-    {k:'app', n:'موبايل'}
+    {k:'app', n:'موبايل'},
+    {k:'opp', n:'فرص'}
   ];
   var TYPES = [
     {k:'',        n:'كل الأنواع'},
@@ -636,7 +666,10 @@
     {k:'contest', n:'مسابقات برمجة'},
     {k:'comp',    n:'جوايز أدبية'},
     {k:'trip',    n:'سفر'},
-    {k:'app',     n:'تطبيقات موبايل'}
+    {k:'app',     n:'تطبيقات موبايل'},
+    {k:'job',     n:'وظايف'},
+    {k:'grant',   n:'منح'},
+    {k:'hotel',   n:'فنادق'}
   ];
   var SORTS = [
     {k:'end',   n:'الأقرب للانتهاء'},
@@ -663,8 +696,8 @@
     var out = [];
     STATIC.forEach(function(g){
       g.items.forEach(function(it, i){
-        var kk = it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : 'soft';
-        var tt = it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : 'soft';
+        var kk = it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'opp' : it.k === 'فندق' ? 'travel' : 'soft';
+        var tt = it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'grant' : it.k === 'فندق' ? 'hotel' : 'soft';
         out.push({ id:'st'+g.section+i, kind:kk, type:tt, src:'static',
           section:g.section, sectionNote:g.note,
           title:it.t, sub:it.s, img:'', url:it.u, end:null, value:0, published:0,
@@ -684,6 +717,7 @@
     if(state.tab === 'compete' && it.kind !== 'compete') return false;
     if(state.tab === 'travel' && it.kind !== 'travel') return false;
     if(state.tab === 'app' && it.kind !== 'app') return false;
+    if(state.tab === 'opp' && it.kind !== 'opp') return false;
     if(state.type && it.type !== state.type) return false;
     if(state.plat && (it.plats || []).indexOf(state.plat) < 0) return false;
     if(state.q){
