@@ -390,29 +390,31 @@ function drawBrazier(x,y,s,litOn,phase){
   if(litOn) drawFire(x,y-14*s,s*1.25,phase);
 }
 function drawShadow(x,y,s,phase){
-  X.save(); X.translate(x,y);
-  var bob=Math.sin(phase*1.6)*3;
-  X.globalAlpha=0.92;
-  // جسم دخاني
-  X.fillStyle='#0A0710';
+  X.save(); X.translate(x,y); X.scale(s,s);
+  var bob=Math.sin(phase*1.6)*2.5;
+  X.globalAlpha=0.95; X.fillStyle='#0A0710';
+  // جسم طويل مدبب من تحت
   X.beginPath();
-  X.moveTo(-20,0);
-  X.bezierCurveTo(-26,-30,-14,-46,-6,-56+bob);
-  X.bezierCurveTo(-2,-64,4,-64,8,-54+bob);
-  X.bezierCurveTo(18,-40,26,-22,20,0);
+  X.moveTo(-16,2);
+  X.bezierCurveTo(-22,-26,-14,-52,-7,-66+bob);
+  X.bezierCurveTo(-3,-76,3,-76,7,-66+bob);
+  X.bezierCurveTo(15,-50,22,-26,16,2);
   X.closePath(); X.fill();
-  // أهداب
-  X.globalAlpha=0.5;
+  // أهداب سفلية
+  X.globalAlpha=0.75;
   for(var i=0;i<5;i++){
-    X.beginPath(); X.moveTo(-18+i*8,0);
-    X.quadraticCurveTo(-16+i*8,-12-Math.sin(phase*2+i)*5,-20+i*8,2);
-    X.fill();
+    var bx=-14+i*7;
+    X.beginPath(); X.moveTo(bx,0);
+    X.quadraticCurveTo(bx+2,-10-Math.sin(phase*2.2+i)*6,bx-3,4);
+    X.closePath(); X.fill();
   }
+  // كتفين
   X.globalAlpha=0.95;
+  X.beginPath(); X.ellipse(0,-58+bob,10,5,0,0,7); X.fill();
   // عينين
   X.save(); X.globalCompositeOperation='lighter'; X.fillStyle='#FFD9A0';
-  X.beginPath(); X.arc(-5,-46+bob,2.2,0,7); X.fill();
-  X.beginPath(); X.arc(5,-46+bob,2.2,0,7); X.fill(); X.restore();
+  X.beginPath(); X.arc(-4,-56+bob,2.0,0,7); X.fill();
+  X.beginPath(); X.arc(4,-56+bob,2.0,0,7); X.fill(); X.restore();
   X.restore();
 }
 function drawLight(x,y,r,phase){
@@ -423,7 +425,7 @@ function drawLight(x,y,r,phase){
 }
 
 /* ---------- منطق ---------- */
-function lightRadius(){ return Math.min(W*0.9,Math.max(W*0.34,H*0.34))*PWR.light; }
+function lightRadius(){ return Math.min(W,H)*0.20*PWR.light; }
 function nearestBrazier(){
   var best=null,bd=1e9;
   for(var i=0;i<BRAZ.length;i++){
@@ -535,9 +537,9 @@ function step(dt){
       var dist=Math.abs(SHD.x*W-P.x);
       var lr=lightRadius()*0.92;
       var toward=(P.x<SHD.x*W)?-1:1;
-      var spd=(dist<lr? -toward : toward) * W*(0.20*PWR.slow)*(SHD.stun>0?0.35:1);
+      var spd=(dist<lr? -toward : toward) * W*(0.26*PWR.slow)*(SHD.stun>0?0.35:1);
       SHD.x+=spd*dt/W;
-      SHD.x=Math.max(0.03,Math.min(0.97,SHD.x));
+      SHD.x=Math.max(0.07,Math.min(0.93,SHD.x));
       if(Math.abs(SHD.x*W-P.x)<W*0.045 && SHD.stun<=0){
         timeLeft-=15; hitFlash=1;
         P.x=lastLit.p===cur?lastLit.x*W:W*0.5;
@@ -574,6 +576,7 @@ requestAnimationFrame(frame);
 window.__st=function(){return {panel:cur,x:Math.round(P.x),lit:lit,time:Math.round(timeLeft),
   shadowOn:SHD.on,shadowX:Math.round(SHD.x*100),over:over,won:won};};
 window.__light=tryLight;
+window.__dbg={time:function(v){timeLeft=v;},tele:function(x){P.x=x;},panel:function(n){cur=n;}};
 </script>
 </body>
 </html>
