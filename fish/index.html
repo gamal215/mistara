@@ -716,13 +716,13 @@ function syncHud(){
 /* ---------- حفظ ---------- */
 function save(){
   try{ localStorage.setItem('fish.save.v1',JSON.stringify({prog:hut.prog,target:hut.target,
-    level:hut.level,coins:coins,caught:caught,seen:seen})); }catch(e){}
+    level:hut.level,coins:coins,caught:caught,seen:seen,mi:mission.i,mh:mission.have,st:streak})); }catch(e){}
 }
 function load(){
   try{
     var s=JSON.parse(localStorage.getItem('fish.save.v1')||'null');
     if(s){ hut.prog=s.prog||0; hut.target=s.target||150; hut.level=s.level||1;
-      coins=s.coins||0; caught=s.caught||0; seen=s.seen||{}; }
+      coins=s.coins||0; caught=s.caught||0; seen=s.seen||{}; mission.i=s.mi||0; mission.have=s.mh||0; streak=s.st||0; }
   }catch(e){}
 }
 
