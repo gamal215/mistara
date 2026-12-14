@@ -53,7 +53,7 @@ var C=document.getElementById('c'), X=C.getContext('2d');
 var W=0,H=0,DPR=1,TW=52,TH=26,MAP=11;
 var PAL={water:'#1ACEB3',water2:'#14B7A0',deep:'#0A7F72',foam:'#EAFBF6',
   sand:'#C5BE88',sand2:'#D8D1A0',sandWet:'#A79F6E',
-  grass:'#2F6B4F',grass2:'#3C7F5D',grass3:'#20503B',grassLit:'#4C9670',
+  grass:'#2A5F46',grass2:'#376F52',grass3:'#1B4533',grassLit:'#4A8F69',
   rock:'#8D9384',rock2:'#6F7568',
   wood:'#8A6B47',wood2:'#A5825A',woodDark:'#5E472E',
   thatch:'#C9A15E',thatch2:'#A9824A',ink:'#12312B',light:'#F3EEDC'};
@@ -242,6 +242,15 @@ function buildStatic(){
   X=oldX; OFF.x=0; OFF.y=0;
   SX=minX-12; SY=minY-12;
 }
+function drawIslandShadow(){
+  var p=iso(5,5), q=w2s(p.x,p.y), s=CAM.s;
+  X.save(); X.globalAlpha=0.22;
+  var g=X.createRadialGradient(q.x,q.y+TH*s*0.8,10*s,q.x,q.y+TH*s*0.8,150*s);
+  g.addColorStop(0,'#063F3A'); g.addColorStop(1,'rgba(6,63,58,0)');
+  X.fillStyle=g;
+  X.beginPath(); X.ellipse(q.x,q.y+TH*s*0.9,150*s,74*s,0,0,7); X.fill();
+  X.restore();
+}
 function drawStatic(){
   if(!STATIC) return;
   var dx=(CX-CAM.x)*CAM.s+SX, dy=(CY-CAM.y)*CAM.s+SY;
@@ -301,19 +310,19 @@ function drawWaterfall(){
   X.lineTo(q.x+8*s,top-4*s); X.lineTo(q.x+12*s,top+3*s);
   X.lineTo(q.x+8*s,top+9*s); X.lineTo(q.x-9*s,top+9*s); X.closePath(); X.fill();
   // الماء
-  X.fillStyle='#EAFBF6'; X.beginPath();
+  X.fillStyle='#BFF2E8'; X.beginPath();
   X.moveTo(q.x-4*s,top+6*s); X.lineTo(q.x+4*s,top+6*s);
   X.lineTo(q.x+9*s,bot); X.lineTo(q.x-9*s,bot); X.closePath(); X.fill();
-  X.globalAlpha=0.75; X.fillStyle='#FFFFFF';
+  X.globalAlpha=0.55; X.fillStyle='#EAFBF6';
   for(var i=0;i<6;i++){
     var off=((t*44+i*10)%(bot-top-6*s));
     X.fillRect(q.x-4*s+i*1.7*s,top+6*s+off,1.3*s,8*s);
   }
   // بركة وسدادة
-  X.globalAlpha=0.95; X.fillStyle='#9BEFDF';
-  X.beginPath(); X.ellipse(q.x,bot+1*s,12*s,4.2*s,0,0,7); X.fill();
-  X.globalAlpha=0.55; X.fillStyle='#FFFFFF';
-  X.beginPath(); X.ellipse(q.x,bot+1*s,15*s+Math.sin(t*3)*2*s,5*s,0,0,7); X.fill();
+  X.globalAlpha=0.95; X.fillStyle='#7FE0CE';
+  X.beginPath(); X.ellipse(q.x,bot+1*s,11*s,3.8*s,0,0,7); X.fill();
+  X.globalAlpha=0.35; X.fillStyle='#EAFBF6';
+  X.beginPath(); X.ellipse(q.x,bot+1*s,14*s+Math.sin(t*3)*2*s,4.6*s,0,0,7); X.fill();
   X.restore();
 }
 function drawSeaFish(){
@@ -564,6 +573,7 @@ function draw(){
   drawSeaFish();
   drawFoam();
   drawGlints();
+  drawIslandShadow();
   drawStatic();
   drawWaterfall();
   drawRocks();
