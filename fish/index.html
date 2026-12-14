@@ -189,7 +189,13 @@ var FISHES=[
   {n:'سمكة الصخر',c:'#8E9BA6',lo:70,hi:110,p:0.06,sz:'ثقيلة',rar:'نادر'},
   {n:'أنقليس كهربائي',c:'#C6D96A',lo:120,hi:180,p:0.04,sz:'خطير',rar:'نادر'},
   {n:'سمكة ببغاء',c:'#62C4A8',lo:90,hi:140,p:0.06,sz:'ملوّنة',rar:'غير شائع'},
-  {n:'قرش صغير',c:'#7E8FA0',lo:260,hi:380,p:0.02,sz:'مفترس',rar:'أسطوري'}
+  {n:'قرش صغير',c:'#7E8FA0',lo:260,hi:380,p:0.02,sz:'مفترس',rar:'أسطوري'},
+  {n:'سلطعون',c:'#D9713F',lo:40,hi:70,p:0.06,sz:'زاحف',rar:'شائع'},
+  {n:'جمبري',c:'#E8A98C',lo:25,hi:45,p:0.07,sz:'صغير',rar:'شائع'},
+  {n:'سمكة مهرّج',c:'#F08A3C',lo:110,hi:170,p:0.05,sz:'ملوّنة',rar:'غير شائع'},
+  {n:'نجم بحر',c:'#E0607A',lo:90,hi:150,p:0.05,sz:'بطيئة',rar:'غير شائع'},
+  {n:'سمكة البرق',c:'#F2E06A',lo:200,hi:300,p:0.03,sz:'سريعة',rar:'نادر'},
+  {n:'حوت صغير',c:'#5E7FA8',lo:380,hi:560,p:0.02,sz:'ضخمة',rar:'أسطوري'}
 ];
 
 /* ---------- الجزر ---------- */
@@ -242,7 +248,47 @@ var ISLES=[
         {id:'kid', x:4,y:6,lvl:1,name:'العيل',c:'#D9744F',h:'#E3D3A8'},
         {id:'net', x:2,y:5,lvl:1,name:'الست اللي بتصلّح الشبك',c:'#B0568A',h:'#E3D3A8'},
         {id:'boat',x:3,y:5,lvl:1,name:'بنّاء المراكب',c:'#8C6A4A',h:'#F2C97E'}],
-  fish:[1,3,5,7,9,12,13]}
+  fish:[1,3,5,7,9,12,13]},
+
+ {id:'salt',name:'جزيرة الملح',sub:'طين ومسطحات ملح',unlock:3,weather:'clear',r:3.30,sr:3.95,trees:2,cliff:0,shape:'round',landmark:'mast',
+  pal:{water:'#5FB8A8',water2:'#4FA89A',deep:'#7AC8B6',
+       sand:'#EDE6D2',sand2:'#F6F0E0',sandWet:'#CFC5AC',
+       grass:'#8FA07A',grass2:'#7E8F6A',grass3:'#5C6A4C',grassLit:'#B6C79A'},
+  rocks:[[1.6,6.4,0.9],[8.2,3.0,0.9],[3.0,2.6,0.8]],
+  mis:[{k:14,need:2,rew:45,t:'اصطد ٢ سلطعون'},{k:15,need:3,rew:40,t:'اصطد ٣ جمبري'}],
+  bld:[{id:'market',x:5,y:4,lvl:1,name:'سوق الملح'},
+       {id:'house2',x:3,y:5,lvl:1,name:'بيت طيني'},
+       {id:'boats',x:7,y:5,lvl:2,name:'ورشة صغيرة'}],
+  npcs:[{id:'trade',x:4,y:4,lvl:1,name:'تاجر الملح',c:'#7E8F6A',h:'#EDE6D2'},
+        {id:'kid',x:6,y:5,lvl:1,name:'العيل',c:'#D9744F',h:'#E3D3A8'}],
+  fish:[0,2,14,15]},
+
+ {id:'reef',name:'جزيرة المرجان',sub:'شعب مرجانية ومية صافية',unlock:7,weather:'sun',r:3.20,sr:4.10,trees:3,cliff:0,shape:'round',landmark:'cave',
+  pal:{water:'#48D8D0',water2:'#38C8C4',deep:'#6EE4DA',foam:'#F4FFFD',
+       sand:'#F6E6C0',sand2:'#FDF0D4',sandWet:'#DCC79A',
+       grass:'#4FA85E',grass2:'#449A52',grass3:'#2C6E3C',grassLit:'#8FDC7A'},
+  rocks:[[2.2,6.6,0.8],[8.0,3.4,0.8]],
+  mis:[{k:16,need:2,rew:70,t:'اصطد ٢ سمكة مهرّج'},{k:17,need:1,rew:60,t:'طلع نجم بحر'}],
+  bld:[{id:'market',x:6,y:4,lvl:1,name:'سوق المرجان'},
+       {id:'stilt',x:3,y:6,lvl:1,name:'كوخ على المية'},
+       {id:'stone',x:4,y:3,lvl:1,name:'بيت المرجان'}],
+  npcs:[{id:'fish',x:5,y:5,lvl:1,name:'بياع السمك',c:'#3E6FA8',h:'#E8A07A'},
+        {id:'net',x:2,y:5,lvl:1,name:'الست اللي بتصلّح الشبك',c:'#B0568A',h:'#E3D3A8'}],
+  fish:[1,3,16,17,5]},
+
+ {id:'storm',name:'جزيرة العاصفة',sub:'موج عالي وبرق',unlock:11,weather:'fog',r:3.10,sr:3.90,trees:1,cliff:2,shape:'jagged',landmark:'tower',
+  pal:{water:'#3E7A8C',water2:'#336A7C',deep:'#4E8EA0',foam:'#DCEAEE',
+       sand:'#B9B4A6',sand2:'#C9C4B6',sandWet:'#98948A',
+       grass:'#5A6B5E',grass2:'#4E5F54',grass3:'#38463E',grassLit:'#7E9078',
+       rock:'#8A9096',rock2:'#6E747A',wood:'#7E7264',wood2:'#938776',woodDark:'#5C5348'},
+  rocks:[[1.2,5.2,1.2],[8.6,2.6,1.1],[2.4,2.8,0.9],[8.0,7.2,1.0]],
+  mis:[{k:18,need:1,rew:120,t:'طلع سمكة البرق'},{k:19,need:1,rew:200,t:'طلع حوت صغير'}],
+  bld:[{id:'market',x:6,y:4,lvl:1,name:'سوق العاصفة'},
+       {id:'stone',x:3,y:4,lvl:1,name:'بيت حجري'},
+       {id:'stone',x:7,y:3,lvl:1,name:'مخزن العاصفة'}],
+  npcs:[{id:'cap',x:6,y:5,lvl:1,name:'الكابتن',c:'#2F5E6E',h:'#F2C97E'},
+        {id:'old',x:4,y:5,lvl:1,name:'شيخ الصخر',c:'#4A5A48',h:'#9AA0A2'}],
+  fish:[0,2,10,18,19]}
 ];
 var cur=0, ROCKS=ISLES[0].rocks, BASE_PAL=null;
 var STYLE='warm';
@@ -255,7 +301,16 @@ var ANIME=[
   grass:'#7FA06A',grass2:'#6E8F5C',grass3:'#47603F',grassLit:'#A8C88A'},
  {water:'#2FD6C8',water2:'#24C4BC',deep:'#5AE6DA',foam:'#F6FFFE',
   sand:'#FBEAC2',sand2:'#FFF4D8',sandWet:'#E3CE9E',
-  grass:'#57C246',grass2:'#48B23A',grass3:'#2C7A2E',grassLit:'#96E86E'}
+  grass:'#57C246',grass2:'#48B23A',grass3:'#2C7A2E',grassLit:'#96E86E'},
+ {water:'#6FD0BE',water2:'#5EC0AE',deep:'#8EE0CC',foam:'#F6FFFA',
+  sand:'#F6EFDC',sand2:'#FFF9EC',sandWet:'#DAD0B6',
+  grass:'#9FB884',grass2:'#8CA672',grass3:'#688054',grassLit:'#C6E0A6'},
+ {water:'#3EE4DC',water2:'#30D4CE',deep:'#66F0E6',foam:'#F6FFFE',
+  sand:'#FBEBC8',sand2:'#FFF6DE',sandWet:'#E0CB9E',
+  grass:'#4FBE64',grass2:'#44AE58',grass3:'#2A7A40',grassLit:'#92E07E'},
+ {water:'#488E9E',water2:'#3C7E8E',deep:'#5AA2B2',foam:'#E6F2F6',
+  sand:'#C6C2B4',sand2:'#D6D2C4',sandWet:'#A4A096',
+  grass:'#6A7C6C',grass2:'#5C6E60',grass3:'#42544A',grassLit:'#92A68C'}
 ];
 var MISSIONS=[
   {k:1,need:3,rew:40,t:'اصطد ٣ أسماك ملوّنة'},
@@ -608,6 +663,19 @@ function drawBigTower(){
   g.addColorStop(0,'#F6D79A88'); g.addColorStop(1,'rgba(246,215,154,0)');
   X.fillStyle=g; X.beginPath(); X.arc(q.x,q.y-h-w*0.05,52*s,0,7); X.fill();
 }
+function drawMast(){
+  var p=iso(5,1.6), q=w2s(p.x,p.y), s=CAM.s;
+  X.save(); X.translate(q.x,q.y);
+  X.fillStyle='#C9B98C'; X.beginPath(); X.ellipse(0,4*s,52*s,16*s,0,0,7); X.fill();
+  X.fillStyle='#EDE6D2'; X.beginPath(); X.ellipse(-12*s,0,34*s,12*s,0,0,7); X.fill();
+  X.fillStyle='#8A6A3C'; X.fillRect(-4*s,-86*s,7*s,86*s);
+  X.fillStyle='#6E563B'; X.fillRect(-24*s,-64*s,50*s,5*s);
+  X.fillStyle='#F3EEDC'; X.beginPath();
+  X.moveTo(0,-80*s); X.lineTo(30*s,-52*s); X.lineTo(0,-44*s); X.closePath(); X.fill();
+  X.fillStyle='#D9744F'; X.beginPath();
+  X.moveTo(-2*s,-76*s); X.lineTo(-24*s,-56*s); X.lineTo(-2*s,-48*s); X.closePath(); X.fill();
+  X.restore();
+}
 function drawCave(){
   var p=iso(5,1.6), q=w2s(p.x,p.y), s=CAM.s, w=78*s, h=40*s;
   X.fillStyle='#3F6B36'; X.beginPath(); X.ellipse(q.x,q.y,w,h*1.05,0,0,7); X.fill();
@@ -690,6 +758,7 @@ function buildStatic(){
   }
   if(ISLES[cur].landmark==='tower') drawBigTower();
   if(ISLES[cur].landmark==='cave') drawCave();
+  if(ISLES[cur].landmark==='mast') drawMast();
   X=oldX; OFF.x=0; OFF.y=0;
   SX=minX-12; SY=minY-12;
 }
@@ -1000,6 +1069,44 @@ function drawBoat(){
   X.fillStyle='#F3EEDC'; X.beginPath(); X.moveTo(0,-20); X.lineTo(17,-8); X.lineTo(0,-7); X.closePath(); X.fill();
   X.restore();
 }
+
+/* ---------- حركة في البحر ---------- */
+function drawSeaTraffic(){
+  var s=CAM.s,i;
+  for(i=0;i<3;i++){
+    var a=t*(0.10+i*0.035)+i*2.1, rad=5.4+i*1.1;
+    var wx=5+Math.cos(a)*rad, wy=5+Math.sin(a)*rad*0.95;
+    var p=iso(wx,wy), q=w2s(p.x,p.y), bob=Math.sin(t*1.6+i)*2*s;
+    if(q.x<-60||q.x>W+60||q.y<-60||q.y>H+60) continue;
+    X.save(); X.globalAlpha=0.22; X.strokeStyle='#F2FBF4'; X.lineWidth=1.5*s;
+    X.beginPath(); X.ellipse(q.x,q.y+6*s,15*s,4.6*s,0,0,7); X.stroke(); X.restore();
+    X.fillStyle=PAL.woodDark; X.beginPath();
+    X.moveTo(q.x-11*s,q.y+bob); X.quadraticCurveTo(q.x,q.y+7*s+bob,q.x+11*s,q.y+bob);
+    X.lineTo(q.x+8*s,q.y-3*s+bob); X.lineTo(q.x-8*s,q.y-3*s+bob); X.closePath(); X.fill();
+    X.fillStyle=i%2?'#F3EEDC':'#E8A07A';
+    X.beginPath(); X.moveTo(q.x,q.y-17*s+bob); X.lineTo(q.x+7*s,q.y-4*s+bob); X.lineTo(q.x,q.y-4*s+bob); X.closePath(); X.fill();
+    X.fillStyle='#4A5A48'; X.fillRect(q.x-1.4*s,q.y-9*s+bob,2.8*s,5*s);
+    X.fillStyle='#E8C9A0'; X.beginPath(); X.arc(q.x,q.y-10.6*s+bob,1.8*s,0,7); X.fill();
+  }
+  var sa=t*0.045+1.2, sx=5+Math.cos(sa)*7.6, sy=5+Math.sin(sa)*7.2;
+  var sp=iso(sx,sy), sq=w2s(sp.x,sp.y);
+  if(!(sq.x<-140||sq.x>W+140||sq.y<-100||sq.y>H+100)){
+    X.save(); X.globalAlpha=0.20; X.fillStyle='#EAF6EF';
+    X.beginPath(); X.ellipse(sq.x,sq.y+13*s,62*s,10*s,0,0,7); X.fill(); X.restore();
+    X.fillStyle='#6E563B'; X.beginPath();
+    X.moveTo(sq.x-46*s,sq.y); X.lineTo(sq.x+46*s,sq.y);
+    X.lineTo(sq.x+35*s,sq.y+15*s); X.lineTo(sq.x-35*s,sq.y+15*s); X.closePath(); X.fill();
+    X.fillStyle='#B08A57'; X.fillRect(sq.x-38*s,sq.y-10*s,76*s,10*s);
+    X.fillStyle='#D9744F'; X.fillRect(sq.x-27*s,sq.y-21*s,14*s,11*s);
+    X.fillStyle='#9CBC74'; X.fillRect(sq.x-9*s,sq.y-21*s,14*s,11*s);
+    X.fillStyle='#6FA8C7'; X.fillRect(sq.x+9*s,sq.y-21*s,14*s,11*s);
+    X.fillStyle='#5C4632'; X.fillRect(sq.x+2*s,sq.y-58*s,3*s,38*s);
+    X.fillStyle='#F3EEDC'; X.beginPath();
+    X.moveTo(sq.x+5*s,sq.y-56*s); X.lineTo(sq.x+31*s,sq.y-27*s); X.lineTo(sq.x+5*s,sq.y-23*s); X.closePath(); X.fill();
+    X.fillStyle='#E8C9A0'; X.beginPath(); X.arc(sq.x-20*s,sq.y-14*s,2.2*s,0,7); X.fill();
+  }
+}
+
 function drawRocks(){
   var rocks=ROCKS;
   for(var i=0;i<rocks.length;i++){
@@ -1142,8 +1249,12 @@ function reel(){
     splash(fish.tx,fish.ty,20);
     blip(520,0.18,0.07); setTimeout(function(){blip(780,0.22,0.06);},140);
     buildStatic();
-    if(hut.level===5 && cur===0) setTimeout(function(){ startJourney(1); },1800);
-    if(hut.level===9 && cur===1) setTimeout(function(){ startJourney(2); },1800);
+    for(var ii=0;ii<ISLES.length;ii++){
+      if(ISLES[ii].unlock===hut.level && ii!==cur){
+        (function(kk){ setTimeout(function(){ if(!JV.on) startJourney(kk); },1800); })(ii);
+        break;
+      }
+    }
   }
   if(albumDone && !window.__albumDone){
     window.__albumDone=true; shake=14;
@@ -1312,6 +1423,31 @@ function journeyStep(dt){
     rg.addColorStop(0,'rgba(255,238,190,0.6)'); rg.addColorStop(1,'rgba(255,238,190,0)');
     c2.fillStyle=rg; c2.fillRect(0,0,W,H);
   }
+  // جزر تانية بتعدي في الرحلة
+  for(var pi=0;pi<3;pi++){
+    var k=pi+1, isl=ISLES[(JV.to+k)%ISLES.length];
+    var pv=((JV.t*30*(0.5+pi*0.2)+pi*260)%(W+560))-280;
+    var py=hz+16+pi*16, psc=0.46+pi*0.13;
+    c2.save(); c2.globalAlpha=0.55-pi*0.10;
+    c2.fillStyle=(isl.weather==='fog')?'#8A968F':(isl.weather==='sun'?'#5E9C4E':'#6E8F62');
+    c2.beginPath(); c2.ellipse(pv,py,86*psc*2.0,26*psc*2.0,0,0,7); c2.fill();
+    c2.fillStyle=(isl.weather==='fog')?'#B9B4A6':'#E3D3A8';
+    c2.beginPath(); c2.ellipse(pv,py+7*psc,86*psc*2.0,12*psc*2.0,0,0,7); c2.fill();
+    c2.restore();
+  }
+  // سفينة كبيرة بتعدّي
+  var shx=((JV.t*118)%(W+460))-230, shy=hz+70;
+  c2.save(); c2.globalAlpha=0.85;
+  c2.fillStyle='#6E563B'; c2.beginPath();
+  c2.moveTo(shx-66,shy); c2.lineTo(shx+66,shy); c2.lineTo(shx+52,shy+20); c2.lineTo(shx-52,shy+20); c2.closePath(); c2.fill();
+  c2.fillStyle='#B08A57'; c2.fillRect(shx-44,shy-11,88,11);
+  c2.fillStyle='#D9744F'; c2.fillRect(shx-30,shy-24,16,13);
+  c2.fillStyle='#9CBC74'; c2.fillRect(shx-10,shy-24,16,13);
+  c2.fillStyle='#6FA8C7'; c2.fillRect(shx+10,shy-24,16,13);
+  c2.fillStyle='#5C4632'; c2.fillRect(shx+2,shy-66,3,42);
+  c2.fillStyle='#F3EEDC'; c2.beginPath();
+  c2.moveTo(shx+5,shy-64); c2.lineTo(shx+34,shy-32); c2.lineTo(shx+5,shy-27); c2.closePath(); c2.fill();
+  c2.restore();
   if(JV.t>1.55){ document.getElementById('jcap').classList.add('on'); }
   if(JV.t>2.30 && !JV.done){
     JV.done=true; applyIsle(JV.to); save();
@@ -1643,6 +1779,7 @@ function draw(){
   drawGlints(); drawSeaLife(); drawFar();
   drawPred();
   drawIslandShadow();
+  drawSeaTraffic();
   drawStatic();
   drawReflection();
   drawIsleFx();
