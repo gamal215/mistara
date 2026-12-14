@@ -170,8 +170,9 @@ function drawTile(x,y,type,shade){
 }
 function drawPalm(x,y,s){
   var p=iso(x,y), q=w2s(p.x,p.y), k=CAM.s*s;
-  X.globalAlpha=0.18; X.fillStyle='#6E563B';
-  X.beginPath(); X.ellipse(q.x+6*k,q.y+TH*CAM.s*0.5,17*k,7*k,0,0,7); X.fill(); X.globalAlpha=1;
+  X.save(); X.globalAlpha=0.16; X.fillStyle='#6E563B'; X.filter='blur('+(3*k)+'px)';
+  X.beginPath(); X.ellipse(q.x+6*k,q.y+TH*CAM.s*0.5,17*k,7*k,0,0,7); X.fill(); X.restore();
+  X.save(); X.translate(q.x,q.y+TH*CAM.s*0.5); X.rotate(Math.sin(t*0.7+x*1.7+y*2.3)*0.022); X.translate(-q.x,-(q.y+TH*CAM.s*0.5));
   X.strokeStyle='#7A5A3A'; X.lineWidth=4.4*k; X.lineCap='round';
   X.beginPath(); X.moveTo(q.x,q.y+TH*CAM.s*0.5); X.quadraticCurveTo(q.x+4*k,q.y-20*k,q.x+2*k,q.y-38*k); X.stroke();
   X.strokeStyle='#5E4429'; X.lineWidth=1.4*k;
@@ -186,12 +187,13 @@ function drawPalm(x,y,s){
   }
   X.fillStyle='#8A5A2B';
   X.beginPath(); X.arc(q.x+2*k,q.y-36*k,2.6*k,0,7); X.fill();
+  X.restore();
 }
 function drawHut(){
   var p=iso(4,3), q=w2s(p.x,p.y), s=CAM.s, lv=hut.level;
   var w=(34+lv*2.4)*s, h=(26+lv*1.8)*s;
-  X.globalAlpha=0.18; X.fillStyle='#6E563B';
-  X.beginPath(); X.ellipse(q.x,q.y+TH*s*0.55,w*0.8,h*0.36,0,0,7); X.fill(); X.globalAlpha=1;
+  X.save(); X.globalAlpha=0.16; X.fillStyle='#6E563B'; X.filter='blur('+(5*s)+'px)';
+  X.beginPath(); X.ellipse(q.x,q.y+TH*s*0.55,w*0.8,h*0.36,0,0,7); X.fill(); X.restore();
   X.fillStyle='#B08A5A'; X.fillRect(q.x-w*0.5,q.y-h*0.95,w,h*0.95);
   X.fillStyle='#9A7448'; X.fillRect(q.x-w*0.5,q.y-h*0.95,w*0.2,h*0.95);
   X.fillStyle='#7A5A36'; X.fillRect(q.x-w*0.5,q.y-h*0.30,w,h*0.06);
@@ -463,7 +465,7 @@ function drawRocks(){
 
 /* ---------- اللاعب ---------- */
 function drawPlayer(){
-  var p=iso(P.px,P.py), q=w2s(p.x,p.y), s=CAM.s;
+  var p=iso(P.px,P.py), q=w2s(p.x,p.y), S0=CAM.s, s=CAM.s*0.68;
   var bob=Math.sin(P.phase*9)*(P.moving?1.8:0.7);
   X.globalAlpha=0.18; X.fillStyle='#6E563B';
   X.beginPath(); X.ellipse(q.x,q.y+TH*s*0.5,10*s,4*s,0,0,7); X.fill(); X.globalAlpha=1;
@@ -478,7 +480,7 @@ function drawPlayer(){
   X.fillStyle=PAL.thatch; X.beginPath(); X.ellipse(q.x,by-30*s,9.5*s,3.6*s,0,0,7); X.fill();
   X.beginPath(); X.ellipse(q.x,by-33*s,5.6*s,4.4*s,0,0,7); X.fill();
   X.strokeStyle='#6B4F33'; X.lineWidth=2*s;
-  X.beginPath(); X.moveTo(q.x+6*s,by-19*s); X.lineTo(q.x+15*s,by-42*s); X.stroke();
+  X.beginPath(); X.moveTo(q.x+5*s,by-19*s); X.lineTo(q.x+15*S0,q.y+TH*S0*0.5-42*S0); X.stroke();
   var sw=P.moving?Math.sin(P.phase*9)*4*s:0;
   X.strokeStyle='#243B4C'; X.lineWidth=4*s; X.lineCap='round';
   X.beginPath(); X.moveTo(q.x-3*s,by); X.lineTo(q.x-3*s+sw,by+6*s); X.stroke();
