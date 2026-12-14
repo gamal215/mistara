@@ -423,7 +423,7 @@ function step(dt){
   if(P.x<W*0.05){ if(cur>0){ goTo(cur-1,-1); P.x=W*0.88; } else P.x=W*0.05; }
   if(cur===2 && Math.abs(P.x-W*0.5)<W*0.09 && !win){
     win=true; document.getElementById('txt').textContent='وصلت لبرج اليمامة — شفت اللي جاي';
-    var hn=document.getElementById('hint'); hn.textContent='© جمال أيمن'; hn.classList.add('on');
+    var hn=document.getElementById('hint'); hn.textContent='© جمال أيمن ٢٠٢٦'; hn.classList.add('on');
   }
 }
 setInterval(function(){ step(0.016); },16);
