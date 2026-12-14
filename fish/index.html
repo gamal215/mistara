@@ -12,6 +12,9 @@
     padding:6px 10px;color:#5E472E;font-size:12px;display:flex;gap:6px;align-items:center;
     box-shadow:0 3px 10px #6E563B33;transition:transform .12s}
   .hud.pop{transform:scale(1.09)}
+  #mis{position:fixed;top:54px;left:50%;transform:translateX(-50%);background:#F2E9DA;border:1px solid #C9B98C88;
+    border-radius:12px;padding:5px 11px;color:#5E472E;font-size:12px;box-shadow:0 3px 10px #6E563B33;
+    pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
   #row{position:fixed;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:7px;align-items:center;pointer-events:none}
   .bar{width:40px;height:5px;border-radius:3px;background:#C9B98C66;overflow:hidden}
   .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#9CBC74,#567E47);transition:width .35s}
@@ -21,7 +24,7 @@
     touch-action:manipulation}
   #act.on{opacity:1}
   #act:active{transform:scale(.96)}
-  #toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);color:#F3EEDC;font-size:14px;
+  #toast{position:fixed;top:96px;left:50%;transform:translateX(-50%);color:#F3EEDC;font-size:14px;
     background:#F2E9DA;color:#5E472E;padding:8px 14px;border-radius:16px;opacity:0;transition:opacity .3s,transform .3s;
     pointer-events:none;white-space:nowrap}
   #toast.on{opacity:1}
@@ -36,6 +39,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
+<div id="mis"><span>مهمة:</span><b id="mist">—</b></div>
 <div id="row">
   <div class="hud" id="hut"><span>العش</span><b id="hutn">0/150</b><span class="bar"><i id="hutb"></i></span></div>
   <div class="hud" id="coins"><span>🪙</span><b id="coinn">0</b></div>
@@ -105,12 +109,27 @@ var seen={},parts=[],rings=[],jump=null,shake=0,castAnim=0;
 var streak=0,pred={ang:0.6,speed:0.30,r:5.1,tx:0,ty:0};
 var fever={on:false,left:0};
 var STAGES=['شط الرمل','الميناء القديم','الصخر','غابة النخل','وسط الجزيرة','تحت الجرف','بحر الضباب','قمة الجزيرة'];
-var FISHES=[{n:'سمكة صغيرة',c:'#9BC7D6',lo:8,hi:14,p:0.38,sz:'صغيرة'},
-            {n:'سمكة ملوّنة',c:'#E8964A',lo:16,hi:24,p:0.26,sz:'متوسطة'},
-            {n:'بوري',c:'#8FBF8A',lo:24,hi:36,p:0.16,sz:'طويلة'},
-            {n:'شعاع',c:'#A88BC4',lo:40,hi:60,p:0.11,sz:'كبير'},
-            {n:'سمكة ذهبية',c:'#F2C14E',lo:80,hi:120,p:0.06,sz:'نادرة'},
-            {n:'صندوق غريق',c:'#C9A15E',lo:150,hi:230,p:0.03,sz:'كنز'}];
+var FISHES=[
+  {n:'سمكة صغيرة',c:'#9BC7D6',lo:8,hi:14,p:0.26,sz:'صغيرة',rar:'شائع'},
+  {n:'سمكة ملوّنة',c:'#E8964A',lo:16,hi:24,p:0.20,sz:'متوسطة',rar:'شائع'},
+  {n:'بوري',c:'#8FBF8A',lo:24,hi:36,p:0.15,sz:'طويلة',rar:'شائع'},
+  {n:'سلحفاة بحر',c:'#7FA86B',lo:30,hi:45,p:0.10,sz:'بطيئة',rar:'غير شائع'},
+  {n:'شعاع',c:'#A88BC4',lo:40,hi:60,p:0.09,sz:'كبير',rar:'غير شائع'},
+  {n:'سمكة مخططة',c:'#6FA8C7',lo:55,hi:75,p:0.07,sz:'سريعة',rar:'غير شائع'},
+  {n:'سمكة ذهبية',c:'#F2C14E',lo:80,hi:120,p:0.06,sz:'نادرة',rar:'نادر'},
+  {n:'صندوق غريق',c:'#C9A15E',lo:150,hi:230,p:0.04,sz:'كنز',rar:'نادر'},
+  {n:'سمكة قمرية',c:'#DCE3F0',lo:200,hi:300,p:0.02,sz:'ضخمة',rar:'أسطوري'},
+  {n:'سمكة التاج',c:'#F2A0A0',lo:300,hi:450,p:0.01,sz:'ملكية',rar:'أسطوري'}
+];
+var MISSIONS=[
+  {k:1,need:3,rew:40,t:'اصطد ٣ أسماك ملوّنة'},
+  {k:4,need:2,rew:50,t:'اصطد ٢ شعاع'},
+  {k:0,need:5,rew:35,t:'اصطد ٥ أسماك صغيرة'},
+  {k:2,need:3,rew:45,t:'اصطد ٣ بوري'},
+  {k:7,need:1,rew:80,t:'طلع صندوق غريق'},
+  {k:6,need:1,rew:90,t:'اصطد سمكة ذهبية'}
+];
+var mission={i:0,have:0};
 var t=0,last=0,started=false,toastT=0,floats=[];
 var STATIC=null,SX=0,SY=0,CX=0,CY=0;
 var audioCtx=null;
@@ -158,6 +177,13 @@ function drawTile(x,y,type,shade){
   X.strokeStyle='#32493422'; X.lineWidth=1; X.stroke();
   // حواف رطبة للرمل الملاصق للماية
   if(type===1){
+    if(rnd(x*2.3+y*7.7)>0.72){
+      var sx2=q.x+(rnd(x*5.5)-0.5)*hw, sy2=q.y+hh+(rnd(y*3.3)-0.5)*hh;
+      X.save(); X.fillStyle='#E2A277'; X.translate(sx2,sy2);
+      for(var st=0;st<5;st++){ X.rotate(Math.PI*2/5); X.beginPath();
+        X.ellipse(0,-2.2*s,1.1*s,2.6*s,0,0,7); X.fill(); }
+      X.restore();
+    }
     var n=[[1,0],[-1,0],[0,1],[0,-1]];
     for(var i=0;i<4;i++){
       if(isWater(x+n[i][0],y+n[i][1])){
@@ -289,6 +315,21 @@ function buildStatic(){
   for(var k=0;k<props.length;k++){
     if(props[k].kind==='tree') drawPalm(props[k].o.x,props[k].o.y,props[k].o.s);
     else drawHut();
+  }
+  // ترقيات ظاهرة مع المستوى
+  if(hut.level>=3) drawPalm(2.2,4.2,0.95);
+  if(hut.level>=5) drawPalm(6.4,3.2,0.9);
+  if(hut.level>=4){
+    var fp=iso(4,3), fq=w2s(fp.x,fp.y), fs=CAM.s;
+    X.fillStyle=PAL.woodDark; X.fillRect(fq.x+fs*26,fq.y-fs*86,2.4*fs,52*fs);
+    X.fillStyle='#E8A07A'; X.beginPath();
+    X.moveTo(fq.x+fs*26,fq.y-fs*86); X.lineTo(fq.x+fs*26-18*fs,fq.y-fs*78);
+    X.lineTo(fq.x+fs*26,fq.y-fs*70); X.closePath(); X.fill();
+  }
+  if(hut.level>=6){
+    var lp=iso(3.2,2.2), lq=w2s(lp.x,lp.y), ls=CAM.s;
+    X.fillStyle=PAL.woodDark; X.fillRect(lq.x,lq.y-ls*30,2.6*ls,30*ls);
+    X.fillStyle='#F2C97E'; X.beginPath(); X.arc(lq.x+1.3*ls,lq.y-ls*33,4*ls,0,7); X.fill();
   }
   X=oldX; OFF.x=0; OFF.y=0;
   SX=minX-12; SY=minY-12;
@@ -613,6 +654,13 @@ function reel(){
   hut.prog+=val; coins+=1; caught++;
   if(caught%5===0){ fever.on=true; fever.left=12; showToast('موسم السمك — القيمة مضاعفة ١٢ ثانية'); }
   var isNew=!seen[fish.kind]; seen[fish.kind]=1;
+  var m=MISSIONS[mission.i];
+  if(fish.kind===m.k){ mission.have++; if(mission.have>=m.need){
+      coins+=m.rew; setTimeout(function(){ showToast('المهمة خلصت! +'+m.rew+' عملة'); },1500);
+      mission.i=(mission.i+1)%MISSIONS.length; mission.have=0;
+      setTimeout(function(){ showToast('مهمة جديدة: '+MISSIONS[mission.i].t); },3200);
+      blip(920,0.14,0.06);
+  } }
   var sc=0; for(var kk in seen) if(seen[kk]) sc++;
   var albumDone=(sc===FISHES.length);
   jump={x:fish.tx,y:fish.ty,t:0,kind:fish.kind};
@@ -657,6 +705,8 @@ function syncHud(){
   document.getElementById('lvln').textContent=hut.level+'/'+hut.maxLevel;
   var sc=0; for(var k in seen) if(seen[k]) sc++;
   document.getElementById('albn').textContent=sc+'/'+FISHES.length;
+  var mm=MISSIONS[mission.i];
+  document.getElementById('mist').textContent=mm.t+' ('+mission.have+'/'+mm.need+')';
   var fe=document.getElementById('fev');
   if(fever.on){ fe.style.display='flex'; document.getElementById('fevn').textContent=Math.ceil(fever.left)+'ث'; }
   else fe.style.display='none';
