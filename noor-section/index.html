@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سكشن المعرض — لنور</title>
+<style>
+  :root{ --bg:#02040f; --accent:#44fce8; --ink:#e8eef2; --muted:#8d9aa8; }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI","Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:22px 16px 40px}
+  /* ده الهيرو الوهمي بس للعرض — امسحه وقت التركيب */
+  .hero{padding:26px 0 18px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:22px}
+  .hero h1{margin:0 0 6px;font-size:clamp(20px,3vw,28px)}
+  .hero p{margin:0;color:var(--muted);font-size:13.5px}
+  /* ===== من هنا السكشن اللي بيتحط تحت الهيرو ===== */
+  .models{padding:6px 0 2px}
+  .models .head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+  .models h2{margin:0;font-size:clamp(16px,2.2vw,20px)}
+  .models .head span{font-size:12px;color:var(--muted)}
+  :root{ --bg:#02040f; --accent:#44fce8; --ink:#e8eef2; --muted:#8d9aa8; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:transparent;color:var(--ink);
+    font-family:"Segoe UI","Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;align-items:center;justify-content:center;padding:16px;
+  }
+  .scene{
+    width:min(880px,100%);border-radius:20px;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%, #071022 0%, #02040f 62%);
+    box-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(68,252,232,.12) inset;
+  }
+  .stage{position:relative;aspect-ratio:16/10;width:100%}
+  @media (max-width:560px){ .stage{aspect-ratio:1/1} }
+  canvas{display:block;width:100%;height:100%;touch-action:none;cursor:ew-resize}
+  .badge{
+    position:absolute;top:12px;inset-inline-start:14px;font-size:11px;letter-spacing:.06em;
+    color:var(--accent);background:rgba(68,252,232,.08);border:1px solid rgba(68,252,232,.28);
+    padding:5px 9px;border-radius:999px;direction:ltr;
+  }
+  .count{
+    position:absolute;top:12px;inset-inline-end:14px;font-size:11.5px;color:var(--muted);
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+    padding:4px 9px;border-radius:999px;font-variant-numeric:tabular-nums;
+  }
+  .note{
+    position:absolute;bottom:10px;inset-inline:0;text-align:center;
+    font-size:11px;color:var(--muted);opacity:.85;pointer-events:none;
+  }
+  .nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(4,10,24,.6);color:var(--accent);border:1px solid rgba(68,252,232,.3);
+    font-size:19px;line-height:1;cursor:pointer;padding:0;
+  }
+  .nav:active{background:rgba(68,252,232,.16)}
+  .prev{inset-inline-start:8px}
+  .next{inset-inline-end:8px}
+  .chips{
+    display:flex;flex-wrap:nowrap;gap:7px;justify-content:center;
+    padding:12px 12px 2px;overflow-x:auto;scrollbar-width:none;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    font:inherit;font-size:12px;padding:6px 11px;border-radius:999px;cursor:pointer;flex:0 0 auto;
+    color:var(--muted);background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.1);transition:color .15s,border-color .15s,background .15s;
+  }
+  .chip[aria-selected="true"]{
+    color:#02131a;background:var(--accent);border-color:var(--accent);font-weight:700;
+  }
+  .copy{padding:12px 18px 6px;display:flex;flex-direction:column;gap:6px}
+  h1{margin:0;font-size:clamp(16px,2.1vw,21px);font-weight:700;line-height:1.4}
+  p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+  footer{padding:6px 18px 14px;font-size:11.5px;color:var(--muted);opacity:.85}
+  @media (max-width:560px){
+    .chip{font-size:11px;padding:5px 8px}
+    .chips{gap:6px}
+  }
+  @media (prefers-reduced-motion:reduce){ canvas{cursor:default} }
+</style>
+<style>
+  /* تصفير بسيط عشان الكارت يستوي جوه أي صفحة */
+  body{display:block;padding:0;height:auto;min-height:0;background:var(--bg)}
+  .scene{width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>الهيرو — بيتشال</h1>
+    <p>ده مجرد مكان للمعاينة، السكشن اللي تحت هو اللي يتحط في نور.</p>
+  </div>
+
+  <!-- ========== ابدأ النسخ من هنا ========== -->
+  <section class="models" aria-labelledby="models-title">
+    <div class="head">
+      <h2 id="models-title">معرض مجسمات</h2>
+      <span>٦ مجسمات، اسحب أو اضغط تبدّل</span>
+    </div>
+  <section class="scene">
+    <div class="stage">
+      <canvas id="c"></canvas>
+      <span class="badge">معرض تفاعلي</span>
+      <span class="count" id="count">١ / ٦</span>
+      <button class="nav prev" id="prev" aria-label="المجسم اللي قبله">&#8250;</button>
+      <button class="nav next" id="next" aria-label="المجسم اللي بعده">&#8249;</button>
+      <span class="note" id="note">اسحب يمين وشمال تبدّل · فوق وتحت تميل</span>
+    </div>
+    <div class="chips" id="chips" role="tablist" aria-label="المجسمات"></div>
+    <div class="copy">
+      <h1>معرض ٦ مجسمات بكود، من غير أي مكتبة</h1>
+      <p id="desc"></p>
+    </div>
+    <footer>© جمال أيمن</footer>
+  </section>
+  </section>
+  <!-- ========== لحد هنا ========== -->
+</div>
+<script>
+(function(){
+  var canvas = document.getElementById('c');
+  var gl = canvas.getContext('webgl', {antialias:true, alpha:false, powerPreference:'low-power'})
+        || canvas.getContext('experimental-webgl', {antialias:true, alpha:false});
+  if (!gl){ document.getElementById('note').textContent = 'المتصفح ده مش بيدعم WebGL'; return; }
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- رياضيات ----------
+  function perspective(fovy, aspect, near, far){
+    var f = 1/Math.tan(fovy/2), nf = 1/(near-far);
+    return [f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0];
+  }
+  function lookAt(eye, center, up){
+    var z = norm(sub(eye,center)), x = norm(cross(up,z)), y = cross(z,x);
+    return [x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0,
+            -dot(x,eye),-dot(y,eye),-dot(z,eye),1];
+  }
+  function mul(a,b){
+    var o = new Array(16);
+    for (var i=0;i<4;i++) for (var j=0;j<4;j++)
+      o[i*4+j] = a[i*4]*b[j] + a[i*4+1]*b[4+j] + a[i*4+2]*b[8+j] + a[i*4+3]*b[12+j];
+    return o;
+  }
+  function rotY(a){ var c=Math.cos(a),s=Math.sin(a); return [c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]; }
+  function rotX(a){ var c=Math.cos(a),s=Math.sin(a); return [1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]; }
+  function scaleM(s){ return [s,0,0,0, 0,s,0,0, 0,0,s,0, 0,0,0,1]; }
+  function trans(x,y,z){ return [1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]; }
+  function sub(a,b){ return [a[0]-b[0],a[1]-b[1],a[2]-b[2]]; }
+  function dot(a,b){ return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; }
+  function cross(a,b){ return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
+  function norm(a){ var l=Math.hypot(a[0],a[1],a[2])||1; return [a[0]/l,a[1]/l,a[2]/l]; }
+
+  // ---------- بناء الهندسة ----------
+  function G(){ return {p:[], n:[]}; }
+  function pushV(g,v,n){ g.p.push(v[0],v[1],v[2]); g.n.push(n[0],n[1],n[2]); }
+  function triFlat(g,a,b,c,out){
+    var nn = norm(cross(sub(b,a), sub(c,a)));
+    if (out && dot(nn,out) < 0){ var t=b; b=c; c=t; nn=[-nn[0],-nn[1],-nn[2]]; }
+    pushV(g,a,nn); pushV(g,b,nn); pushV(g,c,nn);
+  }
+  function quadFlat(g,a,b,c,d,out){ triFlat(g,a,b,c,out); triFlat(g,a,c,d,out); }
+  // يطابق اتجاه لف المثلث مع المتجه اللي اديناه، عشان الـculling ما يخرّمش المجسم
+  function orient(g){
+    for (var i=0;i<g.p.length;i+=9){
+      var a=[g.p[i],g.p[i+1],g.p[i+2]], b=[g.p[i+3],g.p[i+4],g.p[i+5]], c=[g.p[i+6],g.p[i+7],g.p[i+8]];
+      var wn = cross(sub(b,a), sub(c,a));
+      var sn = [g.n[i]+g.n[i+3]+g.n[i+6], g.n[i+1]+g.n[i+4]+g.n[i+7], g.n[i+2]+g.n[i+5]+g.n[i+8]];
+      if (dot(wn,sn) < 0){
+        for (var k=0;k<3;k++){
+          var tp=g.p[i+3+k]; g.p[i+3+k]=g.p[i+6+k]; g.p[i+6+k]=tp;
+          var tn=g.n[i+3+k]; g.n[i+3+k]=g.n[i+6+k]; g.n[i+6+k]=tn;
+        }
+      }
+    }
+    return g;
+  }
+
+  function box(g, cx,cy,cz, hx,hy,hz){
+    var x0=cx-hx,x1=cx+hx,y0=cy-hy,y1=cy+hy,z0=cz-hz,z1=cz+hz;
+    quadFlat(g,[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0],[1,0,0]);
+    quadFlat(g,[x0,y0,z1],[x0,y0,z0],[x0,y1,z0],[x0,y1,z1],[-1,0,0]);
+    quadFlat(g,[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1],[0,1,0]);
+    quadFlat(g,[x0,y0,z1],[x1,y0,z1],[x1,y0,z0],[x0,y0,z0],[0,-1,0]);
+    quadFlat(g,[x0,y0,z1],[x0,y1,z1],[x1,y1,z1],[x1,y0,z1],[0,0,1]);
+    quadFlat(g,[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z0],[0,0,-1]);
+  }
+
+  function boxRot(g, cx,cy,cz, hx,hy,hz, rz){
+    var t=G(); box(t,0,0,0,hx,hy,hz);
+    var c=Math.cos(rz), s=Math.sin(rz);
+    for (var i=0;i<t.p.length;i+=3){
+      var x=t.p[i], y=t.p[i+1], z=t.p[i+2];
+      t.p[i]=x*c-y*s+cx; t.p[i+1]=x*s+y*c+cy; t.p[i+2]=z+cz;
+      var nx=t.n[i], ny=t.n[i+1], nz=t.n[i+2];
+      t.n[i]=nx*c-ny*s; t.n[i+1]=nx*s+ny*c; t.n[i+2]=nz;
+    }
+    g.p=g.p.concat(t.p); g.n=g.n.concat(t.n);
+  }
+
+  function shiftY(g, dy){
+    for (var i=1;i<g.p.length;i+=3) g.p[i]+=dy;
+    return g;
+  }
+
+  function cyl(g, r, y0, y1, seg){
+    for (var i=0;i<seg;i++){
+      var a0=i/seg*Math.PI*2, a1=(i+1)/seg*Math.PI*2;
+      var c0=Math.cos(a0), s0=Math.sin(a0), c1=Math.cos(a1), s1=Math.sin(a1);
+      var A=[c0*r,y0,s0*r], B=[c1*r,y0,s1*r], C=[c1*r,y1,s1*r], D=[c0*r,y1,s0*r];
+      pushV(g,A,[c0,0,s0]); pushV(g,B,[c1,0,s1]); pushV(g,C,[c1,0,s1]);
+      pushV(g,A,[c0,0,s0]); pushV(g,C,[c1,0,s1]); pushV(g,D,[c0,0,s0]);
+      triFlat(g,[0,y1,0],C,D,[0,1,0]);
+      triFlat(g,[0,y0,0],A,B,[0,-1,0]);
+    }
+  }
+
+  function ball(g, cx,cy,cz, r){
+    var t=(1+Math.sqrt(5))/2;
+    var v=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],
+           [t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]].map(norm);
+    var f=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],
+           [10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],
+           [2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+    var verts=v.slice(), cache={};
+    function mid(a,b){
+      var k = a<b ? a+'_'+b : b+'_'+a;
+      if (cache[k]!==undefined) return cache[k];
+      var m = norm([(verts[a][0]+verts[b][0])/2,(verts[a][1]+verts[b][1])/2,(verts[a][2]+verts[b][2])/2]);
+      verts.push(m); cache[k]=verts.length-1; return cache[k];
+    }
+    f.forEach(function(fc){
+      var a=mid(fc[0],fc[1]), b=mid(fc[1],fc[2]), c=mid(fc[2],fc[0]);
+      [[fc[0],a,c],[fc[1],b,a],[fc[2],c,b],[a,b,c]].forEach(function(tr){
+        tr.forEach(function(idx){
+          var d = verts[idx];
+          pushV(g,[cx+d[0]*r, cy+d[1]*r, cz+d[2]*r], d);
+        });
+      });
+    });
+  }
+
+  function pyramid(g, half, y0, apexY){
+    var b=[[-half,y0,-half],[half,y0,-half],[half,y0,half],[-half,y0,half]];
+    var apex=[0,apexY,0];
+    function sideHint(p,q){ return [(p[0]+q[0])/2, 0.35, (p[2]+q[2])/2]; }
+    triFlat(g,b[0],b[1],apex,sideHint(b[0],b[1]));
+    triFlat(g,b[1],b[2],apex,sideHint(b[1],b[2]));
+    triFlat(g,b[2],b[3],apex,sideHint(b[2],b[3]));
+    triFlat(g,b[3],b[0],apex,sideHint(b[3],b[0]));
+    quadFlat(g,b[0],b[1],b[2],b[3],[0,-1,0]);
+  }
+
+  function bipyramid(g, r, seg, yTop, yBot, midY, midR){
+    for (var i=0;i<seg;i++){
+      var a0=i/seg*Math.PI*2, a1=(i+1)/seg*Math.PI*2;
+      var A=[Math.cos(a0)*r, midY, Math.sin(a0)*r], B=[Math.cos(a1)*r, midY, Math.sin(a1)*r];
+      var h=[Math.cos((a0+a1)/2), 0.4, Math.sin((a0+a1)/2)];
+      triFlat(g, A, B, [0,yTop,0], h);
+      triFlat(g, B, A, [0,yBot,0], h);
+    }
+  }
+
+  function ring(g, R, r, N, M){
+    function pt(u,v){
+      var cu=Math.cos(u), su=Math.sin(u), cv=Math.cos(v), sv=Math.sin(v);
+      return {p:[(R+r*cv)*cu, r*sv, (R+r*cv)*su], n:[cv*cu, sv, cv*su]};
+    }
+    for (var i=0;i<N;i++) for (var j=0;j<M;j++){
+      var u0=i/N*2*Math.PI, u1=(i+1)/N*2*Math.PI, v0=j/M*2*Math.PI, v1=(j+1)/M*2*Math.PI;
+      var A=pt(u0,v0), B=pt(u1,v0), C=pt(u1,v1), D=pt(u0,v1);
+      pushV(g,A.p,A.n); pushV(g,B.p,B.n); pushV(g,C.p,C.n);
+      pushV(g,A.p,A.n); pushV(g,C.p,C.n); pushV(g,D.p,D.n);
+    }
+  }
+
+  // ---------- المجسمات الستة ----------
+  function geoBall(){ var g=G(); ball(g,0,0,0,1.0); return orient(g); }
+
+  function geoSeal(){
+    var g=G();
+    cyl(g,0.66,-0.52,-0.30,20);   // قرص الختم
+    cyl(g,0.20,-0.30,0.30,14);    // المسكة
+    ball(g,0,0.42,0,0.24);        // الكرة اللي فوق
+    return orient(g);
+  }
+
+  function geoMonument(){
+    var g=G();
+    box(g,0,-0.52,0,0.62,0.12,0.62);   // قاعدة
+    pyramid(g,0.5,-0.40,0.95);         // الهرم
+    return orient(g);
+  }
+
+  function geoCrystal(){
+    var g=G();
+    bipyramid(g,0.46,6,1.05,-0.95,-0.05);
+    return orient(g);
+  }
+
+  function geoFigure(){
+    var g=G();
+    ball(g,0,0.86,0,0.22);                  // الراس
+    box(g,0,0.64,0,0.07,0.06,0.07);         // الرقبة
+    box(g,0,0.30,0,0.22,0.28,0.13);         // الجسم
+    boxRot(g,-0.26,0.30,0, 0.055,0.22,0.055, -0.16);  // دراع مايل لبره
+    boxRot(g, 0.26,0.30,0, 0.055,0.22,0.055,  0.16);  // دراع مايل لبره
+    box(g,-0.105,-0.26,0,0.075,0.26,0.075); // رجل
+    box(g, 0.105,-0.26,0,0.075,0.26,0.075); // رجل
+    return orient(shiftY(g,-0.24));
+  }
+
+  function geoRing(){ var g=G(); ring(g,0.62,0.19,18,9); return orient(g); }
+
+  var SHAPES = [
+    {id:'ball', name:'كرة', geo:geoBall, speed:0.0042, tilt:0.26,
+     desc:'كرة عشرينية الأوجه مقسّمة مرة واحدة = ٨٠ وجه، أخف مجسم في المعرض وأسرعهم في الرسم.'},
+    {id:'seal', name:'ختم', geo:geoSeal, speed:0.0034, tilt:0.42,
+     desc:'ختم: قرص عريض بمسكة وكرة فوق، ٢٠ ضلع في القرص. بيبان حقيقي أكتر لما تلفه من الجنب.'},
+    {id:'monument', name:'نصب', geo:geoMonument, speed:0.0030, tilt:0.34,
+     desc:'هرم على قاعدة مربعة، ٦ أوجه بس. أقل عدد مثلثات في المعرض وأقواه في الشكل.'},
+    {id:'crystal', name:'بلورة', geo:geoCrystal, speed:0.0048, tilt:0.18,
+     desc:'بلورة سداسية مدببة من فوق ومن تحت، أوجه مسطحة حادة بتلمع مع الحركة.'},
+    {id:'figure', name:'شخصية', geo:geoFigure, speed:0.0026, tilt:0.22,
+     desc:'شخصية بسيطة من ٦ قطع مركّبة (راس وكورة وجسم وأربع أطراف) — كلها مكعبات وكرة واحدة.'},
+    {id:'ring', name:'حلقة', geo:geoRing, speed:0.0038, tilt:0.55,
+     desc:'حلقة ملساء ١٨×٩ قطعة، أكتر مجسم فيه أوجه — وبيبان كأنه لامع لأنه انعكاس الضوء بيتحرك مع الدوران.'}
+  ];
+
+  // ---------- الشيدرز ----------
+  function shader(type, src){
+    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  function program(vs, fs){
+    var p = gl.createProgram();
+    gl.attachShader(p, shader(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return p;
+  }
+
+  var prog = program(
+    'attribute vec3 aPos; attribute vec3 aNor;' +
+    'uniform mat4 uProj, uView, uModel;' +
+    'varying vec3 vNor; varying vec3 vWorld;' +
+    'void main(){' +
+    '  vec4 wp = uModel * vec4(aPos,1.0);' +
+    '  vWorld = wp.xyz;' +
+    '  vNor = mat3(uModel) * aNor;' +
+    '  gl_Position = uProj * uView * wp;' +
+    '}',
+    'precision mediump float;' +
+    'varying vec3 vNor; varying vec3 vWorld;' +
+    'uniform vec3 uCam; uniform vec3 uAccent;' +
+    'void main(){' +
+    '  vec3 V = normalize(uCam - vWorld);' +
+    '  vec3 N = normalize(vNor);' +
+    '  vec3 L = normalize(vec3(0.55,0.95,0.75));' +
+    '  float diff = max(dot(N,L),0.0);' +
+    '  vec3 H = normalize(L+V);' +
+    '  float spec = pow(max(dot(N,H),0.0), 54.0) * 0.65;' +
+    '  float fill = max(dot(N, normalize(vec3(-0.75,0.25,-0.6))),0.0);' +
+    '  float fres = pow(1.0 - max(dot(N,V),0.0), 3.0);' +
+    '  vec3 base = vec3(0.035,0.06,0.10);' +
+    '  vec3 col = base + diff*vec3(0.20,0.38,0.46) + fill*vec3(0.11,0.24,0.31)' +
+    '           + spec + fres*uAccent*0.85;' +
+    '  gl_FragColor = vec4(col,1.0);' +
+    '}'
+  );
+
+  var aPos = gl.getAttribLocation(prog,'aPos'), aNor = gl.getAttribLocation(prog,'aNor');
+  var uProj = gl.getUniformLocation(prog,'uProj'), uView = gl.getUniformLocation(prog,'uView');
+  var uModel = gl.getUniformLocation(prog,'uModel'), uCam = gl.getUniformLocation(prog,'uCam');
+  var uAccent = gl.getUniformLocation(prog,'uAccent');
+
+  // ---------- خلفية نقط ----------
+  var pcount = 70, parts = new Float32Array(pcount*3), seeds = new Float32Array(pcount);
+  for (var i=0;i<pcount;i++){
+    parts[i*3]   = (Math.random()*2-1)*2.4;
+    parts[i*3+1] = (Math.random()*2-1)*1.9;
+    parts[i*3+2] = (Math.random()*2-1)*2.0 - 1.0;
+    seeds[i] = Math.random();
+  }
+  var progP = program(
+    'attribute vec3 aP; attribute float aS; uniform mat4 uProj, uView; uniform float uT;' +
+    'varying float vA;' +
+    'void main(){' +
+    '  vec3 p = aP; p.y = mod(p.y + uT*0.09*(0.4+aS), 3.8) - 1.9;' +
+    '  vA = 0.15 + 0.5*aS;' +
+    '  gl_PointSize = 1.6 + 2.2*aS;' +
+    '  gl_Position = uProj * uView * vec4(p,1.0);' +
+    '}',
+    'precision mediump float; varying float vA; uniform vec3 uAccent;' +
+    'void main(){ gl_FragColor = vec4(uAccent, vA); }'
+  );
+  var bufP = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufP); gl.bufferData(gl.ARRAY_BUFFER, parts, gl.STATIC_DRAW);
+  var bufS = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufS); gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
+  var paP = gl.getAttribLocation(progP,'aP'), paS = gl.getAttribLocation(progP,'aS');
+  var puProj = gl.getUniformLocation(progP,'uProj'), puView = gl.getUniformLocation(progP,'uView');
+  var puT = gl.getUniformLocation(progP,'uT'), puAccent = gl.getUniformLocation(progP,'uAccent');
+
+  var accent = [0.267, 0.988, 0.910];   // #44FCE8
+  var camEye = [0,0,4.7];
+
+  // ---------- تحميل كل مجسم مرة واحدة ----------
+  SHAPES.forEach(function(s){
+    var g = s.geo();
+    s.count = g.p.length/3;
+    s.bufP = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, s.bufP);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.p), gl.STATIC_DRAW);
+    s.bufN = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, s.bufN);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.n), gl.STATIC_DRAW);
+    s.spinY = Math.random()*Math.PI*2;
+    s.spinX = s.tilt;
+    s.velY = 0;
+    s.tris = s.count/3;
+  });
+
+  var idx = 0, popT0 = 0, dragX = 0;
+  var chips = document.getElementById('chips');
+  var countEl = document.getElementById('count');
+  var descEl = document.getElementById('desc');
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){ return String(n).split('').map(function(d){ return AR[+d]; }).join(''); }
+
+  SHAPES.forEach(function(s, k){
+    var b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.setAttribute('role','tab');
+    b.textContent = s.name;
+    b.addEventListener('click', function(){ setShape(k); });
+    chips.appendChild(b);
+    s.chip = b;
+  });
+
+  function setShape(k){
+    idx = (k + SHAPES.length) % SHAPES.length;
+    var s = SHAPES[idx];
+    SHAPES.forEach(function(o,j){ o.chip.setAttribute('aria-selected', j===idx ? 'true':'false'); });
+    countEl.textContent = ar(idx+1) + ' / ' + ar(SHAPES.length);
+    descEl.textContent = s.desc;
+    popT0 = performance.now();
+    dragX = 0;
+    if (reduce) draw(performance.now());
+  }
+
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
+    var cw = Math.round(w*dpr), ch = Math.round(h*dpr);
+    if (canvas.width !== cw || canvas.height !== ch){ canvas.width = cw; canvas.height = ch; }
+    gl.viewport(0,0,canvas.width,canvas.height);
+  }
+
+  // ---------- إيماءات ----------
+  var dragging = false, sx = 0, sy = 0, dx = 0, dy = 0;
+  function pt(e){
+    if (e.touches && e.touches[0]) return {x:e.touches[0].clientX, y:e.touches[0].clientY};
+    return {x:e.clientX, y:e.clientY};
+  }
+  function down(e){
+    dragging = true; var p = pt(e); sx = p.x; sy = p.y; dx = 0; dy = 0;
+    if (canvas.setPointerCapture && e.pointerId !== undefined) canvas.setPointerCapture(e.pointerId);
+  }
+  function move(e){
+    if (!dragging) return;
+    var p = pt(e); dx = p.x - sx; dy = p.y - sy;
+    var s = SHAPES[idx];
+    s.spinX = Math.max(-1.1, Math.min(1.1, s.tilt + dy*0.005));
+    dragX = Math.max(-0.5, Math.min(0.5, dx / (canvas.clientWidth || 1) * 0.9));
+    if (reduce) draw(performance.now());
+  }
+  function up(){
+    if (!dragging) return;
+    dragging = false;
+    var w = canvas.clientWidth || 360;
+    if (Math.abs(dx) > w*0.13){ setShape(idx + (dx < 0 ? 1 : -1)); }
+    dx = 0; dragX = 0;
+    if (reduce) draw(performance.now());
+  }
+  canvas.addEventListener('pointerdown', down);
+  canvas.addEventListener('pointermove', move);
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('pointerleave', up);
+  document.getElementById('next').addEventListener('click', function(){ setShape(idx+1); });
+  document.getElementById('prev').addEventListener('click', function(){ setShape(idx-1); });
+  window.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft') setShape(idx+1);
+    if (e.key === 'ArrowRight') setShape(idx-1);
+  });
+
+  // ---------- الرسم ----------
+  var t0 = 0;
+  function draw(now){
+    if (!t0) t0 = now;
+    var time = (now - t0) / 1000;
+    var s = SHAPES[idx];
+    if (!reduce && !dragging){
+      s.spinY += s.speed;
+    }
+    resize();
+    var aspect = canvas.width / Math.max(1, canvas.height);
+    var proj = perspective(Math.PI/4.2, aspect, 0.1, 100);
+    var view = lookAt(camEye, [0,0,0], [0,1,0]);
+
+    var pop = Math.min(1, (now - popT0) / 340);
+    if (!popT0) pop = 1;
+    var ease = 1 - Math.pow(1 - pop, 3);
+    var scale = 0.84 + 0.16*ease;
+
+    var model = mul(mul(trans(dragX, 0, 0), scaleM(scale)), mul(rotY(s.spinY), rotX(s.spinX)));
+
+    gl.clearColor(0.008, 0.016, 0.059, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.enable(gl.CULL_FACE);
+    gl.cullFace(gl.BACK);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+    gl.useProgram(progP);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufP);
+    gl.enableVertexAttribArray(paP); gl.vertexAttribPointer(paP, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufS);
+    gl.enableVertexAttribArray(paS); gl.vertexAttribPointer(paS, 1, gl.FLOAT, false, 0, 0);
+    gl.uniformMatrix4fv(puProj, false, new Float32Array(proj));
+    gl.uniformMatrix4fv(puView, false, new Float32Array(view));
+    gl.uniform1f(puT, time);
+    gl.uniform3fv(puAccent, accent);
+    gl.depthMask(false);
+    gl.drawArrays(gl.POINTS, 0, pcount);
+    gl.depthMask(true);
+
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, s.bufP);
+    gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, s.bufN);
+    gl.enableVertexAttribArray(aNor); gl.vertexAttribPointer(aNor, 3, gl.FLOAT, false, 0, 0);
+    gl.uniformMatrix4fv(uProj, false, new Float32Array(proj));
+    gl.uniformMatrix4fv(uView, false, new Float32Array(view));
+    gl.uniformMatrix4fv(uModel, false, new Float32Array(model));
+    gl.uniform3fv(uCam, camEye);
+    gl.uniform3fv(uAccent, accent);
+    gl.drawArrays(gl.TRIANGLES, 0, s.count);
+
+    if (!reduce) requestAnimationFrame(draw);
+  }
+
+  window.__setShape = setShape;           // للاختبار
+  window.__shapes = SHAPES;
+  setShape(0);
+  if (reduce) draw(1); else requestAnimationFrame(draw);
+  window.addEventListener('resize', function(){ if (reduce) draw(1); });
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && !reduce){ t0 = 0; requestAnimationFrame(draw); }
+  });
+})();
+</script>
+</body>
+</html>
