@@ -3,28 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ألعاب مجانية الأسبوع ده</title>
-<meta name="description" content="ألعاب Epic المجانية دلوقتي، وأقوى عروض Steam — بيتحدث لوحده كل ما تفتح الصفحة.">
+<title>ألعاب مجانية الأسبوع ده — وكتب وروايات</title>
+<meta name="description" content="هدايا الألعاب المجانية دلوقتي من كل المنصات، وخصومات ١٠٠٪، وألعاب مجانية للأبد، وكتب وروايات مجانية بالعربي وبالإنجليزي — بيتحدث لوحده من غير تسجيل دخول.">
 <style>
   :root{
-    --bg:#0b0b0f;
-    --panel:#14141a;
-    --panel-2:#191920;
+    --bg:#0b0b0f; --panel:#14141a; --panel-2:#191920;
     --line:rgba(255,255,255,.09);
-    --ink:#eceff3;
-    --muted:#9aa0ab;
-    --amber:#ffb347;
-    --amber-dim:rgba(255,179,71,.14);
-    --cold:#6fb3d9;
+    --ink:#eceff3; --muted:#9aa0ab;
+    --amber:#ffb347; --amber-dim:rgba(255,179,71,.14);
+    --cold:#6fb3d9; --green:#7fe0a0;
   }
   *{box-sizing:border-box}
   html,body{margin:0}
   body{
     background:var(--bg);color:var(--ink);
     font-family:"Segoe UI","Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
-    line-height:1.5;
-    position:relative;
+    -webkit-font-smoothing:antialiased;line-height:1.5;position:relative;
   }
   body::before{
     content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
@@ -32,275 +26,583 @@
       radial-gradient(60% 40% at 80% 0%, rgba(255,179,71,.10), transparent 70%),
       radial-gradient(50% 40% at 10% 10%, rgba(111,179,217,.08), transparent 70%);
   }
-  body::after{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
-  }
-  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:28px 16px 56px}
-  header{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
-  .kicker{
-    font-size:11.5px;letter-spacing:.16em;color:var(--amber);
-    display:flex;align-items:center;gap:8px;
-  }
+  .wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:26px 14px 60px}
+  header{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+  .kicker{font-size:11.5px;letter-spacing:.14em;color:var(--amber);display:flex;align-items:center;gap:8px}
   .kicker::before{content:"";width:22px;height:1px;background:var(--amber);display:inline-block}
-  h1{
-    margin:0;font-size:clamp(26px,5.2vw,44px);line-height:1.15;font-weight:800;
-    letter-spacing:-.5px;
-  }
+  h1{margin:0;font-size:clamp(24px,5vw,40px);line-height:1.15;font-weight:800;letter-spacing:-.5px}
   h1 em{font-style:normal;color:var(--amber)}
-  .sub{margin:0;color:var(--muted);font-size:14px;max-width:56ch}
-  .status{
-    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
-    font-size:12px;color:var(--muted);margin-top:4px;
-  }
+  .sub{margin:0;color:var(--muted);font-size:13.5px;max-width:60ch}
+  .status{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:12px;color:var(--muted);margin-top:4px}
   .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block}
   .dot.live{box-shadow:0 0 0 3px var(--amber-dim)}
+  button{font:inherit}
   button.ghost{
-    font:inherit;font-size:12px;color:var(--ink);background:transparent;
-    border:1px solid var(--line);border-radius:9px;padding:6px 11px;cursor:pointer;
+    font-size:12px;color:var(--ink);background:transparent;border:1px solid var(--line);
+    border-radius:9px;padding:6px 11px;cursor:pointer;
   }
-  button.ghost:hover{border-color:rgba(255,179,71,.5);color:var(--amber)}
-
-  section{margin-top:30px}
-  .head{
-    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
-    border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:14px;
+  button.ghost:hover{border-color:rgba(255,179,71,.5)}
+  button.ghost[disabled]{opacity:.5;cursor:default}
+  /* شريط التحكم */
+  .controls{
+    position:sticky;top:0;z-index:6;margin:0 -14px 16px;padding:10px 14px 12px;
+    background:rgba(11,11,15,.94);border-bottom:1px solid var(--line);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   }
-  .head h2{margin:0;font-size:17px;font-weight:700}
-  .head span{font-size:12px;color:var(--muted)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .row + .row{margin-top:8px}
+  .search{flex:1 1 190px;display:flex;align-items:center;gap:7px;background:var(--panel);
+    border:1px solid var(--line);border-radius:11px;padding:7px 10px}
+  .search input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:inherit;font-size:13px;outline:none}
+  .search input::placeholder{color:#6d737d}
+  .chip{
+    font-size:12px;padding:6px 11px;border-radius:999px;cursor:pointer;
+    color:#c4cad3;background:rgba(255,255,255,.04);border:1px solid var(--line);white-space:nowrap;
+  }
+  .chip[aria-pressed="true"]{color:#171207;background:var(--amber);border-color:var(--amber);font-weight:700}
+  .chip .n{font-size:10.5px;opacity:.75;margin-inline-start:4px}
+  select{
+    font:inherit;font-size:12px;color:var(--ink);background:var(--panel);
+    border:1px solid var(--line);border-radius:9px;padding:6px 8px;cursor:pointer;
+  }
+  .filters{display:flex}
+  .drawer{display:none;padding:0 0 10px;margin:-6px 0 14px}
+  .drawer.on{display:block}
+  .drawer .row{margin-top:8px}
+  /* الأقسام */
+  section{margin-bottom:26px}
+  .sec-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px;margin:0 0 10px}
+  .sec-head h2{margin:0;font-size:16px;font-weight:800}
+  .sec-head .src{font-size:11px;color:var(--muted)}
+  .sec-head .cnt{font-size:11px;color:var(--amber);margin-inline-start:auto}
+  .grid{display:grid;gap:10px;grid-template-columns:1fr}
+  @media (min-width:680px){ .grid{grid-template-columns:1fr 1fr} }
   .card{
-    background:linear-gradient(180deg,var(--panel-2),var(--panel));
-    border:1px solid var(--line);border-radius:14px;padding:14px;
-    display:flex;flex-direction:column;gap:9px;
-    transition:transform .18s ease,border-color .18s ease;
+    display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:14px;
+    background:var(--panel);position:relative;overflow:hidden;
   }
-  .card:hover{transform:translateY(-2px);border-color:rgba(255,179,71,.35)}
-  .card h3{margin:0;font-size:15px;font-weight:700;line-height:1.35}
-  .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
-  .tag{
-    font-size:11px;padding:3px 8px;border-radius:999px;
-    background:var(--amber-dim);color:var(--amber);border:1px solid rgba(255,179,71,.25);
-  }
-  .tag.cold{background:rgba(111,179,217,.12);color:var(--cold);border-color:rgba(111,179,217,.25)}
-  .price{font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap}
-  .price s{color:var(--muted);font-weight:400;font-size:11.5px;margin-inline-start:7px;opacity:.75}
+  .card:hover{border-color:rgba(255,179,71,.35)}
+  .card .thumb{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;
+    background:#1d1d25;flex:0 0 auto}
+  .card.book .thumb{width:68px;height:98px}
+  .card .thumb .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;
+    font-weight:800;color:#4b515d}
+  .card .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .card .body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+
+  .card .t{font-size:13.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .m{font-size:11.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+  .tag{font-size:10.5px;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#c9ced6}
+  .tag.end{color:#ffd39b;background:var(--amber-dim)}
+  .tag.free{color:var(--green);background:rgba(127,224,160,.12)}
+  .tag.src{color:var(--cold);background:rgba(111,179,217,.12)}
   .go{
-    margin-top:auto;text-decoration:none;font-size:13px;font-weight:600;
-    color:var(--bg);background:var(--amber);border-radius:10px;padding:9px 12px;
-    text-align:center;
+    margin-top:auto;align-self:flex-start;font-size:11.5px;font-weight:700;text-decoration:none;
+    color:#171207;background:var(--amber);border-radius:8px;padding:4px 9px;
   }
-  .go.cold{background:var(--cold)}
-  .go:hover{filter:brightness(1.07)}
-  .skeleton{height:104px;border-radius:14px;background:linear-gradient(90deg,#14141a,#1d1d25,#14141a);background-size:200% 100%;animation:sh 1.2s infinite}
-  @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
-  .empty{
-    border:1px dashed var(--line);border-radius:14px;padding:18px;
-    color:var(--muted);font-size:13px;
-  }
-  footer{
-    margin-top:38px;padding-top:16px;border-top:1px solid var(--line);
-    display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
-    font-size:12px;color:var(--muted);
-  }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  .go.alt{color:var(--ink);background:rgba(255,255,255,.08)}
+  .empty,.err{font-size:12.5px;color:var(--muted);padding:10px 0}
+  .err{color:#ffb0a8}
+  .skeleton{height:104px;border-radius:14px;background:linear-gradient(90deg,#15151c,#1d1d26,#15151c);
+    background-size:200% 100%;animation:sh 1.2s infinite linear}
+  @keyframes sh{0%{background-position:0 0}100%{background-position:-200% 0}}
+  @media (prefers-reduced-motion:reduce){ .skeleton{animation:none} }
+  footer{margin-top:10px;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+  footer a{color:var(--cold);text-decoration:none}
+  .fine{opacity:.8;font-size:11px;line-height:1.7}
+  .hide{display:none !important}
+  .more{margin-top:10px;display:block;width:100%;text-align:center;padding:9px;border-radius:11px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="kicker">ستريت-نوير · تحديث تلقائي</div>
-    <h1>ألعاب <em>مجانية</em> الأسبوع ده</h1>
-    <p class="sub">ألعاب Epic اللي بتتاخد مجانًا دلوقتي، وأقوى تخفيضات Steam. البيانات بتتسحب لحظة ما تفتح الصفحة، من غير أي تسجيل دخول.</p>
+    <span class="kicker">بيتحدث لوحده · من غير تسجيل دخول</span>
+    <h1>ألعاب مجانية الأسبوع ده <em>وكتب وروايات</em></h1>
+    <p class="sub">هدايا الألعاب المجانية من كل المنصات، وخصومات ١٠٠٪، وألعاب مجانية للأبد، وكتب وروايات تقراها ببلاش. كل حاجة هنا مجانية فعلًا — مفيش حاجة مدفوعة.</p>
     <div class="status">
-      <span class="dot live" id="dot"></span>
-      <span id="stamp">بنجيب البيانات…</span>
-      <button class="ghost" id="refresh">حدّث دلوقتي</button>
+      <span><span class="dot live" id="dot"></span> <span id="stamp">بيحمّل…</span></span>
+      <span id="total"></span>
+      <button class="ghost" id="refresh" type="button">حدّث دلوقتي</button>
     </div>
   </header>
 
-  <section>
-    <div class="head"><h2>مجاني على Epic</h2><span id="epicCount"></span></div>
-    <div class="grid" id="epic"><div class="skeleton"></div><div class="skeleton"></div></div>
-  </section>
+  <div class="controls">
+    <div class="row">
+      <label class="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9aa0ab" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="دوّر على لعبة أو كتاب…" autocomplete="off">
+      </label>
+      <div class="row" id="tabs">
+        <button class="chip" data-tab="all" aria-pressed="true">الكل</button>
+        <button class="chip" data-tab="game" aria-pressed="false">ألعاب</button>
+        <button class="chip" data-tab="book" aria-pressed="false">كتب</button>
+      </div>
+    </div>
+    <div class="row">
+      <select id="sort" aria-label="ترتيب">
+        <option value="deadline">الأقرب للانتهاء</option>
+        <option value="new">الأحدث</option>
+        <option value="value">الأعلى قيمة</option>
+        <option value="az">أبجدي</option>
+      </select>
+      <button class="chip" id="drawerBtn" type="button" aria-expanded="false" aria-controls="drawer">فلاتر <span id="fcount"></span></button>
+      <span style="font-size:11.5px;color:var(--muted)" id="shown"></span>
+    </div>
+  </div>
 
-  <section>
-    <div class="head"><h2>عروض Steam</h2><span id="steamCount"></span></div>
-    <div class="grid" id="steam"><div class="skeleton"></div><div class="skeleton"></div></div>
-  </section>
+  <div class="drawer" id="drawer">
+    <div class="row filters on" id="filters">
+      <span style="font-size:11.5px;color:var(--muted)">نوع</span>
+      <button class="chip" data-kind="all" aria-pressed="true">الكل</button>
+      <button class="chip" data-kind="giveaway" aria-pressed="false">هدية مجانية</button>
+      <button class="chip" data-kind="deal" aria-pressed="false">خصم ١٠٠٪</button>
+      <button class="chip" data-kind="f2p" aria-pressed="false">مجاني للأبد</button>
+      <button class="chip" data-kind="book" aria-pressed="false">كتب</button>
+    </div>
+    <div class="row filters on" id="platforms">
+      <span style="font-size:11.5px;color:var(--muted)">منصة</span>
+      <button class="chip" data-plat="all" aria-pressed="true">الكل</button>
+      <button class="chip" data-plat="pc" aria-pressed="false">كمبيوتر</button>
+      <button class="chip" data-plat="playstation" aria-pressed="false">PlayStation</button>
+      <button class="chip" data-plat="xbox" aria-pressed="false">Xbox</button>
+      <button class="chip" data-plat="switch" aria-pressed="false">Switch</button>
+      <button class="chip" data-plat="mobile" aria-pressed="false">موبايل</button>
+    </div>
+  </div>
 
-  <section>
-    <div class="head"><h2>مفاتيح ومكافآت على Steam</h2><span id="keyCount"></span></div>
-    <div class="grid" id="keys"><div class="skeleton"></div></div>
-  </section>
+  <div id="sections"></div>
 
   <footer>
-    <span>© جمال أيمن</span>
-    <span>المصادر: Epic عبر GamerPower · عروض Steam عبر CheapShark</span>
+    <div class="fine">
+      المصادر: <a href="https://www.gamerpower.com" target="_blank" rel="noopener">GamerPower</a> لهدايا الألعاب ·
+      <a href="https://www.cheapshark.com" target="_blank" rel="noopener">CheapShark</a> لخصومات المتاجر ·
+      <a href="https://www.freetogame.com" target="_blank" rel="noopener">FreeToGame</a> للمجاني للأبد ·
+      <a href="https://ar.wikisource.org" target="_blank" rel="noopener">ويكي مصدر</a> للكتب العربية ·
+      <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a> و
+      <a href="https://archive.org" target="_blank" rel="noopener">أرشيف الإنترنت</a> للكتب الأجنبية.
+    </div>
+    <div>© جمال أيمن</div>
   </footer>
 </div>
 
 <script>
 (function(){
-  var EPIC = 'https://www.gamerpower.com/api/giveaways?platform=epic-games-store&type=game';
-  var STEAMG = 'https://www.gamerpower.com/api/giveaways?platform=steam&type=game';
-  var DEALS = 'https://www.cheapshark.com/api/1.0/deals?storeID=1&onSale=1&pageSize=12&sortBy=Savings';
-  var CACHE_KEY = 'mistara.freegames.v1';
-  var CACHE_MS = 1000 * 60 * 30;
+  'use strict';
+  var TTL = 20 * 60 * 1000;          // الكاش: ٢٠ دقيقة
+  var CK = 'fg2_';
+  var state = { items: [], tab:'all', kind:'all', plat:'all', q:'', sort:'deadline', loading:0, errors:{}, expand:{} };
 
-  var $ = function(id){ return document.getElementById(id); };
-  var stamp = $('stamp'), dot = $('dot');
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
-  function fmtDate(s){
-    if (!s || s === 'N/A') return '';
-    var d = new Date(s.replace(' ', 'T'));
-    if (isNaN(d)) return '';
-    try {
-      return new Intl.DateTimeFormat('ar-EG', {day:'numeric', month:'long'}).format(d);
-    } catch(e){ return d.toISOString().slice(0,10); }
+  function cacheGet(k){
+    try{
+      var raw = localStorage.getItem(CK+k); if(!raw) return null;
+      var o = JSON.parse(raw);
+      if(!o || !o.t || (Date.now()-o.t) > TTL) return null;
+      return o.v;
+    }catch(e){ return null; }
   }
-  function money(v){
-    var n = parseFloat(v);
-    if (!isFinite(n) || n <= 0) return '';
-    return '$' + (n % 1 === 0 ? n.toFixed(0) : n.toFixed(2));
-  }
-  function esc(s){
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-    });
-  }
+  function cacheSet(k,v){ try{ localStorage.setItem(CK+k, JSON.stringify({t:Date.now(), v:v})); }catch(e){} }
 
-  function card(o){
-    var el = document.createElement('article');
-    el.className = 'card';
-    var meta = [];
-    if (o.end) meta.push('لحد ' + o.end);
-    if (o.platform) meta.push(o.platform);
-    el.innerHTML =
-      '<h3>' + esc(o.title) + '</h3>' +
-      '<div class="meta">' +
-        (o.tag ? '<span class="tag' + (o.cold ? ' cold' : '') + '">' + esc(o.tag) + '</span>' : '') +
-        (o.price ? '<span class="price">' + esc(o.price) + (o.was ? ' <s>' + esc(o.was) + '</s>' : '') + '</span>' : '') +
-        (meta.length ? '<span>' + esc(meta.join(' · ')) + '</span>' : '') +
-      '</div>' +
-      '<a class="go' + (o.cold ? ' cold' : '') + '" target="_blank" rel="noopener" href="' + esc(o.url) + '">' +
-        (o.cta || 'افتح') + '</a>';
-    return el;
-  }
-
-  function render(box, items, emptyText){
-    box.innerHTML = '';
-    if (!items.length){
-      var e = document.createElement('div');
-      e.className = 'empty';
-      e.textContent = emptyText;
-      box.appendChild(e);
-      return;
-    }
-    items.forEach(function(o){ box.appendChild(card(o)); });
-  }
-
-  function epicItems(json){
-    return (json || []).filter(function(g){ return g && g.title && g.status !== 'Expired'; }).map(function(g){
-      return {
-        title: g.title.replace(/\s*Giveaway\s*$/i, '').replace(/\s*\((Epic Games|Steam)\)\s*$/i, ''),
-        tag: 'مجاني دلوقتي',
-        price: '',
-        was: money(g.worth) ? money(g.worth) : '',
-        end: fmtDate(g.end_date),
-        platform: 'Epic Games',
-        url: g.open_giveaway_url || g.gamerpower_url,
-        cta: 'خده من Epic'
-      };
-    });
-  }
-  function steamKeyItems(json){
-    return (json || []).filter(function(g){ return g && g.title; }).map(function(g){
-      return {
-        title: g.title.replace(/\s*(Key )?Giveaway\s*$/i, '').replace(/\s*\((Epic Games|Steam)\)\s*$/i, ''),
-        tag: 'مفتاح مجاني',
-        price: '',
-        was: money(g.worth) ? money(g.worth) : '',
-        end: fmtDate(g.end_date),
-        platform: 'Steam',
-        url: g.open_giveaway_url || g.gamerpower_url,
-        cta: 'خد المفتاح',
-        cold: true
-      };
-    });
-  }
-  function dealItems(json){
-    return (json || []).map(function(d){
-      return {
-        title: d.title,
-        tag: '-' + Math.round(parseFloat(d.savings) || 0) + '%',
-        price: money(d.salePrice),
-        was: money(d.normalPrice),
-        platform: 'Steam',
-        url: 'https://www.cheapshark.com/redirect?dealID=' + encodeURIComponent(d.dealID),
-        cta: 'شوف العرض',
-        cold: true
-      };
-    });
-  }
-
-  function getJSON(url){
-    return fetch(url, {cache:'no-store'}).then(function(r){
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+  function fetchJSON(url, ms){
+    var ac = ('AbortController' in window) ? new AbortController() : null;
+    var to = ac ? setTimeout(function(){ ac.abort(); }, ms || 15000) : null;
+    var opt = ac ? {signal: ac.signal} : {};
+    return fetch(url, opt).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
       return r.json();
+    }).then(function(j){ if(to) clearTimeout(to); return j; },
+            function(e){ if(to) clearTimeout(to); throw e; });
+  }
+  function fetchText(url, ms){
+    var ac = ('AbortController' in window) ? new AbortController() : null;
+    var to = ac ? setTimeout(function(){ ac.abort(); }, ms || 15000) : null;
+    return fetch(url, ac ? {signal: ac.signal} : {}).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.text();
+    }).then(function(t){ if(to) clearTimeout(to); return t; },
+            function(e){ if(to) clearTimeout(to); throw e; });
+  }
+
+  // ---------- المصادر ----------
+  var STORES = {};
+
+  function normGameGiveaway(g){
+    var end = null;
+    if(g.end_date && g.end_date !== 'N/A'){
+      var d = new Date(String(g.end_date).replace(' ','T'));
+      if(!isNaN(d.getTime())) end = d.getTime();
+    }
+    var plats = String(g.platforms||'').toLowerCase();
+    var pf = [];
+    if(plats.indexOf('pc')>-1 || plats.indexOf('steam')>-1 || plats.indexOf('epic')>-1 || plats.indexOf('gog')>-1 || plats.indexOf('itch')>-1) pf.push('pc');
+    if(plats.indexOf('playstation')>-1 || plats.indexOf('ps4')>-1 || plats.indexOf('ps5')>-1) pf.push('playstation');
+    if(plats.indexOf('xbox')>-1) pf.push('xbox');
+    if(plats.indexOf('switch')>-1) pf.push('switch');
+    if(plats.indexOf('android')>-1 || plats.indexOf('ios')>-1 || plats.indexOf('mobile')>-1) pf.push('mobile');
+    var worth = parseFloat(String(g.worth||'').replace(/[^0-9.]/g,'')) || 0;
+    var pub = new Date(String(g.published_date||'').replace(' ','T')).getTime() || 0;
+    return {
+      id: 'gp'+g.id, kind:'game', type:'giveaway', src:'gamerpower',
+      title: g.title, sub: g.description || '',
+      img: g.image || g.thumbnail || '', url: g.open_giveaway_url || g.gamerpower_url || '',
+      end: end, value: worth, price: '', published: pub,
+      plats: pf, tags: [g.platforms || '', g.type || ''].filter(Boolean)
+    };
+  }
+
+  function normDeal(d){
+    var store = STORES[d.storeID] || ('متجر '+d.storeID);
+    return {
+      id: 'cs'+d.dealID, kind:'game', type:'deal', src:'cheapshark',
+      title: d.title, sub: store,
+      img: d.thumb || '', url: 'https://www.cheapshark.com/redirect?dealID='+encodeURIComponent(d.dealID),
+      end: null, value: parseFloat(d.normalPrice)||0, price: '$'+d.normalPrice, published: 0,
+      plats: ['pc'], tags: [store, '-'+Math.round(parseFloat(d.savings)||0)+'%']
+    };
+  }
+
+  function normF2P(g){
+    var p = String(g.platform||'').toLowerCase();
+    return {
+      id:'ftg'+g.id, kind:'game', type:'f2p', src:'freetogame',
+      title: g.title, sub: g.short_description || '',
+      img: g.thumbnail || '', url: g.freetogame_profile_url || g.game_url || '',
+      end: null, value: 0, price: '', published: new Date(g.release_date||'').getTime() || 0,
+      plats: p.indexOf('browser')>-1 ? ['pc'] : ['pc'], tags: [g.genre||'', g.platform||''].filter(Boolean)
+    };
+  }
+
+  function normWiki(j, label){
+    var pages = (j && j.query && j.query.pages) ? j.query.pages : {};
+    var out = [];
+    Object.keys(pages).forEach(function(k){
+      var p = pages[k];
+      if(!p || !p.title) return;
+      if(/معلومات|فهرس|تصنيف|مشروع ويكي/.test(p.title)) return;
+      if(/^(مستخدم|نقاش|ويكي|قالب|ملف|تصنيف|مساعدة|بوابة)\s*:/.test(p.title)) return;  // مش صفحات كتب
+      out.push({
+        id:'ws'+p.pageid, kind:'book', type:'book', src:'wikisource',
+        title: p.title, sub: label,
+        img: (p.thumbnail && p.thumbnail.source) || '',
+        url: p.fullurl || ('https://ar.wikisource.org/wiki/'+encodeURIComponent(p.title)),
+        end:null, value:0, price:'', published:0, plats:[], tags:['عربي','ويكي مصدر']
+      });
     });
+    return out;
   }
 
-  function paint(data, when){
-    render($('epic'), epicItems(data.epic), 'مفيش لعبة مجانية على Epic دلوقتي — جرّب تحدّث بعد شوية.');
-    render($('steam'), dealItems(data.deals), 'مفيش عروض قوية دلوقتي.');
-    render($('keys'), steamKeyItems(data.keys), 'مفيش مفاتيح مجانية على Steam دلوقتي.');
-    $('epicCount').textContent = epicItems(data.epic).length + ' لعبة';
-    $('steamCount').textContent = (data.deals || []).length + ' عرض';
-    $('keyCount').textContent = steamKeyItems(data.keys).length + ' مفتاح';
-    stamp.textContent = 'آخر تحديث: ' + when;
+  function normOL(d){
+    var cover = d.cover_i ? ('https://covers.openlibrary.org/b/id/'+d.cover_i+'-M.jpg') : '';
+    var ia = (d.ia && d.ia[0]) ? d.ia[0] : '';
+    return {
+      id:'ol'+(d.key||d.title), kind:'book', type:'book', src:'openlibrary',
+      title: d.title, sub: (d.author_name && d.author_name[0]) ? d.author_name[0] : 'مؤلف غير معروف',
+      img: cover,
+      url: ia ? ('https://archive.org/details/'+encodeURIComponent(ia)) : ('https://openlibrary.org'+(d.key||'')),
+      end:null, value:0, price:'', published: (d.first_publish_year||0)*1e10, plats:[],
+      tags: ['إنجليزي','ملكية عامة'].concat(d.first_publish_year?[String(d.first_publish_year)]:[])
+    };
   }
 
-  function load(){
-    dot.classList.add('live');
-    stamp.textContent = 'بنجيب البيانات…';
-    return Promise.all([
-      getJSON(EPIC).catch(function(){ return null; }),
-      getJSON(DEALS).catch(function(){ return null; }),
-      getJSON(STEAMG).catch(function(){ return null; })
-    ]).then(function(res){
-      var data = {epic: res[0], deals: res[1], keys: res[2]};
-      var ok = !!(res[0] || res[1]);
-      if (!ok) throw new Error('كل المصادر فشلت');
-      var when = new Intl.DateTimeFormat('ar-EG', {hour:'2-digit', minute:'2-digit'}).format(new Date());
-      paint(data, when);
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify({t: Date.now(), data: data, when: when})); } catch(e){}
-    }).catch(function(){
-      var cached = null;
-      try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch(e){}
-      if (cached && cached.data){
-        paint(cached.data, cached.when + ' (نسخة محفوظة)');
-        dot.style.background = '#6fb3d9';
-      } else {
-        $('epic').innerHTML = '<div class="empty">مش قادرين نجيب البيانات دلوقتي. اتأكد من النت وجرب «حدّث دلوقتي».</div>';
-        $('steam').innerHTML = '';
-        $('keys').innerHTML = '';
-        stamp.textContent = 'التحديث فشل';
-        dot.style.background = '#c1554d';
+  function normIA(d){
+    return {
+      id:'ia'+d.identifier, kind:'book', type:'book', src:'archive',
+      title: d.title || d.identifier,
+      sub: (d.creator && (Array.isArray(d.creator)? d.creator[0] : d.creator)) || 'أرشيف الإنترنت',
+      img: 'https://archive.org/services/img/'+encodeURIComponent(d.identifier),
+      url: 'https://archive.org/details/'+encodeURIComponent(d.identifier),
+      end:null, value: d.downloads||0, price:'', published:0, plats:[],
+      tags: ['إنجليزي','تحميل'].concat(d.year?[String(d.year)]:[])
+    };
+  }
+
+  var SOURCES = [
+    {
+      key:'gamerpower', section:'هدايا مجانية دلوقتي', note:'كل المنصات · من GamerPower',
+      load: function(){
+        return fetchJSON('https://www.gamerpower.com/api/giveaways?type=game&sort-by=value')
+          .then(function(j){ return (j||[]).map(normGameGiveaway); });
       }
+    },
+    {
+      key:'cheapshark', section:'خصم ١٠٠٪ على الكمبيوتر', note:'متاجر مفتاحات · من CheapShark',
+      load: function(){
+        return fetchJSON('https://www.cheapshark.com/api/1.0/stores')
+          .then(function(list){
+            (list||[]).forEach(function(s){ STORES[s.storeID] = s.storeName; });
+            return fetchJSON('https://www.cheapshark.com/api/1.0/deals?upperPrice=0&pageSize=40&sortBy=Recent');
+          })
+          .then(function(j){ return (j||[]).map(normDeal); });
+      }
+    },
+    {
+      key:'freetogame', section:'ألعاب مجانية للأبد', note:'تلعبها من غير ما تدفع · من FreeToGame',
+      load: function(){
+        return fetchJSON('https://www.freetogame.com/api/games?sort-by=popularity')
+          .then(function(j){ return (j||[]).slice(0,60).map(normF2P); });
+      }
+    },
+    {
+      key:'wikisource', section:'روايات وكتب عربية', note:'ويكي مصدر — ملكية عامة',
+      load: function(){
+        var cats = [
+          ['روايات', 'رواية'],
+          ['كتب', 'كتاب']
+        ];
+        return Promise.all(cats.map(function(c){
+          var u = 'https://ar.wikisource.org/w/api.php?action=query&format=json&origin=*' +
+            '&generator=categorymembers&gcmtitle=' + encodeURIComponent('تصنيف:'+c[0]) +
+            '&gcmtype=page&gcmlimit=50&prop=pageimages|info&inprop=url&piprop=thumbnail&pithumbsize=240';
+          return fetchJSON(u).then(function(j){ return normWiki(j, c[1]); }).catch(function(){ return []; });
+        })).then(function(parts){
+          var all = [], seen = {};
+          parts.forEach(function(arr){ arr.forEach(function(it){
+            if(seen[it.id]) return; seen[it.id] = 1; all.push(it);
+          }); });
+          return all;
+        });
+      }
+    },
+    {
+      key:'archive-ar', section:'كتب عربية على أرشيف الإنترنت', note:'نسخ كاملة للتحميل · من archive.org',
+      load: function(){
+        var u = 'https://archive.org/advancedsearch.php?q=' + encodeURIComponent('language:(Arabic) AND mediatype:texts') +
+          '&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=year&fl%5B%5D=downloads' +
+          '&sort%5B%5D=downloads+desc&rows=24&page=1&output=json';
+        return fetchJSON(u, 20000).then(function(j){
+          return ((j&&j.response&&j.response.docs)||[]).map(function(d){
+            var it = normIA(d);
+            it.id = 'iaar'+d.identifier; it.src = 'archive-ar';
+            it.tags = ['عربي','تحميل'].concat(d.year?[String(d.year)]:[]);
+            it.sub = (d.creator && (Array.isArray(d.creator)? d.creator[0] : d.creator)) || 'أرشيف الإنترنت';
+            return it;
+          });
+        });
+      }
+    },
+    {
+      key:'openlibrary', section:'كتب عالمية تقراها كاملة', note:'ملكية عامة · من Open Library',
+      load: function(){
+        return fetchJSON('https://openlibrary.org/search.json?q=subject%3Anovel&has_fulltext=true&public_scan_b=true&limit=24&sort=random')
+          .then(function(j){ return ((j&&j.docs)||[]).map(normOL); });
+      }
+    },
+    {
+      key:'archive', section:'الأكثر تحميلًا على أرشيف الإنترنت', note:'نسخ كاملة مجانية · من archive.org',
+      load: function(){
+        var u = 'https://archive.org/advancedsearch.php?q=' + encodeURIComponent('collection:gutenberg') +
+          '&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=year&fl%5B%5D=downloads' +
+          '&sort%5B%5D=downloads+desc&rows=18&page=1&output=json';
+        return fetchJSON(u, 20000).then(function(j){ return ((j&&j.response&&j.response.docs)||[]).map(normIA); });
+      }
+    }
+  ];
+
+  // ---------- الحالة ----------
+  function setStatus(){
+    var t = $('stamp');
+    if(state.loading > 0){ t.textContent = 'بيحدّث… (' + state.loading + ')'; $('dot').className = 'dot'; }
+    else {
+      t.textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'});
+      $('dot').className = 'dot live';
+    }
+    $('refresh').disabled = state.loading > 0;
+    if(!state.items.length) $('total').textContent = '';
+  }
+
+  function loadAll(force){
+    var jobs = [];
+    SOURCES.forEach(function(src){
+      var cached = force ? null : cacheGet(src.key);
+      if(cached){
+        src.items = cached;
+        state.items = state.items.filter(function(x){ return x.src !== src.key; }).concat(cached);
+        return;
+      }
+      state.loading++;
+      jobs.push(src.load().then(function(items){
+        src.items = items;
+        cacheSet(src.key, items);
+        state.items = state.items.filter(function(x){ return x.src !== src.key; }).concat(items);
+        delete state.errors[src.key];
+      }).catch(function(e){
+        src.items = src.items || [];
+        state.errors[src.key] = String(e && e.message || e);
+      }).then(function(){
+        state.loading--;
+        render(); setStatus();
+      }));
+    });
+    render(); setStatus();
+    return Promise.all(jobs);
+  }
+
+  // ---------- الفلترة والترتيب ----------
+  function match(it){
+    if(state.tab === 'game' && it.kind !== 'game') return false;
+    if(state.tab === 'book' && it.kind !== 'book') return false;
+    if(state.kind !== 'all' && it.type !== state.kind) return false;
+    if(state.plat !== 'all'){
+      if(it.kind !== 'game') return false;
+      if(it.plats.indexOf(state.plat) === -1) return false;
+    }
+    if(state.q){
+      var q = state.q.toLowerCase();
+      var hay = (it.title + ' ' + it.sub + ' ' + (it.tags||[]).join(' ')).toLowerCase();
+      if(hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  }
+  function sortItems(arr){
+    var s = state.sort;
+    return arr.slice().sort(function(a,b){
+      if(s === 'deadline'){
+        var ae = a.end || Infinity, be = b.end || Infinity;
+        if(ae !== be) return ae - be;
+        return (b.value||0) - (a.value||0);
+      }
+      if(s === 'new') return (b.published||0) - (a.published||0);
+      if(s === 'value') return (b.value||0) - (a.value||0);
+      return String(a.title).localeCompare(String(b.title), 'ar');
     });
   }
 
-  $('refresh').addEventListener('click', load);
-
-  // اعرض المحفوظ على طول، وبعدين حدّث
-  var cachedNow = null;
-  try { cachedNow = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch(e){}
-  if (cachedNow && cachedNow.data && (Date.now() - cachedNow.t) < CACHE_MS){
-    paint(cachedNow.data, cachedNow.when);
+  function timeLeft(end){
+    var ms = end - Date.now();
+    if(ms <= 0) return 'خلص';
+    var d = Math.floor(ms/86400000), h = Math.floor(ms%86400000/3600000);
+    if(d >= 1) return 'باقي ' + d + ' يوم';
+    if(h >= 1) return 'باقي ' + h + ' ساعة';
+    return 'باقي أقل من ساعة';
   }
-  load();
+
+  function card(it){
+    var tags = '';
+    if(it.type === 'giveaway') tags += '<span class="tag free">هدية</span>';
+    if(it.type === 'deal') tags += '<span class="tag free">١٠٠٪</span>';
+    if(it.type === 'f2p') tags += '<span class="tag free">مجاني للأبد</span>';
+    if(it.end){
+      var soon = (it.end - Date.now()) < 3*86400000;
+      tags += '<span class="tag end">' + esc(timeLeft(it.end)) + '</span>';
+    }
+    if(it.price) tags += '<span class="tag">كان ' + esc(it.price) + '</span>';
+    (it.tags||[]).slice(0,2).forEach(function(t){
+      if(t) tags += '<span class="tag src">' + esc(t) + '</span>';
+    });
+    var label = it.kind === 'book' ? 'اقرا' : (it.type === 'deal' ? 'شوف العرض' : 'خدها');
+    return '<article class="card' + (it.kind === 'book' ? ' book' : '') + '">' +
+      '<div class="thumb"><div class="ph">' + esc(String(it.title||'?').trim().charAt(0)) + '</div>' +
+        (it.img ? '<img src="' + esc(it.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') +
+      '</div>' +
+      '<div class="body">' +
+        '<div class="t" dir="auto">' + esc(it.title) + '</div>' +
+        (it.sub ? '<div class="m" dir="auto">' + esc(it.sub) + '</div>' : '') +
+        '<div class="tags">' + tags + '</div>' +
+        (it.url ? '<a class="go" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + label + '</a>' : '') +
+      '</div></article>';
+  }
+
+  function key(title){
+    return String(title||'').toLowerCase()
+      .replace(/\s*\((epic|steam|gog|itch\.io|mobile|stove|prime)[^)]*\)\s*/g,' ')
+      .replace(/\b(giveaway|free|freebie)\b/g,' ')
+      .replace(/\s+/g,' ').trim();
+  }
+  function render(){
+    var shown = 0;
+    var html = '';
+    var seen = {};
+    var dedupe = (state.kind === 'all' && state.tab === 'all' && !state.q);
+    SOURCES.forEach(function(src){
+      var items = sortItems((src.items || []).filter(match)).filter(function(it){
+        if(!dedupe) return true;
+        var k = key(it.title);
+        if(seen[k]) return false;
+        seen[k] = 1;
+        return true;
+      });
+      if(!items.length){
+        if(state.errors[src.key] && !state.q && state.kind === 'all' && state.plat === 'all' && state.tab === 'all'){
+          html += '<section><div class="sec-head"><h2>' + src.section + '</h2></div>' +
+                  '<div class="err">المصدر مش راضي يرد دلوقتي (' + esc(state.errors[src.key]) + '). جرّب تحديث تاني بعد شوية.</div></section>';
+        }
+        return;
+      }
+      shown += items.length;
+      var open = !!state.expand[src.key];
+      var visible = open ? items : items.slice(0, 8);
+      html += '<section><div class="sec-head"><h2>' + src.section + '</h2>' +
+              '<span class="src">' + src.note + '</span>' +
+              '<span class="cnt">' + items.length + '</span></div>' +
+              '<div class="grid">' + visible.map(card).join('') + '</div>' +
+              (items.length > 8
+                ? '<button class="ghost more" type="button" data-more="' + src.key + '">' +
+                  (open ? 'قلّل' : ('شوف الكل (' + items.length + ')')) + '</button>'
+                : '') +
+              '</section>';
+    });
+    if(!shown){
+      html = '<div class="empty">مفيش حاجة مطابقة للفلتر ده. جرّب كلمة تانية أو شيل الفلاتر.</div>';
+    }
+    $('sections').innerHTML = html;
+    $('shown').textContent = shown ? (shown + ' نتيجة') : '';
+    $('total').textContent = shown ? ('· ' + shown + ' حاجة متاحة') : '';
+    var active = 0;
+    if(state.kind !== 'all') active++;
+    if(state.plat !== 'all') active++;
+    $('fcount').textContent = active ? '(' + active + ')' : '';
+  }
+
+  // ---------- الأحداث ----------
+  function bindChips(container, attr, key){
+    container.addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      var v = b.getAttribute(attr);
+      state[key] = v;
+      Array.prototype.forEach.call(container.querySelectorAll('.chip'), function(c){
+        c.setAttribute('aria-pressed', c.getAttribute(attr) === v ? 'true' : 'false');
+      });
+      render();
+    });
+  }
+  bindChips($('tabs'), 'data-tab', 'tab');
+  bindChips($('filters'), 'data-kind', 'kind');
+  bindChips($('platforms'), 'data-plat', 'plat');
+
+  $('drawerBtn').addEventListener('click', function(){
+    var on = $('drawer').classList.toggle('on');
+    this.setAttribute('aria-expanded', on ? 'true' : 'false');
+  });
+  $('q').addEventListener('input', function(){ state.q = this.value.trim(); render(); });
+  $('sections').addEventListener('click', function(e){
+    var b = e.target.closest('[data-more]'); if(!b) return;
+    var k = b.getAttribute('data-more');
+    state.expand[k] = !state.expand[k];
+    render();
+  });
+  $('sort').addEventListener('change', function(){ state.sort = this.value; render(); });
+  $('refresh').addEventListener('click', function(){ loadAll(true); });
+
+  // تحديث تلقائي: كل ٥ دقايق لو الصفحة ظاهرة، ولما ترجع للتاب
+  setInterval(function(){
+    if(document.hidden) return;
+    var stale = SOURCES.some(function(s){ return !cacheGet(s.key); });
+    if(stale) loadAll(false);
+    render();  // تحديث العدادات الزمنية
+  }, 5*60*1000);
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden){
+      var stale = SOURCES.some(function(s){ return !cacheGet(s.key); });
+      if(stale) loadAll(false); else render();
+    }
+  });
+
+  loadAll(false);
 })();
 </script>
 </body>
