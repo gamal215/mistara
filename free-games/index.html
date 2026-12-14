@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; connect-src 'self' https://www.gamerpower.com https://www.freetogame.com https://itunes.apple.com https://remotive.com https://codeforces.com https://ar.wikisource.org https://openlibrary.org https://archive.org https://covers.openlibrary.org; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <title>مجاني · ألعاب وكتب وبرامج وعروض مجانية</title>
 <meta name="description" content="كل حاجة مجانية في مكان واحد: ألعاب مجانية، كتب وروايات، برامج كاملة، وكورسات — من غير تسجيل دخول ومن غير فلوس.">
 <style>
@@ -105,6 +107,9 @@
   .tag{font-size:10.5px;color:#9fb3c2;background:#1d2a34;border-radius:6px;padding:2px 7px}
   .tag.warn{color:#ffd9a1;background:#3a2f1c}
   .tag.free{color:#a9f0d9;background:#15332c}
+  .savebtn{margin-top:6px;background:transparent;border:1px solid var(--line);color:var(--muted);
+    border-radius:8px;padding:5px 0;font:inherit;font-size:11.5px;cursor:pointer}
+  .savebtn.on{border-color:#2f6f61;color:#bfeedf;background:#15332c}
   .card .cta{
     display:block;text-align:center;margin-top:7px;border:1px solid #2f6f61;color:#bfeedf;
     border-radius:8px;padding:6px 0;font-size:12px
@@ -306,6 +311,21 @@
         { t:'أسعار الفنادق ومقارنتها', s:'Google Hotels: يقارن أسعار الفنادق من كل المواقع ويوريك الأرخص.', u:'https://www.google.com/travel/hotels', tag:'فنادق', k:'فندق' },
         { t:'إقامة عند الناس', s:'Airbnb: شقق وغرف بسعر أقل من الفنادق، وتقدر تفلتر بالميزانية.', u:'https://www.airbnb.com/', tag:'إقامة', k:'فندق' }
       ]},
+    // بنوك مصر
+    { section:'خدمات وعروض بنوك — مصر', note:'لينكات رسمية للبنوك بس · مفيش أرقام أو أسعار من عندنا · اتأكدت ١٤ ديسمبر ٢٠٢٦',
+      items:[
+        { t:'بنك مصر — العروض والخدمات', s:'الصفحة الرسمية للبنك: الحسابات والبطاقات وعروض الشركاء. فتح حساب بيحتاج فرع ومستندات.', u:'https://www.banquemisr.com/', tag:'مصر', k:'بنك' },
+        { t:'CIB — التجاري الدولي', s:'الصفحة الرسمية: حسابات وبطاقات وعروض. أي منتج ائتماني بيخضع لموافقة البنك وفحص الائتمان.', u:'https://www.cibeg.com/', tag:'مصر', k:'بنك' },
+        { t:'HSBC مصر', s:'الصفحة الرسمية للفروع والخدمات والعروض. بعض المنتجات للعملاء الحاليين بس.', u:'https://www.hsbc.com.eg/', tag:'مصر', k:'بنك' },
+        { t:'البنك العربي الأفريقي الدولي', s:'الصفحة الرسمية: حسابات وبطاقات وتمويل. الشروط والفوايد بتتحدد في الفرع.', u:'https://www.aaib.com/', tag:'مصر', k:'بنك' }
+      ]},
+    // بنوك وعروض عالمية
+    { section:'بنوك وعروض — أوروبا والعالم', note:'لينكات رسمية · الشروط والأسعار على موقع البنك نفسه · اتأكدت ١٤ ديسمبر ٢٠٢٦',
+      items:[
+        { t:'N26 — بنك أونلاين (أوروبا)', s:'حساب بنكي أونلاين لمن يقيم في دول أوروبية محددة. التسجيل مجاني، وفيه خطط مدفوعة.', u:'https://n26.com/', tag:'أوروبا', k:'بنك عالمي' },
+        { t:'Wise — تحويل فلوس للخارج', s:'الصفحة الرسمية لأسعار التحويل والرسوم. بتحتاج حساب وتوثيق هوية.', u:'https://wise.com/', tag:'عالمي', k:'بنك عالمي' },
+        { t:'Google Store مصر — عروض', s:'صفحة عروض جوجل الرسمية على أجهزتها في مصر.', u:'https://store.google.com/eg?hl=ar', tag:'مصر', k:'عرض شركة' }
+      ]},
     // متاجر التطبيقات
     { section:'متاجر التطبيقات — روابط رسمية', note:'جوجل بلاي مش بيدي API عام، فدي اللينكات الرسمية بتتحدّث من عندهم',
       items:[
@@ -332,7 +352,7 @@
   ];
 
   // ---------- حالة ----------
-  var state = { items:[], loading:0, errors:[], tab:'all', q:'', type:'', plat:'', sort:'end' };
+  var state = { items:[], loading:0, errors:[], tab:'all', q:'', type:'', plat:'', sort:'end', saved:[], archive:[] };
   var CK = 'freehub3:';
   var TTL = 20 * 60 * 1000;
   var STORES = {};
@@ -347,6 +367,34 @@
     }catch(e){ return null; }
   }
   function cacheSet(k,v){ try{ localStorage.setItem(CK+k, JSON.stringify({t:Date.now(), v:v})); }catch(e){} }
+
+  // ---------- محفوظاتي + أرشيف ----------
+  function loadList(k){
+    try{ var raw = localStorage.getItem(CK+k); var a = raw ? JSON.parse(raw) : []; return Array.isArray(a) ? a : []; }
+    catch(e){ return []; }
+  }
+  function saveList(k, arr){
+    try{ localStorage.setItem(CK+k, JSON.stringify(arr.slice(0, 300))); }catch(e){}
+  }
+  function isSaved(id){ return state.saved.some(function(x){ return x.id === id; }); }
+  function toggleSave(it){
+    var i = state.saved.findIndex(function(x){ return x.id === it.id; });
+    if(i >= 0){ state.saved.splice(i,1); }
+    else { state.saved.unshift({ id:it.id, title:it.title, sub:it.sub, url:it.url, img:it.img, tags:it.tags, cta:it.cta, kind:it.kind, type:it.type, end:it.end }); }
+    saveList('saved', state.saved);
+    render();
+  }
+  function archiveExpired(items){
+    var now = Date.now(), added = 0;
+    items.forEach(function(it){
+      if(!it.end || it.end > now) return;
+      if(state.archive.some(function(x){ return x.id === it.id; })) return;
+      var copy = { id:it.id, title:it.title, sub:it.sub, url:it.url, img:it.img, tags:it.tags, cta:it.cta,
+                   kind:it.kind, type:it.type, end:it.end, section:it.section };
+      state.archive.unshift(copy); added++;
+    });
+    if(added){ saveList('archive', state.archive); }
+  }
 
   function fetchJSON(url, ms){
     ms = ms || 15000;
@@ -638,7 +686,9 @@
           all.push(it);
         });
       });
-      state.items = all;
+      archiveExpired(all);
+      var nowTs = Date.now();
+      state.items = all.filter(function(it){ return !it.end || it.end > nowTs; });
       state.errors = errs;
       render();
     });
@@ -654,7 +704,10 @@
     {k:'compete', n:'مسابقات'},
     {k:'travel', n:'سفر'},
     {k:'app', n:'موبايل'},
-    {k:'opp', n:'فرص'}
+    {k:'opp', n:'فرص'},
+    {k:'money', n:'بنوك'},
+    {k:'saved', n:'محفوظاتي'},
+    {k:'archive', n:'انتهى'}
   ];
   var TYPES = [
     {k:'',        n:'كل الأنواع'},
@@ -669,7 +722,8 @@
     {k:'app',     n:'تطبيقات موبايل'},
     {k:'job',     n:'وظايف'},
     {k:'grant',   n:'منح'},
-    {k:'hotel',   n:'فنادق'}
+    {k:'hotel',   n:'فنادق'},
+    {k:'bank',    n:'بنوك وعروض شركات'}
   ];
   var SORTS = [
     {k:'end',   n:'الأقرب للانتهاء'},
@@ -696,8 +750,8 @@
     var out = [];
     STATIC.forEach(function(g){
       g.items.forEach(function(it, i){
-        var kk = it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'opp' : it.k === 'فندق' ? 'travel' : 'soft';
-        var tt = it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'grant' : it.k === 'فندق' ? 'hotel' : 'soft';
+        var kk = it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'opp' : it.k === 'فندق' ? 'travel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'money' : 'soft';
+        var tt = it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'grant' : it.k === 'فندق' ? 'hotel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'bank' : 'soft';
         out.push({ id:'st'+g.section+i, kind:kk, type:tt, src:'static',
           section:g.section, sectionNote:g.note,
           title:it.t, sub:it.s, img:'', url:it.u, end:null, value:0, published:0,
@@ -708,9 +762,16 @@
   }
 
   function allItems(){ return state.items.concat(staticItems()); }
+  function tabPool(){
+    if(state.tab === 'saved') return state.saved.slice();
+    if(state.tab === 'archive') return state.archive.slice();
+    return allItems();
+  }
 
   function match(it){
+    if(state.tab === 'saved' || state.tab === 'archive'){ return true; }
     if(state.tab === 'game' && it.kind !== 'game') return false;
+    if(state.tab === 'money' && it.kind !== 'money') return false;
     if(state.tab === 'book' && it.kind !== 'book') return false;
     if(state.tab === 'product' && it.kind !== 'product') return false;
     if(state.tab === 'soft' && it.kind !== 'soft') return false;
@@ -810,12 +871,16 @@
       var cls = /مجاني|ملكية|مجاني للأبد/.test(t) ? ' free' : '';
       return '<span class="tag'+cls+'">'+esc(t)+'</span>';
     }).join('');
-    if(it.end){ tags += '<span class="tag warn">'+esc(timeLeft(it.end))+'</span>'; }
+    if(it.end){
+      var expired = it.end <= Date.now();
+      tags += '<span class="tag warn">'+esc(expired ? 'انتهى ' + new Date(it.end).toLocaleDateString('ar-EG',{day:'numeric',month:'short'}) : timeLeft(it.end))+'</span>';
+    }
     return '<article class="card">' + thumb +
       '<div class="body"><h3 dir="auto">'+esc(it.title)+'</h3>' +
       (it.sub ? '<p class="sub" dir="auto">'+esc(it.sub)+'</p>' : '') +
       '<div class="tags">'+tags+'</div>' +
-      (it.url ? '<a class="cta" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.cta||'افتح')+'</a>' : '') +
+      (it.url ? '<a class="cta" href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer">'+esc(it.cta||'افتح')+'</a>' : '') +
+      '<button class="savebtn'+(isSaved(it.id)?' on':'')+'" type="button" data-id="'+esc(it.id)+'" aria-pressed="'+(isSaved(it.id)?'true':'false')+'">'+(isSaved(it.id)?'✓ محفوظ':'احفظ')+'</button>' +
       '</div></article>';
   }
 
@@ -827,7 +892,7 @@
     chips($('platforms'), PLATS, state.plat, function(k){ state.plat = k; render(); }, 'المنصة');
     $('fcount').textContent = (state.type || state.plat) ? '•' : '';
 
-    var items = allItems().filter(match);
+    var items = tabPool().filter(match);
     var groups = {}, order = [];
     SOURCES.concat(STATIC.map(function(g){ return {section:g.section, note:g.note}; })).forEach(function(s){
       if(!groups[s.section]){ groups[s.section] = {note:s.note, items:[]}; order.push(s.section); }
@@ -854,7 +919,13 @@
         (list.length > capped.length ? '<span class="note">· '+capped.length+' من '+list.length+'</span>' : '') +
         '</div><div class="grid">' + capped.map(card).join('') + '</div></section>';
     });
-    if(!shown) html += '<p class="empty">مفيش نتايج للبحث ده. جرّب كلمة تانية أو شيل الفلاتر.</p>';
+    if(!shown){
+      html += '<p class="empty">' + (state.tab === 'saved'
+        ? 'لسه مفيش حاجة محفوظة. دوس «احفظ» على أي كارت، وهتلاقيه هنا في أي وقت من نفس الجهاز.'
+        : state.tab === 'archive'
+          ? 'مفيش حاجات منتهية محفوظة لحد الآن. كل عرض بيخلص بيتنقل هنا أوتوماتيك بتاريخ انتهائه.'
+          : 'مفيش نتايج للبحث ده. جرّب كلمة تانية أو شيل الفلاتر.') + '</p>';
+    }
     $('sections').innerHTML = html;
     $('total').textContent = shown ? shown + ' نتيجة' : '';
   }
@@ -894,6 +965,13 @@
     this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   $('refresh').addEventListener('click', function(){ loadAll(true); });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.savebtn') : null;
+    if(!b) return;
+    var id = b.getAttribute('data-id');
+    var it = allItems().concat(state.saved, state.archive).filter(function(x){ return x.id === id; })[0];
+    if(it) toggleSave(it);
+  });
   $('addBtn').addEventListener('click', openAdd);
   $('f_cancel').addEventListener('click', closeAdd);
   $('f_send').addEventListener('click', submitAdd);
@@ -906,6 +984,8 @@
   var _render = render;
   render = function(){ lastLoad = Date.now(); _render(); };
 
+  state.saved = loadList('saved');
+  state.archive = loadList('archive');
   renderFeatured();
   render();
   loadAll(false);
@@ -913,4 +993,4 @@
 })();
 </script>
 </body>
-      </html>
+</html>
