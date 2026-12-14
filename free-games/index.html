@@ -292,6 +292,13 @@
         { t:'جائزة سلطان العويس', s:'جوايز أدبية وثقافية عربية في الشعر والقصة والنقد.', u:'https://www.alowaisnet.org/', tag:'أدب عربي', k:'مسابقة' },
         { t:'جائزة الملتقى للقصة القصيرة', s:'مسابقة سنوية للقصة القصيرة العربية من الكويت.', u:'https://www.almultaqa.net/', tag:'قصة قصيرة', k:'مسابقة' }
       ]},
+    // متاجر التطبيقات
+    { section:'متاجر التطبيقات — روابط رسمية', note:'جوجل بلاي مش بيدي API عام، فدي اللينكات الرسمية بتتحدّث من عندهم',
+      items:[
+        { t:'ألعاب جوجل بلاي المجانية', s:'قائمة جوجل بلاي الرسمية لأكثر الألعاب المجانية تحميلًا في مصر.', u:'https://play.google.com/store/apps/collection/topselling_free?hl=ar&gl=EG', tag:'أندرويد', k:'تطبيق' },
+        { t:'أكثر التطبيقات المجانية', s:'قائمة جوجل بلاي الرسمية للتطبيقات المجانية الأعلى تحميلًا.', u:'https://play.google.com/store/apps/top?hl=ar&gl=EG', tag:'أندرويد', k:'تطبيق' },
+        { t:'ألعاب آيفون المجانية', s:'قائمة آب ستور الرسمية لأكثر الألعاب المجانية في مصر.', u:'https://apps.apple.com/eg/charts/iphone/free-games/6014', tag:'آيفون', k:'تطبيق' }
+      ]},
     // رحلات وسفر
     { section:'رحلات وسفر', note:'أدلة وخرايط مجانية — من غير فلوس ومن غير اشتراك',
       items:[
@@ -429,9 +436,38 @@
       load:function(){ return fetchJSON('https://www.gamerpower.com/api/giveaways?type=game&sort-by=value')
         .then(function(j){ return (j||[]).map(normGiveaway); }); } },
 
-    { key:'loot', section:'جوائز ومكافآت جوه الألعاب', note:'أكواد وعناصر من شركات ألعاب عالمية · GamerPower', kind:'product',
+    { key:'loot', section:'أكواد ومكافآت جوه الألعاب', note:'أكواد تفعيل وعناصر مجانية · الأكواد بتنتهي بسرعة، والتاريخ اللي على الكارت هو تاريخ نزول الكود · GamerPower', kind:'product',
       load:function(){ return fetchJSON('https://www.gamerpower.com/api/giveaways?type=loot')
-        .then(function(j){ return (j||[]).slice(0,30).map(normLoot); }); } },
+        .then(function(j){ return (j||[]).slice(0,30).map(function(g){
+          var it = normLoot(g);
+          if(g.published_date){
+            var d = new Date(String(g.published_date).replace(' ','T'));
+            if(!isNaN(d.getTime())){
+              it.tags = ['نزل ' + d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})].concat(it.tags || []);
+            }
+          }
+          return it;
+        }); }); } },
+
+    { key:'popular', section:'الأكثر شعبية دلوقتي', note:'قوايم رسمية بتتحدّث من عندهم — مش تخمين', kind:'game',
+      load:function(){ return Promise.resolve([
+        { id:'pop1', kind:'game', type:'pop', src:'popular', title:'الأكثر لعبًا على Steam',
+          sub:'ستيم بيعرض أكتر الألعاب لعبًا في آخر ساعة، مباشرة من عندهم.',
+          img:'', url:'https://store.steampowered.com/charts/mostplayed',
+          end:null, value:0, published:0, plats:['pc'], tags:['Steam','كمبيوتر'], cta:'شوف القائمة' },
+        { id:'pop2', kind:'game', type:'pop', src:'popular', title:'الأكثر بيعًا على Steam',
+          sub:'قائمة ستيم الرسمية للألعاب الأعلى مبيعًا دلوقتي.',
+          img:'', url:'https://store.steampowered.com/search/?filter=topsellers',
+          end:null, value:0, published:0, plats:['pc'], tags:['Steam','كمبيوتر'], cta:'شوف القائمة' },
+        { id:'pop3', kind:'game', type:'pop', src:'popular', title:'أشهر ألعاب الموبايل المجانية',
+          sub:'أكواد وألعاب الموبايل الأعلى تحميلًا على آب ستور مصر — فوق في قسم آيفون، وده لينك القائمة الرسمية.',
+          img:'', url:'https://apps.apple.com/eg/charts/iphone/free-games/6014',
+          end:null, value:0, published:0, plats:['mobile'], tags:['آيفون','موبايل'], cta:'شوف القائمة' },
+        { id:'pop4', kind:'game', type:'pop', src:'popular', title:'أشهر ألعاب أندرويد المجانية',
+          sub:'قائمة جوجل بلاي الرسمية للألعاب المجانية الأعلى تحميلًا في مصر.',
+          img:'', url:'https://play.google.com/store/apps/collection/topselling_free?hl=ar&gl=EG',
+          end:null, value:0, published:0, plats:['mobile'], tags:['أندرويد','موبايل'], cta:'شوف القائمة' }
+      ]); } },
 
     { key:'ftg', section:'ألعاب مجانية للأبد', note:'تلعبها من غير ما تدفع · FreeToGame', kind:'game',
       load:function(){ return fetchJSON('https://www.freetogame.com/api/games?sort-by=popularity')
@@ -454,6 +490,38 @@
                 end:c.startTimeSeconds*1000, value:0, published:c.startTimeSeconds*1000,
                 plats:[], tags:['برمجة','أونلاين','مجاني'], cta:'سجّل' };
             });
+        });
+      } },
+
+    { key:'appstore', section:'ألعاب وتطبيقات مجانية على آيفون', note:'من آب ستور مصر مباشرة · Apple RSS', kind:'app',
+      load:function(){
+        var feeds = [
+          ['https://itunes.apple.com/eg/rss/topfreeapplications/limit=40/genre=6014/json', 'لعبة'],
+          ['https://itunes.apple.com/eg/rss/topfreeapplications/limit=20/json', 'تطبيق']
+        ];
+        return Promise.all(feeds.map(function(f){
+          return fetchJSON(f[0]).then(function(j){
+            var e = (j && j.feed && j.feed.entry) || [];
+            if(!Array.isArray(e)) e = [e];
+            return e.map(function(x){
+              var name = (x['im:name'] && x['im:name'].label) || '';
+              var cat  = (x.category && x.category.attributes && x.category.attributes.label) || '';
+              var link = (x.link && x.link.attributes && x.link.attributes.href) || '';
+              var imgs = x['im:image'] || [];
+              var img  = imgs.length ? imgs[imgs.length-1].label : '';
+              var id   = (x.id && x.id.attributes && x.id.attributes['im:id']) || name;
+              return { id:'ios'+id, kind:'app', type:'app', src:'appstore',
+                title:name, sub:cat + ' · مجاني على آب ستور', img:img, url:link,
+                end:null, value:0, published:0, plats:['mobile'],
+                tags:['آيفون', f[1], 'مجاني'], cta:'افتح في المتجر' };
+            });
+          }).catch(function(){ return []; });
+        })).then(function(parts){
+          var all = [], seen = {};
+          parts.forEach(function(arr){ arr.forEach(function(it){
+            if(seen[it.title]) return; seen[it.title] = 1; all.push(it);
+          }); });
+          return all;
         });
       } },
 
@@ -555,7 +623,8 @@
     {k:'product', n:'عروض'},
     {k:'soft', n:'برامج'},
     {k:'compete', n:'مسابقات'},
-    {k:'travel', n:'سفر'}
+    {k:'travel', n:'سفر'},
+    {k:'app', n:'موبايل'}
   ];
   var TYPES = [
     {k:'',        n:'كل الأنواع'},
@@ -566,7 +635,8 @@
     {k:'soft',    n:'برامج وكورسات'},
     {k:'contest', n:'مسابقات برمجة'},
     {k:'comp',    n:'جوايز أدبية'},
-    {k:'trip',    n:'سفر'}
+    {k:'trip',    n:'سفر'},
+    {k:'app',     n:'تطبيقات موبايل'}
   ];
   var SORTS = [
     {k:'end',   n:'الأقرب للانتهاء'},
@@ -593,8 +663,8 @@
     var out = [];
     STATIC.forEach(function(g){
       g.items.forEach(function(it, i){
-        var kk = it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : 'soft';
-        var tt = it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : 'soft';
+        var kk = it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : 'soft';
+        var tt = it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : 'soft';
         out.push({ id:'st'+g.section+i, kind:kk, type:tt, src:'static',
           section:g.section, sectionNote:g.note,
           title:it.t, sub:it.s, img:'', url:it.u, end:null, value:0, published:0,
@@ -613,6 +683,7 @@
     if(state.tab === 'soft' && it.kind !== 'soft') return false;
     if(state.tab === 'compete' && it.kind !== 'compete') return false;
     if(state.tab === 'travel' && it.kind !== 'travel') return false;
+    if(state.tab === 'app' && it.kind !== 'app') return false;
     if(state.type && it.type !== state.type) return false;
     if(state.plat && (it.plats || []).indexOf(state.plat) < 0) return false;
     if(state.q){
