@@ -41,6 +41,7 @@
   <div class="hud" id="coins"><span>🪙</span><b id="coinn">0</b></div>
   <div class="hud" id="lvl"><span>Lv</span><b id="lvln">1</b></div>
   <div class="hud" id="alb"><span>🐟</span><b id="albn">0/6</b></div>
+  <div class="hud" id="fev" style="display:none"><span>⚡</span><b id="fevn">12</b></div>
 </div>
 <button id="act">ارمي السنارة</button>
 <div id="toast"></div>
@@ -102,6 +103,8 @@ var coins=0,caught=0;
 var fish={state:'idle',t:0,wait:0,tx:0,ty:0,kind:0,val:0};
 var seen={},parts=[],rings=[],jump=null,shake=0,castAnim=0;
 var streak=0,pred={ang:0.6,speed:0.30,r:5.1,tx:0,ty:0};
+var fever={on:false,left:0};
+var STAGES=['شط الرمل','الميناء القديم','الصخر','غابة النخل','وسط الجزيرة','تحت الجرف','بحر الضباب','قمة الجزيرة'];
 var FISHES=[{n:'سمكة صغيرة',c:'#9BC7D6',lo:8,hi:14,p:0.38,sz:'صغيرة'},
             {n:'سمكة ملوّنة',c:'#E8964A',lo:16,hi:24,p:0.26,sz:'متوسطة'},
             {n:'بوري',c:'#8FBF8A',lo:24,hi:36,p:0.16,sz:'طويلة'},
@@ -606,7 +609,9 @@ function reel(){
   var f=FISHES[fish.kind], val=f.lo+Math.floor(rnd(t*11)*(f.hi-f.lo));
   streak++;
   if(streak>=3) val=Math.round(val*1.5);
+  if(fever.on) val*=2;
   hut.prog+=val; coins+=1; caught++;
+  if(caught%5===0){ fever.on=true; fever.left=12; showToast('موسم السمك — القيمة مضاعفة ١٢ ثانية'); }
   var isNew=!seen[fish.kind]; seen[fish.kind]=1;
   var sc=0; for(var kk in seen) if(seen[kk]) sc++;
   var albumDone=(sc===FISHES.length);
@@ -620,7 +625,7 @@ function reel(){
   var lvlUp=false;
   if(hut.prog>=hut.target && hut.level<hut.maxLevel){
     hut.level++; hut.prog=0; hut.target=150+hut.level*60; lvlUp=true;
-    showToast('العش اتطوّر — المستوى '+hut.level+' من '+hut.maxLevel); shake=11;
+    showToast('المستوى '+hut.level+' — '+STAGES[Math.min(STAGES.length-1,hut.level-1)]); shake=11;
     splash(fish.tx,fish.ty,20);
     blip(520,0.18,0.07); setTimeout(function(){blip(780,0.22,0.06);},140);
     buildStatic();
@@ -652,6 +657,9 @@ function syncHud(){
   document.getElementById('lvln').textContent=hut.level+'/'+hut.maxLevel;
   var sc=0; for(var k in seen) if(seen[k]) sc++;
   document.getElementById('albn').textContent=sc+'/'+FISHES.length;
+  var fe=document.getElementById('fev');
+  if(fever.on){ fe.style.display='flex'; document.getElementById('fevn').textContent=Math.ceil(fever.left)+'ث'; }
+  else fe.style.display='none';
   if(fish.state==='idle') setAct('ارمي السنارة',!!nearWater());
 }
 
@@ -724,6 +732,8 @@ function update(dt){
   }
   for(var ri=rings.length-1;ri>=0;ri--){ rings[ri].life-=dt; if(rings[ri].life<=0) rings.splice(ri,1); }
   if(jump){ jump.t+=dt; if(jump.t>0.75) jump=null; }
+  if(fever.on){ fever.left-=dt; if(fever.left<=0){ fever.on=false; showToast('خلص الموسم'); }
+    else document.getElementById('fevn').textContent=Math.ceil(fever.left)+'ث'; }
   pred.ang+=dt*pred.speed;
   if((fish.state==='cast'||fish.state==='bite')){
     var ddx=pred.tx-fish.tx, ddy=pred.ty-fish.ty;
