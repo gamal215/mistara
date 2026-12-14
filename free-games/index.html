@@ -284,6 +284,23 @@
         { t:'Google Fonts', s:'أكثر من ١٦٠٠ خط عربي ولاتيني، مجاني للاستخدام التجاري.', u:'https://fonts.google.com/', tag:'خطوط', k:'أصول' },
         { t:'Iconify', s:'أكثر من ٢٠٠ ألف أيقونة في مجموعات جاهزة.', u:'https://icon-sets.iconify.design/', tag:'أيقونات', k:'أصول' }
       ]},
+    // مسابقات وجوايز
+    { section:'مسابقات وجوايز مجانية', note:'التقديم مجاني — راجع الشروط والتواريخ في موقع كل جائزة',
+      items:[
+        { t:'جائزة كتارا للرواية العربية', s:'أكبر جائزة للرواية العربية: فئات للروايات المنشورة وغير المنشورة، والتقديم مجاني.', u:'https://www.katara.net/', tag:'رواية', k:'مسابقة' },
+        { t:'جائزة ساويرس الثقافية', s:'للأعمال الأدبية المصرية: رواية وقصة قصيرة وسيناريو، وفئات للمبدعين الشباب.', u:'https://www.sawirisfoundation.org/', tag:'أدب مصري', k:'مسابقة' },
+        { t:'جائزة سلطان العويس', s:'جوايز أدبية وثقافية عربية في الشعر والقصة والنقد.', u:'https://www.alowaisnet.org/', tag:'أدب عربي', k:'مسابقة' },
+        { t:'جائزة الملتقى للقصة القصيرة', s:'مسابقة سنوية للقصة القصيرة العربية من الكويت.', u:'https://www.almultaqa.net/', tag:'قصة قصيرة', k:'مسابقة' }
+      ]},
+    // رحلات وسفر
+    { section:'رحلات وسفر', note:'أدلة وخرايط مجانية — من غير فلوس ومن غير اشتراك',
+      items:[
+        { t:'دليل سفر عربي مجاني', s:'ويكي الرحلات: أدلة مدن وبلدان بالعربي، مكتوبة من مسافرين ومجانية بالكامل.', u:'https://ar.wikivoyage.org/', tag:'ويكي الرحلات', k:'سفر' },
+        { t:'خرايط أوفلاين من غير نت', s:'Organic Maps: خرايط العالم كله تنزّلها وتشتغل بدون إنترنت ولا حساب.', u:'https://www.organicmaps.app/', tag:'خرايط', k:'سفر' },
+        { t:'الخريطة المفتوحة', s:'OpenStreetMap: الخريطة الحرة اللي أي حد يقدر يستخدمها ويعدّل فيها.', u:'https://www.openstreetmap.org/', tag:'خرايط', k:'سفر' },
+        { t:'نوم مجاني عند مضيفين', s:'BeWelcome: شبكة غير ربحية للسفر والمبيت عند ناس من البلد، بحساب مجاني.', u:'https://www.bewelcome.org/', tag:'إقامة', k:'سفر' },
+        { t:'أرخص تذاكر طيران', s:'Google Flights: تقارن الأسعار والتواريخ من غير تسجيل ولا عمولة.', u:'https://www.google.com/travel/flights', tag:'طيران', k:'سفر' }
+      ]},
     // كورسات
     { section:'كورسات مجانية', note:'بتتفرج وتتعلم من غير تسجيل ولا فلوس',
       items:[
@@ -420,6 +437,26 @@
       load:function(){ return fetchJSON('https://www.freetogame.com/api/games?sort-by=popularity')
         .then(function(j){ return (j||[]).slice(0,48).map(normF2P); }); } },
 
+    { key:'codeforces', section:'مسابقات برمجة مفتوحة', note:'مسابقات أونلاين مجانية لأي حد · Codeforces', kind:'compete',
+      load:function(){
+        return fetchJSON('https://codeforces.com/api/contest.list?gym=false').then(function(j){
+          var now = Date.now()/1000;
+          return ((j && j.result) || [])
+            .filter(function(c){ return c.phase === 'BEFORE' && c.startTimeSeconds > now; })
+            .sort(function(a,b){ return a.startTimeSeconds - b.startTimeSeconds; })
+            .slice(0,8)
+            .map(function(c){
+              var st = new Date(c.startTimeSeconds*1000);
+              var hrs = Math.round((c.durationSeconds||0)/3600*10)/10;
+              return { id:'cf'+c.id, kind:'compete', type:'contest', src:'codeforces',
+                title:c.name, sub:'بيبدأ ' + st.toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}) + ' · مدته ' + hrs + ' ساعة',
+                img:'', url:'https://codeforces.com/contest/'+c.id,
+                end:c.startTimeSeconds*1000, value:0, published:c.startTimeSeconds*1000,
+                plats:[], tags:['برمجة','أونلاين','مجاني'], cta:'سجّل' };
+            });
+        });
+      } },
+
     { key:'books', section:'كتب وروايات مجانية', note:'عربي وإنجليزي · ويكي مصدر وأرشيف الإنترنت و Open Library', kind:'book',
       load:function(){
         var jobs = [];
@@ -516,7 +553,9 @@
     {k:'game', n:'ألعاب'},
     {k:'book', n:'كتب'},
     {k:'product', n:'عروض'},
-    {k:'soft', n:'برامج'}
+    {k:'soft', n:'برامج'},
+    {k:'compete', n:'مسابقات'},
+    {k:'travel', n:'سفر'}
   ];
   var TYPES = [
     {k:'',        n:'كل الأنواع'},
@@ -524,7 +563,10 @@
     {k:'loot',    n:'مكافأة جوه اللعبة'},
     {k:'f2p',     n:'مجاني للأبد'},
     {k:'book',    n:'كتب وروايات'},
-    {k:'soft',    n:'برامج وكورسات'}
+    {k:'soft',    n:'برامج وكورسات'},
+    {k:'contest', n:'مسابقات برمجة'},
+    {k:'comp',    n:'جوايز أدبية'},
+    {k:'trip',    n:'سفر'}
   ];
   var SORTS = [
     {k:'end',   n:'الأقرب للانتهاء'},
@@ -551,7 +593,9 @@
     var out = [];
     STATIC.forEach(function(g){
       g.items.forEach(function(it, i){
-        out.push({ id:'st'+g.section+i, kind:'soft', type:'soft', src:'static',
+        var kk = it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : 'soft';
+        var tt = it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : 'soft';
+        out.push({ id:'st'+g.section+i, kind:kk, type:tt, src:'static',
           section:g.section, sectionNote:g.note,
           title:it.t, sub:it.s, img:'', url:it.u, end:null, value:0, published:0,
           plats:[], tags:[it.tag, 'مجاني'], cta:'افتح' });
@@ -567,6 +611,8 @@
     if(state.tab === 'book' && it.kind !== 'book') return false;
     if(state.tab === 'product' && it.kind !== 'product') return false;
     if(state.tab === 'soft' && it.kind !== 'soft') return false;
+    if(state.tab === 'compete' && it.kind !== 'compete') return false;
+    if(state.tab === 'travel' && it.kind !== 'travel') return false;
     if(state.type && it.type !== state.type) return false;
     if(state.plat && (it.plats || []).indexOf(state.plat) < 0) return false;
     if(state.q){
