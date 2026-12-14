@@ -25,12 +25,12 @@
     background:#F2E9DA;color:#5E472E;padding:8px 14px;border-radius:16px;opacity:0;transition:opacity .3s,transform .3s;
     pointer-events:none;white-space:nowrap}
   #toast.on{opacity:1}
-  #start{position:fixed;inset:0;background:#0B2B26f2;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:12px;color:#F3EEDC;text-align:center;padding:26px}
+  #start{position:fixed;inset:0;background:#F2E9DA;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:12px;color:#5E472E;text-align:center;padding:26px}
   #start h1{margin:0;font-size:25px}
-  #start p{margin:0;font-size:14px;line-height:1.85;color:#CFE6DF;max-width:310px}
-  #start button{margin-top:6px;padding:15px 34px;border-radius:30px;border:1px solid #ffffff33;
-    background:#12312B;color:#F3EEDC;font-size:17px}
+  #start p{margin:0;font-size:15px;line-height:1.9;color:#6E563B;max-width:310px}
+  #start button{margin-top:10px;padding:18px 46px;border-radius:26px;border:2px solid #C9B98C;
+    background:#F2E9DA;color:#5E472E;font-size:19px;font-weight:600}
   .hide{display:none!important}
 </style>
 </head>
@@ -40,12 +40,13 @@
   <div class="hud" id="hut"><span>العش</span><b id="hutn">0/150</b><span class="bar"><i id="hutb"></i></span></div>
   <div class="hud" id="coins"><span>🪙</span><b id="coinn">0</b></div>
   <div class="hud" id="lvl"><span>Lv</span><b id="lvln">1</b></div>
+  <div class="hud" id="alb"><span>🐟</span><b id="albn">0/6</b></div>
 </div>
 <button id="act">ارمي السنارة</button>
 <div id="toast"></div>
 <div id="start">
   <h1>جزيرة الصياد</h1>
-  <p>اضغط على الأرض عشان تمشي، واضغط على الميناء أو حد الشط عشان ترمي السنارة. لما «!» تظهر اضغط اسحب. كل سمكة بتقرّبك من تطوير العش.</p>
+  <p>اضغط على الأرض عشان تمشي، وعلى الميناء أو حد الشط عشان ترمي السنارة. لما «!» تظهر اضغط الزر الكبير تسحب. كل سمكة بتقرّبك من تطوير العش، وكل نوع جديد بيتسجل في الألبوم.</p>
   <button id="go">ابدأ</button>
 </div>
 <script>
@@ -604,6 +605,8 @@ function reel(){
   var f=FISHES[fish.kind], val=f.lo+Math.floor(rnd(t*11)*(f.hi-f.lo));
   hut.prog+=val; coins+=1; caught++;
   var isNew=!seen[fish.kind]; seen[fish.kind]=1;
+  var sc=0; for(var kk in seen) if(seen[kk]) sc++;
+  var albumDone=(sc===FISHES.length);
   jump={x:fish.tx,y:fish.ty,t:0,kind:fish.kind};
   splash(fish.tx,fish.ty,14); shake=7;
   var p=iso(fish.tx,fish.ty);
@@ -619,7 +622,13 @@ function reel(){
     blip(520,0.18,0.07); setTimeout(function(){blip(780,0.22,0.06);},140);
     buildStatic();
   }
-  pop('coins'); pop('hut');
+  if(albumDone && !window.__albumDone){
+    window.__albumDone=true; shake=14;
+    setTimeout(function(){ showToast('اكتمل الألبوم — كل الأنواع في شبكتك!'); },1400);
+    blip(660,0.16,0.07); setTimeout(function(){blip(880,0.16,0.06);},150);
+    setTimeout(function(){blip(1040,0.22,0.06);},300);
+  }
+  pop('coins'); pop('hut'); pop('alb');
   if(lvlUp) pop('lvl');
   save(); syncHud();
 }
@@ -638,6 +647,8 @@ function syncHud(){
   document.getElementById('hutb').style.width=Math.min(100,hut.prog/hut.target*100)+'%';
   document.getElementById('coinn').textContent=coins;
   document.getElementById('lvln').textContent=hut.level+'/'+hut.maxLevel;
+  var sc=0; for(var k in seen) if(seen[k]) sc++;
+  document.getElementById('albn').textContent=sc+'/'+FISHES.length;
   if(fish.state==='idle') setAct('ارمي السنارة',!!nearWater());
 }
 
