@@ -544,6 +544,19 @@ place();draw();timer=setInterval(tick,150);
         { t:'roadmap.sh', s:'خرايط طريق مجانية تقولك تتعلم إيه بالترتيب لكل مجال برمجة.', u:'https://roadmap.sh/', tag:'برمجة', k:'كورس' },
         { t:'The Odin Project', s:'منهج ويب كامل مجاني بمشاريع عملية من أول يوم.', u:'https://www.theodinproject.com/', tag:'برمجة', k:'كورس' }
       ]},
+    { section:'ألعاب الكمبيوتر على الموبايل', note:'بورتات ومحركات مفتوحة المصدر · مفيش أي ملفات ألعاب مدفوعة هنا · اتأكدت من اللينكات ١٤ ديسمبر ٢٠٢٦',
+      items:[
+        { t:'DroidPorts — كتالوج البورتات', s:'فهرس بيتابع ١٢١ بورت للكمبيوتر على أندرويد، وبيقول لكل واحد: حالته، وهل محتاج ملفات نسختك، والتحكم. ٥١٪ منهم متأكدين شغالين و٧٦٪ محتاجين ملفات نسختك.', u:'https://droidports.com/platforms/pc/', tag:'فهرس · مرجع', k:'لعبة موبايل' },
+        { t:'OpenTTD — مجاني بالكامل', s:'نقل بالسكك والقطارات، مفتوح المصدر، وفيه جرافيكس وصوت مجاني جوّاه فمش محتاج ملفات اللعبة الأصلية.', u:'https://github.com/OpenTTD/OpenTTD', tag:'مجاني بالكامل', k:'لعبة موبايل' },
+        { t:'OpenRA — مجاني بالكامل', s:'إعادة بناء مفتوحة المصدر لألعاب Westwood الاستراتيجية، بأصول مجانية مرفقة مع المشروع.', u:'https://github.com/OpenRA/OpenRA', tag:'مجاني بالكامل', k:'لعبة موبايل' },
+        { t:'Freedoom — أصول مجانية لمحركات Doom', s:'جرافيكس وأصوات وأسلحة مجانية بالكامل (رخصة حرة) تشتغل مع محركات Doom، فتلعب من غير ما تشتري اللعبة الأصلية.', u:'https://freedoom.github.io/', tag:'مجاني بالكامل', k:'لعبة موبايل' },
+        { t:'fheroes2 — Heroes of Might and Magic II', s:'محرك مفتوح المصدر بيقرا ملفات Heroes II. محتاج ملفات نسختك من اللعبة الأصلية، ومفيش أي ملفات لعبة عندنا.', u:'https://github.com/ihhub/fheroes2', tag:'محتاج ملفات نسختك', k:'لعبة موبايل' },
+        { t:'VCMI — Heroes of Might and Magic III', s:'محرك مفتوح المصدر لـ Heroes III، وليه نسخة أندرويد. محتاج ملفات نسختك من اللعبة.', u:'https://github.com/vcmi/vcmi', tag:'محتاج ملفات نسختك', k:'لعبة موبايل' },
+        { t:'Julius — Caesar III', s:'إعادة بناء دقيقة لمحرك Caesar III على أندرويد. محتاج ملفات نسختك.', u:'https://github.com/bvschaik/julius', tag:'محتاج ملفات نسختك', k:'لعبة موبايل' },
+        { t:'OpenRCT2 — RollerCoaster Tycoon 2', s:'محرك مفتوح المصدر لـ RCT2 بتحسينات كتير. محتاج ملفات نسختك.', u:'https://github.com/OpenRCT2/OpenRCT2', tag:'محتاج ملفات نسختك', k:'لعبة موبايل' },
+        { t:'OpenMW — Morrowind', s:'محرك مفتوح المصدر بيشغّل Morrowind وبيحسّن الأداء. محتاج ملفات نسختك من اللعبة.', u:'https://github.com/OpenMW/openmw', tag:'محتاج ملفات نسختك', k:'لعبة موبايل' },
+        { t:'GameNative — مكتبة Steam وEpic وGOG على أندرويد', s:'بيشغّل ألعاب الكمبيوتر اللي عندك على الموبايل من غير streaming. مش بيبيع ولا بيوزّع ألعاب — بتحتاج حسابك ومكتبتك.', u:'https://github.com/utkarshdalal/GameNative', tag:'محتاج مكتبتك', k:'لعبة موبايل' }
+      ]},
     { section:'عروض شركات — اليابان', note:'لينكات رسمية من الشركات نفسها · الأهلية على صفحتهم · اتأكدت ١٤ ديسمبر ٢٠٢٦',
       items:[
         { t:'MANGA Plus by SHUEISHA', s:'مانجا رسمية من شويشا: أول وآخر فصل من كل عمل مجاني بالكامل، وأغلب الفصول الوسطى بفلوس.', u:'https://mangaplus.shueisha.co.jp/', tag:'يابان · مانجا رسمية', k:'برنامج' },
@@ -1006,8 +1019,8 @@ place();draw();timer=setInterval(tick,150);
     var out = [];
     STATIC.forEach(function(g){
       g.items.forEach(function(it, i){
-        var kk = it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'opp' : it.k === 'فندق' ? 'travel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'money' : 'soft';
-        var tt = it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'grant' : it.k === 'فندق' ? 'hotel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'bank' : 'soft';
+        var kk = it.k === 'لعبة موبايل' ? 'game' : it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'opp' : it.k === 'فندق' ? 'travel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'money' : 'soft';
+        var tt = it.k === 'لعبة موبايل' ? 'port' : it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'grant' : it.k === 'فندق' ? 'hotel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'bank' : 'soft';
         out.push({ id:'st'+g.section+i, kind:kk, type:tt, src:'static',
           section:g.section, sectionNote:g.note,
           title:it.t, sub:it.s, img:'', url:it.u, end:null, value:0, published:0,
@@ -1500,4 +1513,4 @@ place();draw();timer=setInterval(tick,150);
 })();
 </script>
 </body>
-</html>
+      </html>
