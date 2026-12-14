@@ -1,467 +1,565 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ألعاب مجانية الأسبوع ده — وكتب وروايات</title>
-<meta name="description" content="هدايا الألعاب المجانية دلوقتي من كل المنصات، وخصومات ١٠٠٪، وألعاب مجانية للأبد، وكتب وروايات مجانية بالعربي وبالإنجليزي — بيتحدث لوحده من غير تسجيل دخول.">
+<title>مجاني · ألعاب وكتب وبرامج وعروض مجانية</title>
+<meta name="description" content="كل حاجة مجانية في مكان واحد: ألعاب مجانية، كتب وروايات، برامج كاملة، وكورسات — من غير تسجيل دخول ومن غير فلوس.">
 <style>
   :root{
-    --bg:#0b0b0f; --panel:#14141a; --panel-2:#191920;
-    --line:rgba(255,255,255,.09);
-    --ink:#eceff3; --muted:#9aa0ab;
-    --amber:#ffb347; --amber-dim:rgba(255,179,71,.14);
-    --cold:#6fb3d9; --green:#7fe0a0;
+    --bg:#0c1014; --bg2:#11171d; --card:#161e26; --card2:#1b252f;
+    --line:#26323d; --text:#e8eef4; --muted:#8fa3b3;
+    --gold:#e8c07d; --gold2:#f3d9a8; --teal:#39c6a4; --blue:#5aa9e6; --rose:#e88f9a;
+    --shadow:0 6px 20px rgba(0,0,0,.28);
   }
   *{box-sizing:border-box}
-  html,body{margin:0}
+  html,body{margin:0;padding:0}
   body{
-    background:var(--bg);color:var(--ink);
-    font-family:"Segoe UI","Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;line-height:1.5;position:relative;
+    background:radial-gradient(1100px 500px at 80% -10%, #16303a 0%, transparent 60%), var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+    font-size:15px; line-height:1.7; -webkit-text-size-adjust:100%;
   }
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background:
-      radial-gradient(60% 40% at 80% 0%, rgba(255,179,71,.10), transparent 70%),
-      radial-gradient(50% 40% at 10% 10%, rgba(111,179,217,.08), transparent 70%);
-  }
-  .wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:26px 14px 60px}
-  header{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
-  .kicker{font-size:11.5px;letter-spacing:.14em;color:var(--amber);display:flex;align-items:center;gap:8px}
-  .kicker::before{content:"";width:22px;height:1px;background:var(--amber);display:inline-block}
-  h1{margin:0;font-size:clamp(24px,5vw,40px);line-height:1.15;font-weight:800;letter-spacing:-.5px}
-  h1 em{font-style:normal;color:var(--amber)}
-  .sub{margin:0;color:var(--muted);font-size:13.5px;max-width:60ch}
-  .status{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:12px;color:var(--muted);margin-top:4px}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block}
-  .dot.live{box-shadow:0 0 0 3px var(--amber-dim)}
-  button{font:inherit}
-  button.ghost{
-    font-size:12px;color:var(--ink);background:transparent;border:1px solid var(--line);
-    border-radius:9px;padding:6px 11px;cursor:pointer;
-  }
-  button.ghost:hover{border-color:rgba(255,179,71,.5)}
-  button.ghost[disabled]{opacity:.5;cursor:default}
-  /* شريط التحكم */
-  .controls{
-    position:sticky;top:0;z-index:6;margin:0 -14px 16px;padding:10px 14px 12px;
-    background:rgba(11,11,15,.94);border-bottom:1px solid var(--line);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  }
-  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .row + .row{margin-top:8px}
-  .search{flex:1 1 190px;display:flex;align-items:center;gap:7px;background:var(--panel);
-    border:1px solid var(--line);border-radius:11px;padding:7px 10px}
-  .search input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:inherit;font-size:13px;outline:none}
-  .search input::placeholder{color:#6d737d}
-  .chip{
-    font-size:12px;padding:6px 11px;border-radius:999px;cursor:pointer;
-    color:#c4cad3;background:rgba(255,255,255,.04);border:1px solid var(--line);white-space:nowrap;
-  }
-  .chip[aria-pressed="true"]{color:#171207;background:var(--amber);border-color:var(--amber);font-weight:700}
-  .chip .n{font-size:10.5px;opacity:.75;margin-inline-start:4px}
-  select{
-    font:inherit;font-size:12px;color:var(--ink);background:var(--panel);
-    border:1px solid var(--line);border-radius:9px;padding:6px 8px;cursor:pointer;
-  }
-  .filters{display:flex}
-  .drawer{display:none;padding:0 0 10px;margin:-6px 0 14px}
-  .drawer.on{display:block}
-  .drawer .row{margin-top:8px}
-  /* الأقسام */
-  section{margin-bottom:26px}
-  .sec-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px;margin:0 0 10px}
-  .sec-head h2{margin:0;font-size:16px;font-weight:800}
-  .sec-head .src{font-size:11px;color:var(--muted)}
-  .sec-head .cnt{font-size:11px;color:var(--amber);margin-inline-start:auto}
-  .grid{display:grid;gap:10px;grid-template-columns:1fr}
-  @media (min-width:680px){ .grid{grid-template-columns:1fr 1fr} }
-  .card{
-    display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:14px;
-    background:var(--panel);position:relative;overflow:hidden;
-  }
-  .card:hover{border-color:rgba(255,179,71,.35)}
-  .card .thumb{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;
-    background:#1d1d25;flex:0 0 auto}
-  .card.book .thumb{width:68px;height:98px}
-  .card .thumb .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;
-    font-weight:800;color:#4b515d}
-  .card .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .card .body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 14px 56px}
 
-  .card .t{font-size:13.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .card .m{font-size:11.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
-  .tag{font-size:10.5px;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#c9ced6}
-  .tag.end{color:#ffd39b;background:var(--amber-dim)}
-  .tag.free{color:var(--green);background:rgba(127,224,160,.12)}
-  .tag.src{color:var(--cold);background:rgba(111,179,217,.12)}
-  .go{
-    margin-top:auto;align-self:flex-start;font-size:11.5px;font-weight:700;text-decoration:none;
-    color:#171207;background:var(--amber);border-radius:8px;padding:4px 9px;
+  header.top{padding:22px 0 10px}
+  h1{font-size:24px;margin:0 0 6px;letter-spacing:0}
+  h1 span{color:var(--gold)}
+  .lead{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+  .dot{width:7px;height:7px;border-radius:50%;background:#5b6b78;display:inline-block;vertical-align:middle}
+  .dot.live{background:var(--teal);box-shadow:0 0 0 3px rgba(57,198,164,.15)}
+  .ghost{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:6px 11px;font:inherit;font-size:12px;cursor:pointer}
+  .ghost:disabled{opacity:.5;cursor:default}
+
+  /* المميز */
+  .featured{margin:18px 0 6px}
+  .featured .head{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+  .featured h2{font-size:19px;margin:0;color:var(--gold)}
+  .featured .head p{margin:0;color:var(--muted);font-size:12.5px}
+  .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px}
+  .fcard{
+    position:relative;display:flex;flex-direction:column;gap:8px;
+    background:linear-gradient(160deg,#1d2530 0%,#161e26 60%);
+    border:1px solid #3a3327;border-radius:14px;padding:14px 14px 12px;
+    box-shadow:var(--shadow);overflow:hidden;
   }
-  .go.alt{color:var(--ink);background:rgba(255,255,255,.08)}
-  .empty,.err{font-size:12.5px;color:var(--muted);padding:10px 0}
-  .err{color:#ffb0a8}
-  .skeleton{height:104px;border-radius:14px;background:linear-gradient(90deg,#15151c,#1d1d26,#15151c);
-    background-size:200% 100%;animation:sh 1.2s infinite linear}
-  @keyframes sh{0%{background-position:0 0}100%{background-position:-200% 0}}
-  @media (prefers-reduced-motion:reduce){ .skeleton{animation:none} }
-  footer{margin-top:10px;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
-  footer a{color:var(--cold);text-decoration:none}
-  .fine{opacity:.8;font-size:11px;line-height:1.7}
-  .hide{display:none !important}
-  .more{margin-top:10px;display:block;width:100%;text-align:center;padding:9px;border-radius:11px}
+  .fcard:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold),#8a6b32)}
+  .fcard .kind{font-size:11px;color:var(--gold);letter-spacing:.4px}
+  .fcard h3{margin:0;font-size:16.5px;line-height:1.45}
+  .fcard p{margin:0;color:var(--muted);font-size:12.5px}
+  .fcard .foot{margin-top:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .fcard .go{
+    background:var(--gold);color:#1a1408;font-weight:700;border-radius:9px;
+    padding:7px 13px;font-size:12.5px
+  }
+  .fcard .meta{font-size:11.5px;color:#7f8b96}
+  .fcard.soon{opacity:.72}
+  .fcard.soon .go{background:var(--card2);color:var(--muted);font-weight:400}
+
+  /* أدوات التصفية */
+  .controls{position:sticky;top:0;z-index:9;background:rgba(12,16,20,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 0 8px;margin:18px 0 4px}
+  .searchrow{display:flex;gap:8px;align-items:center}
+  .searchrow input[type=search]{
+    flex:1;background:var(--card);border:1px solid var(--line);border-radius:11px;
+    color:var(--text);padding:10px 13px;font:inherit;font-size:14px;min-width:0
+  }
+  .searchrow input::placeholder{color:#6f7f8c}
+  .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .tabs{margin-top:8px}
+  .chip{
+    background:var(--card);border:1px solid var(--line);color:var(--muted);
+    border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap
+  }
+  .chip[aria-pressed=true],.chip.on{background:#1f3a3a;border-color:#2f6f61;color:#c9f3e8}
+  .chip b{color:var(--text);font-weight:600}
+  .drawer{max-height:0;overflow:hidden;transition:max-height .22s ease}
+  .drawer.open{max-height:340px}
+  .filters{padding:8px 0 2px}
+  .filters .lbl{font-size:11.5px;color:#6f7f8c;margin-inline-end:4px}
+
+  /* الأقسام */
+  section{margin:26px 0 0}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+  .sec-head h2{font-size:17.5px;margin:0}
+  .sec-head .note{font-size:12px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:11px}
+  .card{
+    display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;box-shadow:var(--shadow)
+  }
+  .card .thumb{
+    aspect-ratio:16/9;background:var(--card2);display:flex;align-items:center;justify-content:center;
+    font-size:26px;font-weight:700;color:#2b3945;overflow:hidden
+  }
+  .card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .body{padding:9px 11px 11px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .card h3{margin:0;font-size:13.5px;line-height:1.5;font-weight:600}
+  .card .sub{margin:0;color:var(--muted);font-size:11.5px;line-height:1.5;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+  .tag{font-size:10.5px;color:#9fb3c2;background:#1d2a34;border-radius:6px;padding:2px 7px}
+  .tag.warn{color:#ffd9a1;background:#3a2f1c}
+  .tag.free{color:#a9f0d9;background:#15332c}
+  .card .cta{
+    display:block;text-align:center;margin-top:7px;border:1px solid #2f6f61;color:#bfeedf;
+    border-radius:8px;padding:6px 0;font-size:12px
+  }
+  .err{font-size:12px;color:#e2a0a0;background:#2a1c1e;border:1px solid #43292d;border-radius:9px;padding:7px 11px;margin:0 0 8px}
+  .empty{color:var(--muted);font-size:13px;padding:18px 0}
+  .add{background:linear-gradient(180deg,#2b6b5b,#215448);border-color:#3f8a76;color:#e8fff8}
+  .modal{position:fixed;inset:0;z-index:40;background:rgba(4,7,9,.72);display:flex;align-items:flex-end;justify-content:center;padding:0}
+  .modal[hidden]{display:none}
+  .sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--card);
+    border:1px solid var(--line);border-radius:16px 16px 0 0;padding:16px 16px 20px;box-shadow:0 -8px 30px rgba(0,0,0,.4)}
+  .sheet h2{margin:0 0 4px;font-size:17px}
+  .sheet .hint{margin:0 0 12px;color:var(--muted);font-size:12.5px}
+  .sheet label{display:block;font-size:12.5px;color:#b9c8d4;margin:0 0 10px}
+  .sheet input,.sheet select{width:100%;margin-top:4px;background:var(--bg2);border:1px solid var(--line);
+    border-radius:10px;color:var(--text);padding:9px 11px;font:inherit;font-size:14px}
+  .sheet .actions{display:flex;gap:8px;margin-top:4px}
+  .sheet .primary{flex:1;background:var(--teal);color:#06231d;font-weight:700;border:0;border-radius:10px;padding:11px 0;font:inherit;font-size:14px;cursor:pointer}
+  .sheet .fine{margin:12px 0 0;font-size:11.5px;color:#6f7f8c;line-height:1.7}
+  .err2{margin:0 0 8px;font-size:12.5px;color:#f0b3b3;background:#2a1c1e;border:1px solid #43292d;border-radius:9px;padding:7px 10px}
+  @media (min-width:640px){ .modal{align-items:center} .sheet{border-radius:16px} }
+  footer{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);color:#6f7f8c;font-size:12px;text-align:center}
+  footer a{color:var(--gold2)}
+  @media (max-width:520px){
+    h1{font-size:21px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:9px}
+    .card h3{font-size:12.5px}
+    .card .thumb{font-size:22px}
+    .fgrid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <span class="kicker">بيتحدث لوحده · من غير تسجيل دخول</span>
-    <h1>ألعاب مجانية الأسبوع ده <em>وكتب وروايات</em></h1>
-    <p class="sub">هدايا الألعاب المجانية من كل المنصات، وخصومات ١٠٠٪، وألعاب مجانية للأبد، وكتب وروايات تقراها ببلاش. كل حاجة هنا مجانية فعلًا — مفيش حاجة مدفوعة.</p>
-    <div class="status">
-      <span><span class="dot live" id="dot"></span> <span id="stamp">بيحمّل…</span></span>
+
+  <header class="top">
+    <h1>كل حاجة <span>مجانية</span> في مكان واحد</h1>
+    <p class="lead">ألعاب، كتب وروايات، برامج كاملة، وكورسات — من غير تسجيل دخول ومن غير فلوس. اللي بيتغير كل يوم بيتحدّث لوحده.</p>
+    <div class="bar">
+      <span><span class="dot" id="dot"></span> <span id="stamp">بيحمّل…</span></span>
       <span id="total"></span>
       <button class="ghost" id="refresh" type="button">حدّث دلوقتي</button>
+      <button class="ghost add" id="addBtn" type="button">أضف حاجة مجانية</button>
     </div>
   </header>
 
-  <div class="controls">
-    <div class="row">
-      <label class="search">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9aa0ab" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="دوّر على لعبة أو كتاب…" autocomplete="off">
-      </label>
-      <div class="row" id="tabs">
-        <button class="chip" data-tab="all" aria-pressed="true">الكل</button>
-        <button class="chip" data-tab="game" aria-pressed="false">ألعاب</button>
-        <button class="chip" data-tab="book" aria-pressed="false">كتب</button>
-      </div>
+  <div class="featured">
+    <div class="head">
+      <h2>المميز</h2>
+      <p>من شغل جمال أيمن — رواياته وأدواته ومذكراته</p>
     </div>
-    <div class="row">
-      <select id="sort" aria-label="ترتيب">
-        <option value="deadline">الأقرب للانتهاء</option>
-        <option value="new">الأحدث</option>
-        <option value="value">الأعلى قيمة</option>
-        <option value="az">أبجدي</option>
-      </select>
-      <button class="chip" id="drawerBtn" type="button" aria-expanded="false" aria-controls="drawer">فلاتر <span id="fcount"></span></button>
-      <span style="font-size:11.5px;color:var(--muted)" id="shown"></span>
-    </div>
+    <div class="fgrid" id="featured"></div>
   </div>
 
-  <div class="drawer" id="drawer">
-    <div class="row filters on" id="filters">
-      <span style="font-size:11.5px;color:var(--muted)">نوع</span>
-      <button class="chip" data-kind="all" aria-pressed="true">الكل</button>
-      <button class="chip" data-kind="giveaway" aria-pressed="false">هدية مجانية</button>
-      <button class="chip" data-kind="deal" aria-pressed="false">خصم ١٠٠٪</button>
-      <button class="chip" data-kind="f2p" aria-pressed="false">مجاني للأبد</button>
-      <button class="chip" data-kind="book" aria-pressed="false">كتب</button>
+  <div class="controls">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="دوّر على لعبة أو كتاب أو برنامج…" autocomplete="off">
+      <button class="chip" id="drawerBtn" type="button" aria-expanded="false" aria-controls="drawer">فلاتر <b id="fcount"></b></button>
     </div>
-    <div class="row filters on" id="platforms">
-      <span style="font-size:11.5px;color:var(--muted)">منصة</span>
-      <button class="chip" data-plat="all" aria-pressed="true">الكل</button>
-      <button class="chip" data-plat="pc" aria-pressed="false">كمبيوتر</button>
-      <button class="chip" data-plat="playstation" aria-pressed="false">PlayStation</button>
-      <button class="chip" data-plat="xbox" aria-pressed="false">Xbox</button>
-      <button class="chip" data-plat="switch" aria-pressed="false">Switch</button>
-      <button class="chip" data-plat="mobile" aria-pressed="false">موبايل</button>
+    <div class="row tabs" id="tabs"></div>
+    <div class="row tabs" id="sorts"></div>
+    <div class="drawer" id="drawer">
+      <div class="row filters" id="types"></div>
+      <div class="row filters" id="platforms"></div>
     </div>
   </div>
 
   <div id="sections"></div>
 
-  <footer>
-    <div class="fine">
-      المصادر: <a href="https://www.gamerpower.com" target="_blank" rel="noopener">GamerPower</a> لهدايا الألعاب ·
-      <a href="https://www.cheapshark.com" target="_blank" rel="noopener">CheapShark</a> لخصومات المتاجر ·
-      <a href="https://www.freetogame.com" target="_blank" rel="noopener">FreeToGame</a> للمجاني للأبد ·
-      <a href="https://ar.wikisource.org" target="_blank" rel="noopener">ويكي مصدر</a> للكتب العربية ·
-      <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a> و
-      <a href="https://archive.org" target="_blank" rel="noopener">أرشيف الإنترنت</a> للكتب الأجنبية.
+  <div class="modal" id="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+      <h2 id="mtitle">أضف حاجة مجانية</h2>
+      <p class="hint">اكتب الاسم واللينك والمصدر. بنفتح اللينك ونتأكد إنه مجاني فعلًا قبل ما ينشر.</p>
+      <label>الاسم
+        <input id="f_name" type="text" maxlength="90" placeholder="اسم اللعبة أو الكتاب أو البرنامج">
+      </label>
+      <label>اللينك
+        <input id="f_url" type="url" inputmode="url" dir="ltr" placeholder="https://...">
+      </label>
+      <label>المصدر أو الشركة
+        <input id="f_src" type="text" maxlength="60" placeholder="مثال: Epic Games">
+      </label>
+      <label>النوع
+        <select id="f_kind">
+          <option value="لعبة">لعبة</option>
+          <option value="كتاب أو رواية">كتاب أو رواية</option>
+          <option value="برنامج أو أداة">برنامج أو أداة</option>
+          <option value="عرض أو هدية">عرض أو هدية</option>
+        </select>
+      </label>
+      <label>ملاحظة (اختياري)
+        <input id="f_note" type="text" maxlength="140" placeholder="مجانية ليه؟ محتاجة تسجيل؟">
+      </label>
+      <p class="err2" id="ferr" hidden></p>
+      <div class="actions">
+        <button class="primary" id="f_send" type="button">ابعتها للمراجعة</button>
+        <button class="ghost" id="f_cancel" type="button">إلغاء</button>
+      </div>
+      <p class="fine">الطريق: الفورم بيفتح «Issue» على جيت هاب بالمعلومات، والإضافة بتراجع قبل النشر. محتوى جمال أيمن نفسه بيتضاف على طول من غير مراجعة.</p>
     </div>
-    <div>© جمال أيمن</div>
+  </div>
+
+  <footer>
+    مجاني — صفحة بيجمعها <a href="https://gamal215.github.io/start/">جمال أيمن</a> · © جمال أيمن<br>
+    المصادر بتتحدّث تلقائيًا من GamerPower و CheapShark و FreeToGame وويكي مصدر وأرشيف الإنترنت و Open Library.
   </footer>
 </div>
 
 <script>
 (function(){
   'use strict';
-  var TTL = 20 * 60 * 1000;          // الكاش: ٢٠ دقيقة
-  var CK = 'fg2_';
-  var state = { items: [], tab:'all', kind:'all', plat:'all', q:'', sort:'deadline', loading:0, errors:{}, expand:{} };
+
+  // ---------- المميز: شغل جمال أيمن ----------
+  var FEATURED = [
+    { kind:'رواية', title:'ختم الغسق', sub:'ليث يفتح كتابًا بلا اسم، فيبدأ العالم ينسى. ٣٣ جزء منشور على واتباد، وبيتحدّث.',
+      url:'https://www.wattpad.com/story/420937524', meta:'عربي · واتباد', cta:'اقرا الرواية' },
+    { kind:'رواية', title:'The Dusk Seal', sub:'نفس الرواية بالإنجليزي للقارئ الأجنبي. ٣٢ جزء وبتزيد.',
+      url:'https://www.wattpad.com/story/420930466', meta:'English · Wattpad', cta:'Read in English' },
+    { kind:'كتاب', title:'ختم الغسق — نسخة كاملة', sub:'PDF و EPUB تنزّلها وتقراها على أي جهاز، من غير حساب.',
+      url:'https://gamal-ayman.itch.io/', meta:'PDF + EPUB', cta:'نزّل النسخة' },
+    { kind:'منصة', title:'منصة نور', sub:'منهج الابتدائي المصري: دروس وألعاب للطالب، ومتابعة واضحة لولي الأمر.',
+      url:'https://noor-platform-19f.pages.dev/', meta:'عربي · مجاني', cta:'افتح المنصة' },
+    { kind:'أدوات', title:'أدوات جمال — ٢١ أداة', sub:'ورقة عمل، أسئلة اختيار من متعدد، تحضير درس، شهادات، جدول حصص، ودمج PDF.',
+      url:'https://gamal215.github.io/tools/', meta:'للمدرسين · في المتصفح', cta:'افتح الأدوات' },
+    { kind:'مذكرات', title:'مذكرات جاهزة للطبع', sub:'عربي وتربية إسلامية، بصفحات وأسعار وأكواد QR. في منها عينة مجانية.',
+      url:'https://gamal215.github.io/noor-packs/', meta:'عربي ودين', cta:'شوف المذكرات' },
+    { kind:'كل الشغل', title:'صفحة واحدة لكل شغلي', sub:'الأدوات والألعاب والمذكرات في مكان واحد، كلها من غير تسجيل.',
+      url:'https://gamal215.github.io/start/', meta:'كل المشاريع', cta:'افتح الصفحة' },
+    { kind:'لعبة', title:'حارس المسلّة', sub:'دفاع ثلاثي الأبعاد: حصن صغير في الصحرا وعصابات بتتقدّم على البوابة. باللمس.',
+      url:'https://gamal215.github.io/hares-almasalla/', meta:'٣دي · موبايل', cta:'العب' },
+    { kind:'لعبة', title:'لعبة الصيد', sub:'اقعد على الرصيف، اختار الطُعم، واصطاد في مية فيروزية هادية.',
+      url:'https://gamal215.github.io/mistara/fish/', meta:'في المتصفح', cta:'العب' },
+    { kind:'لعبة', title:'لعبة المشاعل', sub:'مغامرة بمشاعل وألغاز، كل ما تنوّر حاجة الطريق يفتح.',
+      url:'https://gamal215.github.io/mistara/myth/', meta:'في المتصفح', cta:'العب' },
+    { kind:'مجسمات', title:'مجسمات علمية ٣دي', sub:'الذرة والمجموعة الشمسية وعالم الكم، بتلف بإيدك وتتفرج عليها من أي ناحية.',
+      url:'https://gamal215.github.io/science-3d/', meta:'٣دي · تعليمي', cta:'جرّب' },
+    { kind:'قيد الكتابة', title:'الخزانة', sub:'رواية تاريخية في زمن الشدة المستنصرية. لسه بتتكتب، وهنعلن أول جزء هنا.',
+      url:'', meta:'قريبًا', cta:'قريبًا', soon:true }
+  ];
+
+  // ---------- منتجات وبرامج مجانية دايمًا (مراجعة يدويًا) ----------
+  var STATIC = [
+    // برامج كاملة مجانية
+    { section:'برامج كاملة مجانية', note:'من شركات ومشاريع عالمية · مجاني للأبد',
+      items:[
+        { t:'Visual Studio Code', s:'محرر كود من مايكروسوفت، مجاني بالكامل.', u:'https://code.visualstudio.com/', tag:'مايكروسوفت', k:'برنامج' },
+        { t:'PowerToys', s:'حزمة أدوات ويندوز من مايكروسوفت: تقسيم الشاشة، تغيير أسماء، ألوان.', u:'https://github.com/microsoft/PowerToys', tag:'مايكروسوفت', k:'برنامج' },
+        { t:'LibreOffice', s:'حزمة مكتبية كاملة بديل أوفيس: وورد وإكسيل وبوربوينت.', u:'https://www.libreoffice.org/download/', tag:'مكتبي', k:'برنامج' },
+        { t:'GIMP', s:'تحرير صور احترافي، بديل فوتوشوب.', u:'https://www.gimp.org/downloads/', tag:'صور', k:'برنامج' },
+        { t:'Krita', s:'رسم رقمي ومانجا، مبني للرسامين.', u:'https://krita.org/en/download/', tag:'رسم', k:'برنامج' },
+        { t:'Inkscape', s:'رسم فيكتور و SVG، بديل إليستريتور.', u:'https://inkscape.org/release/', tag:'فيكتور', k:'برنامج' },
+        { t:'OBS Studio', s:'تسجيل الشاشة وبث مباشر.', u:'https://obsproject.com/download', tag:'فيديو', k:'برنامج' },
+        { t:'DaVinci Resolve', s:'مونتاج وتصحيح ألوان بمستوى استوديوهات، فيه نسخة مجانية كاملة.', u:'https://www.blackmagicdesign.com/products/davinciresolve', tag:'مونتاج', k:'برنامج' },
+        { t:'Audacity', s:'تسجيل وتنقية صوت.', u:'https://www.audacityteam.org/download/', tag:'صوت', k:'برنامج' },
+        { t:'Shotcut', s:'مونتاج فيديو خفيف على الأجهزة الضعيفة.', u:'https://shotcut.org/download/', tag:'مونتاج', k:'برنامج' }
+      ]},
+    // خطوط وأيقونات
+    { section:'خطوط وأيقونات مجانية', note:'تنزّل وتستخدم من غير حساب',
+      items:[
+        { t:'Google Fonts', s:'أكثر من ١٦٠٠ خط عربي ولاتيني، مجاني للاستخدام التجاري.', u:'https://fonts.google.com/', tag:'خطوط', k:'أصول' },
+        { t:'Iconify', s:'أكثر من ٢٠٠ ألف أيقونة في مجموعات جاهزة.', u:'https://icon-sets.iconify.design/', tag:'أيقونات', k:'أصول' }
+      ]},
+    // كورسات
+    { section:'كورسات مجانية', note:'بتتفرج وتتعلم من غير تسجيل ولا فلوس',
+      items:[
+        { t:'خان أكاديمي بالعربي', s:'رياضيات وعلوم ولغة عربية من الابتدائي للثانوي، بالعربي.', u:'https://ar.khanacademy.org/', tag:'مدرسة', k:'كورس' },
+        { t:'MIT OpenCourseWare', s:'محاضرات وملاحظات معهد ماساتشوستس كاملة ومفتوحة.', u:'https://ocw.mit.edu/', tag:'جامعة', k:'كورس' },
+        { t:'freeCodeCamp', s:'تعلم برمجة من الصفر بشهادات مجانية.', u:'https://www.freecodecamp.org/', tag:'برمجة', k:'كورس' }
+      ]}
+  ];
+
+  // ---------- حالة ----------
+  var state = { items:[], loading:0, errors:[], tab:'all', q:'', type:'', plat:'', sort:'end' };
+  var CK = 'freehub3:';
+  var TTL = 20 * 60 * 1000;
+  var STORES = {};
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 
   function cacheGet(k){
-    try{
-      var raw = localStorage.getItem(CK+k); if(!raw) return null;
-      var o = JSON.parse(raw);
-      if(!o || !o.t || (Date.now()-o.t) > TTL) return null;
-      return o.v;
+    try{ var raw = localStorage.getItem(CK+k); if(!raw) return null;
+      var o = JSON.parse(raw); if(!o || !o.t || Date.now()-o.t > TTL) return null; return o.v;
     }catch(e){ return null; }
   }
   function cacheSet(k,v){ try{ localStorage.setItem(CK+k, JSON.stringify({t:Date.now(), v:v})); }catch(e){} }
 
   function fetchJSON(url, ms){
-    var ac = ('AbortController' in window) ? new AbortController() : null;
-    var to = ac ? setTimeout(function(){ ac.abort(); }, ms || 15000) : null;
-    var opt = ac ? {signal: ac.signal} : {};
-    return fetch(url, opt).then(function(r){
-      if(!r.ok) throw new Error('HTTP '+r.status);
-      return r.json();
-    }).then(function(j){ if(to) clearTimeout(to); return j; },
-            function(e){ if(to) clearTimeout(to); throw e; });
-  }
-  function fetchText(url, ms){
-    var ac = ('AbortController' in window) ? new AbortController() : null;
-    var to = ac ? setTimeout(function(){ ac.abort(); }, ms || 15000) : null;
-    return fetch(url, ac ? {signal: ac.signal} : {}).then(function(r){
-      if(!r.ok) throw new Error('HTTP '+r.status);
-      return r.text();
-    }).then(function(t){ if(to) clearTimeout(to); return t; },
-            function(e){ if(to) clearTimeout(to); throw e; });
+    ms = ms || 15000;
+    return new Promise(function(resolve, reject){
+      var done = false;
+      var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function(){ done = true; if(ctl) ctl.abort(); reject(new Error('timeout')); }, ms);
+      fetch(url, ctl ? {signal: ctl.signal} : {}).then(function(r){
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        return r.json();
+      }).then(function(j){
+        if(done) return; done = true; clearTimeout(timer); resolve(j);
+      }).catch(function(e){
+        if(done) return; done = true; clearTimeout(timer); reject(e);
+      });
+    });
   }
 
-  // ---------- المصادر ----------
-  var STORES = {};
-
-  function normGameGiveaway(g){
-    var end = null;
-    if(g.end_date && g.end_date !== 'N/A'){
-      var d = new Date(String(g.end_date).replace(' ','T'));
-      if(!isNaN(d.getTime())) end = d.getTime();
-    }
-    var plats = String(g.platforms||'').toLowerCase();
+  // ---------- تحويل البيانات ----------
+  function platList(s){
+    s = String(s||'').toLowerCase();
     var pf = [];
-    if(plats.indexOf('pc')>-1 || plats.indexOf('steam')>-1 || plats.indexOf('epic')>-1 || plats.indexOf('gog')>-1 || plats.indexOf('itch')>-1) pf.push('pc');
-    if(plats.indexOf('playstation')>-1 || plats.indexOf('ps4')>-1 || plats.indexOf('ps5')>-1) pf.push('playstation');
-    if(plats.indexOf('xbox')>-1) pf.push('xbox');
-    if(plats.indexOf('switch')>-1) pf.push('switch');
-    if(plats.indexOf('android')>-1 || plats.indexOf('ios')>-1 || plats.indexOf('mobile')>-1) pf.push('mobile');
-    var worth = parseFloat(String(g.worth||'').replace(/[^0-9.]/g,'')) || 0;
-    var pub = new Date(String(g.published_date||'').replace(' ','T')).getTime() || 0;
-    return {
-      id: 'gp'+g.id, kind:'game', type:'giveaway', src:'gamerpower',
-      title: g.title, sub: g.description || '',
-      img: g.image || g.thumbnail || '', url: g.open_giveaway_url || g.gamerpower_url || '',
-      end: end, value: worth, price: '', published: pub,
-      plats: pf, tags: [g.platforms || '', g.type || ''].filter(Boolean)
-    };
+    if(/pc|steam|epic|gog|itch|drm/.test(s)) pf.push('pc');
+    if(/playstation|ps4|ps5/.test(s)) pf.push('playstation');
+    if(/xbox/.test(s)) pf.push('xbox');
+    if(/switch/.test(s)) pf.push('switch');
+    if(/android|ios|mobile/.test(s)) pf.push('mobile');
+    return pf;
   }
+  function endTime(s){
+    if(!s || s === 'N/A') return null;
+    var d = new Date(String(s).replace(' ','T'));
+    return isNaN(d.getTime()) ? null : d.getTime();
+  }
+  function num(s){ return parseFloat(String(s||'').replace(/[^0-9.]/g,'')) || 0; }
 
+  function normGiveaway(g){
+    return { id:'gp'+g.id, kind:'game', type:'giveaway', src:'gamerpower',
+      title:g.title, sub:g.description || '', img:g.image || g.thumbnail || '',
+      url:g.open_giveaway_url || g.gamerpower_url || '', end:endTime(g.end_date),
+      value:num(g.worth), published:endTime(g.published_date) || 0,
+      plats:platList(g.platforms), tags:[g.platforms||'', g.type||''].filter(Boolean), cta:'خد الهدية' };
+  }
+  function normLoot(g){
+    var it = normGiveaway(g);
+    it.id = 'loot'+g.id; it.type = 'loot'; it.src = 'loot';
+    it.tags = ['جوه اللعبة', g.platforms||''].filter(Boolean); it.cta = 'خد الكود';
+    return it;
+  }
   function normDeal(d){
-    var store = STORES[d.storeID] || ('متجر '+d.storeID);
-    return {
-      id: 'cs'+d.dealID, kind:'game', type:'deal', src:'cheapshark',
-      title: d.title, sub: store,
-      img: d.thumb || '', url: 'https://www.cheapshark.com/redirect?dealID='+encodeURIComponent(d.dealID),
-      end: null, value: parseFloat(d.normalPrice)||0, price: '$'+d.normalPrice, published: 0,
-      plats: ['pc'], tags: [store, '-'+Math.round(parseFloat(d.savings)||0)+'%']
-    };
+    var store = STORES[d.storeID] || 'متجر';
+    if(Math.abs(parseFloat(d.salePrice) || 0) > 0.001) return null;   // لازم يكون مجاني فعلًا
+    return { id:'cs'+d.dealID, kind:'game', type:'deal', src:'cheapshark',
+      title:d.title, sub:store, img:d.thumb || '',
+      url:'https://www.cheapshark.com/redirect?dealID='+encodeURIComponent(d.dealID),
+      end:null, value:num(d.normalPrice), published:0, plats:['pc'],
+      tags:[store, 'كان $'+d.normalPrice], cta:'خد العرض' };
   }
-
   function normF2P(g){
-    var p = String(g.platform||'').toLowerCase();
-    return {
-      id:'ftg'+g.id, kind:'game', type:'f2p', src:'freetogame',
-      title: g.title, sub: g.short_description || '',
-      img: g.thumbnail || '', url: g.freetogame_profile_url || g.game_url || '',
-      end: null, value: 0, price: '', published: new Date(g.release_date||'').getTime() || 0,
-      plats: p.indexOf('browser')>-1 ? ['pc'] : ['pc'], tags: [g.genre||'', g.platform||''].filter(Boolean)
-    };
+    return { id:'ftg'+g.id, kind:'game', type:'f2p', src:'freetogame',
+      title:g.title, sub:g.short_description || '', img:g.thumbnail || '',
+      url:g.freetogame_profile_url || g.game_url || '', end:null, value:0, published:0,
+      plats:['pc'], tags:[g.genre||'', 'مجاني للأبد'].filter(Boolean), cta:'شوف اللعبة' };
   }
-
   function normWiki(j, label){
-    var pages = (j && j.query && j.query.pages) ? j.query.pages : {};
-    var out = [];
+    var pages = (j && j.query && j.query.pages) ? j.query.pages : {}, out = [];
     Object.keys(pages).forEach(function(k){
       var p = pages[k];
       if(!p || !p.title) return;
-      if(/معلومات|فهرس|تصنيف|مشروع ويكي/.test(p.title)) return;
-      if(/^(مستخدم|نقاش|ويكي|قالب|ملف|تصنيف|مساعدة|بوابة)\s*:/.test(p.title)) return;  // مش صفحات كتب
-      out.push({
-        id:'ws'+p.pageid, kind:'book', type:'book', src:'wikisource',
-        title: p.title, sub: label,
-        img: (p.thumbnail && p.thumbnail.source) || '',
-        url: p.fullurl || ('https://ar.wikisource.org/wiki/'+encodeURIComponent(p.title)),
-        end:null, value:0, price:'', published:0, plats:[], tags:['عربي','ويكي مصدر']
-      });
+      if(/^(مستخدم|نقاش|ويكي مصدر|ويكي|قالب|ملف|تصنيف|مساعدة|بوابة|معلومات)\s*:/.test(p.title)) return;
+      if(/فهرس|مشروع ويكي/.test(p.title)) return;
+      out.push({ id:'ws'+p.pageid, kind:'book', type:'book', src:'wikisource',
+        title:p.title, sub:label, img:(p.thumbnail && p.thumbnail.source) || '',
+        url:p.fullurl || ('https://ar.wikisource.org/wiki/'+encodeURIComponent(p.title)),
+        end:null, value:0, published:0, plats:[],
+        tags:['عربي','ويكي مصدر'], cta:'اقرا' });
     });
     return out;
   }
-
   function normOL(d){
-    var cover = d.cover_i ? ('https://covers.openlibrary.org/b/id/'+d.cover_i+'-M.jpg') : '';
     var ia = (d.ia && d.ia[0]) ? d.ia[0] : '';
-    return {
-      id:'ol'+(d.key||d.title), kind:'book', type:'book', src:'openlibrary',
-      title: d.title, sub: (d.author_name && d.author_name[0]) ? d.author_name[0] : 'مؤلف غير معروف',
-      img: cover,
+    return { id:'ol'+(d.key||d.title), kind:'book', type:'book', src:'openlibrary',
+      title:d.title, sub:(d.author_name && d.author_name[0]) || 'مؤلف غير معروف',
+      img:d.cover_i ? ('https://covers.openlibrary.org/b/id/'+d.cover_i+'-M.jpg') : '',
       url: ia ? ('https://archive.org/details/'+encodeURIComponent(ia)) : ('https://openlibrary.org'+(d.key||'')),
-      end:null, value:0, price:'', published: (d.first_publish_year||0)*1e10, plats:[],
-      tags: ['إنجليزي','ملكية عامة'].concat(d.first_publish_year?[String(d.first_publish_year)]:[])
-    };
+      end:null, value:0, published:(d.first_publish_year||0)*1e10, plats:[],
+      tags:['إنجليزي','ملكية عامة'], cta:'اقرا' };
+  }
+  function normIA(d, src, tags){
+    return { id:src+d.identifier, kind:'book', type:'book', src:src,
+      title:d.title || d.identifier,
+      sub:(d.creator && (Array.isArray(d.creator)? d.creator[0] : d.creator)) || 'أرشيف الإنترنت',
+      img:'https://archive.org/services/img/'+encodeURIComponent(d.identifier),
+      url:'https://archive.org/details/'+encodeURIComponent(d.identifier),
+      end:null, value:d.downloads||0, published:0, plats:[], tags:tags, cta:'حمّل' };
   }
 
-  function normIA(d){
-    return {
-      id:'ia'+d.identifier, kind:'book', type:'book', src:'archive',
-      title: d.title || d.identifier,
-      sub: (d.creator && (Array.isArray(d.creator)? d.creator[0] : d.creator)) || 'أرشيف الإنترنت',
-      img: 'https://archive.org/services/img/'+encodeURIComponent(d.identifier),
-      url: 'https://archive.org/details/'+encodeURIComponent(d.identifier),
-      end:null, value: d.downloads||0, price:'', published:0, plats:[],
-      tags: ['إنجليزي','تحميل'].concat(d.year?[String(d.year)]:[])
-    };
-  }
-
+  // ---------- المصادر اللي بتتحدّث لوحدها ----------
   var SOURCES = [
-    {
-      key:'gamerpower', section:'هدايا مجانية دلوقتي', note:'كل المنصات · من GamerPower',
-      load: function(){
-        return fetchJSON('https://www.gamerpower.com/api/giveaways?type=game&sort-by=value')
-          .then(function(j){ return (j||[]).map(normGameGiveaway); });
-      }
-    },
-    {
-      key:'cheapshark', section:'خصم ١٠٠٪ على الكمبيوتر', note:'متاجر مفتاحات · من CheapShark',
-      load: function(){
-        return fetchJSON('https://www.cheapshark.com/api/1.0/stores')
-          .then(function(list){
-            (list||[]).forEach(function(s){ STORES[s.storeID] = s.storeName; });
-            return fetchJSON('https://www.cheapshark.com/api/1.0/deals?upperPrice=0&pageSize=40&sortBy=Recent');
-          })
-          .then(function(j){ return (j||[]).map(normDeal); });
-      }
-    },
-    {
-      key:'freetogame', section:'ألعاب مجانية للأبد', note:'تلعبها من غير ما تدفع · من FreeToGame',
-      load: function(){
-        return fetchJSON('https://www.freetogame.com/api/games?sort-by=popularity')
-          .then(function(j){ return (j||[]).slice(0,60).map(normF2P); });
-      }
-    },
-    {
-      key:'wikisource', section:'روايات وكتب عربية', note:'ويكي مصدر — ملكية عامة',
-      load: function(){
-        var cats = [
-          ['روايات', 'رواية'],
-          ['كتب', 'كتاب']
-        ];
-        return Promise.all(cats.map(function(c){
+    { key:'gp', section:'هدايا مجانية دلوقتي', note:'كل المنصات · GamerPower', kind:'game',
+      load:function(){ return fetchJSON('https://www.gamerpower.com/api/giveaways?type=game&sort-by=value')
+        .then(function(j){ return (j||[]).map(normGiveaway); }); } },
+
+    { key:'loot', section:'جوائز ومكافآت جوه الألعاب', note:'أكواد وعناصر من شركات ألعاب عالمية · GamerPower', kind:'product',
+      load:function(){ return fetchJSON('https://www.gamerpower.com/api/giveaways?type=loot')
+        .then(function(j){ return (j||[]).slice(0,30).map(normLoot); }); } },
+
+    { key:'ftg', section:'ألعاب مجانية للأبد', note:'تلعبها من غير ما تدفع · FreeToGame', kind:'game',
+      load:function(){ return fetchJSON('https://www.freetogame.com/api/games?sort-by=popularity')
+        .then(function(j){ return (j||[]).slice(0,48).map(normF2P); }); } },
+
+    { key:'books', section:'كتب وروايات مجانية', note:'عربي وإنجليزي · ويكي مصدر وأرشيف الإنترنت و Open Library', kind:'book',
+      load:function(){
+        var jobs = [];
+        [['روايات','رواية'],['قصص','قصة'],['كتب','كتاب'],['أدب عربي','أدب']].forEach(function(c){
           var u = 'https://ar.wikisource.org/w/api.php?action=query&format=json&origin=*' +
             '&generator=categorymembers&gcmtitle=' + encodeURIComponent('تصنيف:'+c[0]) +
-            '&gcmtype=page&gcmlimit=50&prop=pageimages|info&inprop=url&piprop=thumbnail&pithumbsize=240';
-          return fetchJSON(u).then(function(j){ return normWiki(j, c[1]); }).catch(function(){ return []; });
-        })).then(function(parts){
+            '&gcmtype=page&gcmlimit=40&prop=pageimages|info&inprop=url&piprop=thumbnail&pithumbsize=240';
+          jobs.push(fetchJSON(u).then(function(j){ return normWiki(j, c[1]); }).catch(function(){ return []; }));
+        });
+        jobs.push(fetchJSON('https://archive.org/advancedsearch.php?q=' +
+          encodeURIComponent('collection:(booksbylanguage_arabic) AND mediatype:texts') +
+          '&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=downloads' +
+          '&sort%5B%5D=downloads+desc&rows=60&page=1&output=json', 25000)
+          .then(function(j){ return ((j&&j.response&&j.response.docs)||[])
+            .filter(function(d){ return /[\u0600-\u06FF]/.test(String(d.title||'')); })
+            .filter(function(d){ return !/أوقات الصلاة|Essential English|Dars e|Course Book/i.test(String(d.title||'')); })
+            .slice(0,24)
+            .map(function(d){ return normIA(d, 'iaar', ['عربي','أرشيف الإنترنت']); }); }).catch(function(){ return []; }));
+        jobs.push(fetchJSON('https://openlibrary.org/search.json?q=subject%3Anovel&has_fulltext=true&public_scan_b=true&limit=20&sort=random')
+          .then(function(j){ return ((j&&j.docs)||[]).map(normOL); }).catch(function(){ return []; }));
+        return Promise.all(jobs).then(function(parts){
           var all = [], seen = {};
           parts.forEach(function(arr){ arr.forEach(function(it){
-            if(seen[it.id]) return; seen[it.id] = 1; all.push(it);
+            var k = it.title.trim();
+            if(seen[k]) return; seen[k] = 1; all.push(it);
           }); });
           return all;
         });
-      }
-    },
-    {
-      key:'archive-ar', section:'كتب عربية على أرشيف الإنترنت', note:'نسخ كاملة للتحميل · من archive.org',
-      load: function(){
-        var u = 'https://archive.org/advancedsearch.php?q=' + encodeURIComponent('language:(Arabic) AND mediatype:texts') +
-          '&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=year&fl%5B%5D=downloads' +
-          '&sort%5B%5D=downloads+desc&rows=24&page=1&output=json';
-        return fetchJSON(u, 20000).then(function(j){
-          return ((j&&j.response&&j.response.docs)||[]).map(function(d){
-            var it = normIA(d);
-            it.id = 'iaar'+d.identifier; it.src = 'archive-ar';
-            it.tags = ['عربي','تحميل'].concat(d.year?[String(d.year)]:[]);
-            it.sub = (d.creator && (Array.isArray(d.creator)? d.creator[0] : d.creator)) || 'أرشيف الإنترنت';
-            return it;
-          });
-        });
-      }
-    },
-    {
-      key:'openlibrary', section:'كتب عالمية تقراها كاملة', note:'ملكية عامة · من Open Library',
-      load: function(){
-        return fetchJSON('https://openlibrary.org/search.json?q=subject%3Anovel&has_fulltext=true&public_scan_b=true&limit=24&sort=random')
-          .then(function(j){ return ((j&&j.docs)||[]).map(normOL); });
-      }
-    },
-    {
-      key:'archive', section:'الأكثر تحميلًا على أرشيف الإنترنت', note:'نسخ كاملة مجانية · من archive.org',
-      load: function(){
-        var u = 'https://archive.org/advancedsearch.php?q=' + encodeURIComponent('collection:gutenberg') +
-          '&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=year&fl%5B%5D=downloads' +
-          '&sort%5B%5D=downloads+desc&rows=18&page=1&output=json';
-        return fetchJSON(u, 20000).then(function(j){ return ((j&&j.response&&j.response.docs)||[]).map(normIA); });
-      }
-    }
+      } }
   ];
 
-  // ---------- الحالة ----------
+  // ---------- المميز ----------
+  function renderFeatured(){
+    $('featured').innerHTML = FEATURED.map(function(f){
+      var soon = f.soon ? ' soon' : '';
+      var btn = f.url
+        ? '<a class="go" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.cta)+'</a>'
+        : '<span class="go">'+esc(f.cta)+'</span>';
+      return '<article class="fcard'+soon+'">' +
+        '<div class="kind">'+esc(f.kind)+'</div>' +
+        '<h3>'+esc(f.title)+'</h3>' +
+        '<p>'+esc(f.sub)+'</p>' +
+        '<div class="foot">'+btn+'<span class="meta">'+esc(f.meta)+'</span></div>' +
+      '</article>';
+    }).join('');
+  }
+
+  // ---------- أدوات ----------
   function setStatus(){
     var t = $('stamp');
     if(state.loading > 0){ t.textContent = 'بيحدّث… (' + state.loading + ')'; $('dot').className = 'dot'; }
-    else {
-      t.textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'});
-      $('dot').className = 'dot live';
-    }
+    else { t.textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+      $('dot').className = 'dot live'; }
     $('refresh').disabled = state.loading > 0;
-    if(!state.items.length) $('total').textContent = '';
   }
 
   function loadAll(force){
     var jobs = [];
     SOURCES.forEach(function(src){
-      var cached = force ? null : cacheGet(src.key);
-      if(cached){
-        src.items = cached;
-        state.items = state.items.filter(function(x){ return x.src !== src.key; }).concat(cached);
-        return;
+      if(!force){
+        var c = cacheGet(src.key);
+        if(c){ jobs.push(Promise.resolve({key:src.key, cfg:src, items:c, cached:true})); return; }
       }
-      state.loading++;
+      state.loading++; setStatus();
       jobs.push(src.load().then(function(items){
-        src.items = items;
         cacheSet(src.key, items);
-        state.items = state.items.filter(function(x){ return x.src !== src.key; }).concat(items);
-        delete state.errors[src.key];
+        return {key:src.key, cfg:src, items:items};
       }).catch(function(e){
-        src.items = src.items || [];
-        state.errors[src.key] = String(e && e.message || e);
-      }).then(function(){
-        state.loading--;
-        render(); setStatus();
-      }));
+        return {key:src.key, cfg:src, items:[], error:(e && e.message) || 'خطأ'};
+      }).then(function(r){ state.loading--; setStatus(); return r; }));
     });
-    render(); setStatus();
-    return Promise.all(jobs);
+
+    Promise.all(jobs).then(function(results){
+      var all = [], errs = [];
+      results.forEach(function(r){
+        if(r.error) errs.push(r.cfg.section);
+        (r.items || []).forEach(function(it){
+          it.section = r.cfg.section; it.sectionNote = r.cfg.note;
+          if(!it.kind) it.kind = r.cfg.kind || 'game';
+          all.push(it);
+        });
+      });
+      state.items = all;
+      state.errors = errs;
+      render();
+    });
   }
 
-  // ---------- الفلترة والترتيب ----------
+  // ---------- التصفية ----------
+  var TABS = [
+    {k:'all',  n:'الكل'},
+    {k:'game', n:'ألعاب'},
+    {k:'book', n:'كتب'},
+    {k:'product', n:'عروض'},
+    {k:'soft', n:'برامج'}
+  ];
+  var TYPES = [
+    {k:'',        n:'كل الأنواع'},
+    {k:'giveaway',n:'هدية مجانية'},
+    {k:'loot',    n:'مكافأة جوه اللعبة'},
+    {k:'f2p',     n:'مجاني للأبد'},
+    {k:'book',    n:'كتب وروايات'},
+    {k:'soft',    n:'برامج وكورسات'}
+  ];
+  var SORTS = [
+    {k:'end',   n:'الأقرب للانتهاء'},
+    {k:'new',   n:'الأحدث'},
+    {k:'value', n:'الأعلى قيمة'},
+    {k:'alpha', n:'أبجدي'}
+  ];
+  var PLATS = [
+    {k:'',n:'كل المنصات'},{k:'pc',n:'كمبيوتر'},{k:'playstation',n:'PlayStation'},
+    {k:'xbox',n:'Xbox'},{k:'switch',n:'Switch'},{k:'mobile',n:'موبايل'}
+  ];
+
+  function chips(el, list, cur, onPick, label){
+    el.innerHTML = (label ? '<span class="lbl">'+esc(label)+'</span>' : '') +
+      list.map(function(o){
+        return '<button class="chip" type="button" data-k="'+esc(o.k)+'" aria-pressed="'+(o.k===cur)+'">'+esc(o.n)+'</button>';
+      }).join('');
+    el.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){ onPick(b.getAttribute('data-k')); });
+    });
+  }
+
+  function staticItems(){
+    var out = [];
+    STATIC.forEach(function(g){
+      g.items.forEach(function(it, i){
+        out.push({ id:'st'+g.section+i, kind:'soft', type:'soft', src:'static',
+          section:g.section, sectionNote:g.note,
+          title:it.t, sub:it.s, img:'', url:it.u, end:null, value:0, published:0,
+          plats:[], tags:[it.tag, 'مجاني'], cta:'افتح' });
+      });
+    });
+    return out;
+  }
+
+  function allItems(){ return state.items.concat(staticItems()); }
+
   function match(it){
     if(state.tab === 'game' && it.kind !== 'game') return false;
     if(state.tab === 'book' && it.kind !== 'book') return false;
-    if(state.kind !== 'all' && it.type !== state.kind) return false;
-    if(state.plat !== 'all'){
-      if(it.kind !== 'game') return false;
-      if(it.plats.indexOf(state.plat) === -1) return false;
-    }
+    if(state.tab === 'product' && it.kind !== 'product') return false;
+    if(state.tab === 'soft' && it.kind !== 'soft') return false;
+    if(state.type && it.type !== state.type) return false;
+    if(state.plat && (it.plats || []).indexOf(state.plat) < 0) return false;
     if(state.q){
       var q = state.q.toLowerCase();
-      var hay = (it.title + ' ' + it.sub + ' ' + (it.tags||[]).join(' ')).toLowerCase();
-      if(hay.indexOf(q) === -1) return false;
+      if((it.title + ' ' + (it.sub||'') + ' ' + (it.tags||[]).join(' ')).toLowerCase().indexOf(q) < 0) return false;
     }
     return true;
   }
+
   function sortItems(arr){
     var s = state.sort;
     return arr.slice().sort(function(a,b){
-      if(s === 'deadline'){
+      if(s === 'end'){
         var ae = a.end || Infinity, be = b.end || Infinity;
         if(ae !== be) return ae - be;
         return (b.value||0) - (a.value||0);
@@ -473,136 +571,161 @@
   }
 
   function timeLeft(end){
+    if(!end) return '';
     var ms = end - Date.now();
     if(ms <= 0) return 'خلص';
     var d = Math.floor(ms/86400000), h = Math.floor(ms%86400000/3600000);
-    if(d >= 1) return 'باقي ' + d + ' يوم';
-    if(h >= 1) return 'باقي ' + h + ' ساعة';
-    return 'باقي أقل من ساعة';
+    if(d > 0) return 'فاضل ' + d + ' يوم';
+    if(h > 0) return 'فاضل ' + h + ' ساعة';
+    return 'فاضل أقل من ساعة';
   }
 
-  function card(it){
-    var tags = '';
-    if(it.type === 'giveaway') tags += '<span class="tag free">هدية</span>';
-    if(it.type === 'deal') tags += '<span class="tag free">١٠٠٪</span>';
-    if(it.type === 'f2p') tags += '<span class="tag free">مجاني للأبد</span>';
-    if(it.end){
-      var soon = (it.end - Date.now()) < 3*86400000;
-      tags += '<span class="tag end">' + esc(timeLeft(it.end)) + '</span>';
+  function hashSeed(str){
+    var h = 0; str = String(str);
+    for(var i=0;i<str.length;i++){ h = ((h<<5) - h + str.charCodeAt(i)) | 0; }
+    return Math.abs(h) % 99991;
+  }
+  function coverFor(it){
+    var h = hashSeed(it.title + (it.kind||''));
+    var kind = it.kind === 'book' ? 'book' : it.kind === 'soft' ? 'soft' : 'game';
+    var pal = kind === 'book'
+      ? [['#3a2a1c','#7a5a35'],['#2c2a1f','#6b5a33'],['#33241c','#8a6438'],['#262a22','#5d6b3f']]
+      : kind === 'soft'
+        ? [['#111b26','#1f3d4d'],['#0f1c28','#274b5e'],['#141a2a','#2a3f66']]
+        : [['#0f2f3a','#1f6f5f'],['#20323f','#2f7d6d'],['#123040','#2a6f8f'],['#2a2438','#6b4a6f']];
+    var c = pal[h % pal.length];
+    var letter = String(it.title||'?').trim().charAt(0);
+    var art = '';
+    if(kind === 'game'){
+      art = '<circle cx="'+(360 + h%40)+'" cy="70" r="34" fill="#ffffff" opacity="0.10"/>' +
+            '<path d="M0 190 Q120 140 240 186 T480 176 L480 270 L0 270 Z" fill="#ffffff" opacity="0.10"/>' +
+            '<path d="M0 214 Q140 176 280 212 T480 206 L480 270 L0 270 Z" fill="#000000" opacity="0.16"/>';
+    } else if(kind === 'book'){
+      art = '<rect x="46" y="0" width="10" height="270" fill="#000000" opacity="0.18"/>' +
+            '<rect x="64" y="0" width="3" height="270" fill="#ffffff" opacity="0.10"/>' +
+            '<g fill="#ffffff" opacity="0.09"><rect x="96" y="72" width="250" height="7"/><rect x="96" y="92" width="196" height="7"/><rect x="96" y="112" width="224" height="7"/></g>';
+    } else {
+      art = '<g fill="#ffffff" opacity="0.08">' +
+        '<rect x="24" y="24" width="64" height="64" rx="10"/><rect x="104" y="24" width="64" height="64" rx="10"/>' +
+        '<rect x="184" y="24" width="64" height="64" rx="10"/><rect x="264" y="24" width="64" height="64" rx="10"/>' +
+        '<rect x="344" y="24" width="64" height="64" rx="10"/></g>';
     }
-    if(it.price) tags += '<span class="tag">كان ' + esc(it.price) + '</span>';
-    (it.tags||[]).slice(0,2).forEach(function(t){
-      if(t) tags += '<span class="tag src">' + esc(t) + '</span>';
-    });
-    var label = it.kind === 'book' ? 'اقرا' : (it.type === 'deal' ? 'شوف العرض' : 'خدها');
-    return '<article class="card' + (it.kind === 'book' ? ' book' : '') + '">' +
-      '<div class="thumb"><div class="ph">' + esc(String(it.title||'?').trim().charAt(0)) + '</div>' +
-        (it.img ? '<img src="' + esc(it.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') +
-      '</div>' +
-      '<div class="body">' +
-        '<div class="t" dir="auto">' + esc(it.title) + '</div>' +
-        (it.sub ? '<div class="m" dir="auto">' + esc(it.sub) + '</div>' : '') +
-        '<div class="tags">' + tags + '</div>' +
-        (it.url ? '<a class="go" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + label + '</a>' : '') +
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs>' +
+      '<rect width="480" height="270" fill="url(#g)"/>' + art +
+      '<text x="240" y="176" text-anchor="middle" font-family="Georgia,Times,serif" font-size="104" ' +
+      'fill="#ffffff" opacity="0.16">' + letter.replace(/[<&>]/g,'') + '</text></svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  function card(it){
+    var letter = esc(String(it.title).slice(0,1));
+    var thumb = '<div class="thumb"><img loading="lazy" src="'+esc(it.img || coverFor(it))+'" alt="" ' +
+      'onerror="this.parentNode.textContent=\''+letter+'\'"></div>';
+    var tags = (it.tags||[]).slice(0,3).map(function(t){
+      var cls = /مجاني|ملكية|مجاني للأبد/.test(t) ? ' free' : '';
+      return '<span class="tag'+cls+'">'+esc(t)+'</span>';
+    }).join('');
+    if(it.end){ tags += '<span class="tag warn">'+esc(timeLeft(it.end))+'</span>'; }
+    return '<article class="card">' + thumb +
+      '<div class="body"><h3 dir="auto">'+esc(it.title)+'</h3>' +
+      (it.sub ? '<p class="sub" dir="auto">'+esc(it.sub)+'</p>' : '') +
+      '<div class="tags">'+tags+'</div>' +
+      (it.url ? '<a class="cta" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.cta||'افتح')+'</a>' : '') +
       '</div></article>';
   }
 
-  function key(title){
-    return String(title||'').toLowerCase()
-      .replace(/\s*\((epic|steam|gog|itch\.io|mobile|stove|prime)[^)]*\)\s*/g,' ')
-      .replace(/\b(giveaway|free|freebie)\b/g,' ')
-      .replace(/\s+/g,' ').trim();
-  }
   function render(){
-    var shown = 0;
+    // شرائح
+    chips($('tabs'), TABS, state.tab, function(k){ state.tab = k; render(); });
+    chips($('sorts'), SORTS, state.sort, function(k){ state.sort = k; render(); }, 'ترتيب');
+    chips($('types'), TYPES, state.type, function(k){ state.type = k; render(); }, 'النوع');
+    chips($('platforms'), PLATS, state.plat, function(k){ state.plat = k; render(); }, 'المنصة');
+    $('fcount').textContent = (state.type || state.plat) ? '•' : '';
+
+    var items = allItems().filter(match);
+    var groups = {}, order = [];
+    SOURCES.concat(STATIC.map(function(g){ return {section:g.section, note:g.note}; })).forEach(function(s){
+      if(!groups[s.section]){ groups[s.section] = {note:s.note, items:[]}; order.push(s.section); }
+    });
+    items.forEach(function(it){
+      var sec = it.section || 'حاجات تانية';
+      if(!groups[sec]){ groups[sec] = {note:it.sectionNote||'', items:[]}; order.push(sec); }
+      groups[sec].items.push(it);
+    });
+
     var html = '';
-    var seen = {};
-    var dedupe = (state.kind === 'all' && state.tab === 'all' && !state.q);
-    SOURCES.forEach(function(src){
-      var items = sortItems((src.items || []).filter(match)).filter(function(it){
-        if(!dedupe) return true;
-        var k = key(it.title);
-        if(seen[k]) return false;
-        seen[k] = 1;
-        return true;
-      });
-      if(!items.length){
-        if(state.errors[src.key] && !state.q && state.kind === 'all' && state.plat === 'all' && state.tab === 'all'){
-          html += '<section><div class="sec-head"><h2>' + src.section + '</h2></div>' +
-                  '<div class="err">المصدر مش راضي يرد دلوقتي (' + esc(state.errors[src.key]) + '). جرّب تحديث تاني بعد شوية.</div></section>';
-        }
-        return;
-      }
-      shown += items.length;
-      var open = !!state.expand[src.key];
-      var visible = open ? items : items.slice(0, 8);
-      html += '<section><div class="sec-head"><h2>' + src.section + '</h2>' +
-              '<span class="src">' + src.note + '</span>' +
-              '<span class="cnt">' + items.length + '</span></div>' +
-              '<div class="grid">' + visible.map(card).join('') + '</div>' +
-              (items.length > 8
-                ? '<button class="ghost more" type="button" data-more="' + src.key + '">' +
-                  (open ? 'قلّل' : ('شوف الكل (' + items.length + ')')) + '</button>'
-                : '') +
-              '</section>';
-    });
-    if(!shown){
-      html = '<div class="empty">مفيش حاجة مطابقة للفلتر ده. جرّب كلمة تانية أو شيل الفلاتر.</div>';
+    if(state.errors.length){
+      html += '<p class="err">القسم ده مش راضي يحدّث دلوقتي (' + esc(state.errors.join('، ')) + '). باقي الأقسام شغالة، جرّب «حدّث دلوقتي» بعد شوية.</p>';
     }
+    var shown = 0;
+    order.forEach(function(sec){
+      var g = groups[sec];
+      if(!g.items.length) return;
+      var list = sortItems(g.items);
+      var capped = (!state.q && !state.type && !state.plat) ? list.slice(0, 8) : list;
+      shown += capped.length;
+      html += '<section><div class="sec-head"><h2>'+esc(sec)+'</h2>' +
+        (g.note ? '<span class="note">'+esc(g.note)+'</span>' : '') +
+        (list.length > capped.length ? '<span class="note">· '+capped.length+' من '+list.length+'</span>' : '') +
+        '</div><div class="grid">' + capped.map(card).join('') + '</div></section>';
+    });
+    if(!shown) html += '<p class="empty">مفيش نتايج للبحث ده. جرّب كلمة تانية أو شيل الفلاتر.</p>';
     $('sections').innerHTML = html;
-    $('shown').textContent = shown ? (shown + ' نتيجة') : '';
-    $('total').textContent = shown ? ('· ' + shown + ' حاجة متاحة') : '';
-    var active = 0;
-    if(state.kind !== 'all') active++;
-    if(state.plat !== 'all') active++;
-    $('fcount').textContent = active ? '(' + active + ')' : '';
+    $('total').textContent = shown ? shown + ' نتيجة' : '';
   }
 
-  // ---------- الأحداث ----------
-  function bindChips(container, attr, key){
-    container.addEventListener('click', function(e){
-      var b = e.target.closest('.chip'); if(!b) return;
-      var v = b.getAttribute(attr);
-      state[key] = v;
-      Array.prototype.forEach.call(container.querySelectorAll('.chip'), function(c){
-        c.setAttribute('aria-pressed', c.getAttribute(attr) === v ? 'true' : 'false');
-      });
-      render();
-    });
+  // ---------- إضافة حاجة مجانية ----------
+  var ISSUE_REPO = 'gamal215/mistara';
+  function openAdd(){ $('modal').hidden = false; $('f_name').focus(); }
+  function closeAdd(){ $('modal').hidden = true; $('ferr').hidden = true; }
+  function submitAdd(){
+    var name = $('f_name').value.trim();
+    var url  = $('f_url').value.trim();
+    var src  = $('f_src').value.trim();
+    var kind = $('f_kind').value;
+    var note = $('f_note').value.trim();
+    var err  = '';
+    if(name.length < 2) err = 'اكتب اسم الحاجة.';
+    else if(!/^https?:\/\/[^\s/]+\.[^\s]{2,}/i.test(url)) err = 'اللينك لازم يبدأ بـhttps:// ويكون عنوان كامل.';
+    else if(src.length < 2) err = 'اكتب المصدر أو الشركة.';
+    if(err){ $('ferr').textContent = err; $('ferr').hidden = false; return; }
+    var body = 'طلب إضافة حاجة مجانية\n\n' +
+      '- الاسم: ' + name + '\n' +
+      '- اللينك: ' + url + '\n' +
+      '- المصدر/الشركة: ' + src + '\n' +
+      '- النوع: ' + kind + '\n' +
+      (note ? '- ملاحظة: ' + note + '\n' : '') +
+      '\n—\nمبعوتة من صفحة «مجاني».';
+    var link = 'https://github.com/' + ISSUE_REPO + '/issues/new?title=' +
+      encodeURIComponent('[إضافة] ' + name) + '&body=' + encodeURIComponent(body);
+    window.open(link, '_blank', 'noopener');
+    closeAdd();
   }
-  bindChips($('tabs'), 'data-tab', 'tab');
-  bindChips($('filters'), 'data-kind', 'kind');
-  bindChips($('platforms'), 'data-plat', 'plat');
 
+  // ---------- أحداث ----------
+  $('q').addEventListener('input', function(e){ state.q = e.target.value.trim(); render(); });
   $('drawerBtn').addEventListener('click', function(){
-    var on = $('drawer').classList.toggle('on');
-    this.setAttribute('aria-expanded', on ? 'true' : 'false');
+    var d = $('drawer'), open = d.classList.toggle('open');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
-  $('q').addEventListener('input', function(){ state.q = this.value.trim(); render(); });
-  $('sections').addEventListener('click', function(e){
-    var b = e.target.closest('[data-more]'); if(!b) return;
-    var k = b.getAttribute('data-more');
-    state.expand[k] = !state.expand[k];
-    render();
-  });
-  $('sort').addEventListener('change', function(){ state.sort = this.value; render(); });
   $('refresh').addEventListener('click', function(){ loadAll(true); });
-
-  // تحديث تلقائي: كل ٥ دقايق لو الصفحة ظاهرة، ولما ترجع للتاب
-  setInterval(function(){
-    if(document.hidden) return;
-    var stale = SOURCES.some(function(s){ return !cacheGet(s.key); });
-    if(stale) loadAll(false);
-    render();  // تحديث العدادات الزمنية
-  }, 5*60*1000);
+  $('addBtn').addEventListener('click', openAdd);
+  $('f_cancel').addEventListener('click', closeAdd);
+  $('f_send').addEventListener('click', submitAdd);
+  $('modal').addEventListener('click', function(e){ if(e.target === this) closeAdd(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeAdd(); });
   document.addEventListener('visibilitychange', function(){
-    if(!document.hidden){
-      var stale = SOURCES.some(function(s){ return !cacheGet(s.key); });
-      if(stale) loadAll(false); else render();
-    }
+    if(!document.hidden && Date.now() - lastLoad > 5*60*1000){ loadAll(true); }
   });
+  var lastLoad = Date.now();
+  var _render = render;
+  render = function(){ lastLoad = Date.now(); _render(); };
 
+  renderFeatured();
+  render();
   loadAll(false);
+  setInterval(function(){ if(!document.hidden) loadAll(true); }, 5*60*1000);
 })();
 </script>
 </body>
