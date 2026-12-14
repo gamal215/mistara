@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ألعاب مجانية الأسبوع ده</title>
+<meta name="description" content="ألعاب Epic المجانية دلوقتي، وأقوى عروض Steam — بيتحدث لوحده كل ما تفتح الصفحة.">
+<style>
+  :root{
+    --bg:#0b0b0f;
+    --panel:#14141a;
+    --panel-2:#191920;
+    --line:rgba(255,255,255,.09);
+    --ink:#eceff3;
+    --muted:#9aa0ab;
+    --amber:#ffb347;
+    --amber-dim:rgba(255,179,71,.14);
+    --cold:#6fb3d9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI","Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+    position:relative;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(60% 40% at 80% 0%, rgba(255,179,71,.10), transparent 70%),
+      radial-gradient(50% 40% at 10% 10%, rgba(111,179,217,.08), transparent 70%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
+  }
+  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:28px 16px 56px}
+  header{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+  .kicker{
+    font-size:11.5px;letter-spacing:.16em;color:var(--amber);
+    display:flex;align-items:center;gap:8px;
+  }
+  .kicker::before{content:"";width:22px;height:1px;background:var(--amber);display:inline-block}
+  h1{
+    margin:0;font-size:clamp(26px,5.2vw,44px);line-height:1.15;font-weight:800;
+    letter-spacing:-.5px;
+  }
+  h1 em{font-style:normal;color:var(--amber)}
+  .sub{margin:0;color:var(--muted);font-size:14px;max-width:56ch}
+  .status{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    font-size:12px;color:var(--muted);margin-top:4px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block}
+  .dot.live{box-shadow:0 0 0 3px var(--amber-dim)}
+  button.ghost{
+    font:inherit;font-size:12px;color:var(--ink);background:transparent;
+    border:1px solid var(--line);border-radius:9px;padding:6px 11px;cursor:pointer;
+  }
+  button.ghost:hover{border-color:rgba(255,179,71,.5);color:var(--amber)}
+
+  section{margin-top:30px}
+  .head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:14px;
+  }
+  .head h2{margin:0;font-size:17px;font-weight:700}
+  .head span{font-size:12px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+
+  .card{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:14px;padding:14px;
+    display:flex;flex-direction:column;gap:9px;
+    transition:transform .18s ease,border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-2px);border-color:rgba(255,179,71,.35)}
+  .card h3{margin:0;font-size:15px;font-weight:700;line-height:1.35}
+  .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .tag{
+    font-size:11px;padding:3px 8px;border-radius:999px;
+    background:var(--amber-dim);color:var(--amber);border:1px solid rgba(255,179,71,.25);
+  }
+  .tag.cold{background:rgba(111,179,217,.12);color:var(--cold);border-color:rgba(111,179,217,.25)}
+  .price{font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .price s{color:var(--muted);font-weight:400;font-size:11.5px;margin-inline-start:7px;opacity:.75}
+  .go{
+    margin-top:auto;text-decoration:none;font-size:13px;font-weight:600;
+    color:var(--bg);background:var(--amber);border-radius:10px;padding:9px 12px;
+    text-align:center;
+  }
+  .go.cold{background:var(--cold)}
+  .go:hover{filter:brightness(1.07)}
+  .skeleton{height:104px;border-radius:14px;background:linear-gradient(90deg,#14141a,#1d1d25,#14141a);background-size:200% 100%;animation:sh 1.2s infinite}
+  @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  .empty{
+    border:1px dashed var(--line);border-radius:14px;padding:18px;
+    color:var(--muted);font-size:13px;
+  }
+  footer{
+    margin-top:38px;padding-top:16px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+    font-size:12px;color:var(--muted);
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">ستريت-نوير · تحديث تلقائي</div>
+    <h1>ألعاب <em>مجانية</em> الأسبوع ده</h1>
+    <p class="sub">ألعاب Epic اللي بتتاخد مجانًا دلوقتي، وأقوى تخفيضات Steam. البيانات بتتسحب لحظة ما تفتح الصفحة، من غير أي تسجيل دخول.</p>
+    <div class="status">
+      <span class="dot live" id="dot"></span>
+      <span id="stamp">بنجيب البيانات…</span>
+      <button class="ghost" id="refresh">حدّث دلوقتي</button>
+    </div>
+  </header>
+
+  <section>
+    <div class="head"><h2>مجاني على Epic</h2><span id="epicCount"></span></div>
+    <div class="grid" id="epic"><div class="skeleton"></div><div class="skeleton"></div></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>عروض Steam</h2><span id="steamCount"></span></div>
+    <div class="grid" id="steam"><div class="skeleton"></div><div class="skeleton"></div></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>مفاتيح ومكافآت على Steam</h2><span id="keyCount"></span></div>
+    <div class="grid" id="keys"><div class="skeleton"></div></div>
+  </section>
+
+  <footer>
+    <span>© جمال أيمن</span>
+    <span>المصادر: Epic عبر GamerPower · عروض Steam عبر CheapShark</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var EPIC = 'https://www.gamerpower.com/api/giveaways?platform=epic-games-store&type=game';
+  var STEAMG = 'https://www.gamerpower.com/api/giveaways?platform=steam&type=game';
+  var DEALS = 'https://www.cheapshark.com/api/1.0/deals?storeID=1&onSale=1&pageSize=12&sortBy=Savings';
+  var CACHE_KEY = 'mistara.freegames.v1';
+  var CACHE_MS = 1000 * 60 * 30;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var stamp = $('stamp'), dot = $('dot');
+
+  function fmtDate(s){
+    if (!s || s === 'N/A') return '';
+    var d = new Date(s.replace(' ', 'T'));
+    if (isNaN(d)) return '';
+    try {
+      return new Intl.DateTimeFormat('ar-EG', {day:'numeric', month:'long'}).format(d);
+    } catch(e){ return d.toISOString().slice(0,10); }
+  }
+  function money(v){
+    var n = parseFloat(v);
+    if (!isFinite(n) || n <= 0) return '';
+    return '$' + (n % 1 === 0 ? n.toFixed(0) : n.toFixed(2));
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function card(o){
+    var el = document.createElement('article');
+    el.className = 'card';
+    var meta = [];
+    if (o.end) meta.push('لحد ' + o.end);
+    if (o.platform) meta.push(o.platform);
+    el.innerHTML =
+      '<h3>' + esc(o.title) + '</h3>' +
+      '<div class="meta">' +
+        (o.tag ? '<span class="tag' + (o.cold ? ' cold' : '') + '">' + esc(o.tag) + '</span>' : '') +
+        (o.price ? '<span class="price">' + esc(o.price) + (o.was ? ' <s>' + esc(o.was) + '</s>' : '') + '</span>' : '') +
+        (meta.length ? '<span>' + esc(meta.join(' · ')) + '</span>' : '') +
+      '</div>' +
+      '<a class="go' + (o.cold ? ' cold' : '') + '" target="_blank" rel="noopener" href="' + esc(o.url) + '">' +
+        (o.cta || 'افتح') + '</a>';
+    return el;
+  }
+
+  function render(box, items, emptyText){
+    box.innerHTML = '';
+    if (!items.length){
+      var e = document.createElement('div');
+      e.className = 'empty';
+      e.textContent = emptyText;
+      box.appendChild(e);
+      return;
+    }
+    items.forEach(function(o){ box.appendChild(card(o)); });
+  }
+
+  function epicItems(json){
+    return (json || []).filter(function(g){ return g && g.title && g.status !== 'Expired'; }).map(function(g){
+      return {
+        title: g.title.replace(/\s*Giveaway\s*$/i, '').replace(/\s*\((Epic Games|Steam)\)\s*$/i, ''),
+        tag: 'مجاني دلوقتي',
+        price: '',
+        was: money(g.worth) ? money(g.worth) : '',
+        end: fmtDate(g.end_date),
+        platform: 'Epic Games',
+        url: g.open_giveaway_url || g.gamerpower_url,
+        cta: 'خده من Epic'
+      };
+    });
+  }
+  function steamKeyItems(json){
+    return (json || []).filter(function(g){ return g && g.title; }).map(function(g){
+      return {
+        title: g.title.replace(/\s*(Key )?Giveaway\s*$/i, '').replace(/\s*\((Epic Games|Steam)\)\s*$/i, ''),
+        tag: 'مفتاح مجاني',
+        price: '',
+        was: money(g.worth) ? money(g.worth) : '',
+        end: fmtDate(g.end_date),
+        platform: 'Steam',
+        url: g.open_giveaway_url || g.gamerpower_url,
+        cta: 'خد المفتاح',
+        cold: true
+      };
+    });
+  }
+  function dealItems(json){
+    return (json || []).map(function(d){
+      return {
+        title: d.title,
+        tag: '-' + Math.round(parseFloat(d.savings) || 0) + '%',
+        price: money(d.salePrice),
+        was: money(d.normalPrice),
+        platform: 'Steam',
+        url: 'https://www.cheapshark.com/redirect?dealID=' + encodeURIComponent(d.dealID),
+        cta: 'شوف العرض',
+        cold: true
+      };
+    });
+  }
+
+  function getJSON(url){
+    return fetch(url, {cache:'no-store'}).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  function paint(data, when){
+    render($('epic'), epicItems(data.epic), 'مفيش لعبة مجانية على Epic دلوقتي — جرّب تحدّث بعد شوية.');
+    render($('steam'), dealItems(data.deals), 'مفيش عروض قوية دلوقتي.');
+    render($('keys'), steamKeyItems(data.keys), 'مفيش مفاتيح مجانية على Steam دلوقتي.');
+    $('epicCount').textContent = epicItems(data.epic).length + ' لعبة';
+    $('steamCount').textContent = (data.deals || []).length + ' عرض';
+    $('keyCount').textContent = steamKeyItems(data.keys).length + ' مفتاح';
+    stamp.textContent = 'آخر تحديث: ' + when;
+  }
+
+  function load(){
+    dot.classList.add('live');
+    stamp.textContent = 'بنجيب البيانات…';
+    return Promise.all([
+      getJSON(EPIC).catch(function(){ return null; }),
+      getJSON(DEALS).catch(function(){ return null; }),
+      getJSON(STEAMG).catch(function(){ return null; })
+    ]).then(function(res){
+      var data = {epic: res[0], deals: res[1], keys: res[2]};
+      var ok = !!(res[0] || res[1]);
+      if (!ok) throw new Error('كل المصادر فشلت');
+      var when = new Intl.DateTimeFormat('ar-EG', {hour:'2-digit', minute:'2-digit'}).format(new Date());
+      paint(data, when);
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({t: Date.now(), data: data, when: when})); } catch(e){}
+    }).catch(function(){
+      var cached = null;
+      try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch(e){}
+      if (cached && cached.data){
+        paint(cached.data, cached.when + ' (نسخة محفوظة)');
+        dot.style.background = '#6fb3d9';
+      } else {
+        $('epic').innerHTML = '<div class="empty">مش قادرين نجيب البيانات دلوقتي. اتأكد من النت وجرب «حدّث دلوقتي».</div>';
+        $('steam').innerHTML = '';
+        $('keys').innerHTML = '';
+        stamp.textContent = 'التحديث فشل';
+        dot.style.background = '#c1554d';
+      }
+    });
+  }
+
+  $('refresh').addEventListener('click', load);
+
+  // اعرض المحفوظ على طول، وبعدين حدّث
+  var cachedNow = null;
+  try { cachedNow = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch(e){}
+  if (cachedNow && cachedNow.data && (Date.now() - cachedNow.t) < CACHE_MS){
+    paint(cachedNow.data, cachedNow.when);
+  }
+  load();
+})();
+</script>
+</body>
+</html>
