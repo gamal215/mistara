@@ -151,7 +151,7 @@ var seen={},parts=[],rings=[],jump=null,shake=0,castAnim=0;
 var round={on:false,left:0,score:0,best:0,price:45};
 var basket=0, bait={on:false,left:0};
 var BLD=[],NPCS=[];
-var streak=0,pred={ang:0.6,speed:0.30,r:5.1,tx:0,ty:0};
+var streak=0,pred={ang:0.6,speed:0.30,r:5.1,tx:0,ty:0,cool:0};
 var fever={on:false,left:0};
 var STAGES=['شط الرمل','الميناء القديم','الصخر','غابة النخل','وسط الجزيرة','تحت الجرف','بحر الضباب','قمة الجزيرة','القرية الكبيرة','بيت الفنار','سوق السمك','جزيرة الصياد'];
 var FISHES=[
@@ -967,7 +967,7 @@ function cast(){
   if(!w){ if(P.moving){ P.autoCast=true; setAct('رايح يرمي…',false); return; }
           showToast('قف عند حد الشط أو آخر الميناء'); return; }
   fish.state='cast'; fish.t=0; fish.tx=w.x; fish.ty=w.y;
-  fish.wait=0.9+rnd(t*3.3)*1.7; if(round.on) fish.wait*=0.55; if(bait.on) fish.wait*=0.7; fish.kind=pickFish();
+  fish.stealable=(rnd(t*7.7+caught*2.3)>0.74); fish.wait=0.9+rnd(t*3.3)*1.7; if(round.on) fish.wait*=0.55; if(bait.on) fish.wait*=0.7; fish.kind=pickFish();
   splash(w.x,w.y,7);
   blip(420,0.12,0.05);
   setAct('استنى…',false);
@@ -1269,10 +1269,11 @@ function update(dt){
   if(fever.on){ fever.left-=dt; if(fever.left<=0){ fever.on=false; showToast('خلص الموسم'); }
     else document.getElementById('fevn').textContent=Math.ceil(fever.left)+'ث'; }
   pred.ang+=dt*pred.speed;
-  if((fish.state==='cast'||fish.state==='bite')){
+  if(pred.cool>0) pred.cool-=dt;
+  if((fish.state==='cast'||fish.state==='bite') && fish.stealable && pred.cool<=0 && fish.t>0.85){
     var ddx=pred.tx-fish.tx, ddy=pred.ty-fish.ty;
-    if(Math.sqrt(ddx*ddx+ddy*ddy)<1.05){
-      fish.state='idle'; shake=9; streak=0;
+    if(Math.sqrt(ddx*ddx+ddy*ddy)<0.85){
+      fish.state='idle'; shake=9; streak=0; pred.cool=14;
       splash(fish.tx,fish.ty,16);
       showToast('سمكة كبيرة خدت الطُعم!'); blip(180,0.16,0.06); syncHud();
     }
