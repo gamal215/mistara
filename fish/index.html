@@ -16,6 +16,8 @@
     border-radius:12px;padding:5px 11px;color:#5E472E;font-size:12px;box-shadow:0 3px 10px #6E563B33;
     pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
   #row{position:fixed;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:7px;align-items:center;pointer-events:none}
+  #rnd{pointer-events:auto;cursor:pointer;border:1px solid #C9B98C88;background:#F2E9DA;font-family:inherit}
+  #rnd.live{background:#F7E7C6;border-color:#D9B173}
   .bar{width:40px;height:5px;border-radius:3px;background:#C9B98C66;overflow:hidden}
   .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#9CBC74,#567E47);transition:width .35s}
   #act{position:fixed;bottom:20px;right:14px;min-width:184px;height:78px;
@@ -46,12 +48,13 @@
   <div class="hud" id="lvl"><span>Lv</span><b id="lvln">1</b></div>
   <div class="hud" id="alb"><span>🐟</span><b id="albn">0/6</b></div>
   <div class="hud" id="fev" style="display:none"><span>⚡</span><b id="fevn">12</b></div>
+  <button class="hud" id="rnd"><span>⏱</span><b id="rndn">45</b></button>
 </div>
 <button id="act">ارمي السنارة</button>
 <div id="toast"></div>
 <div id="start">
   <h1>جزيرة الصياد</h1>
-  <p>اضغط على الأرض عشان تمشي، وعلى الميناء أو حد الشط عشان ترمي السنارة. لما «!» تظهر اضغط الزر الكبير تسحب. كل سمكة بتقرّبك من تطوير العش، وكل نوع جديد بيتسجل في الألبوم.</p>
+  <p>اضغط على الأرض عشان تمشي، وعلى الميناء أو حد الشط عشان ترمي السنارة. لما «!» تظهر اضغط الزر الكبير تسحب. كل سمكة بتقرّبك من تطوير العش، وكل نوع جديد بيتسجل في الألبوم. اضغط شيبس ⏱ فوق عشان تبدأ جولة ٤٥ ثانية: القيمة مضاعفة والسمك بيطلع أسرع، وفي الآخر مكافأة.</p>
   <button id="go">ابدأ</button>
 </div>
 <script>
@@ -106,6 +109,7 @@ var hut={prog:0,target:150,level:1,maxLevel:8};
 var coins=0,caught=0;
 var fish={state:'idle',t:0,wait:0,tx:0,ty:0,kind:0,val:0};
 var seen={},parts=[],rings=[],jump=null,shake=0,castAnim=0;
+var round={on:false,left:0,score:0,best:0,price:45};
 var streak=0,pred={ang:0.6,speed:0.30,r:5.1,tx:0,ty:0};
 var fever={on:false,left:0};
 var STAGES=['شط الرمل','الميناء القديم','الصخر','غابة النخل','وسط الجزيرة','تحت الجرف','بحر الضباب','قمة الجزيرة'];
@@ -640,7 +644,7 @@ function cast(){
   if(!w){ if(P.moving){ P.autoCast=true; setAct('رايح يرمي…',false); return; }
           showToast('قف عند حد الشط أو آخر الميناء'); return; }
   fish.state='cast'; fish.t=0; fish.tx=w.x; fish.ty=w.y;
-  fish.wait=0.9+rnd(t*3.3)*1.7; fish.kind=pickFish();
+  fish.wait=0.9+rnd(t*3.3)*1.7; if(round.on) fish.wait*=0.55; fish.kind=pickFish();
   splash(w.x,w.y,7);
   blip(420,0.12,0.05);
   setAct('استنى…',false);
@@ -651,6 +655,7 @@ function reel(){
   streak++;
   if(streak>=3) val=Math.round(val*1.5);
   if(fever.on) val*=2;
+  if(round.on){ val*=2; round.score+=val; }
   hut.prog+=val; coins+=1; caught++;
   if(caught%5===0){ fever.on=true; fever.left=12; showToast('موسم السمك — القيمة مضاعفة ١٢ ثانية'); }
   var isNew=!seen[fish.kind]; seen[fish.kind]=1;
@@ -707,11 +712,21 @@ function syncHud(){
   document.getElementById('albn').textContent=sc+'/'+FISHES.length;
   var mm=MISSIONS[mission.i];
   document.getElementById('mist').textContent=mm.t+' ('+mission.have+'/'+mm.need+')';
+  var rb=document.getElementById('rnd'), rn=document.getElementById('rndn');
+  rb.classList.toggle('live',round.on);
+  if(!round.on) rn.textContent=round.price;
   var fe=document.getElementById('fev');
   if(fever.on){ fe.style.display='flex'; document.getElementById('fevn').textContent=Math.ceil(fever.left)+'ث'; }
   else fe.style.display='none';
   if(fish.state==='idle') setAct('ارمي السنارة',!!nearWater());
 }
+
+document.getElementById('rnd').onclick=function(){
+  if(round.on) return;
+  round.on=true; round.left=round.price; round.score=0;
+  showToast('الجولة بدأت — '+round.price+' ثانية، القيمة مضاعفة والسمك بيطلع أسرع');
+  blip(700,0.14,0.06); syncHud();
+};
 
 /* ---------- حفظ ---------- */
 function save(){
@@ -782,6 +797,18 @@ function update(dt){
   }
   for(var ri=rings.length-1;ri>=0;ri--){ rings[ri].life-=dt; if(rings[ri].life<=0) rings.splice(ri,1); }
   if(jump){ jump.t+=dt; if(jump.t>0.75) jump=null; }
+  if(round.on){
+    round.left-=dt;
+    document.getElementById('rndn').textContent=Math.max(0,Math.ceil(round.left));
+    if(round.left<=0){
+      round.on=false;
+      var bon=Math.round(round.score*0.3);
+      coins+=bon; if(round.score>round.best) round.best=round.score;
+      showToast('انتهت الجولة — صيدك '+round.score+' ومكافأة +'+bon+' عملة');
+      shake=10; pop('coins'); splash(fish.tx||P.px,fish.ty||P.py,12);
+      blip(520,0.18,0.07); save(); syncHud();
+    }
+  }
   if(fever.on){ fever.left-=dt; if(fever.left<=0){ fever.on=false; showToast('خلص الموسم'); }
     else document.getElementById('fevn').textContent=Math.ceil(fever.left)+'ث'; }
   pred.ang+=dt*pred.speed;
@@ -937,9 +964,9 @@ window.addEventListener('keydown',function(e){
 
 buildMap(); load(); resize(); buildStatic(); syncHud(); last=performance.now();
 requestAnimationFrame(frame);
-window.__st=function(){return {hut:hut.prog,level:hut.level,coins:coins,fish:fish.state,
+window.__st=function(){return {r:round.on,rl:round.left,rs:round.score,hut:hut.prog,level:hut.level,coins:coins,fish:fish.state,
   px:Math.round(P.px*10)/10,py:Math.round(P.py*10)/10,water:!!nearWater(),saved:!!localStorage.getItem('fish.save.v1')};};
-window.__cast=cast; window.__reel=reel; window.__walk=stepTo;
+window.__cast=cast; window.__reel=reel; window.__walk=stepTo; window.__round=round;
 </script>
 </body>
 </html>
