@@ -33,6 +33,18 @@
   #arrive b{color:#F6E9CF;font-size:27px;font-weight:700;letter-spacing:.5px}
   #arrive i{color:#D9B173;font-size:14px;font-style:normal}
   #arrive s{color:#9CBC74;font-size:12px;text-decoration:none;letter-spacing:3px}
+  #journey{position:fixed;inset:0;background:#123B3A;opacity:0;pointer-events:none;
+    transition:opacity .45s;z-index:21}
+  #journey.on{opacity:1}
+  #jcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #jcap{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;
+    justify-content:center;opacity:0;transition:opacity .5s}
+  #jcap.on{opacity:1}
+  #jcap:before{content:'';position:absolute;left:0;right:0;top:38%;height:24%;
+    background:radial-gradient(ellipse at center,rgba(18,59,58,0.62),rgba(18,59,58,0));}
+  #jcap b{color:#F6E9CF;font-size:27px;font-weight:700;text-shadow:0 2px 10px #123B3A99}
+  #jcap i{color:#E7C88C;font-size:14px;font-style:normal;text-shadow:0 2px 8px #123B3A99}
+  #jcap s{color:#9CBC74;font-size:12px;text-decoration:none;letter-spacing:3px}
   .bar{width:40px;height:5px;border-radius:3px;background:#C9B98C66;overflow:hidden}
   .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#9CBC74,#567E47);transition:width .35s}
   #act{position:fixed;bottom:20px;right:14px;min-width:184px;height:78px;
@@ -80,6 +92,7 @@
 <button id="rnd"><span>⏱</span><b id="rndn">45</b></button>
 <button id="act">ارمي السنارة</button>
 <div id="toast"></div>
+<div id="journey"><canvas id="jcv"></canvas><div id="jcap"><s>رحلة بالمركب</s><b>الجزيرة</b><i></i></div></div>
 <div id="arrive"><s>رحلة بالمركب</s><b>الجزيرة</b><i></i></div>
 <div id="panel" class="hide"><div id="pcard">
   <h2 id="ptit">السوق</h2><p id="pdesc"></p><div id="pbody"></div>
@@ -173,7 +186,7 @@ var FISHES=[
 
 /* ---------- الجزر ---------- */
 var ISLES=[
- {id:'home',name:'الجزيرة الرملية',sub:'بيتك الأول',unlock:1,r:3.55,sr:4.15,trees:4,cliff:1,
+ {id:'home',name:'الجزيرة الرملية',sub:'بيتك الأول',unlock:1,weather:'clear',r:3.55,sr:4.15,trees:4,cliff:1,
   pal:{}, rocks:[[1.4,6.2,0.9],[8.4,2.2,1.0],[2.0,2.4,0.8]],
   bld:[{id:'market',x:6,y:4,lvl:1,name:'السوق'},
        {id:'boats', x:3,y:6,lvl:3,name:'ورشة القوارب'},
@@ -190,7 +203,7 @@ var ISLES=[
         {id:'cap',  x:7,y:5,lvl:9,name:'الكابتن',c:'#2F5E6E',h:'#F2C97E'}],
   fish:[0,1,2,3,4,5,6,7,8,9]},
 
- {id:'rock',name:'جزيرة الصخر',sub:'ساحل صخري وفنار طويل',unlock:5,r:3.35,sr:4.20,trees:1,cliff:0,shape:'jagged',landmark:'tower',
+ {id:'rock',name:'جزيرة الصخر',sub:'ساحل صخري وفنار طويل — شبورة ورشّ',unlock:5,weather:'fog',r:3.35,sr:4.20,trees:1,cliff:0,shape:'jagged',landmark:'tower',
   pal:{water:'#3E9E96',water2:'#2F8F8A',deep:'#54B2A6',foam:'#E4F4EE',
        sand:'#CFC7B0',sand2:'#DED7C2',sandWet:'#B3AB94',
        grass:'#5F7256',grass2:'#55674E',grass3:'#3C4A38',grassLit:'#8FA47C',
@@ -207,7 +220,7 @@ var ISLES=[
         {id:'cap',  x:6,y:6,lvl:1,name:'الكابتن',c:'#2F5E6E',h:'#F2C97E'}],
   fish:[0,2,4,6,10,11]},
 
- {id:'tropic',name:'الجزيرة الاستوائية',sub:'خليج هلالي وأكواخ على المية',unlock:9,r:3.55,sr:4.05,trees:7,cliff:0,shape:'bay',bay:[5,8.6],bayR:2.3,landmark:'cave',
+ {id:'tropic',name:'الجزيرة الاستوائية',sub:'خليج هلالي وشمس قوية',unlock:9,weather:'sun',r:3.55,sr:4.05,trees:7,cliff:0,shape:'bay',bay:[5,8.6],bayR:2.3,landmark:'cave',
   pal:{water:'#5FD6C0',water2:'#4FCBB6',deep:'#7BE0CE',foam:'#F0FBF5',
        sand:'#F1E3BD',sand2:'#F8EDD2',sandWet:'#D6C79C',
        grass:'#4F8C42',grass2:'#468038',grass3:'#2F5C2A',grassLit:'#9CCF6E'},
@@ -1006,6 +1019,8 @@ function reel(){
     splash(fish.tx,fish.ty,20);
     blip(520,0.18,0.07); setTimeout(function(){blip(780,0.22,0.06);},140);
     buildStatic();
+    if(hut.level===5 && cur===0) setTimeout(function(){ startJourney(1); },1800);
+    if(hut.level===9 && cur===1) setTimeout(function(){ startJourney(2); },1800);
   }
   if(albumDone && !window.__albumDone){
     window.__albumDone=true; shake=14;
@@ -1075,14 +1090,129 @@ function openTravel(){
 }
 function travelTo(i){
   if(hut.level<ISLES[i].unlock){ showToast('الجزيرة دي بتفتح في المستوى '+ISLES[i].unlock); return; }
+  if(JV.on || i===cur) return;
+  startJourney(i);
+}
+
+
+/* ---------- رحلة المركب ---------- */
+var JV={on:false,t:0,to:0,done:false};
+function startJourney(i){
+  JV.on=true; JV.t=0; JV.to=i; JV.done=false;
+  document.getElementById('journey').classList.add('on');
+  var cap=document.getElementById('jcap'); cap.classList.remove('on');
+  cap.querySelector('b').textContent=ISLES[i].name;
+  cap.querySelector('i').textContent=ISLES[i].sub;
   document.getElementById('panel').classList.add('hide');
-  var a=document.getElementById('arrive');
-  a.querySelector('b').textContent=ISLES[i].name;
-  a.querySelector('i').textContent=ISLES[i].sub;
-  a.classList.add('on');
-  blip(280,0.30,0.07); setTimeout(function(){blip(460,0.34,0.06);},260);
-  setTimeout(function(){ applyIsle(i); save(); }, 800);
-  setTimeout(function(){ a.classList.remove('on'); showToast('وصلت '+ISLES[i].name); blip(700,0.18,0.06); }, 2200);
+  blip(220,0.45,0.06); setTimeout(function(){blip(330,0.40,0.05);},420);
+}
+function journeyStep(dt){
+  JV.t+=dt;
+  var cv=document.getElementById('jcv'), c2=cv.getContext('2d');
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  if(cv.width!==Math.round(W*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
+  c2.setTransform(dpr,0,0,dpr,0,0);
+  var I=ISLES[JV.to], p=I.pal||{};
+  var wA=p.water2||'#4CCDB0', wB=p.water||'#55C6A7', wC=p.deep||'#71C5A1';
+  var hz=H*0.46;
+  var sk=c2.createLinearGradient(0,0,0,hz);
+  sk.addColorStop(0, I.weather==='fog'?'#8E9EA0':(I.weather==='sun'?'#BFE7DE':'#A8DCCD'));
+  sk.addColorStop(1, I.weather==='fog'?'#C4CFCE':'#DFF1E8');
+  c2.fillStyle=sk; c2.fillRect(0,0,W,hz);
+  var wg=c2.createLinearGradient(0,hz,0,H);
+  wg.addColorStop(0,wB); wg.addColorStop(0.55,wA); wg.addColorStop(1,wC);
+  c2.fillStyle=wg; c2.fillRect(0,hz,W,H-hz);
+  var prog=Math.min(1,JV.t/2.0), sc=0.22+prog*0.95;
+  var ix=W*0.5, iy=hz+6;
+  c2.save(); c2.globalAlpha=0.55+0.45*prog;
+  c2.fillStyle=I.weather==='fog'?'#7E8C86':(I.weather==='sun'?'#4E8B3E':'#567E47');
+  c2.beginPath(); c2.ellipse(ix,iy,150*sc,46*sc,0,0,7); c2.fill();
+  c2.fillStyle=I.weather==='fog'?'#A9A99A':'#E3D3A8';
+  c2.beginPath(); c2.ellipse(ix,iy+10*sc,150*sc,22*sc,0,0,7); c2.fill();
+  if(I.landmark==='tower'){
+    c2.fillStyle='#F2E9DA'; c2.fillRect(ix-9*sc,iy-96*sc,18*sc,96*sc);
+    c2.fillStyle='#C05A46'; c2.fillRect(ix-9*sc,iy-80*sc,18*sc,10*sc);
+    c2.fillRect(ix-9*sc,iy-56*sc,18*sc,10*sc);
+  } else if(I.landmark==='cave'){
+    c2.fillStyle='#3F6B36'; c2.beginPath(); c2.ellipse(ix,iy-8*sc,96*sc,52*sc,0,0,7); c2.fill();
+    c2.fillStyle='#4E8B3E'; c2.beginPath(); c2.ellipse(ix-14*sc,iy-14*sc,76*sc,42*sc,0,0,7); c2.fill();
+    c2.fillStyle='#22301F'; c2.beginPath(); c2.ellipse(ix,iy+6*sc,22*sc,18*sc,0,0,7); c2.fill();
+    c2.fillStyle='#567E47'; c2.fillRect(ix-46*sc,iy-58*sc,5*sc,52*sc);
+    c2.fillStyle='#4D6547'; c2.beginPath(); c2.ellipse(ix-44*sc,iy-62*sc,22*sc,9*sc,0,0,7); c2.fill();
+  } else {
+    c2.fillStyle='#9EC3B8'; c2.fillRect(ix-5*sc,iy-58*sc,10*sc,58*sc);
+    c2.fillStyle='#EAF6EF'; c2.fillRect(ix-5*sc,iy-58*sc,10*sc,16*sc);
+  }
+  c2.restore();
+  c2.save(); c2.globalAlpha=0.5; c2.strokeStyle='#F2FBF4'; c2.lineWidth=1.4;
+  for(var i2=0;i2<9;i2++){
+    var yy=hz+18+i2*((H-hz)/9)+((JV.t*26)%((H-hz)/9));
+    c2.beginPath();
+    for(var xx=-20;xx<=W+20;xx+=24) c2.lineTo(xx,yy+Math.sin(xx*0.03+JV.t*1.6+i2)*3.2);
+    c2.stroke();
+  }
+  c2.restore();
+  var bx=W*0.5, by=H*0.74+Math.sin(JV.t*2.2)*3;
+  c2.fillStyle='#8A6A3C'; c2.beginPath();
+  c2.moveTo(bx-34,by-10); c2.lineTo(bx+34,by-10); c2.lineTo(bx+24,by+12); c2.lineTo(bx-24,by+12); c2.closePath(); c2.fill();
+  c2.fillStyle='#B08A57'; c2.fillRect(bx-30,by-14,60,5);
+  c2.fillStyle='#6E563B'; c2.fillRect(bx-2,by-64,4,52);
+  c2.fillStyle='#F2E9DA'; c2.beginPath();
+  c2.moveTo(bx+2,by-62); c2.lineTo(bx+30,by-30); c2.lineTo(bx+2,by-16); c2.closePath(); c2.fill();
+  c2.fillStyle='#D9744F'; c2.beginPath();
+  c2.moveTo(bx-2,by-62); c2.lineTo(bx-24,by-34); c2.lineTo(bx-2,by-20); c2.closePath(); c2.fill();
+  c2.fillStyle='#EAF6EF'; c2.globalAlpha=0.55;
+  for(var k=0;k<10;k++){
+    var a=JV.t*3+k;
+    c2.beginPath(); c2.arc(bx-30+k*7, by+8+Math.sin(a)*3, 2.4, 0, 7); c2.fill();
+  }
+  c2.globalAlpha=1;
+  if(I.weather==='fog'){ c2.fillStyle='rgba(206,214,214,0.28)'; c2.fillRect(0,0,W,H); }
+  if(I.weather==='sun'){
+    var rg=c2.createRadialGradient(W*0.2,H*0.06,8,W*0.2,H*0.06,W*0.9);
+    rg.addColorStop(0,'rgba(255,238,190,0.6)'); rg.addColorStop(1,'rgba(255,238,190,0)');
+    c2.fillStyle=rg; c2.fillRect(0,0,W,H);
+  }
+  if(JV.t>1.55){ document.getElementById('jcap').classList.add('on'); }
+  if(JV.t>2.30 && !JV.done){
+    JV.done=true; applyIsle(JV.to); save();
+    blip(660,0.20,0.06); setTimeout(function(){blip(880,0.22,0.05);},150);
+  }
+  if(JV.t>3.40){
+    JV.on=false;
+    document.getElementById('journey').classList.remove('on');
+    document.getElementById('jcap').classList.remove('on');
+    showToast('وصلت '+ISLES[cur].name);
+  }
+}
+/* ---------- الطقس ---------- */
+function drawWeather(){
+  var w=ISLES[cur].weather;
+  if(w==='fog'){
+    var g=X.createLinearGradient(0,0,0,H*0.62);
+    g.addColorStop(0,'rgba(208,216,216,0.50)'); g.addColorStop(1,'rgba(208,216,216,0)');
+    X.fillStyle=g; X.fillRect(0,0,W,H*0.62);
+    X.fillStyle='rgba(222,230,230,0.45)';
+    for(var i=0;i<64;i++){
+      var dx=(rnd(i*3.1)*W + t*26*(0.3+rnd(i)*0.7))%W;
+      var dy=(rnd(i*7.7)*H + t*300*(0.6+rnd(i*2.1)*0.8))%H;
+      X.fillRect(dx,dy,1.3,7);
+    }
+    X.fillStyle='rgba(150,168,172,0.10)'; X.fillRect(0,0,W,H);
+  } else if(w==='sun'){
+    var rg=X.createRadialGradient(W*0.20,H*0.05,10,W*0.20,H*0.05,W*0.95);
+    rg.addColorStop(0,'rgba(255,240,196,0.50)'); rg.addColorStop(1,'rgba(255,240,196,0)');
+    X.fillStyle=rg; X.fillRect(0,0,W,H);
+    X.save(); X.globalAlpha=0.085; X.fillStyle='#FFF3CF';
+    for(var r=0;r<4;r++){
+      var a=0.55+r*0.20+Math.sin(t*0.35+r)*0.03;
+      X.beginPath(); X.moveTo(W*0.20,H*0.05);
+      X.lineTo(W*0.20+Math.cos(a)*W*1.5, H*0.05+Math.sin(a)*W*1.5);
+      X.lineTo(W*0.20+Math.cos(a+0.05)*W*1.5, H*0.05+Math.sin(a+0.05)*W*1.5);
+      X.closePath(); X.fill();
+    }
+    X.restore();
+  }
 }
 
 /* ---------- القرية: سوق وشخصيات ---------- */
@@ -1374,6 +1504,7 @@ function draw(){
   drawPlayer();
   drawLine();
   drawFloats(1/60);
+  drawWeather();
   X.save(); X.globalCompositeOperation='multiply';
   var vg=X.createRadialGradient(W*0.5,H*0.45,Math.min(W,H)*0.42,W*0.5,H*0.45,Math.max(W,H)*0.82);
   vg.addColorStop(0,'#ffffff'); vg.addColorStop(1,'#A9C6BF');
@@ -1382,7 +1513,7 @@ function draw(){
 }
 function frame(now){
   var dt=Math.min(0.12,(now-last)/1000||0.016); last=now;
-  if(started){ update(dt); draw(); }
+  if(started){ if(JV.on) journeyStep(dt); else { update(dt); draw(); } }
   requestAnimationFrame(frame);
 }
 
