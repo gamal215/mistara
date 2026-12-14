@@ -138,6 +138,14 @@ function drawTile(x,y,type,shade){
     X.fillStyle=(shade>0.5?'#F4FAF6':'#324934');
     X.fill(); X.globalAlpha=1;
   }
+  if(type===3){
+    X.save(); X.strokeStyle='#6E563B55'; X.lineWidth=1.1*s;
+    for(var pl=1;pl<=3;pl++){
+      var fy=q.y+hh*(pl*0.5);
+      X.beginPath(); X.moveTo(q.x-hw*(1-pl*0.5*0.5),fy-hh*0.0); X.lineTo(q.x+hw*(1-pl*0.5*0.5),fy); X.stroke();
+    }
+    X.restore();
+  }
   X.strokeStyle='#32493422'; X.lineWidth=1; X.stroke();
   // حواف رطبة للرمل الملاصق للماية
   if(type===1){
@@ -247,6 +255,15 @@ function buildStatic(){
     drawTile(x2,y2,G[y2][x2],rnd(x2*3.7+y2*5.1));
   }
   drawPierPosts();
+  (function(){
+    var p=iso(5,8), q=w2s(p.x,p.y), s=CAM.s;
+    var lx=q.x+TW*0.40*s, ly=q.y+TH*s*0.30;
+    X.fillStyle='#6E563B'; X.fillRect(lx-1.6*s,ly-26*s,3.2*s,26*s);
+    var gg=X.createRadialGradient(lx,ly-30*s,1*s,lx,ly-30*s,22*s);
+    gg.addColorStop(0,'#F6D79A99'); gg.addColorStop(1,'rgba(246,215,154,0)');
+    X.fillStyle=gg; X.beginPath(); X.arc(lx,ly-30*s,22*s,0,7); X.fill();
+    X.fillStyle='#F2C97E'; X.beginPath(); X.arc(lx,ly-30*s,3.6*s,0,7); X.fill();
+  })();
   var props=[];
   for(var i=0;i<TREES.length;i++) props.push({d:TREES[i].x+TREES[i].y,kind:'tree',o:TREES[i]});
   props.push({d:7,kind:'hut'});
