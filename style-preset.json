@@ -1,0 +1,16 @@
+{
+  "camera": {"tileW": 52, "tileH": 40, "elevationDeg": 58, "characterPctOfHeight": 5, "fixed": true},
+  "palette": {
+    "water": ["#55C6A7", "#4CCDB0", "#71C5A1", "#8EBD96", "#A5C49E"],
+    "land": ["#324934", "#4D6547", "#567E47", "#74856A", "#9CBC74"],
+    "sand": ["#E3D3A8", "#EDE0BC", "#C9B98C"],
+    "wood": ["#9A7548", "#B08A57", "#6E563B"],
+    "accent": ["#F2C97E", "#F6D79A"],
+    "uiColors": {"chip": "#F2E9DA", "text": "#5E472E"}
+  },
+  "shadow": {"color": "#6E563B", "alpha": 0.17, "blurPx": [3, 5]},
+  "water": {"seabedAlpha": 1.0, "washAlpha": 0.74, "reflectionAlpha": 0.13, "foam": "#EAF6EF"},
+  "motion": {"palmSwayRad": 0.022, "waterLineSpeed": 0.9, "shakeOnWin": 11, "shakeOnCatch": 7},
+  "ui": {"chips": 3, "actionButton": {"w": 184, "h": 78, "corner": "bottom-right"}},
+  "perf": {"staticLayer": true, "dtClamp": 0.12, "maxFileKb": 45, "libraries": false}
+}
