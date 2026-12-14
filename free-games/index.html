@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; connect-src 'self' https://www.gamerpower.com https://www.freetogame.com https://itunes.apple.com https://remotive.com https://codeforces.com https://ar.wikisource.org https://openlibrary.org https://archive.org https://covers.openlibrary.org; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; connect-src 'self' https://www.gamerpower.com https://www.freetogame.com https://itunes.apple.com https://remotive.com https://codeforces.com https://ar.wikisource.org https://openlibrary.org https://archive.org https://covers.openlibrary.org; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; frame-src 'self' blob: data:">
 <title>مجاني · ألعاب وكتب وبرامج وعروض مجانية</title>
 <meta name="description" content="كل حاجة مجانية في مكان واحد: ألعاب مجانية، كتب وروايات، برامج كاملة، وكورسات — من غير تسجيل دخول ومن غير فلوس.">
 <style>
@@ -147,10 +147,89 @@
     .card .thumb{font-size:22px}
     .fgrid{grid-template-columns:1fr}
   }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  /* ===== حركة وإيقاع ===== */
+  html{scroll-behavior:smooth}
+  #prog{position:fixed;top:0;inset-inline:0;height:2px;z-index:60;pointer-events:none}
+  #prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .12s linear}
+  .workbar{position:fixed;top:0;inset-inline:0;z-index:55;background:rgba(12,16,20,.96);
+    backdrop-filter:blur(10px);border-bottom:1px solid #3a3327;transform:translateY(-110%);
+    transition:transform .26s cubic-bezier(.2,.7,.3,1);padding:5px 0}
+  .workbar.show{transform:none}
+  .workbar .inner{max-width:1120px;margin:0 auto;padding:0 14px;display:flex;gap:6px;align-items:center;
+    overflow-x:auto;scrollbar-width:none}
+  .workbar .inner::-webkit-scrollbar{display:none}
+  .workbar .lbl{font-size:11.5px;color:var(--gold);white-space:nowrap;font-weight:700}
+  .workbar a{font-size:11.5px;color:#dbe6ee;background:#1a232c;border:1px solid #2c3a45;border-radius:999px;
+    padding:4px 10px;white-space:nowrap;transition:transform .12s ease,background .16s ease}
+  .workbar a:active{transform:scale(.95)}
+  .workbar a:hover{background:#22303b}
+  body.wb .controls{top:37px}
+  .reveal{animation:rise .52s cubic-bezier(.2,.7,.3,1) both;animation-delay:var(--d,0ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  #sections{transition:opacity .16s ease,transform .16s ease}
+  #sections.out{opacity:0;transform:translateY(6px)}
+  .card{transition:transform .16s ease,border-color .16s ease}
+  .card:hover{transform:translateY(-2px);border-color:#2f4653}
+  .card:active{transform:translateY(0) scale(.996)}
+  .card .thumb img{transition:transform .5s ease}
+  .card:hover .thumb img{transform:scale(1.05)}
+  .fcard{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .fcard:hover{transform:translateY(-3px);border-color:#5a4a2c;box-shadow:0 12px 26px rgba(0,0,0,.42)}
+  .fcard .go{transition:transform .16s ease}
+  .fcard:hover .go{transform:translateX(-3px)}
+  .chip,.savebtn,.cta,.ghost{transition:transform .12s ease,background .16s ease,border-color .16s ease,color .16s ease}
+  .chip:active,.ghost:active{transform:scale(.95)}
+  .cta:hover{background:#1b3d36}
+  .savebtn:hover{border-color:#3a5566;color:#dbe6ee}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .morebtn{display:block;width:100%;margin-top:10px;background:#141c24;border:1px dashed #2f4050;
+    color:#a9c0cf;border-radius:10px;padding:8px;font:inherit;font-size:12px;cursor:pointer}
+  .morebtn:hover{background:#18222b;color:#dbe6ee}
+  .skel{background:linear-gradient(100deg,#141c24 30%,#1b2630 50%,#141c24 70%);
+    background-size:220% 100%;animation:sk 1.1s linear infinite;border-radius:12px;height:190px;
+    border:1px solid var(--line)}
+  @keyframes sk{0%{background-position:120% 0}100%{background-position:-20% 0}}
+  #top{position:fixed;inset-inline-start:14px;bottom:16px;z-index:45;width:42px;height:42px;border-radius:50%;
+    background:#1a232c;border:1px solid #33424f;color:#dbe6ee;font-size:17px;display:none;
+    align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  #top.show{display:flex}
+  .tabs{scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  @media (max-width:560px){
+    .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+    .tabs .chip{flex:0 0 auto}
+  }
+
+  /* مكتبة الصفحة */
+  #libsec{margin:30px 0 0}
+  .libthumb{font-size:34px!important;color:#5f7d8c!important;background:linear-gradient(160deg,#16232b,#101820)!important}
+  .card.lib .cta{border-color:#8a6b32;color:#f3d9a8}
+  .card.lib .cta:hover{background:#2a2214}
+  #reader,#play{position:fixed;inset:0;z-index:50;background:rgba(4,7,9,.8);display:flex;align-items:flex-end;justify-content:center}
+  #reader[hidden],#play[hidden]{display:none}
+  #reader .sheet,#play .sheet{width:100%;max-width:760px;max-height:94vh;display:flex;flex-direction:column;
+    background:var(--card);border:1px solid var(--line);border-radius:16px 16px 0 0;padding:12px 14px 14px}
+  .rhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .rhead h2{margin:0;font-size:15.5px;flex:1;line-height:1.4}
+  .rhint{margin:0 0 8px;font-size:11.5px;color:var(--muted)}
+  .rbody{overflow:auto;flex:1;background:#0e151b;border:1px solid var(--line);border-radius:10px;
+    padding:12px;font-size:15px;line-height:2;white-space:pre-wrap;word-wrap:break-word}
+  .dlbtn{display:block;width:100%;margin-top:6px;background:#16212a;border:1px solid var(--line);
+    color:#a9c0cf;border-radius:8px;padding:6px 0;font:inherit;font-size:11.5px;cursor:pointer}
+  .dlbtn:hover{background:#1b2732;color:#dbe6ee}
+  #rdl{display:block;text-align:center;margin-top:10px;background:var(--teal);color:#06231d;font-weight:700;
+    border-radius:10px;padding:9px 0;font-size:13px}
+  #pframe{width:100%;flex:1;min-height:420px;border:1px solid var(--line);border-radius:10px;background:#0c1014}
+  @media (min-width:700px){#reader,#play{align-items:center} #reader .sheet,#play .sheet{border-radius:16px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
+    .reveal{animation:none!important;opacity:1!important;transform:none!important}
+    #sections.out{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
+<div id="prog"><i></i></div>
+<div class="workbar" id="workbar"><div class="inner" id="wbInner"></div></div>
 <div class="wrap">
 
   <header class="top">
@@ -164,10 +243,10 @@
     </div>
   </header>
 
-  <div class="featured">
+  <div class="featured" id="featuredBlock">
     <div class="head">
-      <h2>المميز</h2>
-      <p>من شغل جمال أيمن — رواياته وأدواته ومذكراته</p>
+      <h2>شغلي</h2>
+      <p>شغل جمال أيمن الأول — الأدوات والمذكرات والروايات والألعاب، فوق أي حاجة تانية في الصفحة</p>
     </div>
     <div class="fgrid" id="featured"></div>
   </div>
@@ -186,6 +265,109 @@
   </div>
 
   <div id="sections"></div>
+
+
+  <section id="libsec">
+    <div class="sec-head">
+      <h2>مكتبة الصفحة — نسخ محفوظة عندنا</h2>
+      <span class="note">نصوص وألعاب محفوظة على الموقع نفسه، بتشتغل من غير نت · بنحفظ بس اللي مسموح بإعادة توزيعه</span>
+      <span class="cnt" id="libcnt"></span>
+    </div>
+    <div class="grid" id="lib"></div>
+    <p class="note" style="margin-top:8px;font-size:11.5px">
+      سياسة النسخ: بنحفظ بس النصوص اللي ملكية عامة أو مسموح بإعادة توزيعها، أو شغلنا إحنا — مع اسم المؤلف والمصدر ورخصة النص.
+      أي لعبة أو كتاب مدفوع أو مش مسموح بنسخه بيفضل لينك لصفحته الرسمية بس.
+    </p>
+  </section>
+
+  <div class="modal" id="reader" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rtitle">
+      <div class="rhead"><h2 id="rtitle">…</h2><button class="ghost" id="rclose" type="button">إغلاق</button></div>
+      <p class="rhint" id="rmeta"></p>
+      <div class="rbody" id="rtext" dir="auto"></div>
+      <a id="rdl" href="#" download>نزّل النص كامل</a>
+    </div>
+  </div>
+
+  <div class="modal" id="play" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+      <div class="rhead"><h2 id="ptitle">…</h2><button class="ghost" id="pclose" type="button">إغلاق</button></div>
+      <iframe id="pframe" title="لعبة" sandbox="allow-scripts"></iframe>
+    </div>
+  </div>
+
+<template id="g-memory">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>*{box-sizing:border-box}body{margin:0;background:#0c1014;color:#e8eef4;font-family:Tahoma,Arial,sans-serif;padding:10px}
+h2{font-size:15px;margin:0 0 8px;color:#e8c07d;text-align:center}
+#g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.c{aspect-ratio:1;background:#1b252f;border:1px solid #26323d;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#39c6a4;cursor:pointer;user-select:none;transition:transform .15s,background .15s}
+.c.open{background:#1f3a3a;color:#e8eef4}
+.c.done{background:#15332c;border-color:#2f6f61;color:#a9f0d9;opacity:.75}
+#s{margin-top:8px;font-size:12px;color:#8fa3b3;text-align:center}</style></head><body>
+<h2>لعبة الذاكرة — طابق الحروف</h2><div id="g"></div><div id="s">دوس على كرتين متشابهين</div>
+<script>
+var L=['ا','ب','ت','ث','ج','ح'],cards=[],open=[],done=0,moves=0,lock=false;
+L.forEach(function(c){cards.push(c,c)});cards.sort(function(){return Math.random()-.5});
+var g=document.getElementById('g'),st=document.getElementById('s');
+cards.forEach(function(c){var d=document.createElement('div');d.className='c';d.textContent='?';
+ d.onclick=function(){if(lock||d.classList.contains('open')||d.classList.contains('done'))return;
+  d.classList.add('open');d.textContent=c;open.push({d:d,c:c});
+  if(open.length===2){moves++;st.textContent='حركات: '+moves;
+   if(open[0].c===open[1].c){open.forEach(function(o){o.d.classList.add('done');o.d.classList.remove('open')});done++;open=[];
+     if(done===L.length)st.textContent='خلصت في '+moves+' حركة ✓';}
+   else{lock=true;var o=open;open=[];setTimeout(function(){o.forEach(function(x){x.d.classList.remove('open');x.d.textContent='?'});lock=false;},700);}
+  }};g.appendChild(d);});
+</script></body></html></template>
+<template id="g-snake">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>*{box-sizing:border-box}body{margin:0;background:#0c1014;color:#e8eef4;font-family:Tahoma,Arial,sans-serif;padding:8px;text-align:center}
+h2{font-size:15px;margin:0 0 6px;color:#e8c07d}
+canvas{background:#0e151b;border:1px solid #26323d;border-radius:10px;touch-action:none;max-width:100%}
+#s{font-size:12px;color:#8fa3b3;margin:6px 0}
+.btns{display:grid;grid-template-columns:repeat(3,54px);gap:6px;justify-content:center;margin-top:4px}
+.btns button{background:#1b252f;border:1px solid #26323d;color:#e8eef4;border-radius:10px;height:42px;font-size:16px}
+.sp{width:54px;height:42px}</style></head><body>
+<h2>الثعبان — من صنعنا</h2><div id="s">النقط: 0</div>
+<canvas id="c" width="300" height="300"></canvas>
+<div class="btns"><span class="sp"></span><button data-d="u">↑</button><span class="sp"></span>
+<button data-d="l">←</button><button data-d="d">↓</button><button data-d="r">→</button></div>
+<script>
+var cv=document.getElementById('c'),x=cv.getContext('2d'),N=15,S=20;
+var sn=[{x:7,y:7}],dir={x:1,y:0},nd={x:1,y:0},food={x:10,y:7},pts=0,dead=false,timer=null;
+function place(){food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)};}
+function draw(){x.fillStyle='#0e151b';x.fillRect(0,0,300,300);
+ x.fillStyle='#39c6a4';sn.forEach(function(p){x.fillRect(p.x*S+1,p.y*S+1,S-2,S-2)});
+ x.fillStyle='#e8c07d';x.fillRect(food.x*S+3,food.y*S+3,S-6,S-6);}
+function tick(){if(dead)return;
+ dir=nd;var h={x:sn[0].x+dir.x,y:sn[0].y+dir.y};
+ if(h.x<0||h.y<0||h.x>=N||h.y>=N||sn.some(function(p){return p.x===h.x&&p.y===h.y})){
+  dead=true;document.getElementById('s').textContent='خسرت — النقط: '+pts+' · دوس على أي سهم تاني للعب من جديد';return;}
+ sn.unshift(h);
+ if(h.x===food.x&&h.y===food.y){pts++;document.getElementById('s').textContent='النقط: '+pts;place();}
+ else sn.pop();
+ draw();}
+function reset(){sn=[{x:7,y:7}];dir={x:1,y:0};nd={x:1,y:0};pts=0;dead=false;place();document.getElementById('s').textContent='النقط: 0';draw();}
+document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){
+ if(dead){reset();return;}
+ var d=b.getAttribute('data-d');
+ if(d==='u'&&dir.y===0)nd={x:0,y:-1};if(d==='d'&&dir.y===0)nd={x:0,y:1};
+ if(d==='l'&&dir.x===0)nd={x:-1,y:0};if(d==='r'&&dir.x===0)nd={x:1,y:0};};});
+document.addEventListener('keydown',function(e){var m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];
+ if(!m)return;e.preventDefault();if(dead){reset();return;}
+ if(m==='u'&&dir.y===0)nd={x:0,y:-1};if(m==='d'&&dir.y===0)nd={x:0,y:1};
+ if(m==='l'&&dir.x===0)nd={x:-1,y:0};if(m==='r'&&dir.x===0)nd={x:1,y:0};});
+var sx=0,sy=0;
+cv.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+ if(Math.abs(dx)<18&&Math.abs(dy)<18)return;
+ if(Math.abs(dx)>Math.abs(dy)){var k=dx>0?'l':'r';var b=document.querySelector('[data-d="'+k+'"]');if(b)b.click();}
+ else{var k2=dy>0?'u':'d';var b2=document.querySelector('[data-d="'+k2+'"]');if(b2)b2.click();}},{passive:true});
+place();draw();timer=setInterval(tick,150);
+</script></body></html></template>
+
+
+  <button id="top" type="button" aria-label="لفوق">↑</button>
 
   <div class="modal" id="modal" hidden>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mtitle">
@@ -354,12 +536,42 @@
       items:[
         { t:'خان أكاديمي بالعربي', s:'رياضيات وعلوم ولغة عربية من الابتدائي للثانوي، بالعربي.', u:'https://ar.khanacademy.org/', tag:'مدرسة', k:'كورس' },
         { t:'MIT OpenCourseWare', s:'محاضرات وملاحظات معهد ماساتشوستس كاملة ومفتوحة.', u:'https://ocw.mit.edu/', tag:'جامعة', k:'كورس' },
-        { t:'freeCodeCamp', s:'تعلم برمجة من الصفر بشهادات مجانية.', u:'https://www.freecodecamp.org/', tag:'برمجة', k:'كورس' }
-      ]}
+        { t:'freeCodeCamp', s:'تعلم برمجة من الصفر بشهادات مجانية.', u:'https://www.freecodecamp.org/', tag:'برمجة', k:'كورس' },
+        { t:'freeCodeCamp بالعربي', s:'نفس المنهج بالعربي: صفحات الويب والجافاسكريبت من الصفر.', u:'https://www.freecodecamp.org/arabic/', tag:'برمجة · عربي', k:'كورس' },
+        { t:'إدراك', s:'دورات عربية أونلاين مجانية من مبادرة إدراك.', u:'https://www.edraak.org/', tag:'عربي', k:'كورس' },
+        { t:'CS50 من هارفارد', s:'أشهر كورس مقدمة في علوم الحاسب. المحاضرات والواجبات مجانية أونلاين بالكامل، والشهادة الرسمية بفلوس.', u:'https://cs50.harvard.edu/x/', tag:'جامعة · إنجليزي', k:'كورس' },
+        { t:'OpenStax', s:'كتب جامعية كاملة مجانية بصيغة PDF وأونلاين.', u:'https://openstax.org/', tag:'كتب دراسية', k:'كورس' },
+        { t:'roadmap.sh', s:'خرايط طريق مجانية تقولك تتعلم إيه بالترتيب لكل مجال برمجة.', u:'https://roadmap.sh/', tag:'برمجة', k:'كورس' },
+        { t:'The Odin Project', s:'منهج ويب كامل مجاني بمشاريع عملية من أول يوم.', u:'https://www.theodinproject.com/', tag:'برمجة', k:'كورس' }
+      ]},
+    { section:'عروض شركات — اليابان', note:'لينكات رسمية من الشركات نفسها · الأهلية على صفحتهم · اتأكدت ١٤ ديسمبر ٢٠٢٦',
+      items:[
+        { t:'MANGA Plus by SHUEISHA', s:'مانجا رسمية من شويشا: أول وآخر فصل من كل عمل مجاني بالكامل، وأغلب الفصول الوسطى بفلوس.', u:'https://mangaplus.shueisha.co.jp/', tag:'يابان · مانجا رسمية', k:'برنامج' },
+        { t:'青空文庫 Aozora Bunko', s:'مكتبة إلكترونية يابانية للأعمال اللي انتهت حقوقها: تقراها مجانًا، والملفات نفسها مسموح تتنسخ وتتوزع.', u:'https://www.aozora.gr.jp/', tag:'يابان · ملكية عامة', k:'برنامج' },
+        { t:'J-STAGE', s:'بوابة الأوراق العلمية اليابانية من منظمة JST: أبحاث كاملة مفتوحة للقراءة.', u:'https://www.jstage.jst.go.jp/', tag:'يابان · أبحاث', k:'برنامج' },
+        { t:'Rakuten Viki', s:'دراما كورية ويابانية وصينية بترجمة، بمشاهدة مجانية بإعلانات.', u:'https://www.viki.com/', tag:'يابان · فيديو', k:'برنامج' }
+      ]},
+    { section:'عروض شركات — أمريكا', note:'لينكات رسمية · الشروط والأرقام على صفحة كل شركة · اتأكدت ١٤ ديسمبر ٢٠٢٦',
+      items:[
+        { t:'Microsoft Azure — حساب مجاني', s:'خدمات مجانية دائمة + رصيد تجربة للحساب الجديد. التسجيل بيطلب بيانات دفع للتحقق.', u:'https://azure.microsoft.com/en-us/free/', tag:'أمريكا · كلاود', k:'برنامج' },
+        { t:'AWS Free Tier', s:'طبقة مجانية دائمة، وللعملاء الجداد لحد ٢٠٠ دولار كريدت (١٠٠ أول ما تسجل و١٠٠ كمان).', u:'https://aws.amazon.com/free/', tag:'أمريكا · كلاود', k:'برنامج' },
+        { t:'Google Cloud — تجربة مجانية', s:'استخدام مجاني شهري لخدمات كتير، ورصيد تجربة للحسابات الجديدة.', u:'https://cloud.google.com/free', tag:'أمريكا · كلاود', k:'برنامج' },
+        { t:'Oracle Cloud Free Tier', s:'سيرفرات وقواعد بيانات مجانية من غير حد زمني، على طول.', u:'https://www.oracle.com/cloud/free/', tag:'أمريكا · سيرفرات', k:'برنامج' },
+        { t:'GitHub Student Developer Pack', s:'حزمة أدوات وخدمات مجانية للطلاب (١٨ سنة أو أكتر) بعد التحقق من صفة الطالب.', u:'https://education.github.com/pack', tag:'أمريكا · طلاب', k:'برنامج' },
+        { t:'Microsoft 365 Education', s:'أوفيس مجاني للمدارس والطلبة عن طريق المدرسة أو الجامعة.', u:'https://www.microsoft.com/en-us/education/products/office', tag:'أمريكا · طلاب', k:'برنامج' },
+        { t:'Figma for Education', s:'أدوات تصميم مجانية للطلبة والمدرسين بعد التحقق.', u:'https://www.figma.com/education/', tag:'أمريكا · تصميم', k:'برنامج' },
+        { t:'Notion for Education', s:'خطة شخصية مجانية للطلبة والمدرسين.', u:'https://www.notion.com/product/notion-for-education', tag:'أمريكا · إنتاجية', k:'برنامج' }
+      ]},
+    { section:'عروض شركات — الصين', note:'لينكات رسمية · الأهلية والشروط على صفحتهم · اتأكدت ١٤ ديسمبر ٢٠٢٦',
+      items:[
+        { t:'Alibaba Cloud — Free Trial', s:'تجربة مجانية لمنتجات كلاود للحسابات الجديدة، بشروط على صفحتهم.', u:'https://www.alibabacloud.com/campaign/free-trial', tag:'صين · كلاود', k:'برنامج' },
+        { t:'Huawei Cloud', s:'خدمات مجانية وتجارب للمطورين، وبرامج للطلاب، من صفحتهم الدولية.', u:'https://www.huaweicloud.com/intl/en-us/', tag:'صين · كلاود', k:'برنامج' },
+        { t:'DeepSeek', s:'شات ذكاء اصطناعي مجاني على الويب من شركة صينية.', u:'https://www.deepseek.com/', tag:'صين · أداة مجانية', k:'برنامج' }
+      ]},
   ];
 
   // ---------- حالة ----------
-  var BUILTIN_SNAPSHOTS = [{"id": "snap-skull-and-bones-deluxe-edition-epic-game", "title": "Skull and Bones Deluxe Edition (Epic Games) Giveaway", "body": "Set sail into this giveaway and grab Skull and Bones Deluxe Edition for FREE on the Epic Games Store! Skull and Bones Deluxe Edition is a popular open-world pirate action RPG from Ubisoft! Don´t miss it!", "url": "https://www.gamerpower.com/open/skull-and-bones-deluxe-edition-epic-games-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-best-plumber-indiegala-giveaway", "title": "Best Plumber (IndieGala) Giveaway", "body": "Ever dreamed of being a plumber? Probably not... but now’s your chance! Grab Best Plumber for free on IndieGala and step into the boots of a young plumber!", "url": "https://www.gamerpower.com/open/best-plumber-pc-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-last-room-indiegala-giveaway", "title": "Last Room (IndieGala) Giveaway", "body": "Dive into a world of puzzles today! Download Last Room for free on IndieGala! Last Room is a 3d puzzle game with interactive environments, medieval mysteries and secret levels.", "url": "https://www.gamerpower.com/open/last-room-pc-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-battle-ram-indiegala-giveaway", "title": "Battle Ram (IndieGala) Giveaway", "body": "Become the battle lamb you were born to be! Battle Ram is free this week on IndieGala, download it now! Battle Ram is a 2d action-packed game with lambs and battling robots.", "url": "https://www.gamerpower.com/open/battle-ram-pc-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-gigabash-stove-giveaway", "title": "GigaBash (Stove) Giveaway", "body": "Score GigaBash for free via Stove and claim your place as king among Titans! GigaBash is a multiplayer arena brawler with gigantic film-inspired kaiju and fully destructible environments.", "url": "https://www.gamerpower.com/open/gigabash-pc-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-dwarven-realms-steam-key-giveaway", "title": "Dwarven Realms (Steam) Key Giveaway", "body": "Claim free Steam keys for Dwarven Realms! Dwarven Realms is a 3D action-packed ARPG with epic powers and endless possibilities. Please note this Steam Key giveaway requires 10 ARP (Arena Reward Points) to claim a key. Fortunately, you can earn ARP daily for free.", "url": "https://www.gamerpower.com/open/dwarven-realms-steam-key-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-julai-epic-games-giveaway", "title": "Julai (Epic Games) Giveaway", "body": "Scoop Julai for free via Epic Games Store! Julai is a indie 3d sci-fi shooter.", "url": "https://www.gamerpower.com/open/julai-epic-games-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-zi-epic-games-giveaway", "title": "Zi (Epic Games) Giveaway", "body": "Download Zi for free on Epic Games Store! Zi is a 3d casual battle tank shooter with physics and a map editor.", "url": "https://www.gamerpower.com/open/zi-epic-games-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-rulebound-itch-io-giveaway", "title": "Rulebound (itch.io) Giveaway", "body": "Score Rulebound for free via itch.io! Rulebound is a 3d surreal incremental game where survival depends on split attention.", "url": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-ancient-evil-indiegala-giveaway", "title": "ANCIENT EVIL (IndieGala) Giveaway", "body": "Download ANCIENT EVIL for free via IndieGala! Ancient Evil is a 2d tactical RPG with puzzle elements. Don´t miss it!", "url": "https://www.gamerpower.com/open/ancient-evil-pc-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-my-darkest-witch-indiegala-giveaway", "title": "My Darkest Witch (IndieGala) Giveaway", "body": "Score My Darkest Witch for free on IndieGala! My Darkest Witch is a 2d survival arena game with endless waves of enemies.", "url": "https://www.gamerpower.com/open/my-darkest-witch-pc-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-wondering-heart-epic-games-giveaway", "title": "Wondering Heart (Epic Games) Giveaway", "body": "Download Wondering Heart for free via Epic Games Store! Wondering Heart is a 2d casual picture puzzle game with 21 illustrated scenes, Check it out!", "url": "https://www.gamerpower.com/open/wondering-heart-epic-games-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-pinlody-midnight-gold-epic-games-giveawa", "title": "PInlody Midnight Gold (Epic Games) Giveaway", "body": "Claim PInlody Midnight Gold for free on Epic Games Store! PInlody Midnight Gold is a 2d pinball game.", "url": "https://www.gamerpower.com/open/pinlody-midnight-gold-epic-games-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-leaper-indiegala-giveaway", "title": "Leaper (IndieGala) Giveaway", "body": "Time to put your reflexes to the test! Download Leaper for free on IndieGala! Leaper is a 2d side-scrolling platformer with colorful pixel graphics and precise jumping mechanics. Check it out!", "url": "https://www.gamerpower.com/open/leaper-pc-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-ttpk-stove-giveaway", "title": "TTPK (Stove) Giveaway", "body": "Claim TTPK for free via Stove. TTPK is a 2d vertical pixel-art rhythm action game.", "url": "https://www.gamerpower.com/open/ttpk-stove-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-will-glow-the-wisp-itchio-giveaway", "title": "Will Glow the Wisp (itchio) Giveaway", "body": "Download Will Glow the Wisp for free on itch.io! Will Glow the Wisp is a minimalist platformer with lots of particles and bullets.", "url": "https://www.gamerpower.com/open/will-glow-the-wisp-itchio", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-dual-chroma-academy-carols-itch-io-givea", "title": "Dual Chroma: Academy Carols (itch.io) Giveaway", "body": "Grab Dual Chroma: Academy Carols for free on itch.io! Dual Chroma: Academy Carols is a slice-of-life Visual Novel. Check it out, If you are a fan of this type of game!", "url": "https://www.gamerpower.com/open/dual-chroma-academy-carols-itch-io-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-sharknado-vr-rift-giveaway", "title": "Sharknado VR (Rift) Giveaway", "body": "Ready to relive Sharknado? Grab Sharknado VR (Rift S, Rift) for free via Meta. Sharknado VR puts you in the middle of the action. Can you survive the flying sharks?", "url": "https://www.gamerpower.com/open/sharknado-vr-rift-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-mysterious-house-indiegala-giveaway", "title": "Mysterious House (IndieGala) Giveaway", "body": "Mysterious House is free this week on Indiegala! Mysterious House is a indie 2d platformer filled with challenging puzzles and obstacles.", "url": "https://www.gamerpower.com/open/mysterious-house-pc-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-horn-mobile-giveaway", "title": "Horn (Mobile) Giveaway", "body": "Horn (Mobile version) is free until December 17 on the Epic Games Store App for iPhone, iPad, and Android.\r\n\r\nNote: May not be available in all regions.", "url": "https://www.gamerpower.com/open/horn-mobile-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-world-of-tanks-holiday-ops-bonus-code-gi", "title": "World of Tanks Holiday Ops Bonus Code Giveaway", "body": "Claim your free World of Tanks Holiday Ops Bonus Code and unlock a Tier VIII British Premium heavy tank for 7 days! Plus more!", "url": "https://www.gamerpower.com/open/world-of-tanks-holiday-ops-bonus-code-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-world-of-warships-holiday-pack-giveaway", "title": "World of Warships: Holiday Pack Giveaway", "body": "Celebrate the holiday season with a free Tier IX warship of your choice, a bonus bundle and more! Pick one of five powerful Tier IX warships in World of Warships until December 31 and keep it forever. New players only!", "url": "https://www.gamerpower.com/open/world-of-warships-holiday-pack-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-3on3-freestyle-10th-anniversary-memory-p", "title": "3on3 FreeStyle: 10th Anniversary Memory Pack Steam Giveaway", "body": "Score 3on3 FreeStyle - 10th Anniversary Memory Pack (DLC) for free on Steam and unlock cool gear! Please note the base game 3on3 FreeStyle: Rebound (free-to-play) is required to enjoy this DLC content.", "url": "https://www.gamerpower.com/open/3on3-freestyle-10th-anniversary-memory-pack-steam-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-edge-of-memories-legacy-costume-pack-ste", "title": "Edge of Memories - Legacy Costume Pack Steam Giveaway", "body": "Claim Edge of Memories - Legacy Costume Pack (DLC) for free on Steam and unlock cool outfits! Please note the base game is required to enjoy this DLC content.", "url": "https://www.gamerpower.com/open/edge-of-memories-legacy-costume-pack-steam-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-the-sims-4-free-maker-packs", "title": "The Sims 4: Free Maker Packs", "body": "Get 8 weeks of free content in The Sims 4! From November 26 to January 14, log in to The Sims 4 each day to claim a free Maker Pack from the Marketplace (13 packs total). Don’t miss a day if you want to collect them all!", "url": "https://www.gamerpower.com/open/the-sims-4-free-maker-packs", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-kettlebell-inferno-hotel-afterimage-effe", "title": "Kettlebell: Inferno Hotel Afterimage Effect Key Giveaway", "body": "Claim your free Kettlebell: Inferno Hotel Afterimage Effect Key! Please note that this giveaway requires 10 ARP (Arena Reward Points) to claim a key.", "url": "https://www.gamerpower.com/open/kettlebell-inferno-hotel-afterimage-effect-key-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-dead-by-daylight-100k-bloodpoints-key-gi", "title": "Dead by Daylight 100k Bloodpoints Key Giveaway", "body": "Grab your free Dead by Daylight 100k Bloodpoints Key and unlock 100.000 Bloodpoints (in-game currency)! Please note that 10 ARP (Arena Rewards Points) are required to claim this key.", "url": "https://www.gamerpower.com/open/dead-by-daylight-100k-bloodpoints-key-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-everwind-aw-51-pack-steam-key-giveaway", "title": "Everwind AW-51 Pack Steam Key Giveaway", "body": "Claim your free Everwind AW-51 Pack Steam Key! Please note that this DLC giveaway requires the base game and 10 ARP (Arena Reward Points) to claim a key. Fortunately, you can earn ARP for free every day simply by logging into the website.", "url": "https://www.gamerpower.com/open/everwind-aw-51-pack-steam-key-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-the-witcher-3-wild-hunt-remastered-scarl", "title": "The Witcher 3: Wild Hunt Remastered - Scarlet Crest Armor Giveaway", "body": "CD PROJEKT RED has prepared a selection of in-game goodies for The Witcher 3: Wild Hunt. Just connect your CD PROJEKT RED Account to claim them!", "url": "https://www.gamerpower.com/open/the-witcher-3-wild-hunt-remastered-scarlet-crest-armor-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-warframe-igaro-syandana-and-ice-colour-p", "title": "Warframe Igaro Syandana and Ice Colour Picker Pack Key Giveaway", "body": "Claim your free Warframe Igaro Syandana and Ice Colour Picker Pack Key via Alienware Arena!", "url": "https://www.gamerpower.com/open/warframe-igaro-syandana-and-ice-colour-picker-pack-key-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-ride-6-welcome-bikes-pack-steam-key-give", "title": "RIDE 6 Welcome Bikes Pack Steam Key Giveaway", "body": "Claim your free RIDE 6 Welcome Bikes Pack (DLC) Steam Key and unlock three unique bikes. Please note the base game is required to enjoy this DLC content plus 10 ARP (Arena Reward Points).", "url": "https://www.gamerpower.com/open/ride-6-welcome-bikes-pack-steam-key-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-fantasy-grounds-dragons-npc-dice-pack-vo", "title": "Fantasy Grounds Dragons NPC Dice Pack Volume 1 Steam Key Giveaway", "body": "Claim your free Fantasy Grounds Dragons NPC Dice Pack Volume 1 (DLC) Steam key. Please note that this DLC giveaway requires the base game and 10 ARP (Arena Reward Points) to claim a key. Fortunately, you can earn ARP for free every day simply by logging into the website.", "url": "https://www.gamerpower.com/open/fantasy-grounds-dragons-npc-dice-pack-volume-1-steam-key-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-deadswitch-combat-vehicle-bundle-steam-k", "title": "Deadswitch Combat Vehicle Bundle Steam Key Giveaway", "body": "Claim your free Deadswitch Combat Vehicle Bundle (DLC) Steam key. Please note that this DLC giveaway requires the base game and 10 ARP (Arena Reward Points) to claim a key. Fortunately, you can earn ARP for free every day simply by logging into the website.", "url": "https://www.gamerpower.com/open/deadswitch-combat-vehicle-bundle-steam-key-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-goals-amd-kit-key-giveaway", "title": "GOALS: AMD Kit Key Giveaway", "body": "Claim your free key with the AMD Advanced Kit and enjoy GOALS in style. Please note the base game GOALS (free-to-play) is required to enjoy this DLC content.", "url": "https://www.gamerpower.com/open/goals-amd-kit-steam-key-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-crystal-saga-nova-free-gift-pack-keys", "title": "Crystal Saga Nova: Free Gift Pack Keys", "body": "Claim your free Crystal Saga Nova Gift Pack key and unlock free in-game items including Dragon Coins and more!", "url": "https://www.gamerpower.com/open/crystal-saga-nova-free-gift-pack-keys", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-neverwinter-cape-of-the-noble-north-key-", "title": "Neverwinter: Cape of the Noble North Key Giveaway", "body": "Claim your free Neverwinter Cape of the Noble North key, unlock this cosmetic item, and explore Neverwinter in style.", "url": "https://www.gamerpower.com/open/neverwinter-cape-of-the-noble-north-key-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-007-first-light-ops-radiant-outfit-key-g", "title": "007 First Light: Ops Radiant Outfit Key Giveaway", "body": "Redeem the 007 First Light: Ops Radiant Outfit Key to unlock the Ops Radiant outfit for 007. Please note this giveaway requires 5 ARP (Alienware Rewards Points) to claim a key. Fortunately, you can earn ARP daily for free.", "url": "https://www.gamerpower.com/open/007-first-light-ops-radiant-outfit-key-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-world-of-tanks-blitz-welcome-bundle-stea", "title": "World of Tanks Blitz - Welcome Bundle (Steam) Giveaway", "body": "Claim your free World of Tanks Blitz - Welcome Bundle DLC via Steam until June 15 and unlock 500,000 credits, 1 Thunder and Lightning Rare camo certificate, plus 3 days of premium account.", "url": "https://www.gamerpower.com/open/world-of-tanks-blitz-welcome-bundle-steam-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-without-a-hitch-ufo-hat-key-giveaway", "title": "Without a Hitch UFO Hat Key Giveaway", "body": "Grab your free Without a Hitch UFO hat and show off your extraterrestrial style!", "url": "https://www.gamerpower.com/open/without-a-hitch-ufo-hat-key-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-arknights-endfield-gift-pack-key-giveawa", "title": "Arknights: Endfield Gift Pack Key Giveaway", "body": "Claim your free Arknights: Endfield Gift Pack Key and unlock 5,000 T-Creds and 10 Intermediate Combat Records. Please note that 5 ARP (Arena Rewards Points) are required to claim this key.", "url": "https://www.gamerpower.com/open/arknights-endfield-gift-pack-key-giveaway", "source": "GamerPower", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-world-of-tanks-heat", "title": "World of Tanks: HEAT", "body": "A free-to-play hero-based shooter set in the World of Tanks universe.", "url": "https://www.freetogame.com/world-of-tanks-heat", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-neverness-to-everness", "title": "Neverness to Everness", "body": "Neverness to Everness is a gacha game that blends some GTA-style play with team-based combat.", "url": "https://www.freetogame.com/nte", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-battlefield-redsec", "title": "Battlefield REDSEC", "body": "A free-to-play battle royale game built with Battlefield DNA.", "url": "https://www.freetogame.com/battlefield-redsec", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-pubg-battlegrounds", "title": "PUBG: BATTLEGROUNDS", "body": "Get into the action in one of the longest running battle royale games PUBG Battlegrounds.", "url": "https://www.freetogame.com/pubg", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-where-winds-meet", "title": "Where Winds Meet", "body": "A free-to-play open-world ARPG set in tenth-century China.", "url": "https://www.freetogame.com/where-winds-meet", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-marvel-rivals", "title": "Marvel Rivals", "body": "A free-to-play superhero team shooter from NetEase.", "url": "https://www.freetogame.com/marvel-rivals", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-roblox", "title": "Roblox", "body": "A free to play sandbox MMO with lots of creation options.", "url": "https://www.freetogame.com/roblox", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-gloria-victis", "title": "Gloria Victis", "body": "A free-to-play low-fantasy medieval MMORPG.", "url": "https://www.freetogame.com/gloria-victis", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-aniimo", "title": "Aniimo", "body": "A free-to-play open-world creature taming game.", "url": "https://www.freetogame.com/aniimo", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-game-of-thrones-winter-is-coming", "title": "Game Of Thrones Winter Is Coming", "body": "A free-to-play browser-based RTS based on the George R.R. Martin novels and popular HBO series.", "url": "https://www.freetogame.com/game-of-thrones-winter-is-coming", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-genshin-impact", "title": "Genshin Impact", "body": "If you’ve been looking for a game to scratch that open-world action RPG itch, one with perhaps a bit of Asian flair, then you’re going to want to check out miHoYo’s Genshin Impact.", "url": "https://www.freetogame.com/genshin-impact", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-steel-aces", "title": "Steel Aces", "body": "A free-to-play tank MMO from developer and publisher Armative Studios.", "url": "https://www.freetogame.com/steel-aces", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-fortnite", "title": "Fortnite", "body": "A free-to-play, standalone mode of Epic Game's Fortnite.", "url": "https://www.freetogame.com/fortnite-battle-royale", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-enlisted", "title": "Enlisted", "body": "Get ready to command your own World War II military squad in Gaijin and Darkflow Software’s MMO squad-based shooter Enlisted.", "url": "https://www.freetogame.com/enlisted", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-overwatch", "title": "Overwatch", "body": "A hero-focused first-person team shooter from Blizzard Entertainment.", "url": "https://www.freetogame.com/overwatch", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-call-of-duty-warzone", "title": "Call of Duty: Warzone", "body": "A standalone free-to-play battle royale and modes accessible via Call of Duty: Modern Warfare.", "url": "https://www.freetogame.com/call-of-duty-warzone", "source": "FreeToGame", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-remote-office-assistant", "title": "Remote Office Assistant", "body": "Coalition Technologies is seeking a reliable, detail-oriented, and highly organized Remote Office Assistant to support administrative, bookkeeping, billing, reporting, data entry, and internal operations tasks. This role is ideal for someone with strong communication skills, discretion, attention to detail, and a willingness to learn and grow within a fast-paced remote work environment.\nAs an Office Assistant, you will help support daily administrative operations, assist with entry-level bookkeeping, organize client documents, support internal reporting, and help maintain accurate company reco", "url": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495", "source": "Remotive", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-customer-service-representative", "title": "Customer Service Representative", "body": "Work From Home. Pick Your Schedule. Get Paid Weekly. Welcome to ShyftOff!Tired of traditional jobs that expect you to build your life around a fixed schedule? At ShyftOff, we believe work should fit into your life, not the other way around!We're changing the way customer service works by connecting independent professionals with exciting opportunities to support established businesses, all from the comfort of home.Whether you're looking to earn extra income, take greater control of your schedule, or explore a flexible remote opportunity, ShyftOff gives you the freedom to work differently.Why C", "url": "https://remotive.com/remote-jobs/customer-service/customer-service-representative-2091171", "source": "Remotive", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-inside-sales-contractor", "title": "Inside Sales Contractor", "body": "About Us\nWe are a financial services start up focusing on helping to improve consumer credit profiles. We are currently seeking KPI driven sales representatives looking to earn up to 45K in their first year while working remotely. We offer comprehensive training and continuous sales coaching to help you meet your financial goals.\nDuring our training period we offer a guaranteed training stipend while our trainees are acclimating to the position (*see weekly pay below). If you are a seasoned sales professional looking for the autonomy of a remote position combined with great compensation, we wa", "url": "https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540", "source": "Remotive", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-tier-iii-service-desk-engineer", "title": "Tier III Service Desk Engineer", "body": "Unió Digital is an Arizona-based managed service provider (MSP) delivering Managed IT Services, Low Voltage Cabling, Access Control, Video Surveillance, and Intrusion Services. We believe technology should be intuitive, not intimidating.\n \nWe are looking for an experienced Tier 3 Service Desk Technician with exceptional problem-solving skills. You will serve as the escalation point within the team, resolving complex technical issues while also leading client onboarding and project initiatives. You are expected to be involved in direct end-user support when required. If you have a passion for e", "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045", "source": "Remotive", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-us-remote-patient-care-advocate-customer", "title": "US Remote Patient Care Advocate (Customer Service)", "body": "Job Title: Patient Care Advocate Job Location: RemoteAbout Us: We are a dedicated team focused on improving access to affordable prescription medications for patients. By partnering with insurance companies, healthcare providers, and pharmacies, we work to reduce the financial burden of medications, ensuring that patients can access the treatments they need without excessive costs. Role Overview: As a key member of our team, you will help patients navigate our Prescription Payment Plan. This involves working closely with patients, insurance providers, healthcare professionals, and pharmacies t", "url": "https://remotive.com/remote-jobs/customer-service/us-remote-patient-care-advocate-customer-service-2091168", "source": "Remotive", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-freelance-writer", "title": "Freelance Writer", "body": "Our organization is seeking content writers to create articles and blog posts on a variety of topics.\n \nThe rate of pay is $20 per 100 words (this comes out to approximately $100 per article or $50 per hour).\n \nSome topics you may be asked to write about include the following (you can always turn down a topic if you do not feel comfortable writing about it, however if you have experience or expertise in a specific area, please let us know):\n \n\nHealth &amp; beauty\nFitness\nHome Decor\nFashion\nSports\nDo it yourself\nFinance\nLegal\nMedical\nFamily/Parenting\nRelationships\nReal Estate\nRestaurants\nContra", "url": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979", "source": "Remotive", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-freelance-copywriter", "title": "Freelance Copywriter", "body": "CT Marketing Agency is seeking skilled Freelance Copywriters to write high-quality, SEO-driven content for eCommerce and lead generation websites. This is a freelance, project-based writing role.\n \nThe ideal candidate has excellent English writing skills, strong research ability, and experience writing content that follows detailed, client-specific guidelines. Projects commonly include category pages, product descriptions, blog posts, SEO landing pages, and website copy.\n \nAbout the Role\nOur client base is constantly evolving, and writers may create content across a wide range of industries, i", "url": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306", "source": "Remotive", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-full-stack-developer", "title": "Full-Stack Developer", "body": "We’re looking for a pragmatic, security-minded Full-Stack Developer to help build and scale Fluence’s B2B products used by clinicians, researchers, and organizations in psychedelic-assisted therapy and mental health. You’ll work closely with and report to our Senior AI &amp; Design Lead to turn product requirements into robust, secure, and well-documented applications, as well as maintain existing ones.\nWhat you’ll do\n\n\nBuild and maintain full-stack web applications using React and Next.js.\n\n\nArchitect reliable, performant backends and APIs; familiarity with AWS (Lambda, ECS/Fargate, API Gatew", "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165", "source": "Remotive", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-produktspezialist-in-german-speaking-", "title": "Produktspezialist:in (German-speaking)", "body": "You know SaaS. You like helping people get it right. And you'd rather have a real conversation than a hard sell.\nDo you speak German natively and want to help organisations get the most from a world-class SaaS platform? Then this might be the role you're looking for.\nJoin a lean-by-design, globally recognised B2B SaaS company as the German-speaking specialist for our DACH+ markets. No cold calling, no quotas — just meaningful conversations that help interested people discover how our software makes their work easier, then supporting them brilliantly once they're on board.\nYou won't be opening", "url": "https://remotive.com/remote-jobs/customer-service/produktspezialist-in-german-speaking-2091212", "source": "Remotive", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-wordpress-theme-plugin-developer", "title": "WordPress Theme & Plugin Developer", "body": "About the Role\nWe're seeking a talented Fullstack WordPress Developer with strong expertise in custom theme and plugin development. You'll work on WordPress projects, including theme and plugin development, and potentially some Joomla projects (with appropriate support, depending on your familiarity).\nThis is a contract role for full-time work over a 5 month contract.\nHowever, you'll work as if you were a full-time employee, participating in team meetings, communicating via Slack, and coordinating with other people on our team.\nKey Responsibilities\n \n\nBuild custom WordPress themes that closely", "url": "https://remotive.com/remote-jobs/software-development/wordpress-theme-plugin-developer-2091179", "source": "Remotive", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-content-reviewer-united-states", "title": "Content Reviewer - United States", "body": "Every search represents someone seeking reliable information. They depend on search results being accurate, trustworthy, and relevant to their local context. But search engines only learn to return trustworthy information if human evaluators with deep research expertise and cultural knowledge verify and correct them. Your linguistic precision, fact-checking rigor, and understanding of how your culture communicates and values information is irreplaceable in building search systems that people can actually trust.\n \nIn this role, you will evaluate search queries, results, and AI-generated content", "url": "https://remotive.com/remote-jobs/all-others/content-reviewer-united-states-2091177", "source": "Remotive", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}, {"id": "snap-tech-lead-full-stack-rails-engineer", "title": "Tech Lead Full-Stack Rails Engineer", "body": "About Mitre Media\nMitre Media is redefining FinTech with AI-driven tools that empower millions of investors. Our portfolio, including Dividend.com and MutualFunds.com, leverages LLMs to deliver novel data insights and visually rich user experiences. For over a decade, we’ve served individual investors, financial advisors, and top asset managers like BlackRock and Vanguard through our premium data, tools, and advertising solutions. Join our lean, entrepreneurial team to shape the future of AI-powered investing from your location ±3 hours from Eastern Time.\nOur users are deeply engaged, spending", "url": "https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746", "source": "Remotive", "end": null, "capturedAt": 1797227292476, "kind": "game", "type": "snap", "tags": ["نسخة محفوظة"]}];
+  var BUILTIN_SNAPSHOTS = [];
   var state = { items:[], loading:0, errors:[], tab:'all', q:'', type:'', plat:'', sort:'end', saved:[], archive:[] };
   var CK = 'freehub3:';
   var TTL = 20 * 60 * 1000;
@@ -380,7 +592,8 @@
   var SRC_NAME = {
     gamerpower:'GamerPower', loot:'GamerPower', freetogame:'FreeToGame', appstore:'App Store',
     remotive:'Remotive', codeforces:'Codeforces', wikisource:'ويكي مصدر',
-    openlibrary:'Open Library', iaar:'أرشيف الإنترنت', static:'الصفحة الرسمية', popular:'الموقع الرسمي'
+    openlibrary:'Open Library', iaar:'أرشيف الإنترنت', static:'الصفحة الرسمية', popular:'الموقع الرسمي',
+    mobile:'GamerPower · موبايل'
   };
   function sourceName(it){ return SRC_NAME[it.src] || 'المصدر'; }
   function snapshotOf(it){
@@ -519,6 +732,27 @@
       load:function(){ return fetchJSON('https://www.gamerpower.com/api/giveaways?type=game&sort-by=value')
         .then(function(j){ return (j||[]).map(normGiveaway); }); } },
 
+    { key:'mobile', section:'ألعاب مجانية على الموبايل', note:'أندرويد وآيفون · هدايا بتخلص بسرعة · GamerPower', kind:'game',
+      load:function(){
+        var urls = ['https://www.gamerpower.com/api/giveaways?platform=android',
+                    'https://www.gamerpower.com/api/giveaways?platform=ios'];
+        return Promise.all(urls.map(function(u){
+          return fetchJSON(u).then(function(j){ return j || []; }).catch(function(){ return []; });
+        })).then(function(parts){
+          var out = [], seen = {};
+          parts.forEach(function(arr){
+            arr.forEach(function(g){
+              if(!g || seen[g.id]) return; seen[g.id] = 1;
+              var it = normGiveaway(g);
+              it.id = 'mob' + g.id; it.src = 'mobile';
+              it.tags = ['موبايل', g.platforms || ''].filter(Boolean);
+              out.push(it);
+            });
+          });
+          return out;
+        });
+      } },
+
     { key:'loot', section:'أكواد ومكافآت جوه الألعاب', note:'أكواد تفعيل وعناصر مجانية · الأكواد بتنتهي بسرعة، والتاريخ اللي على الكارت هو تاريخ نزول الكود · GamerPower', kind:'product',
       load:function(){ return fetchJSON('https://www.gamerpower.com/api/giveaways?type=loot')
         .then(function(j){ return (j||[]).slice(0,30).map(function(g){
@@ -656,13 +890,13 @@
 
   // ---------- المميز ----------
   function renderFeatured(){
-    $('featured').innerHTML = FEATURED.map(function(f){
+    $('featured').innerHTML = FEATURED.map(function(f, i){
       var soon = f.soon ? ' soon' : '';
       var btn = f.url
         ? '<a class="go" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.cta)+'</a>'
         : '<span class="go">'+esc(f.cta)+'</span>';
       var cov = FCOVERS[f.title] || '';
-      return '<article class="fcard'+soon+'">' +
+      return '<article class="fcard reveal'+soon+'" style="--d:'+((i%4)*70)+'ms">' +
         (cov ? '<div class="fthumb"><img loading="lazy" src="'+cov+'" alt=""></div>' : '') +
         '<div class="kind">'+esc(f.kind)+'</div>' +
         '<h3>'+esc(f.title)+'</h3>' +
@@ -728,7 +962,8 @@
     {k:'opp', n:'فرص'},
     {k:'money', n:'بنوك'},
     {k:'saved', n:'محفوظاتي'},
-    {k:'archive', n:'نسخ محفوظة'}
+    {k:'archive', n:'نسخ محفوظة'},
+    {k:'lib', n:'مكتبتنا'}
   ];
   var TYPES = [
     {k:'',        n:'كل الأنواع'},
@@ -877,7 +1112,7 @@
     if(!it.img) return false;
     return NSFW_RE.test(String(it.title || '') + ' ' + (it.tags || []).join(' '));
   }
-  function card(it){
+  function card(it, i){
     var letter = esc(String(it.title).slice(0,1));
     var stored = '';
     if(!it.img || isNsfw(it)){
@@ -905,7 +1140,8 @@
         (it.url ? '<a class="snap-src" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">صفحة المصدر الأصلية</a>' : '') +
         '</div>';
     }
-    return '<article class="card">' + thumb +
+    var dl = ((i || 0) % 6) * 45;
+    return '<article class="card reveal" style="--d:'+dl+'ms">' + thumb +
       '<div class="body"><h3 dir="auto">'+esc(it.title)+'</h3>' +
       (it.sub ? '<p class="sub" dir="auto">'+esc(it.sub)+'</p>' : '') +
       '<div class="tags">'+tags+'</div>' + snap +
@@ -916,7 +1152,10 @@
 
   function render(){
     // شرائح
-    chips($('tabs'), TABS, state.tab, function(k){ state.tab = k; render(); });
+    chips($('tabs'), TABS, state.tab, function(k){
+      if(k === 'lib'){ var lb = $('libsec'); if(lb && lb.scrollIntoView) lb.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+      state.tab = k; render();
+    });
     chips($('sorts'), SORTS, state.sort, function(k){ state.sort = k; render(); }, 'ترتيب');
     chips($('types'), TYPES, state.type, function(k){ state.type = k; render(); }, 'النوع');
     chips($('platforms'), PLATS, state.plat, function(k){ state.plat = k; render(); }, 'المنصة');
@@ -942,24 +1181,28 @@
       var g = groups[sec];
       if(!g.items.length) return;
       var list = sortItems(g.items);
-      var noCap = state.q || state.type || state.plat || state.tab === 'saved' || state.tab === 'archive';
+      var noCap = state.q || state.type || state.plat || state.tab === 'saved' || state.tab === 'archive' || EXPANDED[sec];
       var capped = noCap ? list : list.slice(0, 8);
       shown += capped.length;
-      html += '<section><div class="sec-head"><h2>'+esc(sec)+'</h2>' +
+      var more = (!noCap && list.length > capped.length)
+        ? '<button class="morebtn" type="button" data-more="'+esc(sec)+'">شوف الـ' + list.length + ' كلهم ↓</button>'
+        : '';
+      html += '<section class="reveal"><div class="sec-head"><h2>'+esc(sec)+'</h2>' +
         (g.note ? '<span class="note">'+esc(g.note)+'</span>' : '') +
-        '<span class="cnt">'+list.length+'</span>' +
-        (list.length > capped.length ? '<span class="note">· بيظهر '+capped.length+'</span>' : '') +
-        '</div><div class="grid">' + capped.map(card).join('') + '</div></section>';
+        '<span class="cnt" data-n="'+list.length+'">'+list.length+'</span>' +
+        (more ? '' : (list.length > capped.length ? '<span class="note">· بيظهر '+capped.length+'</span>' : '')) +
+        '</div><div class="grid">' + capped.map(function(it, ci){ return card(it, ci); }).join('') + '</div>' + more + '</section>';
     });
-    if(!shown){
+    if(!shown && state.loading > 0 && !state.q){
+      html = '<div class="grid">' + new Array(9).join('<div class="skel"></div>') + '</div>';
+    } else if(!shown){
       html += '<p class="empty">' + (state.tab === 'saved'
         ? 'لسه مفيش حاجة محفوظة. دوس «احفظ» على أي كارت، وهتلاقيه هنا في أي وقت من نفس الجهاز.'
         : state.tab === 'archive'
           ? 'لسه مفيش نسخ محفوظة على الجهاز ده. الصفحة بتحفظ نسخة من نص كل عرض مع تاريخ الحفظ والمصدر، وبتنقل هنا أي عرض بيخلص.'
           : 'مفيش نتايج للبحث ده. جرّب كلمة تانية أو شيل الفلاتر.') + '</p>';
     }
-    $('sections').innerHTML = html;
-    $('total').textContent = shown ? shown + ' نتيجة' : '';
+    paint(html, shown);
   }
 
   // ---------- إضافة حاجة مجانية ----------
@@ -1016,16 +1259,245 @@
   var _render = render;
   render = function(){ lastLoad = Date.now(); _render(); };
 
+
+  // ---------- حركة ودخول وعدّادات ----------
+  var EXPANDED = {};
+  var swapT = 0;
+
+  function countTo(el, target, suffix){
+    if(!el) return;
+    if(!target && !suffix){ el.textContent = ''; return; }
+    var t0 = 0, dur = 460, done = false;
+    function fin(){ if(done) return; done = true; el.textContent = target + (suffix || ''); }
+    function step(ts){
+      if(done) return;
+      if(!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = v + (suffix || '');
+      if(p < 1) requestAnimationFrame(step); else done = true;
+    }
+    requestAnimationFrame(step);
+    setTimeout(fin, dur + 260);
+  }
+
+  function paint(html, shown){
+    var el = $('sections');
+    el.classList.add('out');
+    clearTimeout(swapT);
+    swapT = setTimeout(function(){
+      el.innerHTML = html;
+      el.classList.remove('out');
+      Array.prototype.forEach.call(el.querySelectorAll('.cnt[data-n]'), function(c){
+        countTo(c, parseInt(c.getAttribute('data-n'), 10) || 0, '');
+      });
+      countTo($('total'), shown, shown ? ' نتيجة' : '');
+    }, 95);
+  }
+
+  function buildWorkbar(){
+    var picks = ['أدوات جمال', 'مذكرات جاهزة', 'صفحة واحدة لكل شغلي', 'منصة نور', 'ختم الغسق', 'حارس المسلّة'];
+    var out = ['<span class="lbl">شغلي</span>'];
+    picks.forEach(function(p){
+      var f = FEATURED.filter(function(x){ return x.url && String(x.title).indexOf(p) === 0; })[0];
+      if(f) out.push('<a href="'+esc(f.url)+'" target="_blank" rel="noopener noreferrer">'+esc(String(f.title).split('—')[0].trim())+'</a>');
+    });
+    out.push('<a href="#featuredBlock">كل شغلي ↑</a>');
+    $('wbInner').innerHTML = out.join('');
+  }
+
+  function initChrome(){
+    var prog = $('prog').firstElementChild;
+    var top = $('top'), wb = $('workbar'), fblock = $('featuredBlock');
+    var ticking = false;
+    function onScroll(){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        ticking = false;
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        prog.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+        var showWb = fblock ? fblock.getBoundingClientRect().bottom < 0 : window.scrollY > 280;
+        wb.classList.toggle('show', showWb);
+        document.body.classList.toggle('wb', showWb);
+        top.classList.toggle('show', window.scrollY > 700);
+      });
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll);
+    onScroll();
+    top.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.morebtn') : null;
+    if(!b) return;
+    EXPANDED[b.getAttribute('data-more')] = 1;
+    render();
+  });
+
+
+  // ---------- مكتبة الصفحة (نسخ محفوظة عندنا) ----------
+  var LIB = [
+    { id:'hayy', kind:'book', emoji:'📖', title:'حي بن يقظان', author:'ابن طفيل',
+      note:'رواية فلسفية كاملة من القرن السادس الهجري، من غير أي اختصار.',
+      lic:'ملكية عامة (المؤلف متوفى ١١٨٥م)', src:'ويكي مصدر',
+      url:'https://ar.wikisource.org/wiki/%D8%AD%D9%8A_%D8%A8%D9%86_%D9%8A%D9%82%D8%B8%D8%A7%D9%86',
+      captured:'١٤ ديسمبر ٢٠٢٦', cta:'اقرا هنا' },
+    { id:'g-2048', kind:'game', emoji:'🔢', title:'2048 — نسخة كاملة عندنا',
+      author:'Gabriele Cirulli', note:'اللعبة الأصلية كاملة (٤٥ كيلو، ملف واحد) بتلعب هنا من غير نت، وممكن تنزّلها وتلعبها أوفلاين.',
+      lic:'MIT — مسموح بإعادة التوزيع', src:'GitHub', file:'play/2048.html',
+      url:'https://github.com/gabrielecirulli/2048', captured:'١٤ ديسمبر ٢٠٢٦', cta:'العب' },
+    { id:'g-memory', kind:'game', emoji:'🃏', title:'لعبة الذاكرة — طابق الحروف',
+      author:'من صنعنا', note:'١٢ كارت، طابق كل حرفين. بتشتغل على الموبايل باللمس.',
+      lic:'شغلنا — مجاني للاستخدام', src:'الصفحة', url:'', captured:'١٤ ديسمبر ٢٠٢٦', cta:'العب' },
+    { id:'g-snake', kind:'game', emoji:'🐍', title:'الثعبان',
+      author:'من صنعنا', note:'بالأسهم أو بالسحب على الموبايل. كل نقطة بتطوّل الثعبان.',
+      lic:'شغلنا — مجاني للاستخدام', src:'الصفحة', url:'', captured:'١٤ ديسمبر ٢٠٢٦', cta:'العب' }
+  ];
+  var BOOKS = null, booksBusy = false;
+
+  function renderLib(){
+    var el = $('lib'); if(!el) return;
+    el.innerHTML = LIB.map(function(x, i){
+      var act = x.kind === 'game'
+        ? '<button class="cta" type="button" data-game="'+esc(x.id)+'">'+esc(x.cta)+'</button>'
+        : '<button class="cta" type="button" data-book="'+esc(x.id)+'">'+esc(x.cta)+'</button>';
+      var dl = x.kind === 'game'
+        ? '<button class="dlbtn" type="button" data-dlgame="'+esc(x.id)+'">نزّل اللعبة كملف تلعبها أوفلاين</button>'
+        : '';
+      return '<article class="card lib reveal" style="--d:'+((i%6)*50)+'ms">' +
+        '<div class="thumb libthumb">'+x.emoji+'</div>' +
+        '<div class="body"><h3 dir="auto">'+esc(x.title)+'</h3>' +
+        '<p class="sub" dir="auto">'+esc(x.note)+'</p>' +
+        '<div class="tags"><span class="tag free">محفوظ عندنا</span>' +
+        '<span class="tag">'+esc(x.author)+'</span></div>' +
+        '<div class="snap"><div class="snap-h">نسخة محفوظة · '+esc(x.captured)+' · '+esc(x.lic)+'</div>' +
+        '<p class="snap-b" dir="auto">المصدر: '+esc(x.src)+'</p>' +
+        (x.url ? '<a class="snap-src" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">صفحة المصدر الأصلية</a>' : '') +
+        '</div>' + act + dl + '</div></article>';
+    }).join('');
+    var c = $('libcnt'); if(c) c.textContent = LIB.length;
+  }
+
+  function loadBooks(){
+    if(BOOKS || booksBusy) return Promise.resolve(BOOKS);
+    booksBusy = true;
+    var key = 'books:' + new Date().toISOString().slice(0,10);
+    var cached = cacheGet(key);
+    if(cached){ BOOKS = cached; booksBusy = false; return Promise.resolve(BOOKS); }
+    return fetchJSON('lib/books.json', 20000).then(function(j){
+      BOOKS = j; booksBusy = false; cacheSet(key, j); return BOOKS;
+    }).catch(function(){ booksBusy = false; return null; });
+  }
+
+  function openReader(id){
+    var meta = LIB.filter(function(x){ return x.id === id; })[0];
+    if(!meta) return;
+    $('reader').hidden = false;
+    $('rtitle').textContent = meta.title;
+    $('rmeta').textContent = meta.author + ' · ' + meta.lic + ' · نسخة محفوظة ' + meta.captured + ' من ' + meta.src;
+    $('rtext').textContent = 'بيحمّل النص…';
+    $('rdl').style.display = 'none';
+    loadBooks().then(function(list){
+      var b = list && list.filter ? list.filter(function(x){ return x.id === id; })[0] : null;
+      if(!b || !b.text){
+        $('rtext').textContent = 'النص مش متاح دلوقتي (محتاج نت). افتح صفحة المصدر من الكارت.';
+        return;
+      }
+      $('rtext').textContent = b.text;
+      var blob = new Blob([b.title + '\n' + meta.author + '\n\n' + b.text], {type:'text/plain;charset=utf-8'});
+      var a = $('rdl');
+      a.href = URL.createObjectURL(blob);
+      a.download = id + '.txt';
+      a.style.display = 'block';
+    });
+  }
+
+  function downloadGame(id){
+    var t = document.getElementById(id);
+    var meta = LIB.filter(function(x){ return x.id === id; })[0];
+    if(meta && meta.file){
+      var lk = document.createElement('a');
+      lk.href = meta.file; lk.download = id + '.html';
+      document.body.appendChild(lk); lk.click(); lk.remove();
+      return;
+    }
+    if(!t || !meta) return;
+    var doc = '<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(meta.title) + '</title></head><body>\n' +
+      t.innerHTML + '\n</body></html>';
+    var blob = new Blob([doc], {type:'text/html;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = id + '.html';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function openPlay(id){
+    var meta = LIB.filter(function(x){ return x.id === id; })[0];
+    if(!meta) return;
+    var fr = $('pframe');
+    if(meta.file){
+      fr.removeAttribute('srcdoc');
+      fr.src = meta.file;
+    } else {
+      var t = document.getElementById(id);
+      if(!t) return;
+      fr.removeAttribute('src');
+      fr.srcdoc = t.innerHTML;
+    }
+    $('ptitle').textContent = meta.title;
+    $('play').hidden = false;
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target : null;
+    if(!t) return;
+    var b = t.closest('[data-book]');
+    if(b){ openReader(b.getAttribute('data-book')); return; }
+    var g = t.closest('[data-game]');
+    if(g){ openPlay(g.getAttribute('data-game')); return; }
+    var d = t.closest('[data-dlgame]');
+    if(d){ downloadGame(d.getAttribute('data-dlgame')); return; }
+  });
+  ['rclose','pclose'].forEach(function(k){
+    var el = $(k); if(el) el.addEventListener('click', function(){
+      if(k === 'rclose'){ $('reader').hidden = true; }
+      else { $('pframe').srcdoc = ''; $('pframe').removeAttribute('src'); $('play').hidden = true; }
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ $('reader').hidden = true; $('play').hidden = true; }
+  });
+  renderLib();
+
+  buildWorkbar();
+  initChrome();
+
   state.saved = loadList('saved');
   state.archive = loadList('archive');
-  BUILTIN_SNAPSHOTS.forEach(function(sn){
-    if(!state.archive.some(function(x){ return x.id === sn.id; })) state.archive.push(sn);
-  });
+  function mergeSnapshots(list){
+    var n = 0;
+    (list || []).forEach(function(sn){
+      if(!state.archive.some(function(x){ return x.id === sn.id; })){ state.archive.push(sn); n++; }
+    });
+    if(n && state.tab === 'archive') render();
+    return n;
+  }
+  (function loadSnapshots(){
+    var key = 'snapshots:' + new Date().toISOString().slice(0,10);
+    var cached = cacheGet(key);
+    if(cached){ mergeSnapshots(cached); return; }
+    fetchJSON('lib/snapshots.json', 20000).then(function(j){
+      cacheSet(key, j); mergeSnapshots(j);
+    }).catch(function(){});
+  })();
   renderFeatured();
-  render();
   loadAll(false);
+  render();
   setInterval(function(){ if(!document.hidden) loadAll(true); }, 5*60*1000);
 })();
 </script>
 </body>
-  </html>
+</html>
