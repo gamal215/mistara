@@ -125,7 +125,7 @@ function s2tile(sx,sy){
 
 /* ---------- الحالة ---------- */
 var P={x:5,y:4,px:5,py:4,moving:false,path:[],phase:0,autoCast:false};
-var hut={prog:0,target:150,level:1,maxLevel:8};
+var hut={prog:0,target:150,level:1,maxLevel:12};
 var coins=0,caught=0;
 var fish={state:'idle',t:0,wait:0,tx:0,ty:0,kind:0,val:0};
 var seen={},parts=[],rings=[],jump=null,shake=0,castAnim=0;
@@ -133,15 +133,20 @@ var round={on:false,left:0,score:0,best:0,price:45};
 var basket=0, bait={on:false,left:0};
 var BLD=[{id:'market',x:6,y:4,lvl:1,name:'السوق'},
          {id:'boats', x:3,y:6,lvl:3,name:'ورشة القوارب'},
-         {id:'house2',x:7,y:6,lvl:5,name:'بيت العجوز'}];
+         {id:'house2',x:7,y:6,lvl:5,name:'بيت العجوز'},
+         {id:'house3',x:3,y:4,lvl:7,name:'بيت البحّار'},
+         {id:'light', x:7,y:3,lvl:9,name:'الفنار'},
+         {id:'house4',x:6,y:7,lvl:11,name:'بيت كبير'}];
 var NPCS=[{id:'trade',x:6,y:5,lvl:1,name:'التاجر',c:'#7A5CA8',h:'#D9B173'},
           {id:'fish', x:4,y:4,lvl:1,name:'بياع السمك',c:'#3E6FA8',h:'#E8A07A'},
           {id:'kid',  x:4,y:6,lvl:1,name:'العيل',c:'#D9744F',h:'#E3D3A8'},
           {id:'boat', x:3,y:5,lvl:3,name:'بنّاء المراكب',c:'#8C6A4A',h:'#F2C97E'},
-          {id:'old',  x:6,y:3,lvl:5,name:'الصياد العجوز',c:'#4D6547',h:'#C9B98C'}];
+          {id:'old',  x:6,y:3,lvl:5,name:'الصياد العجوز',c:'#4D6547',h:'#C9B98C'},
+          {id:'net',  x:2,y:5,lvl:7,name:'الست اللي بتصلّح الشبك',c:'#B0568A',h:'#E3D3A8'},
+          {id:'cap',  x:7,y:5,lvl:9,name:'الكابتن',c:'#2F5E6E',h:'#F2C97E'}];
 var streak=0,pred={ang:0.6,speed:0.30,r:5.1,tx:0,ty:0};
 var fever={on:false,left:0};
-var STAGES=['شط الرمل','الميناء القديم','الصخر','غابة النخل','وسط الجزيرة','تحت الجرف','بحر الضباب','قمة الجزيرة'];
+var STAGES=['شط الرمل','الميناء القديم','الصخر','غابة النخل','وسط الجزيرة','تحت الجرف','بحر الضباب','قمة الجزيرة','القرية الكبيرة','بيت الفنار','سوق السمك','جزيرة الصياد'];
 var FISHES=[
   {n:'سمكة صغيرة',c:'#9BC7D6',lo:8,hi:14,p:0.26,sz:'صغيرة',rar:'شائع'},
   {n:'سمكة ملوّنة',c:'#E8964A',lo:16,hi:24,p:0.20,sz:'متوسطة',rar:'شائع'},
@@ -358,9 +363,45 @@ function drawNpc(n){
   X.fillStyle='#E8C9A0'; X.beginPath(); X.arc(q.x,q.y-bh*0.94,3.7*k,0,7); X.fill();
   X.fillStyle=n.h; X.beginPath(); X.ellipse(q.x,q.y-bh*1.10,5.2*k,2.4*k,0,0,7); X.fill();
 }
+function drawLighthouse(b){
+  var p=iso(b.x,b.y), q=w2s(p.x,p.y), s=CAM.s, w=20*s, h=46*s;
+  softShadow(q,w,h);
+  X.fillStyle='#F2E9DA'; X.beginPath();
+  X.moveTo(q.x-w*0.55,q.y); X.lineTo(q.x+w*0.55,q.y);
+  X.lineTo(q.x+w*0.34,q.y-h); X.lineTo(q.x-w*0.34,q.y-h); X.closePath(); X.fill();
+  X.fillStyle='#D9744F';
+  for(var i=0;i<3;i++){
+    var t0=0.16+i*0.28, t1=t0+0.13;
+    var y0=q.y-h*t0, y1=q.y-h*t1;
+    var w0=w*(0.55-0.21*t0), w1=w*(0.55-0.21*t1);
+    X.beginPath(); X.moveTo(q.x-w0,y0); X.lineTo(q.x+w0,y0); X.lineTo(q.x+w1,y1); X.lineTo(q.x-w1,y1); X.closePath(); X.fill();
+  }
+  X.fillStyle='#5E472E'; X.fillRect(q.x-w*0.44,q.y-h-w*0.10,w*0.88,w*0.22);
+  X.fillStyle='#F2C97E'; X.fillRect(q.x-w*0.26,q.y-h-w*0.06,w*0.52,w*0.30);
+  var g=X.createRadialGradient(q.x,q.y-h-w*0.06,1, q.x,q.y-h-w*0.06,30*s);
+  g.addColorStop(0,'#F6D79A77'); g.addColorStop(1,'rgba(246,215,154,0)');
+  X.fillStyle=g; X.beginPath(); X.arc(q.x,q.y-h-w*0.06,30*s,0,7); X.fill();
+}
+function drawCrates(q,s){
+  X.fillStyle=PAL.wood2; X.fillRect(q.x+18*s,q.y-9*s,13*s,9*s);
+  X.fillStyle=PAL.woodDark; X.fillRect(q.x+18*s,q.y-9*s,13*s,1.6*s);
+  X.fillStyle=PAL.wood; X.fillRect(q.x+22*s,q.y-18*s,11*s,9*s);
+  X.fillStyle=PAL.woodDark; X.fillRect(q.x+22*s,q.y-18*s,11*s,1.4*s);
+}
+function drawBunting(q,s){
+  X.strokeStyle='#8A6A3C'; X.lineWidth=1.2*s;
+  X.beginPath(); X.moveTo(q.x-40*s,q.y-58*s); X.quadraticCurveTo(q.x,q.y-40*s,q.x+40*s,q.y-58*s); X.stroke();
+  for(var i=0;i<=6;i++){
+    var t=i/6, x=q.x-40*s+80*s*t, y=q.y-58*s+Math.sin(Math.PI*t)*18*s;
+    X.fillStyle=i%2?'#D9744F':'#F2E9DA';
+    X.beginPath(); X.moveTo(x-4*s,y); X.lineTo(x+4*s,y); X.lineTo(x,y+9*s); X.closePath(); X.fill();
+  }
+}
 function drawBld(b){
   if(b.id==='market') drawStall(b);
   else if(b.id==='boats') drawWorkshop(b);
+  else if(b.id==='light') drawLighthouse(b);
+  else if(b.id==='house3') drawHouse(b,'#B98E6A');
   else drawHouse(b,'#C0A07A');
 }
 
@@ -438,6 +479,17 @@ function buildStatic(){
     var lp=iso(3.2,2.2), lq=w2s(lp.x,lp.y), ls=CAM.s;
     X.fillStyle=PAL.woodDark; X.fillRect(lq.x,lq.y-ls*30,2.6*ls,30*ls);
     X.fillStyle='#F2C97E'; X.beginPath(); X.arc(lq.x+1.3*ls,lq.y-ls*33,4*ls,0,7); X.fill();
+  }
+  if(hut.level>=8){ var cq=w2s(iso(6,4).x,iso(6,4).y); drawCrates(cq,CAM.s); }
+  if(hut.level>=10){
+    var ln=[[5,5],[5,7],[5,9]];
+    for(var li=0;li<ln.length;li++){
+      var lq=w2s(iso(ln[li][0],ln[li][1]).x,iso(ln[li][0],ln[li][1]).y), lss=CAM.s;
+      var gg2=X.createRadialGradient(lq.x,lq.y-18*lss,1,lq.x,lq.y-18*lss,20*lss);
+      gg2.addColorStop(0,'#F6D79A88'); gg2.addColorStop(1,'rgba(246,215,154,0)');
+      X.fillStyle=gg2; X.beginPath(); X.arc(lq.x,lq.y-18*lss,20*lss,0,7); X.fill();
+      X.fillStyle='#F2C97E'; X.beginPath(); X.arc(lq.x,lq.y-18*lss,3.2*lss,0,7); X.fill();
+    }
   }
   X=oldX; OFF.x=0; OFF.y=0;
   SX=minX-12; SY=minY-12;
@@ -877,6 +929,8 @@ function talk(n){
     kid:['بابا بيقول في سمكة كبيرة بتاخد الطُعم. أنا خفت مرة!','إمتى هتعلمني أرمي السنارة؟'],
     boat:['الورشة لسه مقفولة… كمّل ترقية العش وأنا أفتحها.'],
     old:['الجزيرة دي كان فيها بيتين بس زمان.'],
+    net:['أنا بصلّح الشبك — لو السنارة اتقطعت هاتها لي.'],
+    cap:['القارب بتاعي بيروح الجزيرة اللي هناك. لسه بدري عليك.'],
   };
   var L2={
     trade:['الطُعم الأحمر عندي — بيخلّي السمك يعض أسرع.','القرية كبرت والسمك بقى كتير. خليك بتبيع أول بأول.'],
@@ -884,6 +938,8 @@ function talk(n){
     kid:['القرية بقت كبيرة! في ورشة قوارب جديدة.','الصياد العجوز بيقول في كنز في الجزيرة اللي بعيد.'],
     boat:['الورشة فتحت — أي قارب محتاجه قولي.','أنا بصنع القوارب من خشب الجزيرة.'],
     old:['أنا صيّدت في البحر ده ٤٠ سنة.'],
+    net:['الشبك بقى كتير والقرية بقت كبيرة.'],
+    cap:['لسه مشفتش حد بيصطاد زي ما بتصطاد. كمّل كده.'],
   };
   var L3={
     trade:['بقيت أشهر صياد في الجزيرة. السوق مش لاحق عليك.','العملات بقت كتير — اشترى طُعم وخلّي الصيد أسرع.'],
@@ -891,6 +947,8 @@ function talk(n){
     kid:['أنا بقيت أساعد في السوق!','الجولة السريعة دي أحلى حاجة في اللعبة.'],
     boat:['القارب الجديد جاهز على الشط.','الجزيرة اللي بعيد دي فيها أسماك كبيرة.'],
     old:['شوفت الجزيرة وهي بتبنى بيت بيت. شكراً يا ولدي.'],
+    net:['الفنار ده خلى المراكب ترجع بالليل بأمان.'],
+    cap:['الفنار شغّال، والقارب مستنيك على الشط.'],
   };
   var set = L<3?L1:(L<6?L2:L3);
   var arr = set[n.id] || ['…'];
@@ -901,6 +959,7 @@ function openEntity(h){
   if(h.t==='n'){ talk(h.o); return; }
   if(h.o.id==='market'){ openMarket(); return; }
   if(h.o.id==='boats'){ showToast(hut.level>=3?'ورشة القوارب — بتصلّح الشبكة والصنارة':'ورشة القوارب — هتفتح في المستوى ٣'); return; }
+  if(h.o.id==='light'){ showToast('الفنار — بيضوي للمراكب بالليل'); return; }
   showToast(h.o.name+' — بيت من بيوت القرية');
 }
 document.getElementById('pclose').onclick=function(){ document.getElementById('panel').classList.add('hide'); };
