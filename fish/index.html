@@ -41,6 +41,18 @@
   #start button{margin-top:10px;padding:18px 46px;border-radius:26px;border:2px solid #C9B98C;
     background:#F2E9DA;color:#5E472E;font-size:19px;font-weight:600}
   .hide{display:none!important}
+  #panel{position:fixed;inset:0;background:#32493499;display:flex;align-items:center;justify-content:center;
+    z-index:9;padding:18px;backdrop-filter:blur(2px)}
+  #pcard{background:#F2E9DA;border:2px solid #C9B98C;border-radius:22px;padding:16px 16px 12px;
+    width:100%;max-width:340px;box-shadow:0 14px 40px #32493466}
+  #pcard h2{margin:0 0 4px;font-size:19px;color:#5E472E}
+  #pcard p{margin:0 0 10px;font-size:13px;color:#6E563B;line-height:1.7}
+  #pbody{display:flex;flex-direction:column;gap:8px}
+  #pbody button{padding:14px 12px;border-radius:16px;border:2px solid #C9B98C;background:#F7E7C6;
+    color:#5E472E;font-size:15px;font-weight:600;font-family:inherit;text-align:right;touch-action:manipulation}
+  #pbody button:disabled{opacity:.45}
+  #pclose{margin-top:10px;width:100%;padding:12px;border-radius:16px;border:0;background:#5E472E;
+    color:#F2E9DA;font-size:15px;font-weight:600;font-family:inherit}
 </style>
 </head>
 <body>
@@ -56,9 +68,13 @@
 <button id="rnd"><span>⏱</span><b id="rndn">45</b></button>
 <button id="act">ارمي السنارة</button>
 <div id="toast"></div>
+<div id="panel" class="hide"><div id="pcard">
+  <h2 id="ptit">السوق</h2><p id="pdesc"></p><div id="pbody"></div>
+  <button id="pclose">قفل</button>
+</div></div>
 <div id="start">
   <h1>جزيرة الصياد</h1>
-  <p>اضغط على الأرض عشان تمشي، وعلى الميناء أو حد الشط عشان ترمي السنارة. لما «!» تظهر اضغط الزر الكبير تسحب. كل سمكة بتقرّبك من تطوير العش، وكل نوع جديد بيتسجل في الألبوم. اضغط شيبس ⏱ فوق عشان تبدأ جولة ٤٥ ثانية: القيمة مضاعفة والسمك بيطلع أسرع، وفي الآخر مكافأة.</p>
+  <p>اضغط على الأرض عشان تمشي، وعلى الميناء أو حد الشط عشان ترمي السنارة. لما «!» تظهر اضغط الزر الكبير تسحب. كل سمكة بتقرّبك من تطوير العش، وكل نوع جديد بيتسجل في الألبوم. دوس على السوق تبيع صيدك وتشتري طُعم، ودوس على أي حد من أهل القرية يكلّمك. اضغط زر ⏱ تحت شمال عشان تبدأ جولة ٤٥ ثانية: القيمة مضاعفة والسمك بيطلع أسرع، وفي الآخر مكافأة.</p>
   <button id="go">ابدأ</button>
 </div>
 <script>
@@ -114,6 +130,15 @@ var coins=0,caught=0;
 var fish={state:'idle',t:0,wait:0,tx:0,ty:0,kind:0,val:0};
 var seen={},parts=[],rings=[],jump=null,shake=0,castAnim=0;
 var round={on:false,left:0,score:0,best:0,price:45};
+var basket=0, bait={on:false,left:0};
+var BLD=[{id:'market',x:6,y:4,lvl:1,name:'السوق'},
+         {id:'boats', x:3,y:6,lvl:3,name:'ورشة القوارب'},
+         {id:'house2',x:7,y:6,lvl:5,name:'بيت العجوز'}];
+var NPCS=[{id:'trade',x:6,y:5,lvl:1,name:'التاجر',c:'#7A5CA8',h:'#D9B173'},
+          {id:'fish', x:4,y:4,lvl:1,name:'بياع السمك',c:'#3E6FA8',h:'#E8A07A'},
+          {id:'kid',  x:4,y:6,lvl:1,name:'العيل',c:'#D9744F',h:'#E3D3A8'},
+          {id:'boat', x:3,y:5,lvl:3,name:'بنّاء المراكب',c:'#8C6A4A',h:'#F2C97E'},
+          {id:'old',  x:6,y:3,lvl:5,name:'الصياد العجوز',c:'#4D6547',h:'#C9B98C'}];
 var streak=0,pred={ang:0.6,speed:0.30,r:5.1,tx:0,ty:0};
 var fever={on:false,left:0};
 var STAGES=['شط الرمل','الميناء القديم','الصخر','غابة النخل','وسط الجزيرة','تحت الجرف','بحر الضباب','قمة الجزيرة'];
@@ -268,6 +293,77 @@ function drawHut(){
   X.fillStyle='#F0D9A8'; X.fillRect(q.x+w*0.26,q.y-h*0.72,w*0.14,h*0.14);
 
 }
+
+/* ---------- مباني وشخصيات القرية ---------- */
+function softShadow(q,w,h){
+  X.save(); X.globalAlpha=0.15; X.fillStyle='#6E563B'; X.filter='blur('+(4*CAM.s)+'px)';
+  X.beginPath(); X.ellipse(q.x,q.y+TH*CAM.s*0.5,w*0.72,h*0.30,0,0,7); X.fill(); X.restore();
+}
+function drawStall(b){
+  var p=iso(b.x,b.y), q=w2s(p.x,p.y), s=CAM.s, w=42*s, h=21*s;
+  softShadow(q,w,h);
+  X.fillStyle=PAL.woodDark;
+  X.fillRect(q.x-w*0.46,q.y-h*1.06,2.8*s,h*1.06);
+  X.fillRect(q.x+w*0.42,q.y-h*1.06,2.8*s,h*1.06);
+  X.fillStyle=PAL.wood2; X.fillRect(q.x-w*0.52,q.y-h*0.46,w*1.04,h*0.20);
+  X.fillStyle=PAL.woodDark; X.fillRect(q.x-w*0.52,q.y-h*0.26,w*1.04,h*0.055);
+  for(var i=0;i<5;i++){
+    X.fillStyle=i%2?'#F2E9DA':'#D9744F';
+    X.fillRect(q.x-w*0.62+w*1.24*(i/5), q.y-h*1.02, w*1.24/5+0.6*s, h*0.13);
+  }
+  X.fillStyle='#B08A57'; X.fillRect(q.x-w*0.66,q.y-h*1.06,w*1.32,h*0.05);
+  for(var f=0;f<3;f++){
+    X.fillStyle=f===1?'#7FB7A6':'#E8A07A';
+    X.beginPath(); X.ellipse(q.x-w*0.26+f*w*0.26, q.y-h*0.52, 6*s, 2.6*s, 0, 0, 7); X.fill();
+  }
+  X.fillStyle='#F2C97E'; X.beginPath(); X.arc(q.x+w*0.44,q.y-h*1.14,3*s,0,7); X.fill();
+}
+function drawWorkshop(b){
+  var p=iso(b.x,b.y), q=w2s(p.x,p.y), s=CAM.s, w=34*s, h=22*s;
+  softShadow(q,w,h);
+  X.fillStyle='#A9855C'; X.fillRect(q.x-w*0.5,q.y-h*0.92,w,h*0.92);
+  X.fillStyle='#8F6E49';
+  for(var i=0;i<4;i++) X.fillRect(q.x-w*0.5,q.y-h*0.86+i*h*0.21,w,1.6*s);
+  X.fillStyle='#6E563B'; X.beginPath();
+  X.moveTo(q.x-w*0.60,q.y-h*0.92); X.lineTo(q.x-w*0.60,q.y-h*1.06);
+  X.lineTo(q.x+w*0.60,q.y-h*1.34); X.lineTo(q.x+w*0.60,q.y-h*1.18); X.closePath(); X.fill();
+  X.fillStyle='#4A3524'; X.fillRect(q.x-w*0.14,q.y-h*0.52,w*0.28,h*0.52);
+  // قارب مقلوب جانب الورشة
+  X.fillStyle='#C98B5A'; X.beginPath();
+  X.ellipse(q.x+w*0.62,q.y-h*0.06,w*0.42,h*0.16,0,0,7); X.fill();
+  X.fillStyle='#8F6E49'; X.beginPath();
+  X.ellipse(q.x+w*0.62,q.y-h*0.10,w*0.30,h*0.10,0,0,7); X.fill();
+}
+function drawHouse(b,col){
+  var p=iso(b.x,b.y), q=w2s(p.x,p.y), s=CAM.s, w=30*s, h=20*s;
+  softShadow(q,w,h);
+  X.fillStyle=col||'#C0A07A'; X.fillRect(q.x-w*0.5,q.y-h*0.9,w,h*0.9);
+  X.fillStyle='#6E563B'; X.fillRect(q.x-w*0.5,q.y-h*0.24,w,h*0.05);
+  var rx=w*0.74, peak=q.y-h*1.82;
+  X.fillStyle='#B9924F'; X.beginPath();
+  X.moveTo(q.x-rx,q.y-h*0.88); X.lineTo(q.x,peak); X.lineTo(q.x,q.y-h*0.80); X.closePath(); X.fill();
+  X.fillStyle='#D9B173'; X.beginPath();
+  X.moveTo(q.x,q.y-h*0.80); X.lineTo(q.x,peak); X.lineTo(q.x+rx,q.y-h*0.88); X.closePath(); X.fill();
+  X.fillStyle='#4A3524'; X.fillRect(q.x-w*0.15,q.y-h*0.50,w*0.30,h*0.50);
+  X.fillStyle='#F2C97E'; X.fillRect(q.x+w*0.24,q.y-h*0.68,w*0.13,h*0.13);
+}
+function drawNpc(n){
+  var p=iso(n.x,n.y), q=w2s(p.x,p.y), s=CAM.s, k=0.8*s;
+  X.save(); X.globalAlpha=0.16; X.fillStyle='#6E563B';
+  X.beginPath(); X.ellipse(q.x,q.y+TH*s*0.30,9*k,3.4*k,0,0,7); X.fill(); X.restore();
+  var bh=17*k, bw=7.4*k;
+  X.fillStyle=n.c; X.beginPath();
+  X.moveTo(q.x-bw*0.5,q.y+bh*0.08); X.lineTo(q.x+bw*0.5,q.y+bh*0.08);
+  X.lineTo(q.x+bw*0.34,q.y-bh*0.72); X.lineTo(q.x-bw*0.34,q.y-bh*0.72); X.closePath(); X.fill();
+  X.fillStyle='#E8C9A0'; X.beginPath(); X.arc(q.x,q.y-bh*0.94,3.7*k,0,7); X.fill();
+  X.fillStyle=n.h; X.beginPath(); X.ellipse(q.x,q.y-bh*1.10,5.2*k,2.4*k,0,0,7); X.fill();
+}
+function drawBld(b){
+  if(b.id==='market') drawStall(b);
+  else if(b.id==='boats') drawWorkshop(b);
+  else drawHouse(b,'#C0A07A');
+}
+
 function drawPierPosts(){
   var tiles=[[5,5],[5,6],[5,7],[5,8]];
   for(var i=0;i<tiles.length;i++){
@@ -319,9 +415,13 @@ function buildStatic(){
   var props=[];
   for(var i=0;i<TREES.length;i++) props.push({d:TREES[i].x+TREES[i].y,kind:'tree',o:TREES[i]});
   props.push({d:7,kind:'hut'});
+  for(var bi=0;bi<BLD.length;bi++) if(hut.level>=BLD[bi].lvl) props.push({d:BLD[bi].x+BLD[bi].y+0.05,kind:'bld',o:BLD[bi]});
+  for(var ni=0;ni<NPCS.length;ni++) if(hut.level>=NPCS[ni].lvl) props.push({d:NPCS[ni].x+NPCS[ni].y+0.30,kind:'npc',o:NPCS[ni]});
   props.sort(function(a,b){return a.d-b.d;});
   for(var k=0;k<props.length;k++){
     if(props[k].kind==='tree') drawPalm(props[k].o.x,props[k].o.y,props[k].o.s);
+    else if(props[k].kind==='bld') drawBld(props[k].o);
+    else if(props[k].kind==='npc') drawNpc(props[k].o);
     else drawHut();
   }
   // ترقيات ظاهرة مع المستوى
@@ -648,7 +748,7 @@ function cast(){
   if(!w){ if(P.moving){ P.autoCast=true; setAct('رايح يرمي…',false); return; }
           showToast('قف عند حد الشط أو آخر الميناء'); return; }
   fish.state='cast'; fish.t=0; fish.tx=w.x; fish.ty=w.y;
-  fish.wait=0.9+rnd(t*3.3)*1.7; if(round.on) fish.wait*=0.55; fish.kind=pickFish();
+  fish.wait=0.9+rnd(t*3.3)*1.7; if(round.on) fish.wait*=0.55; if(bait.on) fish.wait*=0.7; fish.kind=pickFish();
   splash(w.x,w.y,7);
   blip(420,0.12,0.05);
   setAct('استنى…',false);
@@ -660,6 +760,7 @@ function reel(){
   if(streak>=3) val=Math.round(val*1.5);
   if(fever.on) val*=2;
   if(round.on){ val*=2; round.score+=val; }
+  basket+=val;
   hut.prog+=val; coins+=1; caught++;
   if(caught%5===0){ fever.on=true; fever.left=12; showToast('موسم السمك — القيمة مضاعفة ١٢ ثانية'); }
   var isNew=!seen[fish.kind]; seen[fish.kind]=1;
@@ -725,6 +826,86 @@ function syncHud(){
   if(fish.state==='idle') setAct('ارمي السنارة',!!nearWater());
 }
 
+
+/* ---------- القرية: سوق وشخصيات ---------- */
+function hitEntity(sx,sy){
+  var s=CAM.s,i,list=[];
+  for(i=0;i<BLD.length;i++) if(hut.level>=BLD[i].lvl) list.push({t:'b',o:BLD[i]});
+  for(i=0;i<NPCS.length;i++) if(hut.level>=NPCS[i].lvl) list.push({t:'n',o:NPCS[i]});
+  var best=null,bs=1e9;
+  for(i=0;i<list.length;i++){
+    var isB=(list[i].t==='b');
+    var p=iso(list[i].o.x,list[i].o.y), q=w2s(p.x,p.y);
+    var rx=(isB?44:17)*s, ry=(isB?70:34)*s;
+    var dy=q.y-sy;
+    if(dy< -(isB?1.15:0.95)*ry || dy> (isB?0.45:0.30)*ry) continue;
+    var sc=Math.pow((sx-q.x)/rx,2)+Math.pow(dy/ry,2);
+    if(sc<bs){ bs=sc; best=list[i]; }
+  }
+  return best;
+}
+function pBtn(txt,on,fn){
+  var b=document.createElement('button'); b.textContent=txt; b.disabled=!on;
+  b.onclick=fn; document.getElementById('pbody').appendChild(b);
+}
+function openMarket(){
+  var cost=40+hut.level*25;
+  document.getElementById('ptit').textContent='السوق';
+  document.getElementById('pdesc').textContent='صيدك في السلة: '+basket+' — بيتباع بنص القيمة عملات.';
+  var body=document.getElementById('pbody'); body.innerHTML='';
+  pBtn('بيع الصيد (+'+Math.round(basket*0.5)+' عملة)', basket>0, function(){
+    coins+=Math.round(basket*0.5); basket=0; showToast('اتباع الصيد — العملات زادت');
+    blip(760,0.12,0.05); pop('coins'); save(); syncHud(); openMarket();
+  });
+  pBtn('طُعم أحمر — ٢٥ عملة (سمك أسرع ٩٠ ثانية)', coins>=25 && !bait.on, function(){
+    coins-=25; bait.on=true; bait.left=90; showToast('الطُعم جاهز — السمك بيعض أسرع');
+    blip(680,0.14,0.05); save(); syncHud(); openMarket();
+  });
+  pBtn('ترقية العش — '+cost+' عملة (+٧٠)', coins>=cost, function(){
+    coins-=cost; hut.prog=Math.min(hut.target-1,hut.prog+70);
+    showToast('العش اترقّى — اصطد سمكة واطلع مستوى'); pop('hut');
+    blip(600,0.16,0.06); save(); syncHud(); openMarket();
+  });
+  document.getElementById('panel').classList.remove('hide');
+  window.__panelT=performance.now();
+}
+function talk(n){
+  var L=hut.level, txt;
+  var L1={
+    trade:['السوق بيفتح على طول — بيع صيدك هنا وأنا أشتريه.','كل سمكة في سلتك فلوس مستنية.'],
+    fish:['أنا بشتري السمك وأبيعه في السوق. جيب لي بوري وأنا مبسوط.','لو مسكت حاجة غريبة ورّيني عليها.'],
+    kid:['بابا بيقول في سمكة كبيرة بتاخد الطُعم. أنا خفت مرة!','إمتى هتعلمني أرمي السنارة؟'],
+    boat:['الورشة لسه مقفولة… كمّل ترقية العش وأنا أفتحها.'],
+    old:['الجزيرة دي كان فيها بيتين بس زمان.'],
+  };
+  var L2={
+    trade:['الطُعم الأحمر عندي — بيخلّي السمك يعض أسرع.','القرية كبرت والسمك بقى كتير. خليك بتبيع أول بأول.'],
+    fish:['شفت السلحفاة اللي بتسبح هناك؟ نادرة، سعرها حلو.','بقى عندك سمك ملوّن كتير — الألبوم بيتملي.'],
+    kid:['القرية بقت كبيرة! في ورشة قوارب جديدة.','الصياد العجوز بيقول في كنز في الجزيرة اللي بعيد.'],
+    boat:['الورشة فتحت — أي قارب محتاجه قولي.','أنا بصنع القوارب من خشب الجزيرة.'],
+    old:['أنا صيّدت في البحر ده ٤٠ سنة.'],
+  };
+  var L3={
+    trade:['بقيت أشهر صياد في الجزيرة. السوق مش لاحق عليك.','العملات بقت كتير — اشترى طُعم وخلّي الصيد أسرع.'],
+    fish:['كل الأنواع عدّت من عندي ما عدا واحد… فاضل واحد في الألبوم.','لو كمّلت الألبوم هعمل لك عشاء سمك.'],
+    kid:['أنا بقيت أساعد في السوق!','الجولة السريعة دي أحلى حاجة في اللعبة.'],
+    boat:['القارب الجديد جاهز على الشط.','الجزيرة اللي بعيد دي فيها أسماك كبيرة.'],
+    old:['شوفت الجزيرة وهي بتبنى بيت بيت. شكراً يا ولدي.'],
+  };
+  var set = L<3?L1:(L<6?L2:L3);
+  var arr = set[n.id] || ['…'];
+  txt = arr[(caught+ (n.id.length)) % arr.length];
+  showToast(n.name+': '+txt);
+}
+function openEntity(h){
+  if(h.t==='n'){ talk(h.o); return; }
+  if(h.o.id==='market'){ openMarket(); return; }
+  if(h.o.id==='boats'){ showToast(hut.level>=3?'ورشة القوارب — بتصلّح الشبكة والصنارة':'ورشة القوارب — هتفتح في المستوى ٣'); return; }
+  showToast(h.o.name+' — بيت من بيوت القرية');
+}
+document.getElementById('pclose').onclick=function(){ document.getElementById('panel').classList.add('hide'); };
+document.getElementById('panel').onclick=function(e){ if(e.target===this && performance.now()-(window.__panelT||0)>400) this.classList.add('hide'); };
+
 document.getElementById('rnd').onclick=function(){
   if(round.on) return;
   round.on=true; round.left=round.price; round.score=0;
@@ -735,13 +916,13 @@ document.getElementById('rnd').onclick=function(){
 /* ---------- حفظ ---------- */
 function save(){
   try{ localStorage.setItem('fish.save.v1',JSON.stringify({prog:hut.prog,target:hut.target,
-    level:hut.level,coins:coins,caught:caught,seen:seen,mi:mission.i,mh:mission.have,st:streak})); }catch(e){}
+    level:hut.level,coins:coins,caught:caught,seen:seen,mi:mission.i,mh:mission.have,st:streak,bs:basket,bt:bait.left})); }catch(e){}
 }
 function load(){
   try{
     var s=JSON.parse(localStorage.getItem('fish.save.v1')||'null');
     if(s){ hut.prog=s.prog||0; hut.target=s.target||150; hut.level=s.level||1;
-      coins=s.coins||0; caught=s.caught||0; seen=s.seen||{}; mission.i=s.mi||0; mission.have=s.mh||0; streak=s.st||0; }
+      coins=s.coins||0; caught=s.caught||0; seen=s.seen||{}; mission.i=s.mi||0; mission.have=s.mh||0; streak=s.st||0; basket=s.bs||0; bait.left=s.bt||0; bait.on=bait.left>0; }
   }catch(e){}
 }
 
@@ -801,6 +982,7 @@ function update(dt){
   }
   for(var ri=rings.length-1;ri>=0;ri--){ rings[ri].life-=dt; if(rings[ri].life<=0) rings.splice(ri,1); }
   if(jump){ jump.t+=dt; if(jump.t>0.75) jump=null; }
+  if(bait.on){ bait.left-=dt; if(bait.left<=0){ bait.on=false; showToast('الطُعم الأحمر خلص'); } }
   if(round.on){
     round.left-=dt;
     document.getElementById('rndn').textContent=Math.max(0,Math.ceil(round.left));
@@ -938,6 +1120,8 @@ C.addEventListener('pointerdown',function(e){
   var r=C.getBoundingClientRect(), sx=e.clientX-r.left, sy=e.clientY-r.top;
   if(fish.state==='bite'){ reel(); return; }
   if(fish.state!=='idle') return;
+  var hEnt=hitEntity(sx,sy);
+  if(hEnt){ openEntity(hEnt); return; }
   var tl=s2tile(sx,sy);
   if(walkable(tl.x,tl.y)) stepTo(tl.x,tl.y);
   else if(isWater(tl.x,tl.y)){
@@ -971,6 +1155,7 @@ requestAnimationFrame(frame);
 window.__st=function(){return {r:round.on,rl:round.left,rs:round.score,hut:hut.prog,level:hut.level,coins:coins,fish:fish.state,
   px:Math.round(P.px*10)/10,py:Math.round(P.py*10)/10,water:!!nearWater(),saved:!!localStorage.getItem('fish.save.v1')};};
 window.__cast=cast; window.__reel=reel; window.__walk=stepTo; window.__round=round;
+window.__pos=function(x,y){var p=iso(x,y);return w2s(p.x,p.y);}; window.__market=openMarket; window.__hit=hitEntity; window.__talk=talk; window.__coins=function(){return coins;}; window.__basket=function(){return basket;};
 </script>
 </body>
 </html>
