@@ -1098,7 +1098,7 @@ function travelTo(i){
 /* ---------- رحلة المركب ---------- */
 var JV={on:false,t:0,to:0,done:false};
 function startJourney(i){
-  JV.on=true; JV.t=0; JV.to=i; JV.done=false;
+  JV.on=true; JV.t=0; JV.to=i; JV.done=false; JV.t0=performance.now();
   document.getElementById('journey').classList.add('on');
   var cap=document.getElementById('jcap'); cap.classList.remove('on');
   cap.querySelector('b').textContent=ISLES[i].name;
@@ -1107,7 +1107,7 @@ function startJourney(i){
   blip(220,0.45,0.06); setTimeout(function(){blip(330,0.40,0.05);},420);
 }
 function journeyStep(dt){
-  JV.t+=dt;
+  JV.t=(performance.now()-JV.t0)/1000;
   var cv=document.getElementById('jcv'), c2=cv.getContext('2d');
   var dpr=Math.min(window.devicePixelRatio||1,2);
   if(cv.width!==Math.round(W*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
@@ -1558,6 +1558,7 @@ requestAnimationFrame(frame);
 window.__st=function(){return {r:round.on,rl:round.left,rs:round.score,hut:hut.prog,level:hut.level,coins:coins,fish:fish.state,
   px:Math.round(P.px*10)/10,py:Math.round(P.py*10)/10,water:!!nearWater(),saved:!!localStorage.getItem('fish.save.v1')};};
 window.__cast=cast; window.__reel=reel; window.__walk=stepTo; window.__round=round;
+window.__sail=startJourney; window.__jv=function(){return {on:JV.on,t:Math.round(JV.t*10)/10,to:JV.to,cur:cur};};
 window.__pos=function(x,y){var p=iso(x,y);return w2s(p.x,p.y);}; window.__market=openMarket; window.__hit=hitEntity; window.__talk=talk; window.__coins=function(){return coins;}; window.__basket=function(){return basket;};
 </script>
 </body>
