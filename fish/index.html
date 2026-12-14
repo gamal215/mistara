@@ -12,6 +12,8 @@
     padding:6px 10px;color:#5E472E;font-size:12px;display:flex;gap:6px;align-items:center;
     box-shadow:0 3px 10px #6E563B33;transition:transform .12s}
   .hud.pop{transform:scale(1.09)}
+  .ico{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+  .ico svg{display:block}
   #mis{position:fixed;top:54px;left:50%;transform:translateX(-50%);background:#F2E9DA;border:1px solid #C9B98C88;
     border-radius:12px;padding:5px 11px;color:#5E472E;font-size:12px;box-shadow:0 3px 10px #6E563B33;
     pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
@@ -88,14 +90,14 @@
 <div id="mis"><span>مهمة:</span><b id="mist">—</b></div>
 <div id="row">
   <div class="hud" id="hut"><span>العش</span><b id="hutn">0/150</b><span class="bar"><i id="hutb"></i></span></div>
-  <div class="hud" id="coins"><span>🪙</span><b id="coinn">0</b></div>
+  <div class="hud" id="coins"><span class="ico"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="#F2C97E" stroke="#B98F4A" stroke-width="1.2"/><circle cx="8" cy="8" r="3.1" fill="none" stroke="#B98F4A" stroke-width="1"/></svg></span><b id="coinn">0</b></div>
   <div class="hud" id="lvl"><span>Lv</span><b id="lvln">1</b></div>
-  <div class="hud" id="alb"><span>🐟</span><b id="albn">0/6</b></div>
-  <div class="hud" id="fev" style="display:none"><span>⚡</span><b id="fevn">12</b></div>
+  <div class="hud" id="alb"><span class="ico"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 8c2.6-3.4 7.4-3.4 10 0-2.6 3.4-7.4 3.4-10 0z" fill="#6FA8C7"/><path d="M12 8l3-2.6v5.2L12 8z" fill="#4C7E99"/><circle cx="5.4" cy="7.4" r="0.9" fill="#22323A"/></svg></span><b id="albn">0/6</b></div>
+  <div class="hud" id="fev" style="display:none"><span class="ico"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M9.4 1.5L4 9h3.2L6.6 14.5 12 7H8.8z" fill="#F2C97E" stroke="#B98F4A" stroke-width="1"/></svg></span><b id="fevn">12</b></div>
 </div>
-<button id="sty"><span>🎨</span><b>الرسم</b></button>
-<button id="trav"><span>⛵</span><b>الجزر</b></button>
-<button id="rnd"><span>⏱</span><b id="rndn">45</b></button>
+<button id="sty"><span class="ico"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.6c3.5 0 6.4 2.5 6.4 5.6 0 2-1.6 3.2-3.4 3.2h-1.1c-.8 0-1.4.6-1.4 1.3 0 .4.2.7.4 1 .2.3.3.6.3.9 0 .6-.5 1-1.2 1C4.8 14.6 1.6 11.6 1.6 8c0-3.5 2.9-6.4 6.4-6.4z" fill="#F2E9DA" stroke="#6E563B" stroke-width="1.1"/><circle cx="5.4" cy="6" r="1.1" fill="#D9744F"/><circle cx="8.4" cy="4.2" r="1.1" fill="#9CBC74"/><circle cx="10.8" cy="6.4" r="1.1" fill="#6FA8C7"/></svg></span><b>الرسم</b></button>
+<button id="trav"><span class="ico"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M1.6 10.4h12.8l-1.7 3.2H3.3z" fill="#B08A57" stroke="#6E563B" stroke-width="1"/><path d="M8 1.6v8.4" stroke="#6E563B" stroke-width="1.3"/><path d="M8.6 2.2l4 5.6h-4z" fill="#F2E9DA" stroke="#6E563B" stroke-width="0.9"/><path d="M7.4 3l-3.4 4.8h3.4z" fill="#D9744F" stroke="#6E563B" stroke-width="0.9"/></svg></span><b>الجزر</b></button>
+<button id="rnd"><span class="ico"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#6E563B" stroke-width="1.4"/><path d="M8 4.4V8l2.6 1.7" stroke="#6E563B" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></span><b id="rndn">45</b></button>
 <button id="act">ارمي السنارة</button>
 <div id="toast"></div>
 <div id="journey"><canvas id="jcv"></canvas><div id="jcap"><s>رحلة بالمركب</s><b>الجزيرة</b><i></i></div></div>
@@ -106,7 +108,7 @@
 </div></div>
 <div id="start">
   <h1>جزيرة الصياد</h1>
-  <p>اضغط على الأرض عشان تمشي، وعلى الميناء أو حد الشط عشان ترمي السنارة. لما «!» تظهر اضغط الزر الكبير تسحب. كل سمكة بتقرّبك من تطوير العش، وكل نوع جديد بيتسجل في الألبوم. دوس على السوق تبيع صيدك وتشتري طُعم، ودوس على أي حد من أهل القرية يكلّمك. اضغط زر ⏱ تحت شمال عشان تبدأ جولة ٤٥ ثانية: القيمة مضاعفة والسمك بيطلع أسرع، وفي الآخر مكافأة.</p>
+  <p>اضغط على الأرض عشان تمشي، وعلى الميناء أو حد الشط عشان ترمي السنارة. لما «!» تظهر اضغط الزر الكبير تسحب. كل سمكة بتقرّبك من تطوير العش، وكل نوع جديد بيتسجل في الألبوم. دوس على السوق تبيع صيدك وتشتري طُعم، ودوس على أي حد من أهل القرية يكلّمك. اضغط زر الساعة تحت شمال عشان تبدأ جولة ٤٥ ثانية: القيمة مضاعفة والسمك بيطلع أسرع، وفي الآخر مكافأة.</p>
   <button id="go">ابدأ</button>
 </div>
 <script>
@@ -814,6 +816,48 @@ function drawReflection(){
   X.fillStyle=g;
   X.beginPath(); X.ellipse(q.x,q.y+40*s,44*s,26*s,0,0,7); X.fill();
   X.restore();
+}
+
+
+/* ---------- تفاصيل خاصة بكل جزيرة ---------- */
+function drawIsleFx(){
+  if(cur===1){
+    X.save();
+    for(var i=0;i<3;i++){
+      var my=H*(0.30+i*0.10)+Math.sin(t*0.35+i)*8;
+      var mx=((t*(9+i*4)+i*180)%(W+400))-200;
+      X.globalAlpha=0.10;
+      var g=X.createRadialGradient(mx,my,10,mx,my,190*CAM.s);
+      g.addColorStop(0,'#E8F0EF'); g.addColorStop(1,'rgba(232,240,239,0)');
+      X.fillStyle=g; X.beginPath(); X.ellipse(mx,my,190*CAM.s,40*CAM.s,0,0,7); X.fill();
+    }
+    X.restore();
+    X.save(); X.globalAlpha=0.45; X.fillStyle='#F0FBF7';
+    for(var r=0;r<ROCKS.length;r++){
+      var p=iso(ROCKS[r][0],ROCKS[r][1]), q=w2s(p.x,p.y), s2=CAM.s*ROCKS[r][2];
+      for(var k=0;k<4;k++){
+        var a=t*2.2+r+k*1.4;
+        X.beginPath(); X.arc(q.x+Math.sin(a)*16*s2, q.y+8*s2+Math.cos(a*1.3)*5*s2, 2.2*s2,0,7); X.fill();
+      }
+    }
+    X.restore();
+  } else if(cur===2){
+    X.save(); X.globalAlpha=0.20; X.strokeStyle='#FFF6D8'; X.lineWidth=2.2*CAM.s; X.lineCap='round';
+    for(var i2=0;i2<14;i2++){
+      var wx=(rnd(i2*5.3)*MAP+t*0.09)%MAP, wy=(rnd(i2*8.9)*MAP+t*0.05)%MAP;
+      if(!isWater(Math.floor(wx),Math.floor(wy))) continue;
+      var p2=iso(wx,wy), q2=w2s(p2.x,p2.y);
+      X.beginPath(); X.moveTo(q2.x-7*CAM.s,q2.y+TH*CAM.s*0.5); X.lineTo(q2.x+7*CAM.s,q2.y+TH*CAM.s*0.5); X.stroke();
+    }
+    X.restore();
+    X.save(); X.fillStyle='#FFF2B8';
+    for(var j=0;j<7;j++){
+      var cx2=W*0.62+Math.sin(t*0.7+j*1.9)*40*CAM.s, cy2=H*0.34+Math.cos(t*0.9+j*2.3)*22*CAM.s;
+      X.globalAlpha=0.22+0.32*Math.abs(Math.sin(t*1.4+j));
+      X.beginPath(); X.arc(cx2,cy2,2.1*CAM.s,0,7); X.fill();
+    }
+    X.restore();
+  }
 }
 
 function drawGlints(){
@@ -1601,6 +1645,7 @@ function draw(){
   drawIslandShadow();
   drawStatic();
   drawReflection();
+  drawIsleFx();
   if(ISLES[cur].cliff) drawWaterfall();
   drawRocks();
   drawBoat();
