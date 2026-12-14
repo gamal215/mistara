@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكتبة الأنماط — نفس المشهد</title>
+<style>
+  html,body{margin:0;background:#EDE7DA;font-family:-apple-system,"Segoe UI",Tahoma,sans-serif;color:#4A3B2A}
+  .wrap{max-width:430px;margin:0 auto;padding:14px 12px 30px}
+  h1{font-size:19px;margin:6px 0 2px;text-align:center}
+  .sub{font-size:12.5px;text-align:center;color:#7A6A52;margin:0 0 14px}
+  .card{background:#F2E9DA;border:1px solid #D9CDB6;border-radius:16px;overflow:hidden;margin-bottom:14px;
+    box-shadow:0 4px 14px #6E563B22}
+  .card canvas{display:block;width:100%;height:auto}
+  .cap{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:13px}
+  .cap b{font-weight:600}
+  .cap span{font-size:11.5px;color:#8A7A62}
+  .note{font-size:12px;color:#7A6A52;text-align:center;line-height:1.7;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>مكتبة الأنماط</h1>
+  <p class="sub">نفس المشهد بالظبط، تلات أنماط مختلفة — للمقارنة والاختيار</p>
+  <div id="list"></div>
+  <p class="note">كل نمط ملفه في styles/ ومعاه قيمه كـ JSON. الأنماط مش أساس إجباري، دي خيارات.</p>
+</div>
+<script>
+"use strict";
+var PRESETS=[
+  {id:'coast', name:'شط ونخيل', desc:'ميل ٥٨° • مية تركواز • رمل كريمي',
+   tw:52, th:40, water:['#4CCDB0','#55C6A7','#71C5A1'], foam:'#EAF6EF',
+   sand:'#E3D3A8', sand2:'#EDE0BC', grass:'#567E47', grass2:'#4D6547', grass3:'#324934',
+   wood:'#9A7548', wood2:'#B08A57', dark:'#6E563B', thatch:'#D9B173', thatch2:'#B9924F',
+   shadow:'#6E563B', shadowA:0.17, accent:'#F2C97E', ui:'#F2E9DA', ink:'#5E472E'},
+  {id:'land', name:'بر وغابة', desc:'ميل ٥٨° • أخضر غابة • مية هادية',
+   tw:52, th:40, water:['#8EBD96','#A5C49E','#7FB08C'], foam:'#EFF6E9',
+   sand:'#D8CFA0', sand2:'#E5DDB6', grass:'#567E47', grass2:'#4D6547', grass3:'#324934',
+   wood:'#8B6B45', wood2:'#A5825A', dark:'#4A3B2A', thatch:'#C9A15E', thatch2:'#A9824A',
+   shadow:'#4A3B2A', shadowA:0.18, accent:'#E8B27A', ui:'#EDE7DA', ink:'#4A3B2A'},
+  {id:'dusk', name:'غروب دافي', desc:'ميل ٤٥° • مية غامقة • ضوء برتقالي',
+   tw:52, th:32, water:['#2E8B7A','#37917F','#3F9A85'], foam:'#F7E9CF',
+   sand:'#E8C79A', sand2:'#F0D6B0', grass:'#4E6B45', grass2:'#5C7A4C', grass3:'#33452F',
+   wood:'#7E5B3A', wood2:'#966E45', dark:'#4A3226', thatch:'#D89A5E', thatch2:'#B4763F',
+   shadow:'#4A3226', shadowA:0.20, accent:'#F2C97E', ui:'#F2E9DA', ink:'#4A3226'}
+];
+function iso(P,x,y){ return {x:(x-y)*P.tw/2, y:(x+y)*P.th/2}; }
+var HALF=2;
+function P2(P,x,y){ var p=iso(P,x-HALF,y-HALF); return p; }
+function drawScene(ctx,W,H,P){
+  var cx=W/2, cy=H*0.50;
+  function w2s(wx,wy){ return {x:cx+wx, y:cy+wy}; }
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,P.water[0]); g.addColorStop(0.55,P.water[1]); g.addColorStop(1,P.water[2]);
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.save(); ctx.globalAlpha=0.14; ctx.strokeStyle=P.foam; ctx.lineWidth=1.4;
+  for(var i=0;i<7;i++){
+    var yy=18+i*(H/7);
+    ctx.beginPath();
+    for(var xx=-10;xx<=W+10;xx+=18) ctx.lineTo(xx,yy+Math.sin(xx*0.05+i)*2.5);
+    ctx.stroke();
+  }
+  ctx.restore();
+  var N=5, half=(N-1)/2;
+  function tile(x,y,col){
+    var p=iso(P,x-half,y-half), q=w2s(p.x,p.y);
+    ctx.beginPath();
+    ctx.moveTo(q.x,q.y); ctx.lineTo(q.x+P.tw/2,q.y+P.th/2);
+    ctx.lineTo(q.x,q.y+P.th); ctx.lineTo(q.x-P.tw/2,q.y+P.th/2); ctx.closePath();
+    ctx.fillStyle=col; ctx.fill();
+  }
+  for(var y=0;y<N;y++) for(var x=0;x<N;x++){
+    var d=Math.max(Math.abs(x-half),Math.abs(y-half));
+    if(d>2.2) continue;
+    var col = d>1.6 ? P.sand : (d>0.9? P.grass : P.grass2);
+    if(d>1.9) col=P.sand2;
+    tile(x,y,col);
+  }
+  ctx.save(); ctx.globalAlpha=P.shadowA*1.3; ctx.fillStyle=P.shadow;
+  ctx.beginPath(); ctx.ellipse(cx,cy+P.th*1.6,P.tw*1.9,P.th*1.1,0,0,7); ctx.fill(); ctx.restore();
+  var pp=P2(P,2.7,2.9), pq=w2s(pp.x,pp.y);
+  ctx.save(); ctx.globalAlpha=P.shadowA; ctx.fillStyle=P.shadow;
+  ctx.beginPath(); ctx.ellipse(pq.x+6,pq.y+P.th,20,7,0,0,7); ctx.fill(); ctx.restore();
+  ctx.strokeStyle=P.wood; ctx.lineWidth=5; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(pq.x,pq.y+P.th*0.5); ctx.quadraticCurveTo(pq.x+4,pq.y-22,pq.x+2,pq.y-42); ctx.stroke();
+  for(var i2=0;i2<7;i2++){
+    var a=-Math.PI/2+(i2-3)*0.42;
+    ctx.strokeStyle=i2%2?P.grass:P.grass2; ctx.lineWidth=5.5;
+    ctx.beginPath(); ctx.moveTo(pq.x+2,pq.y-42);
+    ctx.quadraticCurveTo(pq.x+2+Math.cos(a)*16,pq.y-42+Math.sin(a)*13,
+                         pq.x+2+Math.cos(a)*28,pq.y-42+Math.sin(a)*19+7); ctx.stroke();
+  }
+  var hp=P2(P,1.2,1.2), hq=w2s(hp.x,hp.y);
+  var w=44,h=30;
+  ctx.save(); ctx.globalAlpha=P.shadowA; ctx.fillStyle=P.shadow;
+  ctx.beginPath(); ctx.ellipse(hq.x,hq.y+P.th*0.6,w*0.8,h*0.36,0,0,7); ctx.fill(); ctx.restore();
+  ctx.fillStyle=P.wood2; ctx.fillRect(hq.x-w*0.5,hq.y-h*0.95,w,h*0.95);
+  ctx.fillStyle=P.wood; ctx.fillRect(hq.x-w*0.5,hq.y-h*0.95,w*0.2,h*0.95);
+  ctx.fillStyle=P.dark; ctx.fillRect(hq.x-w*0.16,hq.y-h*0.52,w*0.32,h*0.52);
+  ctx.fillStyle=P.thatch2; ctx.beginPath();
+  ctx.moveTo(hq.x-w*0.78,hq.y-h*0.95); ctx.lineTo(hq.x,hq.y-h*1.95); ctx.lineTo(hq.x,hq.y-h*0.86); ctx.closePath(); ctx.fill();
+  ctx.fillStyle=P.thatch; ctx.beginPath();
+  ctx.moveTo(hq.x,hq.y-h*0.86); ctx.lineTo(hq.x,hq.y-h*1.95); ctx.lineTo(hq.x+w*0.78,hq.y-h*0.95); ctx.closePath(); ctx.fill();
+  for(var k=0;k<3;k++){
+    var mpp=P2(P,2.2,4.6+k), mq=w2s(mpp.x,mpp.y);
+    ctx.fillStyle=k%2?P.wood2:P.wood;
+    ctx.beginPath();
+    ctx.moveTo(mq.x,mq.y); ctx.lineTo(mq.x+P.tw/2,mq.y+P.th/2);
+    ctx.lineTo(mq.x,mq.y+P.th); ctx.lineTo(mq.x-P.tw/2,mq.y+P.th/2); ctx.closePath(); ctx.fill();
+  }
+  var rp=P2(P,3.5,0.7), rq=w2s(rp.x,rp.y);
+  ctx.fillStyle=P.grass3; ctx.beginPath(); ctx.ellipse(rq.x,rq.y+6,13,7,0,0,7); ctx.fill();
+  ctx.fillStyle=P.dark; ctx.globalAlpha=0.35; ctx.beginPath(); ctx.ellipse(rq.x,rq.y,11,8,0,0,7); ctx.fill(); ctx.globalAlpha=1;
+  ctx.fillStyle=P.accent; ctx.beginPath(); ctx.arc(cx+P.tw*1.9,cy-P.th*2.4,4,0,7); ctx.fill();
+}
+function render(){
+  var list=document.getElementById('list');
+  PRESETS.forEach(function(P){
+    var card=document.createElement('div'); card.className='card';
+    var cv=document.createElement('canvas');
+    var W=390,H=300,dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=W*dpr; cv.height=H*dpr; cv.style.width='100%';
+    var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+    drawScene(ctx,W,H,P);
+    var cap=document.createElement('div'); cap.className='cap';
+    cap.innerHTML='<b>'+P.name+'</b><span>'+P.desc+'</span>';
+    card.appendChild(cv); card.appendChild(cap); list.appendChild(card);
+  });
+}
+render();
+</script>
+</body>
+</html>
