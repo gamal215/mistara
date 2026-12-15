@@ -433,8 +433,11 @@ function overScreen(){
 function render(){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   stage();
-  if(STATE==='play'||STATE==='over'){
+  if(STATE==='play'){
     drawNotes();
+    drum();
+    partsDraw();
+  } else if(STATE==='over'){
     drum();
     partsDraw();
   }
