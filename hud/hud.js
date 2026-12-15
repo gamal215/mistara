@@ -83,6 +83,7 @@ function mount(o){
   var st=el('style');st.textContent=CSS;document.head.appendChild(st);
   var lvl=o.level==null?1:o.level,name=o.name||'اللاعب';
   var hp=o.hp||{cur:100,max:100},ping=o.ping==null?0:o.ping;
+  hp.max=Math.max(1,hp.max||1);hp.cur=Math.max(0,Math.min(hp.cur==null?hp.max:hp.cur,hp.max));
   var q=o.quest||{title:'مهمة',sub:'',cur:0,total:0};
   var cur=o.currencies||[{icon:'key',v:0},{icon:'gem',v:0},{icon:'coin',v:0}];
   var sk=o.skills||[];
@@ -104,10 +105,10 @@ function mount(o){
    '<div class="hud-quest"><div class="hud-q-t">'+q.title+'</div>'+
      '<div class="hud-q-s">'+q.sub+' <b class="hud-qc">'+q.cur+' / '+q.total+'</b></div>'+
      '<button class="hud-q-b">'+ICON.arrow+'<span>متابعة</span></button></div>'+
-   '<div class="hud-tr">'+cur.map(function(c){
+   (cur.length?'<div class="hud-tr">'+cur.map(function(c){
      return '<div class="hud-cur">'+(ICON[c.icon]||'')+'<span>'+fmt(c.v)+'</span></div>'}).join('')+
-     '<button class="hud-bag">'+ICON.bag+'<span>الحقيبة</span></button></div>'+
-   '<div class="hud-cards">'+cardHTML+'</div>'+
+     '<button class="hud-bag">'+ICON.bag+'<span>الحقيبة</span></button></div>':'')+
+   (cards.length?'<div class="hud-cards">'+cardHTML+'</div>':'')+
    '<div class="hud-joy"><div class="hud-knob"></div></div>'+
    '<div class="hud-wheel">'+
      '<button class="hud-home" title="الرئيسية" aria-label="الرئيسية">'+ICON.up+'</button>'+
@@ -163,10 +164,10 @@ function mount(o){
   $('.hud-jump').addEventListener('click',function(){if(o.onJump)o.onJump()});
   $('.hud-dodge').addEventListener('click',function(){if(o.onDodge)o.onDodge()});
   $('.hud-q-b').addEventListener('click',function(){if(o.onContinue)o.onContinue()});
-  $('.hud-bag').addEventListener('click',function(){if(o.onBag)o.onBag()});
+  var bag=$('.hud-bag');if(bag)bag.addEventListener('click',function(){if(o.onBag)o.onBag()});
   var api={
     root:root,axis:function(){return {x:ax.x,y:ax.y}},
-    setHP:function(c,m){hp.cur=c;if(m!=null)hp.max=m;
+    setHP:function(c,m){if(m!=null)hp.max=Math.max(1,m);hp.cur=Math.max(0,Math.min(c,hp.max));
       root.querySelector('.hud-hpbar i').style.width=pct()+'%';
       root.querySelector('.hud-hpnum').textContent=fmt(hp.cur)+' / '+fmt(hp.max)},
     setLevel:function(v){root.querySelector('.hud-lvl').textContent=v},
