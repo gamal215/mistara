@@ -17,7 +17,7 @@
   #dots i{width:9px;height:9px;border-radius:50%;border:1px solid #F0C46A99;display:block}
   #dots i.on{background:#F0C46A;box-shadow:0 0 9px #F0C46Aaa}
   .rate{display:inline-flex;gap:10px;direction:ltr;margin:2px 0}
-  .rate i{width:17px;height:17px;border-radius:50%;border:1.5px solid #F0C46A;display:block}
+  .rate i{width:15px;height:15px;border-radius:50%;border:1.5px solid #F0C46A;display:block}
   .rate i.on{background:#F0C46A;box-shadow:0 0 14px #F0C46A88}
   #btnlight{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);width:96px;height:96px;
     border-radius:50%;border:1px solid #F0C46A55;background:#1A121999;color:#F0C46A;font-size:16px;
@@ -532,7 +532,7 @@ function syncHud(){
 }
 function rateDots(n){
   var out='<span class="rate">';
-  for(var i=0;i<3;i++) out+='<i'+(i<n?' class="on"':'')+'></i>';
+  for(var i=0;i<5;i++) out+='<i'+(i<n?' class="on"':'')+'></i>';
   return out+'</span>';
 }
 function finish(win){
@@ -540,10 +540,10 @@ function finish(win){
   var gEl=document.getElementById('goal'); if(gEl) gEl.classList.add('hide');
   var tEl=document.getElementById('toast'); if(tEl) tEl.classList.remove('on');
   var ov=document.getElementById('overlay'); ov.classList.remove('hide');
-  var n = win ? (timeLeft/NIGHT>=0.35?3:(timeLeft/NIGHT>=0.15?2:1)) : 0;
+  var n = win ? Math.max(1,Math.ceil(Math.min(1,timeLeft/NIGHT)*5)) : 0;
   ov.innerHTML='<h1>'+(win?'كسبت الليلة':'خسرت الليلة')+'</h1>'+
     rateDots(n)+
-    '<p>'+(win?('وصّلت النور للمقام<br>5 / 5 مشاعل · باقي '+Math.ceil(timeLeft)+' ثانية'):('نوّرت '+lit+' من 5 مشاعل<br>وصل الفجر قبل ما تدخل المقام'))+'</p>'+
+    '<p>'+(win?('وصّلت النور للمقام<br>5 من 5 مشاعل · باقي '+Math.ceil(timeLeft)+' ثانية'):('نوّرت '+lit+' من 5 مشاعل<br>وصل الفجر قبل ما تدخل المقام'))+'</p>'+
     '<p style="font-size:12px;color:#8C8878">© جمال أيمن 2026</p>'+
     '<button id="again">من الأول</button>';
   document.getElementById('again').onclick=function(){ reset(); };
@@ -560,7 +560,7 @@ function reset(){
 }
 
 function hitPlayer(){
-  hitFlash=1; timeLeft=Math.max(0,timeLeft-10);
+  hitFlash=1; timeLeft=Math.max(0,timeLeft-6);
   var off=null;
   for(var i=BRAZ.length-1;i>=0;i--){ if(BRAZ[i].lit){ off=BRAZ[i]; break; } }
   if(off){ off.lit=false; lit=Math.max(0,lit-1); allLit=false; }
