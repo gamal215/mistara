@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>مولّد الخرائط 2D</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%234E7A3A'/%3E%3Crect x='2' y='2' width='6' height='6' fill='%235E8F45'/%3E%3Crect x='9' y='2' width='5' height='5' fill='%23C9A85C'/%3E%3Crect x='2' y='9' width='4' height='5' fill='%232F5B2C'/%3E%3Crect x='8' y='9' width='6' height='6' fill='%233E5B47'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0E1114;color:#E8E2D4;
+  font-family:"Noto Kufi Arabic","Segoe UI",system-ui,Tahoma,Arial,sans-serif;font-variant-numeric:tabular-nums}
+body{display:flex;flex-direction:column;height:100dvh}
+header{flex:0 0 auto;height:40px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;font-size:14px;background:#12161A;border-bottom:1px solid #232A30}
+header b{font-weight:600}
+#seedlab{font-size:11px;color:#8E948F;max-width:62%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#stage{flex:1 1 auto;min-height:120px;display:flex;align-items:center;justify-content:center;
+  padding:6px;background:#080A0C;overflow:hidden}
+#stage{overflow:auto;touch-action:pan-x pan-y}
+#view{image-rendering:pixelated;image-rendering:crisp-edges;display:block;width:100%;height:auto;
+  border:1px solid #232A30;background:#0A0D10}
+#bar{flex:0 0 auto;display:flex;gap:6px;padding:6px 8px;background:#12161A;border-top:1px solid #232A30}
+button{font:inherit;font-size:14px;min-height:44px;min-width:44px;border-radius:8px;border:1px solid #3A4650;
+  background:#1B2229;color:#E8E2D4;padding:0 12px;cursor:pointer}
+button:active{transform:scale(.96)}
+button.on{background:#2C6E4E;border-color:#3E9B6E;color:#EAF4EE}
+button.pri{background:#2C6E4E;border-color:#3E9B6E;font-weight:600}
+#ctl{flex:0 0 auto;display:flex;flex-direction:column;gap:7px;padding:8px;background:#12161A;border-top:1px solid #232A30}
+.row{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+input[type=number],select{height:44px;font:inherit;font-size:15px;background:#0E1418;color:#E8E2D4;
+  border:1px solid #3A4650;border-radius:8px;padding:0 8px}
+input[type=number]{flex:1 1 0;min-width:0;width:0}
+#gen{flex:1 1 0;min-width:0}
+#rnd{flex:0 0 auto}
+select{flex:0 0 auto;width:96px}
+.lab{font-size:11px;color:#8E948F;flex:0 0 auto}
+#dens{flex:1 1 auto;min-width:0;height:44px;accent-color:#3E9B6E}
+#densv{font-size:12px;color:#CFC7B4;width:34px;text-align:center;flex:0 0 auto}
+.biomes{display:flex;gap:5px;height:46px}
+.biome{flex:1 1 0;min-width:0;height:46px;flex-shrink:0;border-radius:8px;border:1px solid #3A4650;background:#1B2229;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:#CFC7B4;
+  padding:0;overflow:hidden;cursor:pointer}
+.biome .sw{width:100%;height:9px;display:flex}
+.biome .sw i{flex:1 1 0;display:block}
+.biome.off{opacity:.3}
+footer{flex:0 0 auto;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;
+  color:#7C7A70;background:#0E1114;border-top:1px solid #232A30}
+#msg{position:fixed;inset:auto 0 34px 0;margin:0 auto;width:max-content;max-width:92vw;padding:9px 16px;
+  border-radius:9px;background:#20362A;border:1px solid #3E9B6E;color:#EAF4EE;font-size:13px;opacity:0;
+  transition:opacity .18s;pointer-events:none;z-index:9}
+#msg.show{opacity:1}
+</style>
+</head>
+<body>
+<header><b>مولّد الخرائط</b><span id="seedlab">seed —</span></header>
+<div id="stage"><canvas id="view" width="512" height="512"></canvas></div>
+<div id="bar">
+  <button id="zout" aria-label="تصغير">−</button>
+  <button id="zin" aria-label="تكبير">+</button>
+  <button id="l0" class="on">خلفية</button>
+  <button id="l1" class="on">وسط</button>
+  <button id="l2" class="on">مقدمة</button>
+</div>
+<div id="ctl">
+  <div class="row">
+    <input id="seed" type="number" inputmode="numeric" min="0" step="1" value="1024" aria-label="seed">
+    <button id="rnd">عشوائي</button>
+    <button id="gen" class="pri" style="white-space:nowrap;font-size:13px;padding:0 8px">لاقي تخطيط</button>
+  </div>
+  <div class="row">
+    <select id="msize" aria-label="مقاس الخريطة">
+      <option value="16">16×16</option>
+      <option value="24">24×24</option>
+      <option value="32" selected>32×32</option>
+      <option value="48">48×48</option>
+      <option value="64">64×64</option>
+    </select>
+    <span class="lab">كثافة</span>
+    <input id="dens" type="range" min="0" max="100" value="55" aria-label="كثافة العناصر">
+    <span id="densv">55</span>
+  </div>
+  <div class="row biomes" id="bios"></div>
+  <div class="row">
+    <button id="png" class="pri" style="flex:1 1 0">صورة PNG</button>
+    <button id="json" class="pri" style="flex:1 1 0">ملف JSON</button>
+  </div>
+</div>
+<footer>© جمال أيمن 2026</footer>
+<div id="msg"></div>
+<script>
+'use strict';
+var TILE=16;
+var IDS=['meadow','desert','swamp','snow','village'];
+var PAL={
+ meadow:{n:'مرج',base:'#4E7A3A',lt:'#5E8F45',dk:'#3A5E2A',ed:'#6FA34E',sw:'#8FBF63'},
+ desert:{n:'صحراء',base:'#C9A85C',lt:'#DCC078',dk:'#A9873F',ed:'#E8D28E',sw:'#EFDC9E'},
+ swamp:{n:'مستنقع',base:'#3E5B47',lt:'#4A6B52',dk:'#2C4232',ed:'#5A7F62',sw:'#6E9C74'},
+ snow:{n:'ثلج',base:'#C6D6E0',lt:'#E4EEF4',dk:'#9FB3C2',ed:'#F2F8FC',sw:'#FFFFFF'},
+ village:{n:'قرية',base:'#8A7654',lt:'#9C8864',dk:'#6B5B3E',ed:'#B49F76',sw:'#C0AB82'}
+};
+function xmur3(s){var h=1779033703^s.length,i;for(i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return (h^=h>>>16)>>>0}}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+function makeNoise(rnd){
+  var p=[],i,j,t,perm=new Uint8Array(512);
+  for(i=0;i<256;i++)p[i]=i;
+  for(i=255;i>0;i--){j=Math.floor(rnd()*(i+1));t=p[i];p[i]=p[j];p[j]=t}
+  for(i=0;i<512;i++)perm[i]=p[i&255];
+  function val(x,y){
+    var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;
+    var u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+    function h(a,b){return perm[(perm[a&255]+(b&255))&255]/255}
+    var n00=h(xi,yi),n10=h(xi+1,yi),n01=h(xi,yi+1),n11=h(xi+1,yi+1);
+    return (n00*(1-u)+n10*u)*(1-v)+(n01*(1-u)+n11*u)*v;
+  }
+  return function(x,y,oct){
+    oct=oct||2;var s=0,amp=1,tot=0,f=1,o;
+    for(o=0;o<oct;o++){s+=val(x*f+o*17.3,y*f+o*9.1)*amp;tot+=amp;amp*=0.5;f*=2}
+    return s/tot;
+  };
+}
+function genMap(seed,W,H,on){
+  var rnd=mulberry32(xmur3('map:'+seed)());
+  var nt=makeNoise(rnd),nm=makeNoise(rnd),nd=makeNoise(rnd);
+  var sc=Math.max(0.055,4.6/Math.min(W,H));
+  var g=new Uint8Array(W*H),x,y,i,t,m,k;
+  var has=function(id){return on.indexOf(id)>=0};
+  for(y=0;y<H;y++)for(x=0;x<W;x++){
+    t=nt(x*sc+3.1,y*sc+7.7,3);m=nm(x*sc+31.4,y*sc+11.2,3);
+    k='meadow';
+    if(has('snow')&&t<0.355)k='snow';
+    else if(has('desert')&&m<0.375&&t>0.47)k='desert';
+    else if(has('swamp')&&m>0.655)k='swamp';
+    g[y*W+x]=IDS.indexOf(k);
+  }
+  // village: one compact settlement on flat ground near the middle
+  if(has('village')){
+    var vx=Math.floor(W*0.5+(nd(9.5,4.5,1)-0.5)*W*0.36);
+    var vy=Math.floor(H*0.5+(nd(4.5,9.5,1)-0.5)*H*0.36);
+    var vr=2+Math.floor(rnd()*2),r;
+    for(y=-vr;y<=vr;y++)for(x=-vr;x<=vr;x++){
+      if(x*x+y*y>vr*vr+1)continue;
+      var xx=vx+x,yy=vy+y;
+      if(xx<0||yy<0||xx>=W||yy>=H)continue;
+      g[yy*W+xx]=IDS.indexOf('village');
+    }
+  }
+  // guarantee every enabled biome appears at least once
+  var need=IDS.filter(function(id){return on.indexOf(id)>=0});
+  for(i=0;i<need.length;i++){
+    var id=need[i],found=false;
+    for(k=0;k<g.length;k++)if(g[k]===IDS.indexOf(id)){found=true;break}
+    if(found)continue;
+    var cx=1+Math.floor(rnd()*(W-2)),cy=1+Math.floor(rnd()*(H-2));
+    for(y=-2;y<=2;y++)for(x=-2;x<=2;x++){
+      if(x*x+y*y>5)continue;
+      var ax=cx+x,ay=cy+y;
+      if(ax<0||ay<0||ax>=W||ay>=H)continue;
+      g[ay*W+ax]=IDS.indexOf(id);
+    }
+  }
+  return g;
+}
+function edgeMask(g,W,H){
+  var e=new Uint8Array(W*H),x,y,i,v,n;
+  for(y=0;y<H;y++)for(x=0;x<W;x++){
+    i=y*W+x;v=g[i];n=0;
+    if(y>0&&g[i-W]!==v)n|=1;
+    if(x<W-1&&g[i+1]!==v)n|=2;
+    if(y<H-1&&g[i+W]!==v)n|=4;
+    if(x>0&&g[i-1]!==v)n|=8;
+    e[i]=n;
+  }
+  return e;
+}
+function checker(c,x,y,w,h,col,step){
+  step=step||2;c.fillStyle=col;
+  for(var yy=0;yy<h;yy+=step){
+    var st=((yy/step)|0)%2?step:0;
+    for(var xx=st;xx<w;xx+=step*2)c.fillRect(x+xx,y+yy,step,step);
+  }
+}
+function renderTerrain(g,e,W,H,seed){
+  var cv=document.createElement('canvas');cv.width=W*TILE;cv.height=H*TILE;
+  var c=cv.getContext('2d');c.imageSmoothingEnabled=false;
+  var rnd=mulberry32(xmur3('tex:'+seed)()),x,y,i,id,p,px,py,s;
+  for(y=0;y<H;y++)for(x=0;x<W;x++){
+    i=y*W+x;id=IDS[g[i]];p=PAL[id];
+    c.fillStyle=p.base;c.fillRect(x*TILE,y*TILE,TILE,TILE);
+    for(s=0;s<6;s++){
+      px=x*TILE+Math.floor(rnd()*15);py=y*TILE+Math.floor(rnd()*15);
+      c.fillStyle=rnd()<0.5?p.lt:p.dk;c.fillRect(px,py,2,2);
+    }
+    if(id==='meadow'||id==='swamp'){
+      for(s=0;s<2;s++){
+        px=x*TILE+Math.floor(rnd()*13);py=y*TILE+Math.floor(rnd()*13);
+        c.fillStyle=id==='meadow'?p.sw:p.lt;c.fillRect(px,py,1,3);
+      }
+    }
+    if(id==='snow'){
+      for(s=0;s<3;s++){
+        px=x*TILE+Math.floor(rnd()*14);py=y*TILE+Math.floor(rnd()*14);
+        c.fillStyle=p.sw;c.fillRect(px,py,1,1);
+      }
+    }
+    if(id==='desert'){
+      for(s=0;s<2;s++){
+        px=x*TILE+Math.floor(rnd()*12);py=y*TILE+Math.floor(rnd()*14);
+        c.fillStyle=p.dk;c.fillRect(px,py,3,1);
+      }
+    }
+  }
+  // auto-tiling: every border between two biomes gets its own dithered transition
+  for(y=0;y<H;y++)for(x=0;x<W;x++){
+    i=y*W+x;var m=e[i];if(!m)continue;
+    var X=x*TILE,Y=y*TILE;
+    if(m&1){var pn=PAL[IDS[g[i-W]]];checker(c,X,Y,TILE,4,pn.base,2);checker(c,X,Y+4,TILE,2,pn.lt,2);c.fillStyle='rgba(0,0,0,.22)';c.fillRect(X,Y,TILE,1)}
+    if(m&4){var ps=PAL[IDS[g[i+W]]];checker(c,X,Y+TILE-4,TILE,4,ps.base,2);checker(c,X,Y+TILE-6,TILE,2,ps.lt,2);c.fillStyle='rgba(0,0,0,.22)';c.fillRect(X,Y+TILE-1,TILE,1)}
+    if(m&8){var pw=PAL[IDS[g[i-1]]];checker(c,X,Y,4,TILE,pw.base,2);checker(c,X+4,Y,2,TILE,pw.lt,2);c.fillStyle='rgba(0,0,0,.22)';c.fillRect(X,Y,1,TILE)}
+    if(m&2){var pe=PAL[IDS[g[i+1]]];checker(c,X+TILE-4,Y,4,TILE,pe.base,2);checker(c,X+TILE-6,Y,2,TILE,pe.lt,2);c.fillStyle='rgba(0,0,0,.22)';c.fillRect(X+TILE-1,Y,1,TILE)}
+  }
+  c.strokeStyle='rgba(0,0,0,.5)';c.lineWidth=1;c.strokeRect(0.5,0.5,W*TILE-1,H*TILE-1);
+  return cv;
+}
+function px(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x|0,y|0,w,h)}
+function blk(c,cx,cy,rx,ry,col){
+  c.fillStyle=col;
+  for(var y=-ry;y<ry;y+=2){
+    var t=1-(y+1)*(y+1)/(ry*ry);if(t<=0)continue;
+    var w=Math.round(rx*Math.sqrt(t));
+    c.fillRect((cx-w)|0,(cy+y)|0,w*2,2);
+  }
+}
+function tri(c,cx,top,w,h,col){
+  c.fillStyle=col;
+  for(var y=0;y<h;y+=2){
+    var k=Math.round(w*(y/h));c.fillRect((cx-k)|0,(top+y)|0,k*2,2);
+  }
+}
+var OBJ={
+ tree:{w:32,h:42,layer:'mid'},
+ pine:{w:26,h:44,layer:'mid'},
+ rock:{w:20,h:14,layer:'mid'},
+ cactus:{w:14,h:24,layer:'mid'},
+ house:{w:38,h:36,layer:'mid'},
+ barrel:{w:12,h:16,layer:'mid'},
+ fence:{w:18,h:14,layer:'mid'},
+ stump:{w:14,h:12,layer:'mid'},
+ bush:{w:18,h:14,layer:'mid'},
+ grass:{w:12,h:10,layer:'fg'},
+ reed:{w:12,h:20,layer:'fg'},
+ lily:{w:14,h:8,layer:'fg'},
+ flower:{w:8,h:8,layer:'fg'},
+ snowtuft:{w:10,h:8,layer:'fg'}
+};
+function drawObj(c,t,x,y){
+  var i;
+  if(t==='tree'){
+    px(c,x+14,y+26,4,14,'#5A3B22');px(c,x+14,y+26,2,14,'#3E2716');
+    blk(c,x+16,y+15,15,14,'#20391C');blk(c,x+16,y+14,13,12,'#2F5B2C');
+    blk(c,x+13,y+11,8,7,'#3E7334');px(c,x+9,y+8,3,3,'#4C8A3E');
+  }else if(t==='pine'){
+    px(c,x+11,y+34,4,10,'#4A3018');
+    tri(c,x+13,y+2,13,16,'#1E3D2C');tri(c,x+13,y+12,15,14,'#264A35');tri(c,x+13,y+22,16,14,'#2A5240');
+    for(i=0;i<6;i++)px(c,x+4+i*4,y+6+((i%2)*4),2,2,'#DCEAF2');
+  }else if(t==='rock'){
+    px(c,x+2,y+8,16,6,'#5E5E5E');px(c,x+4,y+4,12,6,'#7A7A7A');px(c,x+6,y+2,8,4,'#8E8E8E');
+    px(c,x+6,y+4,4,2,'#A8A8A8');px(c,x+14,y+10,4,2,'#4A4A4A');
+  }else if(t==='cactus'){
+    px(c,x+5,y+6,5,18,'#3F7A44');px(c,x+5,y+6,2,18,'#2E5C33');
+    px(c,x+1,y+10,4,4,'#3F7A44');px(c,x+10,y+14,4,4,'#3F7A44');
+    px(c,x+6,y+2,3,4,'#4C8E50');
+  }else if(t==='house'){
+    px(c,x+3,y+16,32,20,'#B39B72');px(c,x+3,y+16,32,2,'#C9B48A');
+    tri(c,x+19,y+2,19,15,'#8C4B3A');px(c,x+3,y+16,32,2,'#6B3628');
+    px(c,x+15,y+24,8,12,'#5A3B22');px(c,x+25,y+20,6,6,'#3B4A5A');
+    px(c,x+26,y+21,4,4,'#F2D98C');px(c,x+5,y+20,6,6,'#3B4A5A');px(c,x+6,y+21,4,4,'#F2D98C');
+    px(c,x+3,y+34,32,2,'#6B5B3E');
+  }else if(t==='barrel'){
+    px(c,x+2,y+2,8,12,'#8A5A32');px(c,x+2,y+2,2,12,'#6B4426');px(c,x+1,y+4,10,2,'#C9A85C');px(c,x+1,y+10,10,2,'#C9A85C');
+  }else if(t==='fence'){
+    px(c,x+1,y+4,2,10,'#6B5236');px(c,x+8,y+4,2,10,'#6B5236');px(c,x+15,y+4,2,10,'#6B5236');
+    px(c,x+1,y+5,16,2,'#8A6C46');px(c,x+1,y+9,16,2,'#8A6C46');
+  }else if(t==='stump'){
+    px(c,x+2,y+4,10,8,'#5A3B22');px(c,x+2,y+2,10,3,'#7A5634');px(c,x+4,y+2,6,2,'#9C7448');
+  }else if(t==='bush'){
+    blk(c,x+9,y+7,9,6,'#24421F');blk(c,x+9,y+6,7,5,'#356B30');px(c,x+6,y+4,3,2,'#4C8A3E');
+  }else if(t==='grass'){
+    px(c,x+2,y+4,1,6,'#6FA34E');px(c,x+5,y+1,1,9,'#8FBF63');px(c,x+8,y+3,1,7,'#6FA34E');
+  }else if(t==='reed'){
+    px(c,x+3,y+4,1,16,'#5A7F62');px(c,x+6,y+1,1,19,'#6E9C74');px(c,x+9,y+6,1,14,'#5A7F62');
+    px(c,x+6,y+0,2,3,'#8A6C46');
+  }else if(t==='lily'){
+    blk(c,x+7,y+4,6,3,'#2E5C4A');px(c,x+6,y+2,3,3,'#DCE9C6');
+  }else if(t==='flower'){
+    px(c,x+3,y+3,2,5,'#4C8A3E');px(c,x+1,y+1,2,2,'#E8C46A');px(c,x+5,y+1,2,2,'#E8C46A');px(c,x+3,y+0,2,2,'#F2DE9C');
+  }else if(t==='snowtuft'){
+    px(c,x+2,y+4,1,4,'#EAF2F7');px(c,x+5,y+2,1,6,'#FFFFFF');px(c,x+8,y+5,1,3,'#EAF4FA');
+  }
+}
+function genObjects(g,W,H,seed,dens,on){
+  var rnd=mulberry32(xmur3('obj:'+seed+'|'+dens+'|'+W)());
+  var mid=[],fg=[],used={},i,k,x,y,id,pool,t,n;
+  n=Math.round(W*H*(dens/100)*0.17);
+  var POOL={meadow:['tree','tree','bush','grass','flower'],desert:['rock','cactus','rock'],
+    swamp:['reed','reed','stump','lily'],snow:['pine','pine','rock','snowtuft'],village:['barrel','fence','bush']};
+  for(k=0;k<n;k++){
+    x=Math.floor(rnd()*W);y=Math.floor(rnd()*H);i=y*W+x;id=IDS[g[i]];
+    if(on.indexOf(id)<0)continue;
+    var key=x+':'+y;if(used[key])continue;
+    pool=POOL[id];t=pool[Math.floor(rnd()*pool.length)];
+    var o=OBJ[t];if(!o)continue;
+    used[key]=1;
+    var rec={t:t,x:x*TILE+Math.floor((TILE-o.w)/2),y:y*TILE+TILE-o.h};
+    (o.layer==='fg'?fg:mid).push(rec);
+  }
+  // village gets real buildings
+  for(y=0;y<H;y++)for(x=0;x<W;x++){
+    i=y*W+x;
+    if(IDS[g[i]]!=='village')continue;
+    if(x%3!==0||y%3!==0)continue;
+    if(rnd()<0.55){
+      mid.push({t:'house',x:x*TILE-8,y:y*TILE+TILE-OBJ.house.h});
+      used[x+':'+y]=1;
+    }
+  }
+  mid.sort(function(a,b){return a.y-b.y});
+  fg.sort(function(a,b){return a.y-b.y});
+  return {mid:mid,fg:fg};
+}
+function layerCanvas(W,H,list){
+  var cv=document.createElement('canvas');cv.width=W*TILE;cv.height=H*TILE;
+  var c=cv.getContext('2d');c.imageSmoothingEnabled=false;
+  for(var i=0;i<list.length;i++)drawObj(c,list[i].t,list[i].x,list[i].y);
+  return cv;
+}
+var view=document.getElementById('view'),vctx=view.getContext('2d');
+var S={seed:1024,W:32,H:32,on:IDS.slice(),dens:55,layers:[true,true,true],z:1};
+var bgCv,midCv,fgCv;
+function composite(){
+  if(view.width!==S.W*TILE||view.height!==S.H*TILE){view.width=S.W*TILE;view.height=S.H*TILE}
+  vctx.imageSmoothingEnabled=false;
+  vctx.clearRect(0,0,view.width,view.height);
+  if(S.layers[0])vctx.drawImage(bgCv,0,0);
+  if(S.layers[1])vctx.drawImage(midCv,0,0);
+  if(S.layers[2])vctx.drawImage(fgCv,0,0);
+}
+function regen(){
+  S.g=genMap(S.seed,S.W,S.H,S.on);
+  S.e=edgeMask(S.g,S.W,S.H);
+  bgCv=renderTerrain(S.g,S.e,S.W,S.H,S.seed);
+  var o=genObjects(S.g,S.W,S.H,S.seed,S.dens,S.on);
+  S.mid=o.mid;S.fg=o.fg;
+  midCv=layerCanvas(S.W,S.H,S.mid);
+  fgCv=layerCanvas(S.W,S.H,S.fg);
+  composite();
+  document.getElementById('seedlab').textContent=S.seed+' · '+S.W+'×'+S.H+' · '+(S.mid.length+S.fg.length)+' عنصر';
+}
+function toast(t){var m=document.getElementById('msg');m.textContent=t;m.classList.add('show');
+  clearTimeout(toast.t);toast.t=setTimeout(function(){m.classList.remove('show')},1600)}
+function dl(blob,name){
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);
+}
+function fullCanvas(){
+  var cv=document.createElement('canvas');cv.width=S.W*TILE;cv.height=S.H*TILE;
+  var c=cv.getContext('2d');c.imageSmoothingEnabled=false;
+  if(S.layers[0])c.drawImage(bgCv,0,0);
+  if(S.layers[1])c.drawImage(midCv,0,0);
+  if(S.layers[2])c.drawImage(fgCv,0,0);
+  return cv;
+}
+function mapJSON(){
+  var grid=[],ed=[],x,y;
+  for(y=0;y<S.H;y++){
+    var r=[],r2=[];
+    for(x=0;x<S.W;x++){r.push(IDS[S.g[y*S.W+x]]);r2.push(S.e[y*S.W+x])}
+    grid.push(r);ed.push(r2);
+  }
+  var pal={};
+  IDS.forEach(function(id){pal[id]={name:PAL[id].n,base:PAL[id].base,light:PAL[id].lt,dark:PAL[id].dk,edge:PAL[id].ed}});
+  return {tool:'mistara-mapgen',version:1,seed:S.seed,tileSize:TILE,width:S.W,height:S.H,density:S.dens,
+    biomes:pal,
+    autoTile:{scheme:'biome-edge',mask:'1=شمال 2=شرق 4=جنوب 8=غرب',
+      note:'قناع لكل خلية: البت مرفوع لما جارها بيئته مختلفة، وبيه تتظبط الحواف والانتقالات تلقائيا'},
+    layers:{background:{grid:grid,edges:ed},middle:{objects:S.mid},foreground:{objects:S.fg}},
+    objects:OBJ};
+}
+var seedIn=document.getElementById('seed'),msize=document.getElementById('msize'),
+    dens=document.getElementById('dens'),densv=document.getElementById('densv');
+function setSeed(v){S.seed=v;seedIn.value=v;regen()}
+document.getElementById('rnd').onclick=function(){setSeed(Math.floor(Math.random()*900000+1000))};
+document.getElementById('gen').onclick=function(){var v=parseInt(seedIn.value,10);if(isNaN(v))v=1;setSeed(v)};
+seedIn.addEventListener('change',function(){document.getElementById('gen').click()});
+msize.addEventListener('change',function(){S.W=S.H=parseInt(msize.value,10);regen()});
+var pend=false;
+dens.addEventListener('input',function(){
+  S.dens=parseInt(dens.value,10);densv.textContent=S.dens;
+  if(pend)return;pend=true;
+  requestAnimationFrame(function(){pend=false;regen()});
+});
+[0,1,2].forEach(function(i){
+  var b=document.getElementById('l'+i);
+  b.onclick=function(){S.layers[i]=!S.layers[i];b.classList.toggle('on',S.layers[i]);composite()};
+});
+function setZoom(z){S.z=z;view.style.width=(z*100)+'%';document.getElementById('stage').scrollLeft=0;
+  document.getElementById('stage').scrollTop=0}
+document.getElementById('zin').onclick=function(){setZoom(Math.min(3,S.z+1))};
+document.getElementById('zout').onclick=function(){setZoom(Math.max(1,S.z-1))};
+document.getElementById('png').onclick=function(){
+  var cv=fullCanvas();
+  if(cv.toBlob)cv.toBlob(function(b){dl(b,'map-'+S.seed+'-'+S.W+'.png');toast('نزلت الصورة PNG')},'image/png');
+  else{var a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='map-'+S.seed+'-'+S.W+'.png';a.click();toast('نزلت الصورة PNG')}
+};
+document.getElementById('json').onclick=function(){
+  dl(new Blob([JSON.stringify(mapJSON(),null,1)],{type:'application/json'}),'map-'+S.seed+'-'+S.W+'.json');
+  toast('نزل ملف JSON');
+};
+(function buildChips(){
+  var box=document.getElementById('bios');
+  IDS.forEach(function(id){
+    var b=document.createElement('button');
+    b.className='biome';b.dataset.id=id;
+    var sw='<span class="sw"><i style="background:'+PAL[id].base+'"></i><i style="background:'+PAL[id].lt+'"></i>'+
+           '<i style="background:'+PAL[id].dk+'"></i><i style="background:'+PAL[id].ed+'"></i></span>';
+    b.innerHTML=sw+'<span>'+PAL[id].n+'</span>';
+    b.onclick=function(){
+      var on=S.on.indexOf(id)>=0;
+      if(on&&S.on.length===1)return;
+      if(on)S.on=S.on.filter(function(k){return k!==id});else S.on.push(id);
+      b.classList.toggle('off',!on);
+      regen();
+    };
+    box.appendChild(b);
+  });
+})();
+setZoom(1);
+regen();
+</script>
+</body>
+</html>
