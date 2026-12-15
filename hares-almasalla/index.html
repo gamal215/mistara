@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>حامي المدرسة</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b1522;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+  canvas{display:block;margin:0 auto;touch-action:none}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<script>
+var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+var W=0,H=0,DPR=1,STATE='start';
+var RUN=15, idx=0, score=0, shield=3, tLeft=0, dur=7, msg='', msgT=0, flash=0, shake=0, hitFx=0, lastTick=99;
+var items=[
+ {from:'مرسل مجهول', txt:'مبروك! فزت بجائزة. اضغط الرابط وأدخل بياناتك.',
+  ok:'لا أضغط الرابط', no:['أضغط الرابط بسرعة','أرسل الرسالة لأصدقائي'],
+  why:'لا تضغط روابط من مرسل مجهول. احذف الرسالة وأبلغ المعلم.'},
+ {from:'ملف مرفق', txt:'لعبة_مجانية.exe وصلت من شخص لا تعرفه.',
+  ok:'لا أفتح الملف', no:['أفتح الملف فوراً','أرسله لصديقي'],
+  why:'الملف من مصدر مجهول قد يحمل فيروساً. افحصه ببرنامج الحماية.'},
+ {from:'تسجيل حساب', txt:'كلمة السر التي اخترتها: 123456',
+  ok:'أختار كلمة سر أطول', no:['الكلمة قوية كفاية','أستخدمها في كل حساباتي'],
+  why:'كلمة السر القصيرة تُخترق في ثوانٍ. استخدم 12 حرفاً أو أكثر.'},
+ {from:'صديق في الفصل', txt:'ابعتلي كلمة سر حسابك، أنا صاحبك.',
+  ok:'لا أشارك كلمة السر', no:['أرسلها له','أرسل نصفها فقط'],
+  why:'كلمة السر سرّك وحدك، ولا تُشارك حتى مع صديق.'},
+ {from:'نظام الجهاز', txt:'تحديث أمني جديد متاح للتنزيل.',
+  ok:'أثبّت التحديث', no:['أؤجل التحديث','أطفئ التنبيه'],
+  why:'التحديثات تسدّ ثغرات يستغلها المخترقون.'},
+ {from:'موقع ألعاب', txt:'أدخل رقم هاتفك وعنوان بيتك لتحصل على اللعبة مجاناً.',
+  ok:'لا أعطي بياناتي', no:['أدخل بياناتي','أدخل بيانات صديقي'],
+  why:'بياناتك الشخصية لا تُعطى لموقع مجهول.'},
+ {from:'رسالة تدّعي أنها رسمية', txt:'من إدارة الحساب: نطلب كلمة السر لتأكيد حسابك.',
+  ok:'لا جهة رسمية تطلب كلمة السر', no:['أدخل كلمة السر','أتصل بالرقم في الرسالة'],
+  why:'لا جهة رسمية تطلب كلمة السر. هذه رسالة تصيّد.'},
+ {from:'شبكة عامة', txt:'شبكة واي فاي مفتوحة بلا كلمة سر في المقهى.',
+  ok:'لا أدخل حساباتي عليها', no:['أدخل حسابي البنكي','أحمّل ملفاتي الخاصة'],
+  why:'الشبكة المفتوحة يمكن التجسس عليها. استخدم بيانات الهاتف.'},
+ {from:'رسالة تدّعي أنها من المدير', txt:'أنا المدير. أرسل لي رمز التحقق الآن.',
+  ok:'أتحقق منه شخصياً', no:['أرسل الرمز','أرسل كلمة السر'],
+  why:'لا ترسل رموز التحقق لأحد، حتى لو ادّعى أنه المدير.'}, {from:'فيروس شفّر الملفات', txt:'ظهرت رسالة: ملفاتك مشفّرة. ادفع لتعود.',
+  ok:'أستعيد النسخة الاحتياطية', no:['أدفع بسرعة','أحذف كل الملفات'],
+  why:'النسخة الاحتياطية هي الحل. الدفع لا يعيد الملفات غالباً.'},
+ {from:'ذاكرة USB', txt:'وجدت ذاكرة USB في الفصل وأريد تجربتها.',
+  ok:'لا أوصلها بجهازي', no:['أوصلها وأفتحها','أوصلها وأفحصها بعد الفتح'],
+  why:'الذاكرة المجهولة قد تحمل فيروساً يعمل بمجرد التوصيل.'},
+ {from:'تحميل برنامج', txt:'موقع غير رسمي يعرض البرنامج مجاناً قبل المتجر.',
+  ok:'أنزّله من الموقع الرسمي', no:['أنزّله من الموقع المجاني','أعطيه بياناتي مقابل النسخة'],
+  why:'البرامج تُنزّل من مصدرها الرسمي فقط.'},
+ {from:'رسالة واتساب', txt:'فزت بجائزة! أرسل رمز التحقق لاستلامها.',
+  ok:'لا أرسل الرمز وأحذف الرسالة', no:['أرسل الرمز','أرسل اسمي فقط'],
+  why:'الجوائز الوهمية تصطاد رموز التحقق. لا ترسلها لأحد.'},
+ {from:'تطبيق جديد', txt:'يطلب الكاميرا والموقع وجهات الاتصال ليعمل.',
+  ok:'لا أعطيه هذه الصلاحية', no:['أوافق على كل شيء','أعطيه الكاميرا فقط'],
+  why:'أعطِ التطبيق أقل صلاحيات ممكنة، وما لا يحتاجه ارفضه.'},
+ {from:'رابط في رسالة', txt:'«تسجيل دخول إنستغرام» — والرابط لا يقود إلى إنستغرام.',
+  ok:'لا أفتح الرابط', no:['أدخل كلمة السر','أفتحه وأرى'],
+  why:'تحقق من عنوان الموقع قبل الدخول. الصفحة المزيفة تسرق كلمة السر.'},
+ {from:'رقم غريب', txt:'أنا بابا من رقم جديد. أرسل لي رمز التحقق.',
+  ok:'أتصل بوالدي على رقمه', no:['أرسل الرمز','أرسل كلمة السر'],
+  why:'تحقق بالاتصال المباشر. المحتال ينتحل صفة أقرب الناس.'},
+ {from:'مكتبة المدرسة', txt:'سجّل بيانات ولي الأمر هنا لاستعارة الكتب.',
+  ok:'أتحقق من المكتبة نفسها', no:['أكتب بيانات والدي','أرسلها في الرسالة'],
+  why:'لا تُعطِ بيانات ولي الأمر لرابط أو نموذج غير موثّق.'}
+];
+var opts=[];
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function txt(s,x,y,size,col,align,weight){
+  ctx.font=(weight||'600')+' '+size+'px "Segoe UI",Tahoma,system-ui,sans-serif';
+  ctx.fillStyle=col; ctx.textAlign=align||'right'; ctx.textBaseline='middle';
+  ctx.fillText(s,x,y);
+}
+function wrap(s,maxW,size,weight){
+  ctx.font=(weight||'600')+' '+size+'px "Segoe UI",Tahoma,system-ui,sans-serif';
+  var words=s.split(' '), lines=[], cur='';
+  for(var i=0;i<words.length;i++){
+    var t=cur?cur+' '+words[i]:words[i];
+    if(ctx.measureText(t).width>maxW&&cur){ lines.push(cur); cur=words[i]; } else cur=t;
+  }
+  if(cur) lines.push(cur);
+  return lines;
+}
+function layout(){
+  W=Math.min(window.innerWidth,460); H=window.innerHeight;
+  DPR=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.floor(W*DPR); cv.height=Math.floor(H*DPR);
+  cv.style.width=W+'px'; cv.style.height=H+'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function newRun(){
+  idx=0; score=0; shield=3; msg=''; msgT=0; flash=0; shake=0;
+  items=shuffle(items).slice(0,15);
+  nextAttack();
+}
+function nextAttack(){
+  if(idx>=items.length){ STATE='over'; return; }
+  var it=items[idx];
+  opts=shuffle([{t:it.ok,ok:true}].concat(it.no.map(function(s){return {t:s,ok:false};})));
+  dur=(idx<5?7.0:(idx<10?6.0:5.0)); tLeft=dur; msg=''; msgT=0; hitFx=0;
+}
+function answer(i){
+  if(STATE!=='play') return;
+  var it=items[idx], o=opts[i];
+  if(o.ok){ score+=10; flash=1; tone(520,780,0.18); msg='أحسنت. '+it.why; }
+  else { shield--; shake=1; hitFx=1; tone(220,120,0.26,'square'); msg='ليس هذا الحل. '+it.why; }
+  msgT=2.6; idx++;
+  if(shield<=0){ STATE='over'; return; }
+  setTimeout(function(){ if(STATE==='play') nextAttack(); },1100);
+}
+function hit(p){
+  if(STATE==='start'){ STATE='play'; newRun(); return; }
+  if(STATE==='over'){ STATE='start'; return; }
+  if(STATE!=='play') return;
+  var y0=btnTop();
+  for(var i=0;i<3;i++){
+    var y=y0+i*btnH();
+    if(p.y>y&&p.y<y+btnH()-10){ answer(i); return; }
+  }
+}
+function btnTop(){ return H-250; }
+function btnH(){ return 62; }
+function school(){
+  var sb=schoolBox(), bx=0, by=0;
+  ctx.save();
+  ctx.translate(W/2,sb.by); ctx.scale(sb.sc,sb.sc);
+  ctx.fillStyle='rgba(10,26,40,0.9)';
+  ctx.beginPath(); ctx.roundRect?ctx.roundRect(bx-70,by-54,140,96,10):ctx.rect(bx-70,by-54,140,96); ctx.fill();
+  ctx.fillStyle='#1d3b57';
+  ctx.beginPath(); ctx.moveTo(bx-82,by-54); ctx.lineTo(bx,by-92); ctx.lineTo(bx+82,by-54); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#ffd479';
+  for(var r=0;r<3;r++) for(var c=0;c<4;c++){
+    ctx.globalAlpha=0.85;
+    ctx.fillRect(bx-54+c*30,by-40+r*26,16,14);
+  }
+  ctx.globalAlpha=1;
+  if(shield<3){
+    ctx.fillStyle='rgba(6,14,22,'+(0.16*(3-shield))+')';
+    ctx.beginPath(); ctx.roundRect?ctx.roundRect(bx-82,by-92,164,136,8):ctx.rect(bx-82,by-92,164,136); ctx.fill();
+    ctx.strokeStyle='rgba(255,120,110,'+(0.45+0.15*(3-shield))+')'; ctx.lineWidth=2;
+    for(var ck=0;ck<3-shield;ck++){
+      ctx.beginPath();
+      ctx.moveTo(bx-40+ck*26,by-52); ctx.lineTo(bx-26+ck*26,by-16); ctx.lineTo(bx-38+ck*26,by+14); ctx.stroke();
+    }
+  }
+  ctx.fillStyle='#2a5a3c'; ctx.fillRect(bx-10,by+12,20,30);
+  ctx.strokeStyle='#9fb6c9'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(bx+22,by-46); ctx.lineTo(bx+22,by-84); ctx.stroke();
+  ctx.fillStyle='#5fd0a8'; ctx.beginPath(); ctx.moveTo(bx+22,by-84); ctx.lineTo(bx+48,by-76); ctx.lineTo(bx+22,by-68); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function shieldIcon(x,y,on){
+  ctx.save(); ctx.translate(x,y);
+  ctx.beginPath(); ctx.moveTo(0,-11); ctx.lineTo(9,-7); ctx.lineTo(9,2); ctx.quadraticCurveTo(9,9,0,13); ctx.quadraticCurveTo(-9,9,-9,2); ctx.lineTo(-9,-7); ctx.closePath();
+  ctx.fillStyle=on?'#5fd0a8':'rgba(255,120,110,0.22)'; ctx.fill();
+  ctx.strokeStyle=on?'rgba(200,255,235,0.7)':'rgba(255,140,130,0.55)'; ctx.lineWidth=1.4; ctx.stroke();
+  if(!on){
+    ctx.strokeStyle='rgba(255,170,160,0.9)'; ctx.lineWidth=1.3;
+    ctx.beginPath(); ctx.moveTo(-4,-8); ctx.lineTo(1,-2); ctx.lineTo(-3,3); ctx.lineTo(2,8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(1,-2); ctx.lineTo(6,-4); ctx.stroke();
+  }
+  ctx.restore();
+}
+function draw(){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  var sx=shake>0?(Math.random()-0.5)*8*shake:0, sy=shake>0?(Math.random()-0.5)*8*shake:0;
+  ctx.save(); ctx.translate(sx,sy);
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0e2033'); g.addColorStop(1,'#0a1622');
+  ctx.fillStyle=g; ctx.fillRect(-10,-10,W+20,H+20);
+  if(STATE==='start'){ startScreen(); ctx.restore(); footer(); return; }
+  school();
+  if(STATE!=='over') hud();
+  if(STATE==='play'&&idx<items.length&&msgT<=0.6){
+    ctx.save(); ctx.beginPath(); ctx.rect(0,100,W,H-100); ctx.clip(); card(items[idx]); ctx.restore();
+  }
+  if(STATE==='over') overScreen();
+  if(hitFx>0&&STATE==='play'){
+    ctx.fillStyle='rgba(255,90,80,'+(0.18*hitFx)+')'; ctx.fillRect(-10,-10,W+20,H+20);
+    ctx.strokeStyle='rgba(255,140,120,'+(0.8*hitFx)+')'; ctx.lineWidth=3;
+    var cx=W/2, cyy=schoolBox().top+34;
+    for(var a=0;a<7;a++){
+      var ang=-Math.PI/2+(a-3)*0.42, len=40+60*(1-hitFx);
+      ctx.beginPath(); ctx.moveTo(cx,cyy); ctx.lineTo(cx+Math.cos(ang)*len,cyy+Math.sin(ang)*len); ctx.stroke();
+    }
+  }
+  if(msgT>0&&msg&&STATE==='play'){ toast(msg); drawOpts(0.32); }
+  ctx.restore(); footer();
+}
+function hud(){
+  txt('حامي المدرسة',W-24,34,17,'#eaf4ff','right','700');
+  txt(String(score),24,30,22,'#ffd479','left','700');
+  txt('نقطة',24,50,11,'rgba(234,244,255,0.55)','left','600');
+  for(var i=0;i<3;i++) shieldIcon(24+18+i*24,64,i<shield);
+  var done=Math.min(idx,items.length);
+  ctx.fillStyle='rgba(255,255,255,0.12)';
+  ctx.beginPath(); ctx.roundRect?ctx.roundRect(24,86,W-48,6,3):ctx.rect(24,86,W-48,6); ctx.fill();
+  ctx.fillStyle='#5fd0a8';
+  ctx.beginPath(); ctx.roundRect?ctx.roundRect(24,86,(W-48)*(done/items.length),6,3):ctx.rect(24,86,(W-48)*(done/items.length),6); ctx.fill();
+}
+function cardH(it){
+  var lns=wrap((it&&it.txt)||'',W-84,17,'600');
+  return 54+lns.length*26+46;
+}
+function schoolBox(){
+  var top=100+cardH(items[idx])+16;
+  var bot=btnTop()-44;
+  var sc=Math.max(0.55,Math.min(1.12,(bot-top)/134));
+  return {top:top, by:top+92*sc, sc:sc};
+}
+function card(it){
+  var x=20, w=W-40;
+  var lns=wrap(it.txt,w-44,17,'600');
+  var h=cardH(it);
+  var p=clamp((dur-tLeft)/0.55,0,1);
+  var yTop=100-h, yEnd=100;
+  var e=1-Math.pow(1-p,2.2);
+  var y=yTop+(yEnd-yTop)*e;
+  ctx.fillStyle='rgba(18,38,56,0.97)';
+  ctx.beginPath(); ctx.roundRect?ctx.roundRect(x,y,w,h,14):ctx.rect(x,y,w,h); ctx.fill();
+  ctx.strokeStyle='rgba(120,200,255,0.22)'; ctx.lineWidth=1.4; ctx.stroke();
+  txt(it.from,w-16,y+22,12,'rgba(160,215,255,0.85)','right','600');
+  for(var i=0;i<lns.length;i++) txt(lns[i],w-16+4,y+54+i*26,17,'#f2f8ff','right','600');
+  var bw=w-36, bx=x+18, by=y+h-26;
+  ctx.fillStyle='rgba(255,255,255,0.10)';
+  ctx.beginPath(); ctx.roundRect?ctx.roundRect(bx,by,bw,8,4):ctx.rect(bx,by,bw,8); ctx.fill();
+  var pp=clamp(tLeft/dur,0,1);
+  ctx.fillStyle=pp>0.35?'#ffd479':'#ff7d6b';
+  ctx.beginPath(); ctx.roundRect?ctx.roundRect(bx,by,bw*pp,8,4):ctx.rect(bx,by,bw*pp,8); ctx.fill();
+  drawOpts(1);
+}
+function drawOpts(al){
+  if(!opts.length) return;
+  ctx.globalAlpha=al;
+  txt('ماذا تفعل؟',W/2,btnTop()-18,14,'rgba(234,244,255,0.75)','center','700');
+  var y0=btnTop();
+  for(var k=0;k<3;k++){
+    var yy=y0+k*btnH(), hh=btnH()-10;
+    ctx.fillStyle='rgba(255,255,255,0.07)';
+    ctx.beginPath(); ctx.roundRect?ctx.roundRect(20,yy,W-40,hh,12):ctx.rect(20,yy,W-40,hh); ctx.fill();
+    ctx.strokeStyle='rgba(160,215,255,0.28)'; ctx.lineWidth=1.3; ctx.stroke();
+    var ln=wrap(opts[k].t,W-64,15,'600');
+    for(var m=0;m<ln.length;m++) txt(ln[m],W-38,yy+hh/2+(m-(ln.length-1)/2)*20,15,'#eaf4ff','right','600');
+  }
+  ctx.globalAlpha=1;
+}
+function toast(s){
+  var a=Math.min(1,msgT);
+  ctx.globalAlpha=a;
+  var lines=wrap(s,W-56,14,'600');
+  var h=lines.length*22+26, y=100;
+  ctx.fillStyle='rgba(12,30,24,0.96)';
+  ctx.beginPath(); ctx.roundRect?ctx.roundRect(20,y,W-40,h,12):ctx.rect(20,y,W-40,h); ctx.fill();
+  ctx.strokeStyle='rgba(95,208,168,0.6)'; ctx.lineWidth=1.4; ctx.stroke();
+  for(var i=0;i<lines.length;i++) txt(lines[i],W-36,y+22+i*22,14,'#d8ffe9','right','600');
+  ctx.globalAlpha=1;
+}
+function startScreen(){
+  ctx.fillStyle='rgba(9,20,32,0.72)'; ctx.fillRect(0,0,W,H);
+  var cy=H*0.30;
+  txt('حامي المدرسة',W/2,cy,30,'#f2f8ff','center','700');
+  txt('هجمات على مدرستك. اختر الحماية الصحيحة',W/2,cy+38,14,'rgba(234,244,255,0.85)','center','600');
+  txt('قبل أن يصل الضرر.',W/2,cy+60,14,'rgba(234,244,255,0.85)','center','600');
+  txt('ثلاثة دروع. خمسة عشر هجمة في كل جولة.',W/2,cy+96,14,'#ffd479','center','700');
+  txt('كل هجمة تصدّها تعلّمك قاعدة حقيقية.',W/2,cy+120,13,'rgba(234,244,255,0.6)','center','600');
+  ctx.globalAlpha=0.6+0.4*Math.sin(performance.now()/420);
+  txt('المس الشاشة لتبدأ',W/2,H-120,18,'#ffd479','center','700');
+  ctx.globalAlpha=1;
+}
+function overScreen(){
+  ctx.fillStyle='rgba(9,20,32,0.92)'; ctx.fillRect(0,0,W,H);
+  var cy=H*0.26;
+  txt(shield>0?'انتهت الجولة':'سقط الدرع',W/2,cy,26,'#f2f8ff','center','700');
+  txt(String(score),W/2,cy+46,44,'#ffd479','center','700');
+  txt('نقطة',W/2,cy+80,12,'rgba(234,244,255,0.6)','center','600');
+  txt('القواعد الذهبية',W/2,cy+118,14,'#5fd0a8','center','700');
+  var rules=['كلمة سر طويلة، ولا تُشارك مع أحد.','لا تضغط رابطاً ولا تفتح ملفاً من مصدر مجهول.','لا تُعطي بياناتك ولا رموز التحقق لأي جهة.'];
+  for(var i=0;i<rules.length;i++){
+    var ln=wrap(rules[i],W-70,13,'600');
+    for(var m=0;m<ln.length;m++) txt(ln[m],W/2,cy+144+i*40+m*18,13,'rgba(234,244,255,0.85)','center','600');
+  }
+  ctx.globalAlpha=0.6+0.4*Math.sin(performance.now()/420);
+  txt('المس للعب من جديد',W/2,Math.min(H-112,cy+330),17,'#ffd479','center','700');
+  ctx.globalAlpha=1;
+}
+function footer(){
+  ctx.fillStyle='rgba(6,14,22,0.95)'; ctx.fillRect(0,H-26,W,26);
+  ctx.strokeStyle='rgba(234,244,255,0.14)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(0,H-26); ctx.lineTo(W,H-26); ctx.stroke();
+  txt('© جمال أيمن 2026',W/2,H-9,12,'rgba(234,244,255,0.85)','center','600');
+}
+var AC=null;
+function tone(f1,f2,dur,type){
+  try{
+    if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+    var o=AC.createOscillator(), g=AC.createGain();
+    o.type=type||'sine'; o.frequency.value=f1;
+    o.connect(g); g.connect(AC.destination);
+    var t=AC.currentTime;
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.14,t+0.012);
+    if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur*0.8);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.start(t); o.stop(t+dur+0.02);
+  }catch(e){}
+}
+function pos(e){ var r=cv.getBoundingClientRect(); var t=e.touches?e.touches[0]:e; return {x:t.clientX-r.left,y:t.clientY-r.top}; }
+cv.addEventListener('mousedown',function(e){ e.preventDefault(); hit(pos(e)); });
+cv.addEventListener('touchstart',function(e){ e.preventDefault(); hit(pos(e)); },{passive:false});
+window.addEventListener('resize',function(){ layout(); });
+layout();
+var last=0;
+function loop(ts){
+  if(!last) last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  if(STATE==='play'&&idx<items.length&&msgT<=0.6){
+    tLeft-=dt;
+    var sec=Math.ceil(tLeft);
+    if(sec!==lastTick){ lastTick=sec; if(sec>0&&sec<=3) tone(660,660,0.05,'square'); }
+    if(tLeft<=0){ tone(200,110,0.3,'square'); shield--; hitFx=1; msg='انتهى الوقت. '+items[idx].why; msgT=2.6; idx++; shake=1;
+      if(shield<=0){ STATE='over'; } else setTimeout(function(){ if(STATE==='play') nextAttack(); },1100); }
+  }
+  if(msgT>0) msgT-=dt;
+  if(flash>0) flash-=dt*2;
+  if(shake>0) shake-=dt*2.2;
+  if(hitFx>0) hitFx-=dt*1.6;
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
