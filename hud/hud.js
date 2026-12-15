@@ -32,7 +32,7 @@ var CSS=[
 '.hud-tr{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;align-items:flex-end;gap:3px}',
 '.hud-cur{display:flex;align-items:center;gap:3px;height:27px;padding:0 5px;border-radius:8px;font-size:11px;font-weight:700;',
 'background:rgba(8,10,14,.68);border:1px solid rgba(255,255,255,.18)}',
-'.hud-bag{height:29px;padding:0 8px;border-radius:8px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:4px;',
+'.hud-bag{height:44px;padding:0 8px;border-radius:8px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:4px;',
 'background:rgba(8,10,14,.68);border:1px solid rgba(255,255,255,.18)}',
 '.hud-cards{position:absolute;bottom:8px;left:104px;display:grid;grid-template-columns:44px 44px;grid-template-rows:54px 54px;gap:3px}',
 '.hud-card{width:44px;height:54px;border-radius:7px;border:1px solid rgba(255,255,255,.3);position:relative;',
