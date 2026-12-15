@@ -7,48 +7,50 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%234E7A3A'/%3E%3Crect x='2' y='2' width='6' height='6' fill='%235E8F45'/%3E%3Crect x='9' y='2' width='5' height='5' fill='%23C9A85C'/%3E%3Crect x='2' y='9' width='4' height='5' fill='%232F5B2C'/%3E%3Crect x='8' y='9' width='6' height='6' fill='%233E5B47'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#0E1114;color:#E8E2D4;
+html,body{margin:0;height:100%;overflow:hidden;background:#040807;color:#DCE6D6;
   font-family:"Noto Kufi Arabic","Segoe UI",system-ui,Tahoma,Arial,sans-serif;font-variant-numeric:tabular-nums}
 body{display:flex;flex-direction:column;height:100dvh}
 header{flex:0 0 auto;height:40px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 12px;font-size:14px;background:#12161A;border-bottom:1px solid #232A30}
+  padding:0 12px;font-size:14px;background:#152423;border-bottom:1px solid #284734}
 header b{font-weight:600}
-#seedlab{font-size:11px;color:#8E948F;max-width:62%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#seedlab{font-size:11px;color:#7E9A82;max-width:62%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #stage{flex:1 1 auto;min-height:120px;display:flex;align-items:center;justify-content:center;
-  padding:6px;background:#080A0C;overflow:hidden}
+  padding:6px;background:#040807;overflow:hidden}
 #stage{overflow:auto;touch-action:pan-x pan-y}
 #view{image-rendering:pixelated;image-rendering:crisp-edges;display:block;width:100%;height:auto;
-  border:1px solid #232A30;background:#0A0D10}
-#bar{flex:0 0 auto;display:flex;gap:6px;padding:6px 8px;background:#12161A;border-top:1px solid #232A30}
-button{font:inherit;font-size:14px;min-height:44px;min-width:44px;border-radius:8px;border:1px solid #3A4650;
-  background:#1B2229;color:#E8E2D4;padding:0 12px;cursor:pointer}
+  border:1px solid #284734;background:#040807}
+#bar{flex:0 0 auto;display:flex;gap:6px;padding:6px 8px;background:#152423;border-top:1px solid #284734}
+button{font:inherit;font-size:14px;min-height:44px;min-width:44px;border-radius:8px;border:1px solid #3C553C;
+  background:#1D2D2B;color:#DCE6D6;padding:0 12px;cursor:pointer}
 button:active{transform:scale(.96)}
-button.on{background:#2C6E4E;border-color:#3E9B6E;color:#EAF4EE}
-button.pri{background:#2C6E4E;border-color:#3E9B6E;font-weight:600}
-#ctl{flex:0 0 auto;display:flex;flex-direction:column;gap:7px;padding:8px;background:#12161A;border-top:1px solid #232A30}
+button.on{background:#478356;border-color:#82AA6C;color:#E8F0E4}
+button.pri{background:#478356;border-color:#82AA6C;font-weight:600}
+#ctl{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;padding:6px 8px 8px;background:#152423;border-top:1px solid #284734}
 .row{display:flex;gap:6px;align-items:center;flex:0 0 auto}
-input[type=number],select{height:44px;font:inherit;font-size:15px;background:#0E1418;color:#E8E2D4;
-  border:1px solid #3A4650;border-radius:8px;padding:0 8px}
+#exprow{gap:4px}
+input[type=number],select{height:44px;font:inherit;font-size:15px;background:#0B1512;color:#DCE6D6;
+  border:1px solid #3C553C;border-radius:8px;padding:0 8px}
 input[type=number]{flex:1 1 0;min-width:0;width:0}
 #gen{flex:1 1 0;min-width:0}
 #rnd{flex:0 0 auto}
 select{flex:0 0 auto;width:96px}
-.lab{font-size:11px;color:#8E948F;flex:0 0 auto}
-#dens{flex:1 1 auto;min-width:0;height:44px;accent-color:#3E9B6E}
-#densv{font-size:12px;color:#CFC7B4;width:34px;text-align:center;flex:0 0 auto}
+.lab{font-size:11px;color:#7E9A82;flex:0 0 auto}
+#dens{flex:1 1 auto;min-width:0;height:44px;accent-color:#82AA6C}
+#densv{font-size:12px;color:#B8C6B6;width:34px;text-align:center;flex:0 0 auto}
 .biomes{display:flex;gap:5px;height:46px}
-.biome{flex:1 1 0;min-width:0;height:46px;flex-shrink:0;border-radius:8px;border:1px solid #3A4650;background:#1B2229;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:#CFC7B4;
+.biome{flex:1 1 0;min-width:0;height:46px;flex-shrink:0;border-radius:8px;border:1px solid #3C553C;background:#1D2D2B;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:#B8C6B6;
   padding:0;overflow:hidden;cursor:pointer}
 .biome .sw{width:100%;height:9px;display:flex}
 .biome .sw i{flex:1 1 0;display:block}
 .biome.off{opacity:.3}
 footer{flex:0 0 auto;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;
-  color:#7C7A70;background:#0E1114;border-top:1px solid #232A30}
+  color:#5D8363;background:#040807;border-top:1px solid #284734}
 #msg{position:fixed;inset:auto 0 34px 0;margin:0 auto;width:max-content;max-width:92vw;padding:9px 16px;
-  border-radius:9px;background:#20362A;border:1px solid #3E9B6E;color:#EAF4EE;font-size:13px;opacity:0;
+  border-radius:9px;background:#1D2D2B;border:1px solid #82AA6C;color:#E8F0E4;font-size:13px;opacity:0;
   transition:opacity .18s;pointer-events:none;z-index:9}
 #msg.show{opacity:1}
+#exprow .lay{flex:1 1 0;min-width:0;font-size:12px;padding:0 2px;height:44px}
 </style>
 </head>
 <body>
@@ -84,6 +86,11 @@ footer{flex:0 0 auto;height:22px;display:flex;align-items:center;justify-content
     <button id="png" class="pri" style="flex:1 1 0">صورة PNG</button>
     <button id="json" class="pri" style="flex:1 1 0">ملف JSON</button>
   </div>
+  <div class="row" id="exprow" aria-label="تصدير طبقة لوحدها بخلفية شفافة">
+    <button class="lay" data-i="0">خلفية لوحدها</button>
+    <button class="lay" data-i="1">وسط لوحده</button>
+    <button class="lay" data-i="2">مقدمة لوحدها</button>
+  </div>
 </div>
 <footer>© جمال أيمن 2026</footer>
 <div id="msg"></div>
@@ -92,11 +99,11 @@ footer{flex:0 0 auto;height:22px;display:flex;align-items:center;justify-content
 var TILE=16;
 var IDS=['meadow','desert','swamp','snow','village'];
 var PAL={
- meadow:{n:'مرج',base:'#4E7A3A',lt:'#5E8F45',dk:'#3A5E2A',ed:'#6FA34E',sw:'#8FBF63'},
- desert:{n:'صحراء',base:'#C9A85C',lt:'#DCC078',dk:'#A9873F',ed:'#E8D28E',sw:'#EFDC9E'},
- swamp:{n:'مستنقع',base:'#3E5B47',lt:'#4A6B52',dk:'#2C4232',ed:'#5A7F62',sw:'#6E9C74'},
- snow:{n:'ثلج',base:'#C6D6E0',lt:'#E4EEF4',dk:'#9FB3C2',ed:'#F2F8FC',sw:'#FFFFFF'},
- village:{n:'قرية',base:'#8A7654',lt:'#9C8864',dk:'#6B5B3E',ed:'#B49F76',sw:'#C0AB82'}
+ meadow:{n:'مرج',base:'#3C553C',lt:'#478356',dk:'#284734',ed:'#5D8363',sw:'#82AA6C'},
+ desert:{n:'صحراء',base:'#8A7442',lt:'#A08A50',dk:'#6B5833',ed:'#B59B5C',sw:'#C9AE6B'},
+ swamp:{n:'مستنقع',base:'#2E4238',lt:'#3A5346',dk:'#1F2F27',ed:'#47654F',sw:'#5A7A5E'},
+ snow:{n:'ثلج',base:'#8E9E9A',lt:'#A9B7B2',dk:'#6E7E7B',ed:'#C2CDC7',sw:'#DDE4DE'},
+ village:{n:'قرية',base:'#6B5B3E',lt:'#7E6C4A',dk:'#4F432D',ed:'#93805A',sw:'#A89468'}
 };
 function xmur3(s){var h=1779033703^s.length,i;for(i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}
   return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return (h^=h>>>16)>>>0}}
@@ -220,7 +227,8 @@ function renderTerrain(g,e,W,H,seed){
     if(m&8){var pw=PAL[IDS[g[i-1]]];checker(c,X,Y,4,TILE,pw.base,2);checker(c,X+4,Y,2,TILE,pw.lt,2);c.fillStyle='rgba(0,0,0,.22)';c.fillRect(X,Y,1,TILE)}
     if(m&2){var pe=PAL[IDS[g[i+1]]];checker(c,X+TILE-4,Y,4,TILE,pe.base,2);checker(c,X+TILE-6,Y,2,TILE,pe.lt,2);c.fillStyle='rgba(0,0,0,.22)';c.fillRect(X+TILE-1,Y,1,TILE)}
   }
-  c.strokeStyle='rgba(0,0,0,.5)';c.lineWidth=1;c.strokeRect(0.5,0.5,W*TILE-1,H*TILE-1);
+  c.fillStyle='rgba(4,8,7,0.17)';c.fillRect(0,0,cv.width,cv.height);
+  c.strokeStyle='rgba(4,8,7,.6)';c.lineWidth=1;c.strokeRect(0.5,0.5,W*TILE-1,H*TILE-1);
   return cv;
 }
 function px(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x|0,y|0,w,h)}
@@ -257,46 +265,46 @@ var OBJ={
 function drawObj(c,t,x,y){
   var i;
   if(t==='tree'){
-    px(c,x+14,y+26,4,14,'#5A3B22');px(c,x+14,y+26,2,14,'#3E2716');
-    blk(c,x+16,y+15,15,14,'#20391C');blk(c,x+16,y+14,13,12,'#2F5B2C');
-    blk(c,x+13,y+11,8,7,'#3E7334');px(c,x+9,y+8,3,3,'#4C8A3E');
+    px(c,x+14,y+26,4,14,'#33291C');px(c,x+14,y+26,2,14,'#241C12');
+    blk(c,x+16,y+15,15,14,'#1D2D2B');blk(c,x+16,y+14,13,12,'#284734');
+    blk(c,x+13,y+11,8,7,'#3C553C');px(c,x+9,y+8,3,3,'#478356');
   }else if(t==='pine'){
-    px(c,x+11,y+34,4,10,'#4A3018');
-    tri(c,x+13,y+2,13,16,'#1E3D2C');tri(c,x+13,y+12,15,14,'#264A35');tri(c,x+13,y+22,16,14,'#2A5240');
-    for(i=0;i<6;i++)px(c,x+4+i*4,y+6+((i%2)*4),2,2,'#DCEAF2');
+    px(c,x+11,y+34,4,10,'#33291C');
+    tri(c,x+13,y+2,13,16,'#152423');tri(c,x+13,y+12,15,14,'#284734');tri(c,x+13,y+22,16,14,'#3C553C');
+    for(i=0;i<6;i++)px(c,x+4+i*4,y+6+((i%2)*4),2,2,'#C2CDC7');
   }else if(t==='rock'){
-    px(c,x+2,y+8,16,6,'#5E5E5E');px(c,x+4,y+4,12,6,'#7A7A7A');px(c,x+6,y+2,8,4,'#8E8E8E');
-    px(c,x+6,y+4,4,2,'#A8A8A8');px(c,x+14,y+10,4,2,'#4A4A4A');
+    px(c,x+2,y+8,16,6,'#3A443E');px(c,x+4,y+4,12,6,'#4C574F');px(c,x+6,y+2,8,4,'#5D6A61');
+    px(c,x+6,y+4,4,2,'#6E7B72');px(c,x+14,y+10,4,2,'#2B332E');
   }else if(t==='cactus'){
-    px(c,x+5,y+6,5,18,'#3F7A44');px(c,x+5,y+6,2,18,'#2E5C33');
-    px(c,x+1,y+10,4,4,'#3F7A44');px(c,x+10,y+14,4,4,'#3F7A44');
-    px(c,x+6,y+2,3,4,'#4C8E50');
+    px(c,x+5,y+6,5,18,'#3C553C');px(c,x+5,y+6,2,18,'#284734');
+    px(c,x+1,y+10,4,4,'#3C553C');px(c,x+10,y+14,4,4,'#3C553C');
+    px(c,x+6,y+2,3,4,'#478356');
   }else if(t==='house'){
-    px(c,x+3,y+16,32,20,'#B39B72');px(c,x+3,y+16,32,2,'#C9B48A');
-    tri(c,x+19,y+2,19,15,'#8C4B3A');px(c,x+3,y+16,32,2,'#6B3628');
-    px(c,x+15,y+24,8,12,'#5A3B22');px(c,x+25,y+20,6,6,'#3B4A5A');
-    px(c,x+26,y+21,4,4,'#F2D98C');px(c,x+5,y+20,6,6,'#3B4A5A');px(c,x+6,y+21,4,4,'#F2D98C');
-    px(c,x+3,y+34,32,2,'#6B5B3E');
+    px(c,x+3,y+16,32,20,'#A89468');px(c,x+3,y+16,32,2,'#B59B5C');
+    tri(c,x+19,y+2,19,15,'#C08A3E');px(c,x+3,y+16,32,2,'#6B5833');
+    px(c,x+15,y+24,8,12,'#33291C');px(c,x+25,y+20,6,6,'#152423');
+    px(c,x+26,y+21,4,4,'#C9AE6B');px(c,x+5,y+20,6,6,'#152423');px(c,x+6,y+21,4,4,'#C9AE6B');
+    px(c,x+3,y+34,32,2,'#4F432D');
   }else if(t==='barrel'){
-    px(c,x+2,y+2,8,12,'#8A5A32');px(c,x+2,y+2,2,12,'#6B4426');px(c,x+1,y+4,10,2,'#C9A85C');px(c,x+1,y+10,10,2,'#C9A85C');
+    px(c,x+2,y+2,8,12,'#7E6C4A');px(c,x+2,y+2,2,12,'#4F432D');px(c,x+1,y+4,10,2,'#C08A3E');px(c,x+1,y+10,10,2,'#C08A3E');
   }else if(t==='fence'){
-    px(c,x+1,y+4,2,10,'#6B5236');px(c,x+8,y+4,2,10,'#6B5236');px(c,x+15,y+4,2,10,'#6B5236');
-    px(c,x+1,y+5,16,2,'#8A6C46');px(c,x+1,y+9,16,2,'#8A6C46');
+    px(c,x+1,y+4,2,10,'#4F432D');px(c,x+8,y+4,2,10,'#4F432D');px(c,x+15,y+4,2,10,'#4F432D');
+    px(c,x+1,y+5,16,2,'#6B5833');px(c,x+1,y+9,16,2,'#6B5833');
   }else if(t==='stump'){
-    px(c,x+2,y+4,10,8,'#5A3B22');px(c,x+2,y+2,10,3,'#7A5634');px(c,x+4,y+2,6,2,'#9C7448');
+    px(c,x+2,y+4,10,8,'#33291C');px(c,x+2,y+2,10,3,'#6B5833');px(c,x+4,y+2,6,2,'#8A7442');
   }else if(t==='bush'){
-    blk(c,x+9,y+7,9,6,'#24421F');blk(c,x+9,y+6,7,5,'#356B30');px(c,x+6,y+4,3,2,'#4C8A3E');
+    blk(c,x+9,y+7,9,6,'#284734');blk(c,x+9,y+6,7,5,'#3C553C');px(c,x+6,y+4,3,2,'#478356');
   }else if(t==='grass'){
-    px(c,x+2,y+4,1,6,'#6FA34E');px(c,x+5,y+1,1,9,'#8FBF63');px(c,x+8,y+3,1,7,'#6FA34E');
+    px(c,x+2,y+4,1,6,'#5D8363');px(c,x+5,y+1,1,9,'#82AA6C');px(c,x+8,y+3,1,7,'#5D8363');
   }else if(t==='reed'){
-    px(c,x+3,y+4,1,16,'#5A7F62');px(c,x+6,y+1,1,19,'#6E9C74');px(c,x+9,y+6,1,14,'#5A7F62');
-    px(c,x+6,y+0,2,3,'#8A6C46');
+    px(c,x+3,y+4,1,16,'#47654F');px(c,x+6,y+1,1,19,'#5A7A5E');px(c,x+9,y+6,1,14,'#47654F');
+    px(c,x+6,y+0,2,3,'#6B5833');
   }else if(t==='lily'){
-    blk(c,x+7,y+4,6,3,'#2E5C4A');px(c,x+6,y+2,3,3,'#DCE9C6');
+    blk(c,x+7,y+4,6,3,'#2E4238');px(c,x+6,y+2,3,3,'#C2CDC7');
   }else if(t==='flower'){
-    px(c,x+3,y+3,2,5,'#4C8A3E');px(c,x+1,y+1,2,2,'#E8C46A');px(c,x+5,y+1,2,2,'#E8C46A');px(c,x+3,y+0,2,2,'#F2DE9C');
+    px(c,x+3,y+3,2,5,'#478356');px(c,x+1,y+1,2,2,'#C08A3E');px(c,x+5,y+1,2,2,'#C08A3E');px(c,x+3,y+0,2,2,'#C9AE6B');
   }else if(t==='snowtuft'){
-    px(c,x+2,y+4,1,4,'#EAF2F7');px(c,x+5,y+2,1,6,'#FFFFFF');px(c,x+8,y+5,1,3,'#EAF4FA');
+    px(c,x+2,y+4,1,4,'#C2CDC7');px(c,x+5,y+2,1,6,'#DDE4DE');px(c,x+8,y+5,1,3,'#C2CDC7');
   }
 }
 function genObjects(g,W,H,seed,dens,on){
@@ -414,6 +422,20 @@ document.getElementById('png').onclick=function(){
   if(cv.toBlob)cv.toBlob(function(b){dl(b,'map-'+S.seed+'-'+S.W+'.png');toast('نزلت الصورة PNG')},'image/png');
   else{var a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='map-'+S.seed+'-'+S.W+'.png';a.click();toast('نزلت الصورة PNG')}
 };
+function exportLayer(i){
+  var cv=document.createElement('canvas');cv.width=S.W*TILE;cv.height=S.H*TILE;
+  var c=cv.getContext('2d');c.imageSmoothingEnabled=false;
+  c.drawImage(i===0?bgCv:i===1?midCv:fgCv,0,0);
+  return cv;
+}
+document.querySelectorAll('#exprow .lay').forEach(function(b){
+  b.onclick=function(){
+    var i=parseInt(b.dataset.i,10),nm=['bg','mid','fg'][i],cv=exportLayer(i);
+    var fname='map-'+S.seed+'-'+S.W+'-'+nm+'.png';
+    if(cv.toBlob)cv.toBlob(function(bl){dl(bl,fname);toast('نزلت طبقة '+b.textContent+' لوحدها')},'image/png');
+    else{var a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=fname;a.click();toast('نزلت طبقة '+b.textContent)}
+  };
+});
 document.getElementById('json').onclick=function(){
   dl(new Blob([JSON.stringify(mapJSON(),null,1)],{type:'application/json'}),'map-'+S.seed+'-'+S.W+'.json');
   toast('نزل ملف JSON');
