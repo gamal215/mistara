@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>الميزان — معبد الرمل</title>
+<title>الميزان — ليلة المشاعل</title>
 <style>
   html,body{margin:0;height:100%;background:#1A1219;overflow:hidden;touch-action:none;
     font-family:-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-user-select:none;user-select:none}
@@ -12,7 +12,13 @@
     align-items:center;color:#F6E6CE;font-size:15px;pointer-events:none;text-shadow:0 1px 6px #000}
   #hud .r{display:flex;gap:14px;align-items:center}
   #dawn{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#F0A860,#FFD9A0);width:0%;transition:width .3s linear}
-  #flames{color:#F0C46A;letter-spacing:2px}
+  #flames{color:#F0C46A;display:flex;align-items:center;gap:8px}
+  #dots{display:inline-flex;gap:5px;direction:ltr}
+  #dots i{width:9px;height:9px;border-radius:50%;border:1px solid #F0C46A99;display:block}
+  #dots i.on{background:#F0C46A;box-shadow:0 0 9px #F0C46Aaa}
+  .rate{display:inline-flex;gap:10px;direction:ltr;margin:2px 0}
+  .rate i{width:17px;height:17px;border-radius:50%;border:1.5px solid #F0C46A;display:block}
+  .rate i.on{background:#F0C46A;box-shadow:0 0 14px #F0C46A88}
   #btnlight{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);width:96px;height:96px;
     border-radius:50%;border:1px solid #F0C46A55;background:#1A121999;color:#F0C46A;font-size:16px;
     opacity:.25;transition:opacity .25s,transform .12s}
@@ -23,8 +29,17 @@
   #overlay h1{font-size:26px;margin:0;font-weight:600}
   #overlay p{font-size:15px;line-height:1.7;margin:0;color:#D8C3A6;max-width:320px}
   #overlay .stars{font-size:30px;letter-spacing:6px;color:#F0C46A}
+  #overlay{overflow:auto}
   #overlay button{margin-top:8px;padding:14px 34px;border-radius:30px;border:1px solid #F0C46A66;
     background:#1E1620;color:#F6E6CE;font-size:17px}
+  #goal{position:fixed;top:42px;left:0;right:0;text-align:center;color:#F6E6CE;font-size:13.5px;
+    line-height:1.5;padding:0 16px;pointer-events:none;text-shadow:0 1px 6px #000;opacity:.9}
+  #goal.hot{color:#F0C46A;font-size:15px;font-weight:600}
+  #toast{position:fixed;top:94px;left:50%;transform:translateX(-50%) translateY(-6px);
+    background:#1A1219cc;border:1px solid #F0C46A44;color:#F6E6CE;font-size:13.5px;
+    padding:7px 14px;border-radius:20px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  #overlay p.g{color:#F0C46A;font-weight:600}
   .hide{display:none!important}
 </style>
 </head>
@@ -32,13 +47,16 @@
 <canvas id="c"></canvas>
 <div id="dawn"></div>
 <div id="hud">
-  <div id="flames">المشاعل ○○○○○</div>
-  <div class="r"><span id="clock">٢:٣٠</span></div>
+  <div id="flames"><span>المشاعل</span><span id="dots" dir="ltr"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="r"><span id="clock">2:30</span></div>
 </div>
+<div id="goal" class="hide">الهدف: وصّل النور للمقام اللي في آخر المعبد</div>
+<div id="toast"></div>
 <button id="btnlight">نوّر</button>
 <div id="overlay">
   <h1>الميزان — ليلة المشاعل</h1>
-  <p>أنت حارس المعبد. نوّر خمس مشاعل قبل الفجر. الظل بيلف في الضلمة: لو لمسك هتخسر وقت وترجع لآخر مشعل نوّرته.</p>
+  <p class="g">الهدف: وصّل النور للمقام اللي في آخر المعبد.</p>
+  <p>نوّر خمس مشاعل في الطريق، وبعدها ادخل المقام قبل الفجر.<br>الظل بيلف في الضلمة: لو لمسك هيطفي مشعل من اللي نوّرتهم ويتأخر عليك.</p>
   <button id="go">ابدأ الليلة</button>
 </div>
 <script>
@@ -359,7 +377,8 @@ var panels=[], cur=0, t=0, last=0;
 var P={x:0,y:0,dir:1,walk:0,phase:0};
 var BRAZ=[{p:0,x:0.62},{p:1,x:0.26},{p:1,x:0.84},{p:2,x:0.50},{p:3,x:0.34}];
 var NIGHT=150;
-var lit=0, timeLeft=NIGHT, running=false, over=false, won=false, hitFlash=0;
+var lit=0, timeLeft=NIGHT, running=false, over=false, won=false, hitFlash=0, allLit=false;
+var SHRINE={p:2,x:0.50};
 var PWR={speed:1, light:1, push:0, slow:1};
 var SHD={p:-1,x:0.9,on:false,timer:0,stun:0};
 var lastLit={p:0,x:0.20};
@@ -482,43 +501,88 @@ function tryLight(){
   b.lit=true; lit++;
   lastLit={p:cur,x:b.x};
   // القدرات بالترتيب
-  if(lit===1){ PWR.speed=1.30; toast('سرعة أسرع'); }
-  else if(lit===2){ PWR.light=1.35; toast('نور أوسع'); }
-  else if(lit===3){ SHD.stun=5; SHD.x=Math.max(0.05,Math.min(0.95,1-SHD.x)); toast('دفعت الظل'); }
-  else if(lit===4){ PWR.slow=0.62; toast('الظل بقى أبطأ'); }
-  if(lit>=5){ won=true; running=false; finish(true); }
+  if(lit===1){ PWR.speed=1.30; toastMsg('سرعة أسرع'); }
+  else if(lit===2){ PWR.light=1.35; toastMsg('نور أوسع'); }
+  else if(lit===3){ SHD.stun=5; SHD.x=Math.max(0.05,Math.min(0.95,1-SHD.x)); toastMsg('دفعت الظل'); }
+  else if(lit===4){ PWR.slow=0.62; toastMsg('الظل بقى أبطأ'); }
+  if(lit>=5){ allLit=true; toastMsg('المقام فتح'); }
   syncHud();
 }
-function toast(msg){ var h=document.getElementById('flames'); h.textContent='المشاعل '+flameStr(); }
+var _tt=0;
+function toastMsg(m){
+  var el=document.getElementById('toast'); if(!el) return;
+  el.textContent=m; el.classList.add('on');
+  clearTimeout(_tt); _tt=setTimeout(function(){ el.classList.remove('on'); },1800);
+}
 function flameStr(){ var s=''; for(var i=0;i<5;i++) s+= i<lit?'●':'○'; return s; }
 function syncHud(){
-  document.getElementById('flames').textContent='المشاعل '+flameStr();
+  var ds=document.querySelectorAll('#dots i');
+  for(var di=0;di<ds.length;di++) ds[ds.length-1-di].className = di<lit ? 'on' : '';
   var m=Math.floor(Math.max(0,timeLeft)/60), sec=Math.floor(Math.max(0,timeLeft)%60);
   document.getElementById('clock').textContent=m+':'+(sec<10?'0':'')+sec;
   document.getElementById('dawn').style.width=(100-Math.max(0,timeLeft)/NIGHT*100)+'%';
+  var g=document.getElementById('goal');
+  if(g){
+    if(allLit){ g.textContent='كل المشاعل نوّرت — روح للمقام'; g.classList.add('hot'); }
+    else { g.textContent='الهدف: وصّل النور للمقام اللي في آخر المعبد'; g.classList.remove('hot'); }
+  }
   var b=nearestBrazier();
   var btn=document.getElementById('btnlight');
   btn.classList.toggle('on',!!b);
 }
+function rateDots(n){
+  var out='<span class="rate">';
+  for(var i=0;i<3;i++) out+='<i'+(i<n?' class="on"':'')+'></i>';
+  return out+'</span>';
+}
 function finish(win){
   over=true; running=false;
+  var gEl=document.getElementById('goal'); if(gEl) gEl.classList.add('hide');
+  var tEl=document.getElementById('toast'); if(tEl) tEl.classList.remove('on');
   var ov=document.getElementById('overlay'); ov.classList.remove('hide');
-  var stars = win ? (timeLeft/NIGHT>=0.35?'★★★':(timeLeft/NIGHT>=0.15?'★★☆':'★☆☆')) : '☆☆☆';
-  ov.innerHTML='<h1>'+(win?'نوّرت المعبد':'طلع الفجر')+'</h1>'+
-    '<div class="stars">'+stars+'</div>'+
-    '<p>'+(win?('المشاعل: ٥ / ٥<br>الوقت المتبقي: '+Math.ceil(timeLeft)+' ثانية'):('نوّرت '+lit+' من ٥ مشاعل<br>الظل كسب الليلة دي'))+'</p>'+
-    '<p style="font-size:12px;color:#8C8878">© جمال أيمن ٢٠٢٦</p>'+
-    '<button id="again">العب تاني</button>';
+  var n = win ? (timeLeft/NIGHT>=0.35?3:(timeLeft/NIGHT>=0.15?2:1)) : 0;
+  ov.innerHTML='<h1>'+(win?'كسبت الليلة':'خسرت الليلة')+'</h1>'+
+    rateDots(n)+
+    '<p>'+(win?('وصّلت النور للمقام<br>5 / 5 مشاعل · باقي '+Math.ceil(timeLeft)+' ثانية'):('نوّرت '+lit+' من 5 مشاعل<br>وصل الفجر قبل ما تدخل المقام'))+'</p>'+
+    '<p style="font-size:12px;color:#8C8878">© جمال أيمن 2026</p>'+
+    '<button id="again">من الأول</button>';
   document.getElementById('again').onclick=function(){ reset(); };
 }
 function reset(){
-  lit=0; timeLeft=NIGHT; running=true; over=false; won=false; hitFlash=0;
+  lit=0; timeLeft=NIGHT; running=true; over=false; won=false; hitFlash=0; allLit=false;
   PWR={speed:1,light:1,push:0,slow:1};
   for(var i=0;i<BRAZ.length;i++) BRAZ[i].lit=false;
   cur=0; P.x=W*0.18; lastLit={p:0,x:0.18};
   SHD={p:0,x:0.93,on:true,timer:0,stun:3.5};
   document.getElementById('overlay').classList.add('hide');
+  var gEl2=document.getElementById('goal'); if(gEl2) gEl2.classList.remove('hide');
   syncHud(); last=performance.now();
+}
+
+function hitPlayer(){
+  hitFlash=1; timeLeft=Math.max(0,timeLeft-10);
+  var off=null;
+  for(var i=BRAZ.length-1;i>=0;i--){ if(BRAZ[i].lit){ off=BRAZ[i]; break; } }
+  if(off){ off.lit=false; lit=Math.max(0,lit-1); allLit=false; }
+  var prev=null;
+  for(var j=BRAZ.length-1;j>=0;j--){ if(BRAZ[j].lit){ prev=BRAZ[j]; break; } }
+  lastLit = prev ? {p:prev.p,x:prev.x} : {p:0,x:0.20};
+  toastMsg(off?'الظل لمسك — مشعل طفى':'الظل لمسك — اتأخرت');
+  SHD.stun=1.6;
+  P.x=lastLit.p===cur?lastLit.x*W:W*0.5;
+  if(lastLit.p!==cur){ cur=lastLit.p; }
+  SHD.x=P.x<W*0.5?0.92:0.08;
+  syncHud();
+}
+
+var _SHR={r:0,g:null};
+function shrineGrad(r){
+  if(_SHR.r===r&&_SHR.g) return _SHR.g;
+  var g=X.createRadialGradient(0,0,0,0,0,r);
+  g.addColorStop(0,'rgba(255,228,168,0.60)');
+  g.addColorStop(0.42,'rgba(240,170,90,0.22)');
+  g.addColorStop(1,'rgba(0,0,0,0)');
+  _SHR={r:r,g:g}; return g;
 }
 
 /* ---------- حلقة ---------- */
@@ -533,6 +597,19 @@ function frame(now){
   }
   // الظل
   if(SHD.on && SHD.p===cur) drawShadow(SHD.x*w,h*0.80,Math.min(1.5,h/640),t);
+  // المقام بيفتح لما الخمسة ينوّروا
+  if(allLit && cur===SHRINE.p){
+    var hor=h*0.665, dx=w*SHRINE.x, dy=hor-h*0.046, gr=Math.max(60,Math.round(w*0.26));
+    X.save(); X.globalCompositeOperation='lighter'; X.globalAlpha=0.55+Math.sin(t*2.4)*0.22;
+    X.translate(dx,dy); X.fillStyle=shrineGrad(gr);
+    X.beginPath(); X.arc(0,0,gr,0,7); X.fill(); X.restore();
+    if(cur!==SHRINE.p){
+      var toLeft=cur>SHRINE.p, ax=toLeft?w*0.055:w*0.945, ay=h*0.60, k=toLeft?-1:1;
+      X.save(); X.globalCompositeOperation='lighter'; X.globalAlpha=0.40+Math.sin(t*3)*0.18;
+      X.fillStyle='#F0C46A'; X.beginPath();
+      X.moveTo(ax+k*16,ay); X.lineTo(ax,ay-14); X.lineTo(ax,ay+14); X.closePath(); X.fill(); X.restore();
+    }
+  }
   // اللاعب
   drawPlayer(P.x,P.y,P.walk,P.dir,P.phase);
   // نور اللاعب
@@ -568,6 +645,7 @@ function step(dt){
   else { P.walk=0; P.phase+=dt*1.8; }
   if(P.x>W*0.95){ if(cur<panels.length-1){ cur++; P.x=W*0.06; spawnShadow(); } else P.x=W*0.95; }
   if(P.x<W*0.05){ if(cur>0){ cur--; P.x=W*0.94; spawnShadow(); } else P.x=W*0.05; }
+  if(allLit && cur===SHRINE.p && Math.abs(P.x-W*SHRINE.x)<W*0.07){ won=true; running=false; finish(true); return; }
   // الظل
   if(SHD.stun>0) SHD.stun=Math.max(0,SHD.stun-dt);
   if(SHD.on){
@@ -576,16 +654,10 @@ function step(dt){
       var dist=Math.abs(SHD.x*W-P.x);
       var lr=lightRadius()*0.92;
       var toward=(P.x<SHD.x*W)?-1:1;
-      var spd=(dist<lr? -toward : toward) * W*(0.26*PWR.slow)*(SHD.stun>0?0.35:1);
+      var spd=toward * W*(0.26*PWR.slow) * (SHD.stun>0?0.25:1) * (dist<lr?0.45:1);
       SHD.x+=spd*dt/W;
       SHD.x=Math.max(0.07,Math.min(0.93,SHD.x));
-      if(Math.abs(SHD.x*W-P.x)<W*0.045 && SHD.stun<=0){
-        timeLeft-=15; hitFlash=1;
-        P.x=lastLit.p===cur?lastLit.x*W:W*0.5;
-        if(lastLit.p!==cur){ cur=lastLit.p; }
-        SHD.x=P.x<W*0.5?0.92:0.08;
-        syncHud();
-      }
+      if(Math.abs(SHD.x*W-P.x)<W*0.045 && SHD.stun<=0){ hitPlayer(); }
     }
   }
   syncHud();
@@ -615,7 +687,7 @@ requestAnimationFrame(frame);
 window.__st=function(){return {panel:cur,x:Math.round(P.x),lit:lit,time:Math.round(timeLeft),
   shadowOn:SHD.on,shadowX:Math.round(SHD.x*100),over:over,won:won};};
 window.__light=tryLight;
-window.__dbg={time:function(v){timeLeft=v;},tele:function(x){P.x=x;},panel:function(n){cur=n;}};
+window.__dbg={time:function(v){timeLeft=v;},tele:function(x){P.x=x;},panel:function(n){cur=n;},shadow:function(x){SHD.x=x;SHD.p=cur;SHD.on=true;}};
 </script>
 </body>
 </html>
