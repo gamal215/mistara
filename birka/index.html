@@ -245,8 +245,8 @@ function footer(){
   ctx.beginPath(); ctx.moveTo(0,H-26); ctx.lineTo(W,H-26); ctx.stroke();
   txt('© جمال أيمن 2026',W/2,H-9,12,'rgba(246,230,206,0.85)','center','600');
 }
-function overlay(){
-  ctx.fillStyle='rgba(6,10,7,'+OVER_A+')'; ctx.fillRect(0,0,W,H);
+function overlay(a){
+  ctx.fillStyle='rgba(6,10,7,'+(a||OVER_A)+')'; ctx.fillRect(0,0,W,H);
 }
 function star(cx,cy,r,on){
   ctx.beginPath();
@@ -293,7 +293,7 @@ function startScreen(){
   ctx.restore(); footer();
 }
 function overScreen(){
-  ctx.save(); overlay();
+  ctx.save(); overlay(0.93);
   var cy=Math.max(110,(H-206)/2+22);
   txt('خلص الحصاد',W/2,cy,30,'#f6e6ce','center','700');
   txt('الدهب',W/2,cy+34,12,'rgba(246,230,206,0.6)','center','600');
