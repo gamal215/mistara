@@ -235,6 +235,29 @@ function frame(){
   var tg2=ctx.createLinearGradient(0,boardY,0,boardY+boardH*0.5);
   tg2.addColorStop(0,'rgba(0,0,0,0.5)'); tg2.addColorStop(1,'rgba(0,0,0,0)');
   ctx.fillStyle=tg2; ctx.fillRect(boardX,boardY,boardW,boardH*0.5);
+  // the bars of the mashrabiya, very faint, behind everything that moves
+  ctx.save();
+  ctx.beginPath(); ctx.rect(boardX,boardY,boardW,boardH); ctx.clip();
+  ctx.strokeStyle='rgba(255,214,160,0.07)'; ctx.lineWidth=2.5;
+  for(var vb=1;vb<=3;vb++){
+    var vx2=boardX+boardW*vb/4;
+    ctx.beginPath(); ctx.moveTo(vx2,boardY); ctx.lineTo(vx2,boardY+boardH); ctx.stroke();
+  }
+  for(var hb=1;hb<=2;hb++){
+    var hy2=boardY+boardH*hb/3;
+    ctx.beginPath(); ctx.moveTo(boardX,hy2); ctx.lineTo(boardX+boardW,hy2); ctx.stroke();
+  }
+  // small lozenges where the bars cross
+  ctx.strokeStyle='rgba(255,214,160,0.06)'; ctx.lineWidth=1.6;
+  for(var vb2=1;vb2<=3;vb2++){
+    for(var hb2=1;hb2<=2;hb2++){
+      var cx2=boardX+boardW*vb2/4, cy2=boardY+boardH*hb2/3;
+      ctx.beginPath();
+      ctx.moveTo(cx2,cy2-9); ctx.lineTo(cx2+7,cy2); ctx.lineTo(cx2,cy2+9); ctx.lineTo(cx2-7,cy2);
+      ctx.closePath(); ctx.stroke();
+    }
+  }
+  ctx.restore();
   // soft light from the window
   var lg=ctx.createRadialGradient(W/2,boardY+boardH*0.35,10,W/2,boardY+boardH*0.35,boardH*0.8);
   lg.addColorStop(0,'rgba(255,196,110,0.10)'); lg.addColorStop(1,'rgba(255,196,110,0)');
@@ -324,15 +347,18 @@ function hud(){
 function startScreen(){
   ctx.save();
   ctx.fillStyle='rgba(8,6,12,0.82)'; ctx.fillRect(0,0,W,H);
-  var cy=H*0.28;
+  var cy=H*0.27;
   txt('مشربية',W/2,cy,46,'#f6e6ce','center','700');
   txt('شبّاك وبلاطات',W/2,cy+38,16,'#ffd479','center','600');
   txt('حرّك المضرب بإصبعك وخلي الكرة',W/2,cy+92,15,'rgba(246,230,206,0.85)','center','600');
   txt('تفضّي البلاطات الزجاج من الشبّاك.',W/2,cy+116,15,'rgba(246,230,206,0.85)','center','600');
   txt('٣ كرات. الكرة اللي تقع تخسر كورة.',W/2,cy+150,14,'rgba(246,230,206,0.6)','center','600');
   ctx.globalAlpha=0.6+0.4*Math.sin(performance.now()/420);
-  txt('المس الشاشة عشان تبدأ',W/2,cy+214,18,'#ffd479','center','700');
+  txt('المس الشاشة عشان تبدأ',W/2,cy+210,18,'#ffd479','center','700');
   ctx.globalAlpha=1;
+  // the paddle and the ball waiting at the sill
+  drawPaddle();
+  drawBall();
   txt('© جمال أيمن ٢٠٢٦',W/2,H-26,12,'rgba(246,230,206,0.45)','center','600');
   ctx.restore();
 }
@@ -361,7 +387,7 @@ function render(){
   ctx.save();
   if(shake>0){ ctx.translate((Math.random()-0.5)*6*shake,(Math.random()-0.5)*6*shake); }
   frame();
-  if(STATE!=='start'){ drawBricks(); drawPaddle(); if(launched||STATE==='play') drawBall(); drawParts(); }
+  if(STATE!=='start'){ drawBricks(); drawPaddle(); if(STATE==='play') drawBall(); drawParts(); }
   ctx.restore();
   if(STATE==='play') hud();
   if(STATE==='start') startScreen();
