@@ -355,7 +355,7 @@ function regen(){
   midCv=layerCanvas(S.W,S.H,S.mid);
   fgCv=layerCanvas(S.W,S.H,S.fg);
   composite();
-  document.getElementById('seedlab').textContent=S.seed+' · '+S.W+'×'+S.H+' · '+(S.mid.length+S.fg.length)+' عنصر';
+  document.getElementById('seedlab').textContent=S.seed+' · '+S.W+'×'+S.H+' · '+(S.mid.length+S.fg.length);
 }
 function toast(t){var m=document.getElementById('msg');m.textContent=t;m.classList.add('show');
   clearTimeout(toast.t);toast.t=setTimeout(function(){m.classList.remove('show')},1600)}
