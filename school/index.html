@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>حامي المدرسة — لعبة عربي وأمان</title>
+<style>
+  html,body{margin:0;min-height:100%;background:#0E1220;overflow-x:hidden}
+  body{font-family:-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;
+    color:#F6E6CE;-webkit-user-select:none;user-select:none;
+    background:
+      radial-gradient(70% 40% at 50% 0%,rgba(240,170,96,.20),rgba(240,170,96,0) 70%),
+      radial-gradient(60% 40% at 80% 100%,rgba(90,120,190,.18),rgba(90,120,190,0) 70%),
+      linear-gradient(180deg,#131A2C,#0C0F1A 60%,#0A0C14)}
+  #app{max-width:430px;margin:0 auto;padding:16px 14px 26px;box-sizing:border-box;min-height:100vh;
+    display:flex;flex-direction:column;gap:12px}
+  #hud{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#E8D6BC}
+  #hud .dots{display:flex;gap:5px;direction:ltr}
+  #hud .dots i{width:8px;height:8px;border-radius:50%;border:1px solid #F0C46A88;display:block}
+  #hud .dots i.on{background:#F0C46A}
+  #hearts{display:flex;gap:5px;direction:ltr}
+  #hearts svg{width:17px;height:17px;display:block}
+  #goal{font-size:13.5px;line-height:1.6;color:#CBB79B;text-align:center;padding:0 4px}
+  .phone{background:linear-gradient(180deg,#F5EAD2,#EADCC0);color:#241B15;border-radius:20px;
+    padding:15px 16px 17px;box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 0 0 1px rgba(120,90,50,.18)}
+  .sender{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#8B6A3C;margin-bottom:9px}
+  .sender .av{width:22px;height:22px;border-radius:50%;background:#D8C49C;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;font-size:12px;color:#5C4526}
+  .msg{font-size:19px;line-height:1.95;letter-spacing:.1px}
+  .q{font-size:15.5px;font-weight:600;color:#F0C46A;margin:4px 0 2px}
+  .btn{display:block;width:100%;padding:15px 12px;border-radius:14px;border:1px solid #F0C46A55;
+    background:#1A1F30;color:#F6E6CE;font-size:17px;margin:8px 0 0;font-family:inherit;
+    transition:transform .1s,background .15s}
+  .btn:active{transform:scale(.985)}
+  .btn.ok{background:#17352A;border-color:#6FD08A99}
+  .btn.bad{background:#3A1E22;border-color:#E08A8A99}
+  .btn.go{background:#F0C46A;color:#241B15;border-color:#F0C46A;font-weight:600}
+  .fb{font-size:14.5px;line-height:1.75;margin:11px 0 0;padding:11px 12px;border-radius:12px;
+    background:#ffffff10;border:1px solid #ffffff18}
+  .fb.good{background:#6FD08A18;border-color:#6FD08A55;color:#CFEBD6}
+  .fb.bad{background:#E08A8A18;border-color:#E08A8A55;color:#F0D2D2}
+  .fb b{color:#F0C46A;font-weight:600}
+  .over{position:fixed;inset:0;background:#0A0D16;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;gap:12px;padding:26px;text-align:center;overflow:auto}
+  .over h1{font-size:27px;margin:0;font-weight:700}
+  .over .sub{font-size:15px;color:#F0C46A;font-weight:600;margin:-4px 0 2px}
+  .over p{font-size:15px;line-height:1.8;margin:0;color:#D8C3A6;max-width:330px}
+  .over .rate{display:inline-flex;gap:9px;direction:ltr;margin:2px 0}
+  .over .rate i{width:14px;height:14px;border-radius:50%;border:1.5px solid #F0C46A;display:block}
+  .over .rate i.on{background:#F0C46A}
+  .over button{padding:15px 34px;border-radius:30px;border:1px solid #F0C46A66;background:#1E2436;
+    color:#F6E6CE;font-size:17px;font-family:inherit}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="hearts"></div>
+  </div>
+  <div id="goal">افحص 5 رسايل على تليفون المدرسة: آمنة ولا مشبوهة؟ وصلّح الغلطة الإملائية.</div>
+  <div id="card"></div>
+</div>
+<div class="over" id="start">
+  <h1>حامي المدرسة</h1>
+  <div class="sub">لعبة عربي وأمان</div>
+  <p>تليفون المدرسة وصلته 5 رسايل. في كل رسالة: قول آمنة ولا مشبوهة، وبعدها اختار الكلمة المكتوبة صح.</p>
+  <p>عندك 3 قلوب. كل غلطة بتاخد قلب.</p>
+  <button id="go">ابدأ</button>
+</div>
+<div class="over hide" id="end"></div>
+<script>
+"use strict";
+var DATA=[
+ {from:'رقم غريب',
+  msg:'تهانينا! انت كسبت تليفون جديد. اضغط هنا واستلم الجايزة النهاردة.',
+  safe:false,
+  whyBad:'فيها جايزة ولينك واستعجال. دي أشهر طريقة نصب.',
+  whySafe:'',
+  opts:['أنت','انت'], right:0,
+  spell:'«أنت» بهمزة قطع، لأنها من ضمائر الرفع.'},
+ {from:'رقم غريب',
+  msg:'أنا صاحب والدك. سآخذك من المدرسه الساعة 12.',
+  safe:false,
+  whyBad:'شخص غريب بيقول إنه صاحب والدك. لازم تتأكد من باباك نفسه.',
+  whySafe:'',
+  opts:['المدرسه','المدرسة'], right:1,
+  spell:'«المدرسة» بتاء مربوطة في آخرها.'},
+ {from:'الأستاذ خالد',
+  msg:'أنا الأستاذ خالد. الواجب صفحة 14، وأنا مسئول عن تصحيحه بكرة الصبح.',
+  safe:true,
+  whySafe:'مدرس معروف، بيتكلم عن الواجب، ومفيش لينك ولا طلب غريب.',
+  whyBad:'',
+  opts:['مسئول','مسؤول'], right:1,
+  spell:'«مسؤول» همزتها على الواو.'},
+ {from:'ابن خالتك',
+  msg:'افتح هذا الرابط، فيه شئ مهم لازم تشوفه.',
+  safe:false,
+  whyBad:'رابط من غير سبب واضح. متفتحوش قبل ما تسأل اللي بعته.',
+  whySafe:'',
+  opts:['شئ','شيء'], right:1,
+  spell:'«شيء» همزتها على السطر.'},
+ {from:'مجموعة الفصل',
+  msg:'انشاء الله سنذهب إلى المكتبة غدًا الساعة 10.',
+  safe:true,
+  whySafe:'كلام عادي عن المدرسة، ومفيش لينك ولا طلب.',
+  whyBad:'',
+  opts:['إنشاء الله','إن شاء الله'], right:1,
+  spell:'«إن شاء الله» كلمتان، مش كلمة واحدة.'}
+];
+var N=DATA.length, idx=0, hearts=3, score=0, step='decide', locked=false, asked=0;
+var HEART='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.7-9.3-9.2C1.2 8.2 3.2 5 6.5 5c2 0 3.4 1.1 4.2 2.3l1.3 1.9 1.3-1.9C14.1 6.1 15.5 5 17.5 5c3.3 0 5.3 3.2 3.8 6.8C19.5 16.3 12 21 12 21z"/></svg>';
+var HEART_OFF='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.3-9.2C1.2 8.2 3.2 5 6.5 5c2 0 3.4 1.1 4.2 2.3l1.3 1.9 1.3-1.9C14.1 6.1 15.5 5 17.5 5c3.3 0 5.3 3.2 3.8 6.8C19.5 16.3 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+
+function heartsHtml(){
+  var h='';
+  for(var i=0;i<3;i++) h+='<span style="color:'+(i<hearts?'#E8697A':'#6B5A5A')+'">'+(i<hearts?HEART:HEART_OFF)+'</span>';
+  return h;
+}
+function dotsHtml(){
+  var h='';
+  for(var i=0;i<N;i++) h+='<i class="'+(i<idx?'on':'')+'"></i>';
+  return h;
+}
+function syncHud(){
+  document.getElementById('hearts').innerHTML=heartsHtml();
+  document.getElementById('dots').innerHTML=dotsHtml();
+}
+function esc(s){ return s; }
+
+function renderCard(){
+  var d=DATA[idx], c=document.getElementById('card');
+  var html='';
+  html+='<div class="phone"><div class="sender"><span class="av">✉</span><span>'+d.from+'</span></div>';
+  html+='<div class="msg">'+d.msg+'</div></div>';
+  html+='<div class="q">1) الرسالة دي آمنة ولا مشبوهة؟</div>';
+  html+='<button class="btn" data-dec="safe">آمنة</button>';
+  html+='<button class="btn" data-dec="bad">مشبوهة</button>';
+  html+='<div id="fb1"></div><div id="block2" class="hide"><div class="q">2) فيه كلمة في الرسالة مكتوبة غلط. اختار الصح:</div><div id="opts"></div></div>';
+  c.innerHTML=html;
+  var bs=c.querySelectorAll('[data-dec]');
+  for(var i=0;i<bs.length;i++) bs[i].onclick=function(){ decide(this.getAttribute('data-dec')); };
+  syncHud();
+}
+function decide(kind){
+  if(locked) return; locked=true;
+  var d=DATA[idx], ok=(kind==='safe')===d.safe;
+  var bs=document.querySelectorAll('[data-dec]');
+  for(var i=0;i<bs.length;i++){
+    bs[i].disabled=true;
+    var k=bs[i].getAttribute('data-dec');
+    if((k==='safe')===d.safe) bs[i].classList.add('ok'); else if(k===kind) bs[i].classList.add('bad');
+  }
+  asked++; if(ok) score++; else hearts--;
+  var fb=document.getElementById('fb1');
+  fb.className='fb '+(ok?'good':'bad');
+  fb.innerHTML=(ok?'<b>صح.</b> ':'<b>غلط.</b> الرسالة '+(d.safe?'آمنة':'مشبوهة')+'. ')+(d.safe?d.whySafe:d.whyBad);
+  syncHud();
+  var opts=document.getElementById('opts'), h='';
+  for(var j=0;j<d.opts.length;j++) h+='<button class="btn" data-opt="'+j+'">'+d.opts[j]+'</button>';
+  opts.innerHTML=h;
+  document.getElementById('block2').classList.remove('hide');
+  var ob=opts.querySelectorAll('[data-opt]');
+  for(var m=0;m<ob.length;m++) ob[m].onclick=function(){ spell(parseInt(this.getAttribute('data-opt'),10)); };
+  locked=false;
+}
+function spell(pick){
+  if(locked) return; locked=true;
+  var d=DATA[idx], ok=(pick===d.right);
+  var ob=document.querySelectorAll('[data-opt]');
+  for(var i=0;i<ob.length;i++){
+    ob[i].disabled=true;
+    var j=parseInt(ob[i].getAttribute('data-opt'),10);
+    if(j===d.right) ob[i].classList.add('ok'); else if(j===pick) ob[i].classList.add('bad');
+  }
+  asked++; if(ok) score++; else hearts--;
+  var fb=document.createElement('div');
+  fb.className='fb '+(ok?'good':'bad');
+  fb.innerHTML=(ok?'<b>صح.</b> ':'<b>غلط.</b> الصح «'+d.opts[d.right]+'». ')+d.spell;
+  document.getElementById('block2').appendChild(fb);
+  syncHud();
+  var nb=document.createElement('button');
+  nb.className='btn go';
+  nb.textContent = (idx>=N-1) ? 'شوف النتيجة' : 'الرسالة اللي بعدها';
+  nb.onclick=function(){ next(); };
+  document.getElementById('block2').appendChild(nb);
+  locked=false;
+}
+function next(){
+  if(hearts<=0){ finish(false); return; }
+  idx++;
+  if(idx>=N){ finish(true); return; }
+  renderCard();
+}
+function finish(win){
+  var ov=document.getElementById('end');
+  var n = win ? Math.max(1,Math.round(score/10*5)) : 0;
+  var rate='<span class="rate">';
+  for(var i=0;i<5;i++) rate+='<i class="'+(i<n?'on':'')+'"></i>';
+  rate+='</span>';
+  ov.innerHTML='<h1>'+(win?'كسبت: حميت المدرسة':'خسرت')+'</h1>'+rate+
+    '<p>'+(win?('جاوبت '+score+' من 10 صح.<br>الرسايل اللي فحصتها: 5 من 5')
+             :('القلوب خلصت في الرسالة '+(idx+1)+' من 5.<br>جاوبت '+score+' من '+asked+' صح قبل كده'))+'</p>'+
+    '<button id="again">من الأول</button>'+
+    '<p style="font-size:12px;color:#8C8878;margin-top:2px">© جمال أيمن 2026</p>';
+  ov.classList.remove('hide');
+  document.getElementById('again').onclick=function(){ reset(); };
+  document.getElementById('hud').classList.add('hide');
+  document.getElementById('goal').classList.add('hide');
+}
+function reset(){
+  idx=0; hearts=3; score=0; locked=false; asked=0;
+  document.getElementById('end').classList.add('hide');
+  document.getElementById('start').classList.add('hide');
+  document.getElementById('hud').classList.remove('hide');
+  document.getElementById('goal').classList.remove('hide');
+  renderCard();
+}
+document.getElementById('go').onclick=function(){ reset(); };
+document.getElementById('hud').classList.add('hide');
+document.getElementById('goal').classList.add('hide');
+syncHud();
+</script>
+</body>
+</html>
