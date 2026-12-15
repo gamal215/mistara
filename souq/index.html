@@ -36,7 +36,7 @@ function layout(){
   DPR=Math.min(2,window.devicePixelRatio||1);
   cv.width=Math.floor(W*DPR); cv.height=Math.floor(H*DPR);
   cv.style.width=W+'px'; cv.style.height=H+'px';
-  basketH=Math.min(168,H*0.22); basketTop=H-basketH-18;
+  basketH=Math.min(168,H*0.22); basketTop=H-basketH-34;
   queueY=Math.min(230,H*0.30);
   queueSlot=[];
   var qn=3, qw=Math.min(96,(W-64)/qn), gap=10;
@@ -257,9 +257,8 @@ function overlay(){
   var og=ctx.createLinearGradient(0,0,0,H);
   og.addColorStop(0,'rgba(10,7,5,0.94)'); og.addColorStop(0.5,'rgba(10,7,5,0.88)'); og.addColorStop(0.78,'rgba(10,7,5,0.45)'); og.addColorStop(1,'rgba(10,7,5,0.20)');
   ctx.fillStyle=og; ctx.fillRect(0,0,W,H);
-  var fb=ctx.createLinearGradient(0,H-46,0,H);
-  fb.addColorStop(0,'rgba(10,7,5,0)'); fb.addColorStop(1,'rgba(10,7,5,0.88)');
-  ctx.fillStyle=fb; ctx.fillRect(0,H-46,W,46);
+  ctx.fillStyle='rgba(10,7,5,0.94)'; ctx.fillRect(0,H-26,W,26);
+  ctx.strokeStyle='rgba(246,230,206,0.16)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,H-26); ctx.lineTo(W,H-26); ctx.stroke();
 }
 function startScreen(){
   ctx.save(); overlay();
@@ -273,7 +272,7 @@ function startScreen(){
   ctx.globalAlpha=0.6+0.4*Math.sin(performance.now()/420);
   txt('المس الشاشة عشان تبدأ',W/2,Math.min(cy+222,basketTop-58),18,'#ffd479','center','700');
   ctx.globalAlpha=1;
-  txt('© جمال أيمن ٢٠٢٦',W/2,H-14,12,'rgba(246,230,206,0.8)','center','600');
+  txt('© جمال أيمن 2026',W/2,H-9,12,'rgba(246,230,206,0.85)','center','600');
   ctx.restore();
 }
 function overScreen(){
@@ -288,7 +287,7 @@ function overScreen(){
   ctx.globalAlpha=0.6+0.4*Math.sin(performance.now()/420);
   txt('المس عشان تلعب من الأول',W/2,basketTop-58,17,'#ffd479','center','700');
   ctx.globalAlpha=1;
-  txt('© جمال أيمن ٢٠٢٦',W/2,H-14,12,'rgba(246,230,206,0.8)','center','600');
+  txt('© جمال أيمن 2026',W/2,H-9,12,'rgba(246,230,206,0.85)','center','600');
   ctx.restore();
 }
 function render(){
