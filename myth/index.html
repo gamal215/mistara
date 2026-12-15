@@ -40,6 +40,9 @@
     padding:7px 14px;border-radius:20px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
   #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
   #overlay p.g{color:#F0C46A;font-weight:600}
+  #overlay .sub{font-size:14px;color:#F0C46A;font-weight:600;margin:-6px 0 2px}
+  #overlay button.ghost{background:transparent;border:1px solid #F0C46A44;color:#D8C3A6;
+    font-size:15px;padding:11px 24px;margin-top:2px}
   .hide{display:none!important}
 </style>
 </head>
@@ -54,7 +57,8 @@
 <div id="toast"></div>
 <button id="btnlight">نوّر</button>
 <div id="overlay">
-  <h1>الميزان — ليلة المشاعل</h1>
+  <h1>الميزان</h1>
+  <p class="sub">الليلة الأولى: المشاعل</p>
   <p class="g">الهدف: وصّل النور للمقام اللي في آخر المعبد.</p>
   <p>نوّر خمس مشاعل في الطريق، وبعدها ادخل المقام قبل الفجر.<br>الظل بيلف في الضلمة: لو لمسك هيطفي مشعل من اللي نوّرتهم ويتأخر عليك.</p>
   <button id="go">ابدأ الليلة</button>
@@ -544,9 +548,13 @@ function finish(win){
   ov.innerHTML='<h1>'+(win?'كسبت الليلة':'خسرت الليلة')+'</h1>'+
     rateDots(n)+
     '<p>'+(win?('وصّلت النور للمقام<br>5 من 5 مشاعل · باقي '+Math.ceil(timeLeft)+' ثانية'):('نوّرت '+lit+' من 5 مشاعل<br>وصل الفجر قبل ما تدخل المقام'))+'</p>'+
+    (win?'<p class="sub">نوّرت المشاعل. فاضل توصّل الحطب.</p>':'')+
     '<p style="font-size:12px;color:#8C8878">© جمال أيمن 2026</p>'+
-    '<button id="again">من الأول</button>';
+    (win?'<button id="next">المستوى اللي بعده</button>':'')+
+    '<button id="again"'+(win?' class="ghost"':'')+'>من الأول</button>';
   document.getElementById('again').onclick=function(){ reset(); };
+  var nb=document.getElementById('next');
+  if(nb) nb.onclick=function(){ location.href='https://gamal215.github.io/myth/'; };
 }
 function reset(){
   lit=0; timeLeft=NIGHT; running=true; over=false; won=false; hitFlash=0; allLit=false;
