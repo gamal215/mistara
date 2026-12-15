@@ -26,6 +26,10 @@ var CSS=[
 'background:rgba(8,10,14,.66);border:1px solid rgba(255,255,255,.18)}',
 '.hud-quest{position:absolute;top:58px;left:8px;width:184px;padding:8px 10px 9px;border-radius:10px;',
 'background:linear-gradient(180deg,rgba(24,32,42,.88),rgba(11,15,20,.92));border:1px solid rgba(255,255,255,.18)}',
+'.hud-quest.min{width:auto;max-width:168px;padding:5px 9px 6px}',
+'.hud-quest.min .hud-q-s,.hud-quest.min .hud-q-b{display:none}',
+'.hud-quest.min .hud-q-t{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+'.hud-quest.min .hud-q-t:after{content:" ⌄";color:#8FA0B2}',
 '.hud-q-t{font-size:12.5px;font-weight:700;color:#F0D9A6}',
 '.hud-qc{direction:ltr;unicode-bidi:isolate;display:inline-block}',
 '.hud-q-s{font-size:11px;color:#D6DBE1;margin-top:2px}',
@@ -123,6 +127,16 @@ function mount(o){
    '</div>';
   document.body.appendChild(root);
   var $=function(s){return root.querySelector(s)};
+  // quest card takes too much of a 360 screen: shrink it to a pill after 5s, tap to open again
+  (function(){
+    var q=$('.hud-quest');if(!q)return;
+    var timer=setTimeout(function(){q.classList.add('min')},o.questCollapseMs||5000);
+    q.addEventListener('click',function(e){
+      if(e.target.closest('.hud-q-b'))return;
+      q.classList.toggle('min');
+      clearTimeout(timer);
+    });
+  })();
   var joy=$('.hud-joy'),knob=$('.hud-knob');
   var ax={x:0,y:0},joyOn=false,joyId=null;
   function setAxis(x,y){
