@@ -50,6 +50,17 @@
   .over .rate i.on{background:#F0C46A}
   .over button{padding:15px 34px;border-radius:30px;border:1px solid #F0C46A66;background:#1E2436;
     color:#F6E6CE;font-size:17px;font-family:inherit}
+  @media (max-height:700px){
+    #app{padding:9px 12px 12px;gap:8px}
+    #goal{font-size:12px;line-height:1.5}
+    .phone{padding:11px 13px 12px;border-radius:16px}
+    .sender{font-size:11.5px;margin-bottom:5px}
+    .sender .av{width:19px;height:19px;font-size:11px}
+    .msg{font-size:16.5px;line-height:1.7}
+    .q{font-size:14px;margin:2px 0 0}
+    .btn{padding:10px 10px;font-size:15.5px;margin:6px 0 0;border-radius:12px}
+    .fb{font-size:13px;line-height:1.6;margin:8px 0 0;padding:8px 10px}
+  }
   .hide{display:none!important}
 </style>
 </head>
@@ -59,14 +70,14 @@
     <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
     <div id="hearts"></div>
   </div>
-  <div id="goal">افحص 5 رسايل على تليفون المدرسة: آمنة ولا مشبوهة؟ وصلّح الغلطة الإملائية.</div>
+  <div id="goal">افحص ٥ رسايل على تليفون المدرسة: آمنة ولا مشبوهة؟ وصلّح الغلطة الإملائية.</div>
   <div id="card"></div>
 </div>
 <div class="over" id="start">
   <h1>حامي المدرسة</h1>
   <div class="sub">لعبة عربي وأمان</div>
-  <p>تليفون المدرسة وصلته 5 رسايل. في كل رسالة: قول آمنة ولا مشبوهة، وبعدها اختار الكلمة المكتوبة صح.</p>
-  <p>عندك 3 قلوب. كل غلطة بتاخد قلب.</p>
+  <p>تليفون المدرسة وصلته ٥ رسايل. في كل رسالة: حدّد آمنة ولا مشبوهة، وبعدها اختار الكلمة المكتوبة صح.</p>
+  <p>عندك ٣ قلوب. كل غلطة بتاخد قلب.</p>
   <button id="go">ابدأ</button>
 </div>
 <div class="over hide" id="end"></div>
@@ -81,14 +92,14 @@ var DATA=[
   opts:['أنت','انت'], right:0,
   spell:'«أنت» بهمزة قطع، لأنها من ضمائر الرفع.'},
  {from:'رقم غريب',
-  msg:'أنا صاحب والدك. سآخذك من المدرسه الساعة 12.',
+  msg:'أنا صاحب والدك. سآخذك من المدرسه الساعة ١٢.',
   safe:false,
   whyBad:'شخص غريب بيقول إنه صاحب والدك. لازم تتأكد من باباك نفسه.',
   whySafe:'',
   opts:['المدرسه','المدرسة'], right:1,
   spell:'«المدرسة» بتاء مربوطة في آخرها.'},
  {from:'الأستاذ خالد',
-  msg:'أنا الأستاذ خالد. الواجب صفحة 14، وأنا مسئول عن تصحيحه بكرة الصبح.',
+  msg:'أنا الأستاذ خالد. الواجب صفحة ١٤، وأنا مسئول عن تصحيحه بكرة الصبح.',
   safe:true,
   whySafe:'مدرس معروف، بيتكلم عن الواجب، ومفيش لينك ولا طلب غريب.',
   whyBad:'',
@@ -102,7 +113,7 @@ var DATA=[
   opts:['شئ','شيء'], right:1,
   spell:'«شيء» همزتها على السطر.'},
  {from:'مجموعة الفصل',
-  msg:'انشاء الله سنذهب إلى المكتبة غدًا الساعة 10.',
+  msg:'انشاء الله سنذهب إلى المكتبة غدًا الساعة ١٠.',
   safe:true,
   whySafe:'كلام عادي عن المدرسة، ومفيش لينك ولا طلب.',
   whyBad:'',
@@ -127,17 +138,18 @@ function syncHud(){
   document.getElementById('hearts').innerHTML=heartsHtml();
   document.getElementById('dots').innerHTML=dotsHtml();
 }
+function ar(n){ return String(n).replace(/[0-9]/g,function(c){ return '٠١٢٣٤٥٦٧٨٩'[+c]; }); }
 function esc(s){ return s; }
 
 function renderCard(){
   var d=DATA[idx], c=document.getElementById('card');
   var html='';
-  html+='<div class="phone"><div class="sender"><span class="av">✉</span><span>'+d.from+'</span></div>';
+  html+='<div class="phone"><div class="sender"><span class="av"><svg viewBox="0 0 24 24" width="12" height="12"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>'+d.from+'</span></div>';
   html+='<div class="msg">'+d.msg+'</div></div>';
-  html+='<div class="q">1) الرسالة دي آمنة ولا مشبوهة؟</div>';
+  html+='<div class="q">١) الرسالة دي آمنة ولا مشبوهة؟</div>';
   html+='<button class="btn" data-dec="safe">آمنة</button>';
   html+='<button class="btn" data-dec="bad">مشبوهة</button>';
-  html+='<div id="fb1"></div><div id="block2" class="hide"><div class="q">2) فيه كلمة في الرسالة مكتوبة غلط. اختار الصح:</div><div id="opts"></div></div>';
+  html+='<div id="fb1"></div><div id="block2" class="hide"><div class="q">٢) فيه كلمة في الرسالة مكتوبة غلط. اختار الصح:</div><div id="opts"></div></div>';
   c.innerHTML=html;
   var bs=c.querySelectorAll('[data-dec]');
   for(var i=0;i<bs.length;i++) bs[i].onclick=function(){ decide(this.getAttribute('data-dec')); };
@@ -200,8 +212,8 @@ function finish(win){
   for(var i=0;i<5;i++) rate+='<i class="'+(i<n?'on':'')+'"></i>';
   rate+='</span>';
   ov.innerHTML='<h1>'+(win?'كسبت: حميت المدرسة':'خسرت')+'</h1>'+rate+
-    '<p>'+(win?('جاوبت '+score+' من 10 صح.<br>الرسايل اللي فحصتها: 5 من 5')
-             :('القلوب خلصت في الرسالة '+(idx+1)+' من 5.<br>جاوبت '+score+' من '+asked+' صح قبل كده'))+'</p>'+
+    '<p>'+(win?('جاوبت '+ar(score)+' من ١٠ صح.<br>الرسايل اللي فحصتها: ٥ من ٥')
+             :('القلوب التلاتة خلصت عند الرسالة '+ar(idx+1)+' من ٥.<br>جاوبت '+ar(score)+' من '+ar(asked)+' صح'))+'</p>'+
     '<button id="again">من الأول</button>'+
     '<p style="font-size:12px;color:#8C8878;margin-top:2px">© جمال أيمن 2026</p>';
   ov.classList.remove('hide');
