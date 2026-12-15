@@ -209,9 +209,8 @@ function update(dt){
     if(!c.spawned){ c.spawned=true; }
     want.push(c);
     if(!c.judged && dtn<-0.26){
-      c.judged=true; c.missed=true; misses++; combo=0; if(tNow>10) hearts--;
+      c.judged=true; c.missed=true; misses++; combo=0; if(tNow>10) hearts=Math.max(0,hearts-1);
       parts.push({x:c.lane*laneW+laneW/2,y:hitY,life:0.5,col:'#e8697a',label:'فاتت'});
-      if(hearts<=0) endSong(false);
     }
   }
   notes=want;
@@ -363,6 +362,11 @@ function hud(){
     txt(String(combo),W/2,30,20,'#ffd479','center','700');
     txt('كومبو',W/2,50,10,'rgba(255,212,121,0.55)','center','600');
   }
+  if(hearts<=0){
+    ctx.globalAlpha=0.55+0.45*Math.sin(performance.now()/500);
+    txt('القلوب خلصت — كمّل للنهاية',W/2,84,12,'#e8697a','center','700');
+    ctx.globalAlpha=1;
+  }
   // progress
   var p=Math.max(0,Math.min(1,tNow/songLen));
   ctx.fillStyle='rgba(255,255,255,0.10)'; ctx.fillRect(12,64,W-24,3);
@@ -394,13 +398,13 @@ function startScreen(){
   ctx.globalAlpha=1;
   ctx.fillStyle='rgba(8,6,12,0.80)'; ctx.fillRect(0,0,W,H);
   // the drum itself, up top
-  var dy=H*0.145;
+  var dy=H*0.132;
   for(var q=0;q<3;q++){
     var ph=((performance.now()/1000/2.2)+q/3)%1;
     ctx.strokeStyle='rgba(255,196,110,'+((1-ph)*0.16)+')'; ctx.lineWidth=1.2;
     ctx.beginPath(); ctx.ellipse(W/2,dy,58*(1+ph*0.9),20*(1+ph*0.9),0,0,7); ctx.stroke();
   }
-  drumAt(W/2,dy,44,Math.pow(1-beatPhase,3)*0.5);
+  drumAt(W/2,dy,H*0.0625,Math.pow(1-beatPhase,3)*0.5);
   var cy=H*0.30;
   txt('طبلة',W/2,cy,46,'#f6e6ce','center','700');
   txt('لعبة إيقاع',W/2,cy+38,16,'#ffd479','center','600');
@@ -409,7 +413,7 @@ function startScreen(){
   txt('بتوصل فيه الخط الدهبي.',W/2,cy+140,15,'rgba(246,230,206,0.85)','center','600');
   txt('٣ قلوب. النوتة اللي تفوت بتاخد قلب.',W/2,cy+176,14,'rgba(246,230,206,0.6)','center','600');
   ctx.globalAlpha=0.6+0.4*Math.sin(performance.now()/420);
-  txt('المس الشاشة عشان تبدأ',W/2,H*0.72,17,'#ffd479','center','700');
+  txt('المس الشاشة عشان تبدأ',W/2,cy+246,18,'#ffd479','center','700');
   ctx.globalAlpha=1;
   txt('© جمال أيمن ٢٠٢٦',W/2,H-26,12,'rgba(246,230,206,0.45)','center','600');
   ctx.restore();
@@ -422,8 +426,8 @@ function overScreen(){
   txt('نقاطك',W/2,cy+52,13,'rgba(246,230,206,0.6)','center','600');
   txt(String(score),W/2,cy+92,50,'#ffd479','center','700');
   txt('أفضل نتيجة: '+best,W/2,cy+134,14,'rgba(246,230,206,0.75)','center','600');
-  txt('مظبوط: '+ar(perfect)+'   قريب: '+ar(good)+'   فاتت: '+ar(misses),W/2,cy+164,14,'rgba(246,230,206,0.75)','center','600');
-  txt('أطول كومبو: '+ar(maxCombo),W/2,cy+190,14,'rgba(246,230,206,0.75)','center','600');
+  txt('مظبوط: '+perfect+'   قريب: '+good+'   فاتت: '+misses,W/2,cy+164,14,'rgba(246,230,206,0.75)','center','600');
+  txt('أطول كومبو: '+maxCombo,W/2,cy+190,14,'rgba(246,230,206,0.75)','center','600');
   ctx.globalAlpha=0.6+0.4*Math.sin(performance.now()/420);
   txt('المس عشان تلعب من الأول',W/2,H*0.74,17,'#ffd479','center','700');
   ctx.globalAlpha=1;
@@ -445,7 +449,7 @@ function render(){
     if(tNow<0){
       var c=Math.ceil(-tNow);
       ctx.save(); ctx.globalAlpha=0.9;
-      txt(c>0?ar(c):'اضرب!',W/2,H*0.42,64,'#ffd479','center','700');
+      txt(c>0?String(c):'اضرب!',W/2,H*0.42,64,'#ffd479','center','700');
       txt('استعد',W/2,H*0.42-70,15,'rgba(246,230,206,0.7)','center','600');
       ctx.restore();
     }
