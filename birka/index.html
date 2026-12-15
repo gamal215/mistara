@@ -185,31 +185,31 @@ function pondArt(){
     ctx.beginPath(); ctx.arc(x,y,R,0,7); ctx.stroke(); ctx.setLineDash([]);
   }
   ctx.fillStyle='rgba(24,52,30,0.55)';
-  ctx.beginPath(); ctx.ellipse(x,y+10,36,20,0,0,7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x,y+11,45,26,0,0,7); ctx.fill();
   ctx.beginPath();
   for(var i=0;i<=16;i++){
     var a=i/16*Math.PI*2, wr=1+0.06*Math.sin(a*3+1.2)+0.05*Math.cos(a*5);
-    var wx=x+Math.cos(a)*31*wr, wy=y+Math.sin(a)*18*wr;
+    var wx=x+Math.cos(a)*40*wr, wy=y+Math.sin(a)*24*wr;
     if(i===0) ctx.moveTo(wx,wy); else ctx.lineTo(wx,wy);
   }
   ctx.closePath();
-  var wg=ctx.createLinearGradient(x-20,y-14,x+18,y+16);
+  var wg=ctx.createLinearGradient(x-26,y-18,x+23,y+21);
   wg.addColorStop(0,'#79cfe0'); wg.addColorStop(0.5,'#3d93a9'); wg.addColorStop(1,'#1d5668');
   ctx.fillStyle=wg; ctx.fill();
   ctx.strokeStyle='rgba(200,245,255,0.55)'; ctx.lineWidth=1.8; ctx.stroke();
-  ctx.save(); ctx.beginPath(); ctx.ellipse(x,y,31,18,0,0,7); ctx.clip();
+  ctx.save(); ctx.beginPath(); ctx.ellipse(x,y,40,24,0,0,7); ctx.clip();
   ctx.strokeStyle='rgba(255,255,255,0.55)'; ctx.lineWidth=2;
-  for(var r2=0;r2<3;r2++){ var pr=7+r2*7+((t*9)%7);
+  for(var r2=0;r2<3;r2++){ var pr=9+r2*9+((t*9)%8);
     ctx.beginPath(); ctx.ellipse(x-2,y,pr,pr*0.5,0,0,7); ctx.stroke(); }
   ctx.fillStyle='rgba(255,255,255,0.35)';
-  ctx.beginPath(); ctx.ellipse(x-9,y-7,9,4,-0.5,0,7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x-11,y-9,12,5,-0.5,0,7); ctx.fill();
   ctx.restore();
   ctx.strokeStyle='#4f9b45'; ctx.lineWidth=2;
   for(var rd=0;rd<3;rd++){
-    var ra=-0.5+rd*0.42, bx2=x+Math.cos(ra)*30, by2=y+Math.sin(ra)*18;
+    var ra=-0.5+rd*0.42, bx2=x+Math.cos(ra)*39, by2=y+Math.sin(ra)*23;
     ctx.beginPath(); ctx.moveTo(bx2,by2); ctx.lineTo(bx2+3,by2-11); ctx.stroke();
   }
-  ctx.fillStyle='#4f9b45'; ctx.beginPath(); ctx.ellipse(x+10,y-4,8,5.5,0.4,0,7); ctx.fill();
+  ctx.fillStyle='#4f9b45'; ctx.beginPath(); ctx.ellipse(x+13,y-5,10,6.5,0.4,0,7); ctx.fill();
   if(!pond.placed&&!drag){
     ctx.fillStyle='rgba(255,226,150,0.96)'; ctx.beginPath(); ctx.arc(x,y-30,13,0,7); ctx.fill();
     txt('اسحبني',x,y-25,9,'#3a2a08','center','700');
@@ -247,7 +247,7 @@ function footer(){
   txt('© جمال أيمن 2026',W/2,H-9,12,'rgba(246,230,206,0.85)','center','600');
 }
 function overlay(){
-  ctx.fillStyle='rgba(6,10,7,0.96)'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(6,10,7,0.985)'; ctx.fillRect(0,0,W,H);
 }
 function star(cx,cy,r,on){
   ctx.beginPath();
@@ -281,7 +281,7 @@ function hud(){
 }
 function startScreen(){
   ctx.save(); overlay();
-  var cy=Math.max(96,H*0.20);
+  var cy=Math.max(120,(H-226)/2+22);
   txt('البركة',W/2,cy,40,'#f6e6ce','center','700');
   txt('البركة بتطلّع دهب، وكل مبنى جوّا الدايرة',W/2,cy+40,14,'rgba(246,230,206,0.88)','center','600');
   txt('إنتاجه ×2.2، والبركة نفسها بتكبر معاهم.',W/2,cy+62,14,'rgba(246,230,206,0.88)','center','600');
@@ -295,13 +295,15 @@ function startScreen(){
 }
 function overScreen(){
   ctx.save(); overlay();
-  var cy=Math.max(80,Math.min(H*0.17,land.y+land.h*0.42));
+  var cy=Math.max(110,(H-206)/2+22);
   txt('خلص الحصاد',W/2,cy,30,'#f6e6ce','center','700');
   txt('الدهب',W/2,cy+34,12,'rgba(246,230,206,0.6)','center','600');
   txt(String(Math.round(gold)),W/2,cy+78,46,'#ffd479','center','700');
   for(var i=0;i<3;i++) star(W/2-40+i*40,cy+112,15,i<stars);
-  txt('أحسن مكان كان يجيب: '+Math.round(bestPossible*RUN),W/2,cy+154,13,'rgba(246,230,206,0.85)','center','600');
+  var ceilV=Math.max(Math.round(bestPossible*RUN),best);
+  txt('أحسن مكان كان يجيب: '+ceilV,W/2,cy+154,13,'rgba(246,230,206,0.85)','center','600');
   txt('أحسن نتيجة ليك: '+best,W/2,cy+176,13,'rgba(246,230,206,0.65)','center','600');
+  if(ceilV<=best) txt('يعني حطيت البركة في أحسن مكان',W/2,cy+198,12,'rgba(255,212,121,0.8)','center','600');
   ctx.globalAlpha=0.6+0.4*Math.sin(performance.now()/420);
   txt('المس عشان تلعب من الأول',W/2,land.y+land.h-24,17,'#ffd479','center','700');
   ctx.globalAlpha=1;
@@ -380,7 +382,7 @@ function up(e){
   e.preventDefault();
   drag=false;
   if(!inLand(pond.x,pond.y)){ pond.x=lastOK.x; pond.y=lastOK.y; }
-  pond.placed=true;
+  pond.placed=true; dragOK=true;
 }
 cv.addEventListener('mousedown',down); cv.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
 cv.addEventListener('touchstart',down,{passive:false}); cv.addEventListener('touchmove',move,{passive:false}); window.addEventListener('touchend',up,{passive:false});
