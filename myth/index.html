@@ -21,17 +21,18 @@
   .rate i.on{background:#F0C46A;box-shadow:0 0 14px #F0C46A88}
   #btnlight{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);width:96px;height:96px;
     border-radius:50%;border:1px solid #F0C46A55;background:#1A121999;color:#F0C46A;font-size:16px;
-    opacity:.25;transition:opacity .25s,transform .12s}
+    opacity:.62;transition:opacity .25s,transform .12s}
   #btnlight.on{opacity:1;box-shadow:0 0 24px #F0C46A66}
+  #btnlight:active{transform:scale(.94)}
   #btnlight:active{transform:translateX(-50%) scale(.94)}
   #overlay{position:fixed;inset:0;background:#0B070Ddd;display:flex;flex-direction:column;
     justify-content:center;align-items:center;gap:14px;color:#F6E6CE;text-align:center;padding:24px}
   #overlay h1{font-size:26px;margin:0;font-weight:600}
-  #overlay p{font-size:15px;line-height:1.7;margin:0;color:#D8C3A6;max-width:320px}
+  #overlay p{font-size:16px;line-height:1.65;margin:0;color:#E0CDB2;max-width:352px}
   #overlay .stars{font-size:30px;letter-spacing:6px;color:#F0C46A}
   #overlay{overflow:auto}
-  #overlay button{margin-top:8px;padding:14px 34px;border-radius:30px;border:1px solid #F0C46A66;
-    background:#1E1620;color:#F6E6CE;font-size:17px}
+  #overlay button{margin-top:8px;padding:17px 46px;min-height:58px;min-width:214px;border-radius:30px;border:1px solid #F0C46A66;
+    background:#1E1620;color:#F6E6CE;font-size:19px;font-weight:600;touch-action:manipulation}
   #goal{position:fixed;top:42px;left:0;right:0;text-align:center;color:#F6E6CE;font-size:13.5px;
     line-height:1.5;padding:0 16px;pointer-events:none;text-shadow:0 1px 6px #000;opacity:.9}
   #goal.hot{color:#F0C46A;font-size:15px;font-weight:600}
@@ -40,6 +41,7 @@
     padding:7px 14px;border-radius:20px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
   #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
   #overlay p.g{color:#F0C46A;font-weight:600}
+  #overlay .credit{font-size:12px;color:#8C8878;margin-top:10px}
   #overlay .sub{font-size:14px;color:#F0C46A;font-weight:600;margin:-6px 0 2px}
   #overlay button.ghost{background:transparent;border:1px solid #F0C46A44;color:#D8C3A6;
     font-size:15px;padding:11px 24px;margin-top:2px}
@@ -60,8 +62,9 @@
   <h1>الميزان</h1>
   <p class="sub">الليلة الأولى: المشاعل</p>
   <p class="g">الهدف: وصّل النور للمقام اللي في آخر المعبد.</p>
-  <p>نوّر خمس مشاعل في الطريق، وبعدها ادخل المقام قبل الفجر.<br>الظل بيلف في الضلمة: لو لمسك هيطفي مشعل من اللي نوّرتهم ويتأخر عليك.</p>
+  <p>نوّر خمس مشاعل في الطريق،<br>وبعدها ادخل المقام قبل الفجر.<br>الظل بيلف في الضلمة،<br>ولو لمسك هيطفي مشعل.</p>
   <button id="go">ابدأ الليلة</button>
+  <p class="credit">© جمال أيمن 2026</p>
 </div>
 <script>
 
