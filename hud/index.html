@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>HUD kit — ساحة تجربة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23111a22'/%3E%3Crect x='3' y='4' width='10' height='3' fill='%23E8574A'/%3E%3Crect x='3' y='9' width='6' height='2' fill='%2382AA6C'/%3E%3C/svg%3E">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0B1016}
+body{position:relative;font-family:"Noto Kufi Arabic","Segoe UI",system-ui,Tahoma,Arial,sans-serif}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+#note{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#8FA0B0;font-size:13px;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<script src="hud.js"></script>
+<script>
+'use strict';
+var cv=document.getElementById('cv'),c=cv.getContext('2d');
+var W=0,H=0,DPR=1;
+function resize(){
+  DPR=Math.min(2,window.devicePixelRatio||1);
+  W=cv.clientWidth;H=cv.clientHeight;
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  c.setTransform(DPR,0,0,DPR,0,0);c.imageSmoothingEnabled=false;
+}
+window.addEventListener('resize',resize);resize();
+
+var hero={x:180,y:300,r:9,hp:1276,max:1276,spd:1};
+var gems=[],parts=[],slashes=[],t0=performance.now(),got=0,coins=251669,keys=87,gemsCur=20700,lvl=60;
+for(var i=0;i<5;i++)gems.push({x:40+Math.random()*(W-80),y:120+Math.random()*(H-320),got:false,t:Math.random()*6});
+var floorTiles=[];
+for(var y=0;y<Math.ceil(H/32);y++)for(var x=0;x<Math.ceil(W/32);x++)floorTiles.push({x:x*32,y:y*32,v:(x*7+y*13)%5});
+
+var SK={
+ fire:'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l3 6 2 3-5 5-5-5 2-3z" fill="#E0703A"/><path d="M8 6l1.6 3.4L8 13l-1.6-3.6z" fill="#F6C48A"/></svg>',
+ shield:'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l6 2v5c0 4-3 6-6 7-3-1-6-3-6-7V3z" fill="#7FD3F0"/><path d="M8 4v8" stroke="#0B1016" stroke-width="1.4"/></svg>',
+ speed:'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 4h8l-2 4 2 4H2z" fill="#82AA6C"/><path d="M10 6h4v4h-4z" fill="#82AA6C" opacity=".7"/></svg>',
+ heal:'<svg width="16" height="16" viewBox="0 0 16 16"><rect x="6" y="2" width="4" height="12" fill="#C08A3E"/><rect x="2" y="6" width="12" height="4" fill="#C08A3E"/></svg>'
+};
+var hud=HUD.mount({
+  name:'أمير', level:lvl, hp:{cur:hero.hp,max:hero.max}, ping:216,
+  quest:{title:'الزجاج المعتم',sub:'اجمع الزجاج المعتم',cur:0,total:5},
+  currencies:[{icon:'key',v:keys},{icon:'gem',v:gemsCur},{icon:'coin',v:coins}],
+  cards:[{name:'ظل',level:1,color:'#8FA3C0'},{name:'جمر',level:2,color:'#E08A4A'},null,null],
+  skills:[
+    {name:'نار',color:'#E0703A',cooldown:4000,icon:SK.fire,onUse:function(){burst(hero.x,hero.y,'#E0703A',18)}},
+    {name:'درع',color:'#7FD3F0',cooldown:6000,icon:SK.shield,onUse:function(){burst(hero.x,hero.y,'#7FD3F0',14)}},
+    {name:'سرعة',color:'#82AA6C',cooldown:8000,icon:SK.speed,onUse:function(){hero.boost=performance.now()+2500;burst(hero.x,hero.y,'#82AA6C',10)}},
+    {name:'شفاء',color:'#C08A3E',cooldown:9000,icon:SK.heal,onUse:function(){hero.hp=Math.min(hero.max,hero.hp+260);hud.setHP(hero.hp,hero.max);burst(hero.x,hero.y,'#C08A3E',12)}}
+  ],
+  attackName:'هجوم',
+  onAttack:function(){slashes.push({x:hero.x,y:hero.y,t:performance.now()});
+    coins+=Math.floor(Math.random()*40+8);hud.setCurrency(2,coins)},
+  onContinue:function(){got=0;hud.setQuest(0,5);gems.forEach(function(g){g.got=false})},
+  onBag:function(){hud.setQuest(got,5)},
+  onJump:function(){hero.y-=26;burst(hero.x,hero.y,'#B9C6D4',8)},
+  onDodge:function(){hero.x+=Math.random()<0.5?-30:30;burst(hero.x,hero.y,'#B9C6D4',8)},
+  onHome:function(){hero.x=W/2;hero.y=H*0.45}
+});
+function burst(x,y,col,n){
+  for(var i=0;i<n;i++){var a=Math.random()*6.283,s=1+Math.random()*2.4;
+    parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,col:col})}
+}
+function loop(now){
+  var dt=Math.min(32,now-t0);t0=now;
+  var ax=hud.axis(),spd=hero.spd*(hero.boost&&now<hero.boost?2.1:1);
+  hero.x+=ax.x*dt*0.16*spd;hero.y+=ax.y*dt*0.16*spd;
+  hero.x=Math.max(12,Math.min(W-12,hero.x));hero.y=Math.max(70,Math.min(H-70,hero.y));
+  if(now%1000<20)hero.hp=Math.max(200,hero.hp-1);
+  hud.setHP(hero.hp,hero.max);
+  if(Math.random()<0.004)hud.setPing(180+Math.floor(Math.random()*70));
+  // floor
+  c.fillStyle='#0B1016';c.fillRect(0,0,W,H);
+  for(var i=0;i<floorTiles.length;i++){var f=floorTiles[i];
+    c.fillStyle=['#141C22','#131A20','#161F25','#12181E','#151D23'][f.v];
+    c.fillRect(f.x,f.y,32,32);
+    if(f.v===2){c.fillStyle='#1B262D';c.fillRect(f.x+6,f.y+8,4,4);c.fillRect(f.x+20,f.y+18,3,3)}
+  }
+  // gems
+  for(var g=0;g<gems.length;g++){var gm=gems[g];if(gm.got)continue;
+    gm.t+=0.05;
+    var bob=Math.sin(gm.t)*3;
+    c.fillStyle='#7FD3F0';c.beginPath();c.moveTo(gm.x,gm.y-8+bob);c.lineTo(gm.x+7,gm.y+bob);
+    c.lineTo(gm.x,gm.y+8+bob);c.lineTo(gm.x-7,gm.y+bob);c.closePath();c.fill();
+    if(Math.hypot(gm.x-hero.x,gm.y-hero.y)<18){gm.got=true;got++;hud.setQuest(got,5);
+      hud.setCurrency(1,gemsCur+=320);burst(gm.x,gm.y,'#7FD3F0',12);
+      if(got>=5){hud.setQuest(5,5,'الزجاج المعتم','المهمة اكتملت')}}
+  }
+  // hero
+  c.fillStyle='#DCE6D6';c.fillRect(hero.x-6,hero.y-6,12,12);
+  c.fillStyle='#152423';c.fillRect(hero.x-3,hero.y-3,6,5);
+  c.fillStyle='#C08A3E';c.fillRect(hero.x-4,hero.y+2,8,4);
+  // slash
+  for(var s=slashes.length-1;s>=0;s--){var sl=slashes[s],age=(now-sl.t)/260;
+    if(age>1){slashes.splice(s,1);continue}
+    c.strokeStyle='rgba(239,230,206,'+(1-age)+')';c.lineWidth=3;
+    c.beginPath();c.arc(sl.x,sl.y,16+age*26,-0.9,0.9);c.stroke();
+  }
+  // particles
+  for(var p=parts.length-1;p>=0;p--){var q=parts[p];
+    q.x+=q.vx;q.y+=q.vy;q.vy+=0.05;q.life-=0.035;
+    if(q.life<=0){parts.splice(p,1);continue}
+    c.globalAlpha=Math.max(0,q.life);c.fillStyle=q.col;c.fillRect(q.x-2,q.y-2,4,4);c.globalAlpha=1;
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+window.__hud=hud;
+</script>
+</body>
+</html>
