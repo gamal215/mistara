@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#23211C">
+<title>Act Normal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%2323211C'/%3E%3Crect x='4' y='5' width='8' height='3' fill='%23B0A392'/%3E%3Crect x='4' y='10' width='8' height='4' fill='%238A7D6C'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#23211C;
+  font-family:"Geeza Pro","Noto Naskh Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  user-select:none;-webkit-user-select:none}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
+#hud{position:fixed;top:0;right:0;left:0;padding:10px 12px 0;display:flex;gap:8px;align-items:center;pointer-events:none}
+#hud .box{background:rgba(35,33,28,.72);border:1px solid rgba(176,163,146,.28);border-radius:10px;padding:6px 9px}
+#sus{flex:1}
+#sus .lbl{display:flex;justify-content:space-between;font-size:11px;color:#B0A392;margin-bottom:4px}
+#sus .bar{height:9px;border-radius:5px;background:rgba(97,91,80,.55);overflow:hidden;direction:rtl}
+#sus .bar i{display:block;height:100%;width:0%;background:linear-gradient(180deg,#C8776A,#8A3B32);transition:width .18s}
+#time{font-size:20px;font-weight:700;color:#E6DED2;min-width:56px;text-align:center;direction:ltr}
+#pad{position:fixed;right:10px;left:10px;bottom:38px;display:flex;gap:8px}
+#pad button{flex:1;min-height:64px;border-radius:14px;border:1px solid rgba(176,163,146,.35);
+  background:linear-gradient(180deg,rgba(78,66,51,.96),rgba(56,56,50,.96));color:#E6DED2;
+  font-family:inherit;font-size:15px;font-weight:700;padding:6px 4px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px}
+#pad button:active{transform:scale(.97);background:linear-gradient(180deg,rgba(97,91,80,.98),rgba(78,66,51,.98))}
+#pad button svg{display:block}
+#credit{position:fixed;right:0;left:0;bottom:0;height:30px;display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:#8A7D6C;background:#1B1916;border-top:1px solid rgba(176,163,146,.14);direction:ltr}
+#end{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(27,25,22,.86);z-index:20}
+#end.on{display:flex}
+#end .card{width:min(330px,88vw);background:#23211C;border:1px solid rgba(176,163,146,.3);border-radius:16px;
+  padding:20px 16px;text-align:center;color:#E6DED2}
+#end h1{margin:0 0 8px;font-size:26px}
+#end p{margin:0 0 16px;font-size:14px;color:#B0A392;line-height:1.6}
+#end button{width:100%;min-height:58px;border-radius:12px;border:0;background:#8A7D6C;color:#23211C;
+  font-family:inherit;font-size:17px;font-weight:800}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(27,25,22,.9);z-index:25}
+#start.off{display:none}
+#start .card{width:min(330px,88vw);background:#23211C;border:1px solid rgba(176,163,146,.3);border-radius:16px;
+  padding:20px 16px;text-align:center;color:#E6DED2}
+#start h1{margin:0 0 10px;font-size:27px;letter-spacing:.5px}
+#start p{margin:0 0 8px;font-size:14px;line-height:1.7;color:#B0A392}
+#start b{color:#E6DED2}
+#start button{margin-top:12px;width:100%;min-height:58px;border-radius:12px;border:0;background:#B0A392;
+  color:#23211C;font-family:inherit;font-size:18px;font-weight:800}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div class="box" id="time">60</div>
+  <div class="box" id="sus"><div class="lbl"><span>الشك</span><span id="susv">0</span></div><div class="bar"><i id="susb"></i></div></div>
+</div>
+<div id="pad">
+  <button id="bHand"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M8 3h3v9H8zM11 3h2v9h-2zM7 10h7v4H7zM8 14h6v5H8z" fill="#E6DED2"/></svg><span>ارفع إيد</span></button>
+  <button id="bJump"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 2l5 6h-3v4H9V8H6z" fill="#E6DED2"/><path d="M7 17h8v3H7z" fill="#E6DED2"/></svg><span>اقفز</span></button>
+  <button id="bHide"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M6 4h10v7H6zM4 12h14v7H4z" fill="#E6DED2"/></svg><span>اتخبّى</span></button>
+</div>
+<div id="end"><div class="card"><h1 id="endt">العين مسكتك</h1><p id="endp"></p><button id="again">من الأول</button></div></div>
+<div id="start"><div class="card"><h1>Act Normal</h1>
+  <p><b>إنت اللي واقف في النص.</b> الحشد حواليك بيعمل حركة — قلّدها بسرعة من غير ما تبان.</p>
+  <p>لو حركتك غلط أو وقفت ساكن وسط ناس بتتحرك، <b>الشك</b> بيزيد. كمّل 60 ثانية من غير ما توصل 100.</p>
+  <button id="go">يلا بينا</button></div></div>
+<div id="credit">© جمال أيمن 2026</div>
+<script>
+var cv=document.getElementById('c'),c=cv.getContext('2d'),W=360,H=800,DPR=1;
+function resize(){
+  DPR=Math.min(3,window.devicePixelRatio||1);
+  W=window.innerWidth;H=window.innerHeight;
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  c.setTransform(DPR,0,0,DPR,0,0);c.imageSmoothingEnabled=false;
+}
+window.addEventListener('resize',resize);resize();
+// palette from style card #30 "Act Normal" (matte clay, flat studio light, no outline)
+var P={bg:'#615B50',ink:'#23211C',mid:'#383832',floor:'#4E4233',lit:'#8A7D6C',hi:'#B0A392'};
+var POSES=['idle','hand','jump','hide'];
+var G={};
+function mkFigure(x,y,sc,row,isPlayer){
+  return {x:x,y:y,sc:sc,row:row,player:!!isPlayer,pose:'idle',poseT:0,sway:Math.random()*6.283};
+}
+function reset(){
+  G={
+    t:0,left:60,sus:0,over:null,crowdPose:'idle',poseAt:0,windowMs:1250,
+    playerPose:'idle',judged:true,figs:[],lastHit:0,ok:0,bad:0
+  };
+  var back=[[64,300],[175,292],[288,302]];
+  var mid=[[56,430],[175,440],[292,432]];
+  var front=[[100,566],[256,560]];
+  back.forEach(function(p){G.figs.push(mkFigure(p[0],p[1],0.95,0,false))});
+  mid.forEach(function(p,i){G.figs.push(mkFigure(p[0],p[1],1.22,1,i===1))});
+  front.forEach(function(p){G.figs.push(mkFigure(p[0],p[1],1.5,2,false))});
+  document.getElementById('end').classList.remove('on');
+  document.getElementById('susb').style.width='0%';
+  document.getElementById('susv').textContent='0';
+  document.getElementById('time').textContent='60';
+  G.startAt=performance.now();
+  setCrowd('idle',true);
+}
+function setCrowd(p,instant){
+  G.crowdPose=p;G.poseAt=performance.now();
+  G.figs.forEach(function(f){
+    if(f.player)return;
+    f.pose=p;f.poseT=performance.now();
+  });
+  G.playerPose='idle';
+  G.judged=false;
+}
+function judge(){
+  if(G.judged)return;
+  G.judged=true;
+  if(G.playerPose===G.crowdPose){G.sus=Math.max(0,G.sus-8);G.ok++}
+  else{G.sus=Math.min(100,G.sus+(G.playerPose==='idle'?14:18));G.bad++;G.lastHit=performance.now()}
+  if(G.sus>=100&&!G.over)endGame(false);
+}
+function tap(p){
+  if(G.over)return;
+  G.playerPose=p;
+  var me=G.figs.filter(function(f){return f.player})[0];
+  me.pose=p;me.poseT=performance.now();
+}
+function endGame(win){
+  G.over=win?'win':'lose';
+  document.getElementById('endt').textContent=win?'عدّيت الليلة':'العين مسكتك';
+  document.getElementById('endp').textContent=win
+    ? '60 ثانية كاملة من غير ما حد يشك فيك. جولة تانية؟'
+    : 'الشك وصل 100. الحشد حسّ بيك. جرّب تاني.';
+  document.getElementById('end').classList.add('on');
+}
+document.getElementById('bHand').addEventListener('click',function(){tap('hand')});
+document.getElementById('bJump').addEventListener('click',function(){tap('jump')});
+document.getElementById('bHide').addEventListener('click',function(){tap('hide')});
+document.getElementById('again').addEventListener('click',function(){reset()});
+document.getElementById('go').addEventListener('click',function(){
+  document.getElementById('start').classList.add('off');reset();
+});
+function loop(now){
+  var dt=Math.min(40,now-(G.prev||now));G.prev=now;
+  if(!G.over){
+    var el=(now-G.startAt)/1000;
+    G.left=Math.max(0,60-el);
+    document.getElementById('time').textContent=String(Math.ceil(G.left));
+    if(!G.judged&&now-G.poseAt>G.windowMs)judge();
+    if(now-G.poseAt>2600){
+      var r=Math.random();
+      var next=r<0.4?'hand':(r<0.72?'jump':'hide');
+      if(next===G.crowdPose)next=next==='hand'?'jump':'hand';
+      setCrowd(next);
+    }
+    var sv=Math.round(G.sus);
+    document.getElementById('susb').style.width=sv+'%';
+    document.getElementById('susv').textContent=String(sv);
+    if(G.left<=0&&!G.over)endGame(true);
+  }
+  draw(now);
+  requestAnimationFrame(loop);
+}
+function figure(x,y,sc,pose,poseT,sway,isPlayer,now){
+  var t=Math.min(1,(now-poseT)/170);
+  var lift=0,crouch=0,armUp=(pose==='hand'),hide=(pose==='hide');
+  if(pose==='jump')lift=(15+7*Math.sin(Math.min(1,t)*Math.PI))*sc;   // held in the air, not a blink
+  if(hide)crouch=13*sc*t;
+  var bob=Math.sin(now/620+sway)*1.2*sc;
+  c.fillStyle='rgba(24,22,18,.34)';
+  c.beginPath();c.ellipse(x,y+9*sc,16*sc,5*sc,0,0,6.283);c.fill();
+  var bx=x,by=y-crouch-lift+bob;
+  var bw=30*sc,bh=(hide?32:40)*sc;
+  // torso: chunky matte body, shoulders wider, no outline
+  c.fillStyle=P.ink;
+  c.fillRect(bx-bw/2,by-bh,bw,bh);
+  c.fillRect(bx-bw/2-3*sc,by-bh,bw+6*sc,10*sc);
+  c.fillStyle=P.mid;
+  c.fillRect(bx-bw/2,by-bh,bw*0.44,bh);
+  c.fillRect(bx-bw/2-3*sc,by-bh,(bw+6*sc)*0.44,10*sc);
+  // legs
+  c.fillStyle=P.ink;
+  c.fillRect(bx-11*sc,by,9*sc,(hide?8:12)*sc);
+  c.fillRect(bx+2*sc,by,9*sc,(hide?8:12)*sc);
+  // head
+  var hy=by-bh-9*sc;
+  c.fillStyle=P.ink;
+  c.beginPath();c.arc(bx,hy,9*sc,0,6.283);c.fill();
+  c.fillStyle=P.lit;
+  c.beginPath();c.arc(bx-2.5*sc,hy-2*sc,3.6*sc,0,6.283);c.fill();
+  // arms: the move has to read at a glance
+  c.fillStyle=P.ink;
+  if(armUp){
+    c.fillRect(bx+bw/2-2*sc,hy-22*sc,6.5*sc,30*sc);
+    c.fillStyle=P.mid;c.fillRect(bx+bw/2-2.5*sc,hy-27*sc,8*sc,9*sc);
+  }else if(hide){
+    c.fillRect(bx-bw/2-3*sc,by-bh+12*sc,7*sc,14*sc);
+    c.fillRect(bx+bw/2-4*sc,by-bh+12*sc,7*sc,14*sc);
+    c.fillStyle=P.mid;c.fillRect(bx-bw/2-2*sc,by-bh+9*sc,bw+4*sc,7*sc);
+  }else{
+    c.fillRect(bx-bw/2-3*sc,by-bh+11*sc,6.5*sc,20*sc);
+    c.fillRect(bx+bw/2-3.5*sc,by-bh+11*sc,6.5*sc,20*sc);
+  }
+  if(isPlayer){
+    c.strokeStyle='rgba(176,163,146,.55)';c.lineWidth=1.5;
+    c.beginPath();c.ellipse(x,y+10*sc,19*sc,6.5*sc,0,0,6.283);c.stroke();
+  }
+}
+function draw(now){
+  // concrete wall
+  var g=c.createLinearGradient(0,0,0,H*0.42);
+  g.addColorStop(0,'#6B655A');g.addColorStop(1,'#575145');
+  c.fillStyle=g;c.fillRect(0,0,W,H*0.42);
+  c.fillStyle='rgba(35,33,28,.20)';
+  for(var wy=0;wy<H*0.42;wy+=34)c.fillRect(0,wy,W,1);
+  for(var wx=0;wx<W;wx+=70)c.fillRect(wx,0,1,H*0.42);
+  // floor
+  var fg=c.createLinearGradient(0,H*0.40,0,H);
+  fg.addColorStop(0,'#4E4233');fg.addColorStop(1,'#3B3228');
+  c.fillStyle=fg;c.fillRect(0,H*0.40,W,H*0.60);
+  c.fillStyle='rgba(35,33,28,.22)';c.fillRect(0,H*0.40,W,2);
+  for(var i=0;i<5;i++){
+    var y0=H*0.40+i*(H*0.60)/5;
+    c.fillStyle='rgba(35,33,28,'+(0.06+0.03*i)+')';c.fillRect(0,y0,W,1);
+  }
+  // crowd, back row first
+  var order=G.figs.slice().sort(function(a,b){return a.row-b.row});
+  order.forEach(function(f){
+    figure(f.x,f.y,f.sc,f.pose,f.poseT,f.sway,f.player,now);
+  });
+  // the eye that watches: a soft warm glow top-right, no text
+  var eg=c.createRadialGradient(W-30,60,4,W-30,60,120);
+  eg.addColorStop(0,'rgba(176,163,146,.13)');eg.addColorStop(1,'rgba(176,163,146,0)');
+  c.fillStyle=eg;c.fillRect(0,0,W,220);
+  // vignette
+  var vg=c.createRadialGradient(W/2,H*0.5,H*0.3,W/2,H*0.5,H*0.85);
+  vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(27,25,22,.55)');
+  c.fillStyle=vg;c.fillRect(0,0,W,H);
+}
+reset();
+requestAnimationFrame(loop);
+Object.defineProperty(window,'__g',{get:function(){return G}});
+</script>
+</body>
+</html>
