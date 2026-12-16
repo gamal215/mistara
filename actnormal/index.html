@@ -266,16 +266,26 @@ function draw(now){
     figure(f.x,f.y,f.sc,f.pose,f.poseT,f.sway,f.player,now);
   });
   drawEye(now);
-  if(G.sus>60){
-    var pulse=(G.sus-60)/40*(0.5+0.5*Math.sin(now/220));
-    var rg=c.createRadialGradient(W/2,H*0.5,H*0.26,W/2,H*0.5,H*0.72);
-    rg.addColorStop(0,'rgba(138,59,50,0)');rg.addColorStop(1,'rgba(138,59,50,'+(0.42*pulse).toFixed(3)+')');
-    c.fillStyle=rg;c.fillRect(0,0,W,H);
-  }
   // vignette
   var vg=c.createRadialGradient(W/2,H*0.5,H*0.3,W/2,H*0.5,H*0.85);
   vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(27,25,22,.55)');
   c.fillStyle=vg;c.fillRect(0,0,W,H);
+  // suspicion closes in from the frame edge, after the vignette so it reads
+  if(G.sus>60){
+    var pulse=Math.min(1,(G.sus-60)/25)*(0.62+0.38*Math.sin(now/220));
+    var a=(0.55*pulse).toFixed(3);
+    var d=H*0.15, e=W*0.15, red='rgba(150,58,48,';
+    var gs=[
+      [c.createLinearGradient(0,0,0,d),0,0,W,d],
+      [c.createLinearGradient(0,H,0,H-d),0,H-d,W,d],
+      [c.createLinearGradient(0,0,e,0),0,0,e,H],
+      [c.createLinearGradient(W,0,W-e,0),W-e,0,e,H]
+    ];
+    gs.forEach(function(g){
+      g[0].addColorStop(0,red+a+')');g[0].addColorStop(1,red+'0)');
+      c.fillStyle=g[0];c.fillRect(g[1],g[2],g[3],g[4]);
+    });
+  }
 }
 reset();
 requestAnimationFrame(loop);
