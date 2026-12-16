@@ -260,6 +260,7 @@
       <button class="ghost add" id="addBtn" type="button">أضف حاجة مجانية</button>
     </div>
     <p class="built" id="built"></p>
+    <p class="built" id="srcstatus"></p>
   </header>
 
   <div class="featured" id="featuredBlock">
@@ -3295,7 +3296,7 @@ var MORE8 = [
       results.forEach(function(r){
         if(r.error) errs.push(r.cfg.section);
         (r.items || []).forEach(function(it){
-          it.section = r.cfg.section; it.sectionNote = r.cfg.note;
+          if(!it.section){ it.section = r.cfg.section; it.sectionNote = r.cfg.note; }
           if(!it.kind) it.kind = r.cfg.kind || 'game';
           all.push(it);
         });
@@ -3306,10 +3307,59 @@ var MORE8 = [
       state.errors = errs;
       if(all.length){ try{ localStorage.setItem('freehub3:lastok', String(Date.now())); }catch(e){} }
       render();
+      renderSrcStatus();
     });
   }
 
   // ---------- التصفية ----------
+  // ---------- مصدر واحد: ملف مبني في build، مفيش fetch لـAPI وقت التحميل ----------
+  var LIVE_META = null;
+  function liveSection(x){
+    var st = String(x.store || '');
+    if(st.indexOf('Epic') > -1) return 'Epic Games Store — مجاني دلوقتي';
+    if(st.indexOf('GitHub') > -1) return 'إصدارات جديدة من المشاريع المفتوحة';
+    if(st.indexOf('Archive') > -1) return 'ألعاب قديمة بتتلعب في المتصفح (أرشيف رسمي)';
+    return 'لينكات رسمية';
+  }
+  SOURCES.unshift({
+    key:'live', section:'عروض بتتحدث لوحدها', note:'من الملف المبني في build · لينكات رسمية بس', kind:'game',
+    load:function(){
+      return fetchJSON('data/live.json', 20000).then(function(j){
+        LIVE_META = j;
+        return (j.publishable || []).map(function(x, i){
+          var tags = [];
+          if(x.region === 'EG') tags.push('متاح في مصر');
+          else if(x.region === 'global') tags.push('عالمي');
+          if(x.ends) tags.push('لحد ' + x.ends);
+          return { id:'live' + i + '-' + String(x.url).slice(-24), kind:'game', type:'f2p',
+                   section:liveSection(x), sectionNote:'',
+                   title:x.title, sub:x.desc || '', img:'', url:x.url,
+                   end:null, value:0, published:0, plats:[], tags:tags,
+                   cta:'افتح الصفحة الرسمية', srcN:x.store || 'المصدر', srcU:x.url,
+                   acq:(x.ends ? 'مجاني لحد ' + x.ends : 'لينك رسمي') };
+        });
+      });
+    }
+  });
+  SOURCES.forEach(function(src){ if(src.key !== 'live'){ src.load = function(){ return Promise.resolve([]); }; } });
+
+  function renderSrcStatus(){
+    var el = $('srcstatus'); if(!el) return;
+    if(!LIVE_META){ el.textContent = ''; return; }
+    var bits = [];
+    var g = String(LIVE_META.generated_at || '').slice(0, 10);
+    if(g) bits.push('الملف اتولد: ' + g);
+    var srcs = LIVE_META.sources || {};
+    Object.keys(srcs).forEach(function(k){
+      var s = srcs[k] || {};
+      if(s.status === 'error'){
+        var w = String(s.last_success || '').slice(0, 10);
+        bits.push('بيانات ' + (s.label || k) + ' آخر تحديث ناجح: ' + (w || 'مفيش'));
+      }
+    });
+    el.textContent = bits.join(' · ');
+  }
+
   var TABS = [
     {k:'all',  n:'الكل'},
     {k:'game', n:'ألعاب'},
