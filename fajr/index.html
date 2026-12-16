@@ -793,7 +793,7 @@ function addBirds(t){
 }
 /* ================= state ================= */
 var P={x:0,y:0,z:0,vx:0,vy:0,vz:0,yaw:0,air:false,light:1,motes:0,walkPh:0,flyHold:false,prog:0,started:false,ended:false};
-var CAM={yaw:0,pitch:-0.06,dist:9.0,x:0,y:0,z:0,lx:0,ly:0,lz:0};
+var CAM={yaw:0,pitch:-0.06,dist:11.0,x:0,y:0,z:0,lx:0,ly:0,lz:0};
 var GLV=[],VBO_GL,CNT_GL=0;
 var SKY={zen:[0,0,0],hor:[0,0,0],sun:[0,0,0],sunDir:[0,0,0],cldLit:[0,0,0],cldSh:[0,0,0],fog:[0,0,0],stars:0};
 function mixc(a,b,t){return [lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];}
@@ -947,11 +947,13 @@ function updateCam(dt){
   var cp=Math.cos(CAM.pitch);
   var dx=Math.sin(CAM.yaw)*cp,dy=Math.sin(CAM.pitch),dz=Math.cos(CAM.yaw)*cp;
   var wantx=P.x-dx*CAM.dist,wanty=pivotY-dy*CAM.dist,wantz=P.z-dz*CAM.dist;
+  var gh=surfaceAt(wantx,wantz);
+  if(gh!==null&&wanty<gh+1.6)wanty=gh+1.6;
   var k=1-Math.pow(0.0006,dt);
   CAM.x=lerp(CAM.x,wantx,k);CAM.y=lerp(CAM.y,wanty,k);CAM.z=lerp(CAM.z,wantz,k);
   CAM.lx=lerp(CAM.lx,P.x+dx*8,k);CAM.ly=lerp(CAM.ly,pivotY+dy*8,k);CAM.lz=lerp(CAM.lz,P.z+dz*8,k);
   var sp=Math.hypot(P.vx,P.vz);
-  CAM.dist=lerp(CAM.dist,9.0+clamp(sp*0.18,0,3.4),1-Math.pow(0.2,dt));
+  CAM.dist=lerp(CAM.dist,11.0+clamp(sp*0.18,0,3.4),1-Math.pow(0.2,dt));
 }
 /* ================= audio ================= */
 var AU={ctx:null,master:null,wind:null,windF:null,on:false,next:0,step:0};
@@ -1319,10 +1321,12 @@ function init(){
   initMotes();initBirds();initPuffs();
   loadGame();
   var b0=BEACONS[0];
-  P.x=b0.x;P.z=b0.z-ISL[0].r*0.72;P.y=(surfaceAt(P.x,P.z)||0);
-  P.yaw=Math.atan2(b0.x-P.x,b0.z-P.z);
-  CAM.yaw=P.yaw;CAM.pitch=-0.03;
-  CAM.x=P.x-Math.sin(CAM.yaw)*9;CAM.y=P.y+2.5;CAM.z=P.z-Math.cos(CAM.yaw)*9;
+  var outA=Math.PI;
+  P.x=b0.x+Math.sin(outA)*ISL[0].r*0.55;P.z=b0.z+Math.cos(outA)*ISL[0].r*0.80;
+  P.y=(surfaceAt(P.x,P.z)||ISL[0].y);
+  P.yaw=outA;
+  CAM.yaw=outA;CAM.pitch=-0.02;
+  CAM.x=P.x-Math.sin(CAM.yaw)*11;CAM.y=P.y+2.6;CAM.z=P.z-Math.cos(CAM.yaw)*11;
   CAM.lx=P.x;CAM.ly=P.y+1.95;CAM.lz=P.z;
   VBO_SKY=makeBuf(new Float32Array([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1]));
   var S=2600;
