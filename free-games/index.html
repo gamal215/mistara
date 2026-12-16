@@ -4052,6 +4052,22 @@ var MORE13 = [
   "note": "بدائل احترافية مجانية للبرامج المدفوعة",
   "items": [
    {
+    "t": "Blender",
+    "s": "٣D كامل: موديلنج وأنيميشن ورندر ومونتاج — مجاني ومفتوح المصدر للأبد.",
+    "u": "https://www.blender.org/download/",
+    "img": "libimg/soft2-blender-org.svg?v=2",
+    "k": "soft",
+    "tags": [
+     "3D",
+     "أنيميشن",
+     "رندر"
+    ],
+    "cta": "حمّل",
+    "srcN": "Blender Foundation",
+    "srcU": "https://www.blender.org/download/",
+    "acq": "مجاني بالكامل · مفتوح المصدر"
+   },
+   {
     "t": "HandBrake",
     "s": "تحويل وضغط الفيديو لأي جهاز بجودة محترمة.",
     "u": "https://handbrake.fr/",
@@ -4284,6 +4300,7 @@ var MORE13 = [
   ]
  }
 ];
+
 
 var MORE12 = [
  {
@@ -6328,7 +6345,8 @@ var MORE10 = [
       }
     }
     var imgSrc = (it.img && !isNsfw(it)) ? it.img : (stored || coverFor(it));
-    var thumb = '<div class="thumb"><img loading="lazy" src="'+esc(imgSrc)+'" alt="" ' +
+    var local = /^(libimg\/|data:image\/svg)/.test(String(imgSrc));
+    var thumb = '<div class="thumb"><img ' + (local ? 'loading="eager" decoding="sync"' : 'loading="lazy"') + ' src="'+esc(imgSrc)+'" alt="" ' +
       'onerror="this.parentNode.textContent=\''+letter+'\'"></div>';
     var tags = (it.tags||[]).slice(0,3).map(function(t){
       var cls = /مجاني|ملكية|مجاني للأبد/.test(t) ? ' free' : '';
