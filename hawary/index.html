@@ -188,11 +188,11 @@ function buildWorld(){
   var lines = [
     {x:640,  y:1420, name:'عم سيد',   line:'النيل هنا على طول، تعالى اقعد شوية.'},
     {x:1180, y:1380, name:'حاجة فاطمة', line:'الخضرة النهاردة غالية والله.'},
-    {x:1500, y:1700, name:'الأسطى محمود', line:'التوكتوك ده بتاعي، بس اركب جرب.'},
+    {x:1500, y:1700, name:'الأسطى محمود', line:'التوكتوك ده بتاعي، اركب جرب.'},
     {x:2020, y:1520, name:'حمادة',    line:'السوق من هنا، لاقي كل حاجة.'},
-    {x:2140, y:1900, name:'سمكة',     line:'السمك طازة دلوقتي، حالاً من المركب.'},
+    {x:2140, y:1900, name:'سمكة',     line:'السمك طازة، لسه جاي من المركب.'},
     {x:900,  y:2200, name:'العمدة',   line:'خد بالك من الحواري الضيقة دي.'},
-    {x:1300, y:900,  name:'وليد',     line:'لو لمّيت الحاجات كلها هبقى معجب بيك.'}
+    {x:1300, y:900,  name:'وليد',     line:'لو لمّيت الحاجات كلها هبقى فخور بيك.'}
   ];
   var kinds = ['man','woman','man','kid','emp','man','girl'];
   for (var n = 0; n < lines.length; n++){
@@ -215,7 +215,7 @@ function buildWorld(){
   });
   addBuilding(scx, scy, scw, sch, 'school');
   buildings[buildings.length - 1].hgt = 42;
-  var kidLines = ['يلا بينا نتأخر', 'الامتحان النهاردة', 'معلش هقعد في الآخر', 'نسيت الكتاب في البيت'];
+  var kidLines = ['يلا بينا هنتأخر', 'الامتحان النهاردة', 'معلش هقعد في الآخر', 'نسيت الكتاب في البيت'];
   for (var kd = 0; kd < 4; kd++){
     npcs.push({x: scx + 20 + kd * 46, y: scy + sch + 34 + (kd % 2) * 22, name: 'تلميذ',
       kind: 'kid', line: kidLines[kd],
@@ -308,7 +308,7 @@ function buildWorld(){
   props.push({t:'microbus', x: 1560, y: 640, s:1});
   for (var bs2 = 0; bs2 < 3; bs2++){
     npcs.push({x: 1450 + bs2 * 22, y: 660, name: '', kind: ['man','woman','emp'][bs2],
-      line: ['المشروع جه؟', 'أنا مستعجل', 'واقف من نص ساعة'][bs2],
+      line: ['الميكروباص جه؟', 'أنا مستعجل', 'واقف من نص ساعة'][bs2],
       c: ['#3b6ea5','#7a3b5d','#5d7a3a'][bs2], t: R()*6.28});
   }
 
@@ -349,7 +349,7 @@ function buildWorld(){
              : kk === 'emp' ? ['shirt','suit'][(R()*2)|0]
              : ['galabeya','shirt'][(R()*2)|0];
       npcs.push({hz: 0.9 + R()*0.26, dress: dr, x: wx, y: wy, name: '', kind: kk,
-        line: ['على فين يا معلم؟','الدنيا زحمة النهاردة','ماشي أروح البيت','البضاعة غليت','سلام عليكم'][(R()*5)|0],
+        line: ['على فين يا معلم؟','الدنيا زحمة النهاردة','ماشي على البيت','البضاعة غليت','سلام عليكم'][(R()*5)|0],
         c: ['#3b6ea5','#8a5a3b','#5d7a3a','#7a3b5d','#3b7a72','#8a6a2f','#5a4a7a'][(R()*7)|0], t: R()*6.28});
       break;
     }
@@ -784,7 +784,7 @@ var hint = null, hintT = 0, hudT = 4;
 function startGame(){
   started = true; hudT = 4;
   startMusic();
-  hint = 'صحابك على نفس الهوت سبوت هيشوفوك';
+  hint = 'صحابك على نفس الشبكة هيشوفوك';
   hintT = 4;
 }
 
@@ -807,7 +807,7 @@ function netInit(){
   fetch('/info').then(function(r){ return r.ok ? r.text() : null; }).then(function(t){
     if (t && /^[0-9.]+$/.test(t.trim())){
       net.online = true; net.ip = t.trim();
-      hint = 'صحابك يفتحوا: http://' + net.ip + ':8080';
+      hint = 'صحابك يفتحوا الرابط ده' + net.ip + ':8080';
       hintT = 4;
     }
   }).catch(function(){});
@@ -2253,9 +2253,9 @@ function frame(ts){
       var bTopScr = bubbleY - cam.y;
       if (bLeftScr < 134 && bTopScr < 176 && bTopScr + 30 > 84) bubbleBlocked = true;
       if (o === nearNpc && dist < 78 && !bubbleBlocked){
-        ctx.font = '12px system-ui,sans-serif';
+        ctx.font = '13px system-ui,sans-serif';
         ctx.textAlign = 'center';
-        var tw = ctx.measureText(o.line).width + 18;
+        var tw = ctx.measureText(o.line).width + 20;
         var bxx = o.x - tw/2, byy = bubbleY;
         ctx.fillStyle = 'rgba(24,16,10,.85)';
         ctx.beginPath();
