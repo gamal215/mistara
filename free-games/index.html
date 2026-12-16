@@ -6969,8 +6969,12 @@ var MORE10 = [
     }
     var imgSrc = (it.img && !isNsfw(it)) ? it.img : (stored || coverFor(it));
     var local = /^libimg\//.test(String(imgSrc));
+    var tileCols = ['#e88f9a', '#7fd1c0', '#8fb8e8', '#e8c97f'];
+    var tileCol = tileCols[hashSeed(String(it.title)) % tileCols.length];
     var thumb = local
-      ? '<div class="thumb" role="img" style="background-image:url(\'' + esc(imgSrc) + '\');background-size:cover;background-position:center;background-repeat:no-repeat"></div>'
+      ? '<div class="thumb" role="img" aria-label="' + esc(it.title) + '" style="background:linear-gradient(135deg,#11171d,#1b252f);display:flex;align-items:center;justify-content:center">' +
+        '<span style="width:64px;height:64px;border-radius:50%;border:2px solid ' + tileCol + ';background:' + tileCol + '1f;color:' + tileCol +
+        ';display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;line-height:1">' + esc(letter) + '</span></div>'
       : '<div class="thumb"><img loading="lazy" src="'+esc(imgSrc)+'" alt="" ' +
         'onerror="this.parentNode.textContent=\''+letter+'\'"></div>';
     var tags = (it.tags||[]).slice(0,3).map(function(t){
