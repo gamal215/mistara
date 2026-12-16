@@ -2053,6 +2053,235 @@ var MORE3 = [
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
     return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 
+var MORE4 = [
+ {
+  "section": "الخفايا — وثائق وأرشيفات وأماكن",
+  "note": "كل مدخل معلّم: موثّق / غير محلول / نظرية · كل اللينكات حكومية أو أرشيفية أو رسمية",
+  "items": [
+   {
+    "t": "CIA — غرفة القراءة (FOIA)",
+    "s": "ملايين صفحات من وثائق الـCIA المفرج عنها رسميًا، ببحث. كل وثيقة عليها تاريخ الإفراج.",
+    "u": "https://www.cia.gov/readingroom/",
+    "img": "libimg/cia-readingroom.svg",
+    "k": "soft",
+    "tags": [
+     "وثائق",
+     "أرشيف",
+     "رسمي",
+     "موثّق"
+    ],
+    "cta": "افتح غرفة القراءة",
+    "srcN": "CIA",
+    "srcU": "https://www.cia.gov/readingroom/",
+    "acq": "أونلاين · تحميل PDF · من غير حساب"
+   },
+   {
+    "t": "FBI Vault",
+    "s": "أرشيف الـFBI الرسمي للملفات المفرج عنها: قضايا مشهورة وملفات شخصية وتقارير قديمة.",
+    "u": "https://vault.fbi.gov/",
+    "img": "libimg/fbi-vault.svg",
+    "k": "soft",
+    "tags": [
+     "وثائق",
+     "أرشيف",
+     "رسمي",
+     "موثّق"
+    ],
+    "cta": "افتح FBI Vault",
+    "srcN": "FBI",
+    "srcU": "https://vault.fbi.gov/",
+    "acq": "أونلاين · تحميل PDF · من غير حساب"
+   },
+   {
+    "t": "NSA — الوثائق المفكّكة السرية",
+    "s": "مبادرات NSA للإفراج عن وثائقها التاريخية، مرتبة بالموضوع والحقبة.",
+    "u": "https://www.nsa.gov/Helpful-Links/NSA-FOIA/Declassification-Transparency-Initiatives/",
+    "img": "libimg/nsa-declass.svg",
+    "k": "soft",
+    "tags": [
+     "وثائق",
+     "أرشيف",
+     "رسمي",
+     "موثّق"
+    ],
+    "cta": "افتح صفحة NSA",
+    "srcN": "NSA",
+    "srcU": "https://www.nsa.gov/Helpful-Links/NSA-FOIA/Declassification-Transparency-Initiatives/",
+    "acq": "أونلاين · تحميل PDF · من غير حساب"
+   },
+   {
+    "t": "الأرشيف الوطني الأمريكي",
+    "s": "أرشيف الحكومة الأمريكية: وثائق وصور وخرائط وسجلات تاريخية للباحثين والطلبة.",
+    "u": "https://www.archives.gov/",
+    "img": "libimg/nara.svg",
+    "k": "soft",
+    "tags": [
+     "أرشيف",
+     "صور",
+     "باحثين",
+     "موثّق"
+    ],
+    "cta": "افتح الأرشيف الأمريكي",
+    "srcN": "National Archives (US)",
+    "srcU": "https://www.archives.gov/",
+    "acq": "أونلاين · تحميل · من غير حساب"
+   },
+   {
+    "t": "الأرشيف الوطني البريطاني",
+    "s": "سجلات بريطانية رسمية من قرون، وفيه أدلة بحث جاهزة للمدارس والجامعات.",
+    "u": "https://www.nationalarchives.gov.uk/",
+    "img": "libimg/uk-archives.svg",
+    "k": "soft",
+    "tags": [
+     "أرشيف",
+     "سجلات",
+     "باحثين",
+     "موثّق"
+    ],
+    "cta": "افتح الأرشيف البريطاني",
+    "srcN": "The National Archives (UK)",
+    "srcU": "https://www.nationalarchives.gov.uk/",
+    "acq": "أونلاين · تحميل · من غير حساب"
+   },
+   {
+    "t": "أرشيف شتازي — ألمانيا",
+    "s": "أرشيف ملفات أجهزة أمن ألمانيا الشرقية السابقة، مفتوح للاطلاع الرسمي بعد سقوط النظام.",
+    "u": "https://www.stasi-unterlagen-archiv.de/",
+    "img": "libimg/stasi.svg",
+    "k": "soft",
+    "tags": [
+     "أرشيف",
+     "تاريخ",
+     "رسمي",
+     "موثّق"
+    ],
+    "cta": "افتح أرشيف شتازي",
+    "srcN": "Bundesarchiv",
+    "srcU": "https://www.stasi-unterlagen-archiv.de/",
+    "acq": "أونلاين · طلب اطلاع · من غير حساب"
+   },
+   {
+    "t": "الماسونية — المحفل المتحد لإنجلترا",
+    "s": "الموقع الرسمي للمحفل المتحد: تاريخ المنظمة وأعضاؤها المعلنون ومواقفها، من المصدر نفسه مش من نظريات.",
+    "u": "https://www.ugle.org.uk/",
+    "img": "libimg/ugle.svg",
+    "k": "soft",
+    "tags": [
+     "تاريخ",
+     "منظمات",
+     "رسمي",
+     "موثّق"
+    ],
+    "cta": "افتح الموقع الرسمي",
+    "srcN": "United Grand Lodge of England",
+    "srcU": "https://www.ugle.org.uk/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "ماتشو بيتشو — اليونسكو",
+    "s": "ملف الموقع الرسمي على قائمة التراث العالمي: تاريخ البناء وأسباب اختفاء المدينة عن الأنظار.",
+    "u": "https://whc.unesco.org/en/list/274",
+    "img": "libimg/machu-picchu.svg",
+    "k": "soft",
+    "tags": [
+     "أماكن",
+     "تراث",
+     "يونسكو",
+     "موثّق"
+    ],
+    "cta": "افتح ملف اليونسكو",
+    "srcN": "UNESCO World Heritage Centre",
+    "srcU": "https://whc.unesco.org/en/list/274",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "جوبكلي تبه — اليونسكو",
+    "s": "أقدم بناء معروف من الحجر قبل الزراعة، وملفه الرسمي على قائمة التراث العالمي.",
+    "u": "https://whc.unesco.org/en/list/1572",
+    "img": "libimg/gobekli.svg",
+    "k": "soft",
+    "tags": [
+     "أماكن",
+     "آثار",
+     "يونسكو",
+     "موثّق"
+    ],
+    "cta": "افتح ملف اليونسكو",
+    "srcN": "UNESCO World Heritage Centre",
+    "srcU": "https://whc.unesco.org/en/list/1572",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "أنغكور — اليونسكو",
+    "s": "مدينة معابد ضخمة اندفنت في الغابة قرون قبل ما تظهر تاني، وملفها الرسمي باليونسكو.",
+    "u": "https://whc.unesco.org/en/list/668",
+    "img": "libimg/angkor.svg",
+    "k": "soft",
+    "tags": [
+     "أماكن",
+     "آثار",
+     "يونسكو",
+     "موثّق"
+    ],
+    "cta": "افتح ملف اليونسكو",
+    "srcN": "UNESCO World Heritage Centre",
+    "srcU": "https://whc.unesco.org/en/list/668",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "مخطوطة فوينيتش — ييل",
+    "s": "كتاب مرسوم بلغة مش مفهومة لحد دلوقتي، ومحفوظ في مكتبة ييل الرقمية بالصور الكاملة. شفرة لسه مش متكسرة.",
+    "u": "https://beinecke.library.yale.edu/collections/highlights/voynich-manuscript",
+    "img": "libimg/voynich.svg",
+    "k": "soft",
+    "tags": [
+     "شفرات",
+     "مخطوطات",
+     "غير محلول",
+     "غير محلول"
+    ],
+    "cta": "افتح مخطوطة فوينيتش",
+    "srcN": "Yale Beinecke Library",
+    "srcU": "https://beinecke.library.yale.edu/collections/highlights/voynich-manuscript",
+    "acq": "أونلاين · صور كاملة · من غير حساب"
+   },
+   {
+    "t": "The Public Domain Review",
+    "s": "مجلة أرشيفية بتنشر كنوز من الملك العام: صور وخرائط وكتب غريبة مع شرح.",
+    "u": "https://publicdomainreview.org/",
+    "img": "libimg/pdr.svg",
+    "k": "soft",
+    "tags": [
+     "أرشيف",
+     "صور",
+     "ملكية عامة",
+     "موثّق"
+    ],
+    "cta": "افتح Public Domain Review",
+    "srcN": "The Public Domain Review",
+    "srcU": "https://publicdomainreview.org/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "Internet Archive",
+    "s": "أرشيف ضخم لمواقع وصور وتسجيلات وكتب، ومصدر أساسي للنسخ القديمة من الصفحات والملفات.",
+    "u": "https://archive.org/",
+    "img": "libimg/ia.svg",
+    "k": "soft",
+    "tags": [
+     "أرشيف",
+     "نسخ قديمة",
+     "مجاني",
+     "موثّق"
+    ],
+    "cta": "افتح Internet Archive",
+    "srcN": "Internet Archive",
+    "srcU": "https://archive.org/",
+    "acq": "أونلاين · تحميل · من غير حساب"
+   }
+  ]
+ }
+];
   function cacheGet(k){
     try{ var raw = localStorage.getItem(CK+k); if(!raw) return null;
       var o = JSON.parse(raw); if(!o || !o.t || Date.now()-o.t > TTL) return null; return o.v;
@@ -2457,7 +2686,7 @@ var MORE3 = [
 
   function staticItems(){
     var out = [];
-    STATIC.concat(MORE, MORE2, MORE3).forEach(function(g){
+    STATIC.concat(MORE, MORE2, MORE3, MORE4).forEach(function(g){
       g.items.forEach(function(it, i){
         var kk = /^(game|app|book|soft)$/.test(it.k) ? it.k : it.k === 'لعبة موبايل' ? 'game' : it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'opp' : it.k === 'فندق' ? 'travel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'money' : 'soft';
         var tt = it.k === 'لعبة موبايل' ? 'port' : it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'grant' : it.k === 'فندق' ? 'hotel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'bank' : 'soft';
