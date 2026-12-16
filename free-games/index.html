@@ -3326,6 +3326,14 @@ var MORE8 = [
     load:function(){
       return fetchJSON('data/live.json', 20000).then(function(j){
         LIVE_META = j;
+        try{
+          var slim = {generated_at:j.generated_at, sources:{}};
+          Object.keys(j.sources||{}).forEach(function(k){
+            var v = j.sources[k] || {};
+            slim.sources[k] = {label:v.label, status:v.status, last_success:v.last_success};
+          });
+          localStorage.setItem('freehub3:livemeta', JSON.stringify(slim));
+        }catch(e){}
         return (j.publishable || []).map(function(x, i){
           var tags = [];
           if(x.region === 'EG') tags.push('متاح في مصر');
@@ -3342,6 +3350,11 @@ var MORE8 = [
     }
   });
   SOURCES.forEach(function(src){ if(src.key !== 'live'){ src.load = function(){ return Promise.resolve([]); }; } });
+
+  try{
+    var _lm = localStorage.getItem('freehub3:livemeta');
+    if(_lm && !LIVE_META) LIVE_META = JSON.parse(_lm);
+  }catch(e){}
 
   function renderSrcStatus(){
     var el = $('srcstatus'); if(!el) return;
@@ -3977,6 +3990,7 @@ var MORE8 = [
     if(e.key === 'Escape'){ $('reader').hidden = true; $('play').hidden = true; }
   });
   renderLib();
+  renderSrcStatus();
 
   buildWorkbar();
   initChrome();
