@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الديب ويب والدارك ويب — دليل تعليمي</title>
+<meta name="description" content="شرح تعليمي للفرق بين الديب ويب والدارك ويب، وكيف يعمل Tor، والاستخدامات القانونية، وقواعد الأمان. بدون أي روابط لأسواق أو خدمات غير قانونية.">
+<style>
+  :root{--bg:#0c1014;--card:#161e26;--line:#26323d;--text:#e8eef4;--muted:#8fa3b3;--gold:#e8c07d;--teal:#39c6a4}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:radial-gradient(900px 420px at 80% -10%,#16303a 0%,transparent 60%),var(--bg);
+    color:var(--text);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.9;-webkit-text-size-adjust:100%}
+  .wrap{max-width:700px;margin:0 auto;padding:22px 16px 70px}
+  h1{font-size:24px;margin:4px 0 6px}
+  h1 span{color:var(--gold)}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 16px}
+  h2{font-size:18px;margin:24px 0 8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+  .card p{margin:0 0 8px}
+  .card p:last-child{margin:0}
+  ul{margin:6px 0 0;padding-inline-start:20px}
+  li{margin:0 0 6px}
+  .warn{border-color:#4a3a22;background:#1d1810}
+  .warn b{color:#f0d3a8}
+  .rule{border-color:#3a2a2c;background:#1b1416}
+  a{color:#8fb8d6}
+  .back{display:inline-block;margin-bottom:10px;color:var(--muted);text-decoration:none;font-size:12.5px}
+  .foot{font-size:11.5px;color:#6f7f8c;margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+  .src{display:block;text-decoration:none;border:1px solid #2f6f61;color:#bfeedf;border-radius:9px;padding:9px 12px;margin-top:8px;font-size:13.5px}
+  .src span{display:block;color:#8fa3b3;font-size:11.5px;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">→ رجوع لصفحة «مجاني»</a>
+  <h1>الديب ويب والدارك ويب <span>·</span> دليل تعليمي</h1>
+  <p class="lead">الصفحة دي شرح بس: إيه الفرق، وإزاي بيشتغل، ومين بيستخدمه قانونيًا، وإيه قواعد الأمان. مفيش هنا ولا لينك لسوق أو خدمة غير قانونية — ولا هيكون.</p>
+
+  <h2>١. الفرق الحقيقي</h2>
+  <div class="card">
+    <p><b>الديب ويب</b> مش مكان مخيف: هو أي حاجة محركات البحث مش بتفهرسها. إيميلك، حسابك البنكي، صفحاتك في أنظمة المدرسة، قواعد بيانات الجامعات، أرشيفات الصحف القديمة، محتوى جوه تطبيقات. ده الجزء الأكبر من الويب، وبتستخدمه كل يوم من غير ما تسميه.</p>
+    <p><b>الدارك ويب</b> جزء صغير جدًا محتاج شبكة توجيه خاصة (Tor) عشان توصل له، لأن العنوان مش بيتحل في نظام DNS العادي. مش كل الدارك ويب غير قانوني، ومش كل اللي عليه مفيد — التصنيف الحقيقي بيبقى حسب اللي بتعمله، مش حسب الشبكة اللي بتوصل بيها.</p>
+  </div>
+
+  <h2>٢. إزاي بيشتغل Tor</h2>
+  <div class="card">
+    <p>Traffic بيمشي في تلات محطات (relays): مدخل، وسط، ومخرج. كل محطة بتشيل طبقة تشفير واحدة بس، فمفيش محطة واحدة بتعرف مين إنت وعمّال توصل لإيه في نفس الوقت.</p>
+    <p>المخرج هو آخر محطة، وهو الوحيد اللي بيشوف الطلب لبره الشبكة — ولو الموقع مش مشفّر (http)، المخرج يقدر يشوف المحتوى. ده سبب إن Tor مش بديل عن تشفير الموقع نفسه.</p>
+  </div>
+
+  <h2>٣. استخدامات قانونية حقيقية</h2>
+  <div class="card">
+    <ul>
+      <li><b>صحافة:</b> مؤسسات زي BBC وProPublica بتفتح نسخة من مواقعها على شبكة Tor عشان القرّاء في بلاد بتحجب الخبر.</li>
+      <li><b>تبليغ عن فساد:</b> صناديق بريد آمنة زي SecureDrop بتخلي المصادر تبعت وثائق من غير ما تعرّف نفسها.</li>
+      <li><b>خصوصية:</b> باحثين وأطباء ونشطاء حقوق إنسان بيفصلوا شغلهم عن عنوان شبكتهم.</li>
+      <li><b>سكان تحت رقابة:</b> الوصول لمواقع إخبارية محجوبة في بلدهم.</li>
+    </ul>
+  </div>
+
+  <h2>٤. قواعد أمان صارمة</h2>
+  <div class="card rule">
+    <ul>
+      <li>مفيش بيانات شخصية ولا اسمك الحقيقي في أي حساب بتعمله هناك.</li>
+      <li>متدخلش بحسابك الحقيقي (جيميل، فيسبوك، أي حاجة مربوطة بيك).</li>
+      <li>متنزّلش ملفات ولا تفتح مستندات من مصادر مجهولة.</li>
+      <li>متدفعش فلوس ولا تحط بيانات كارت.</li>
+      <li>VPN مش بديل عن Tor — الـVPN بيشوف كل حاجة، Tor بيقسّم الثقة.</li>
+      <li>استخدم Tor Browser الرسمي بس، من موقع المشروع، ومتستخدمش نسخ معدّلة.</li>
+    </ul>
+  </div>
+
+  <h2>٥. الحقيقة القانونية — اقراها بجدية</h2>
+  <div class="card warn">
+    <p><b>إحنا مش بنقدّم نصيحة قانونية.</b> اللي لازم تعرفه: أي فعل غير قانوني بيفضل جريمة سواء عملته من متصفح عادي أو من Tor — الشبكة بتخفي المسار مش الفعل.</p>
+    <p>وفي نفس الوقت، استخدام شبكة زي Tor في حد ذاته ممكن يلفت انتباه مزوّد الشبكة أو الجهة اللي بتدير الشبكة اللي إنت متصل بيها، حتى لو مش بتعمل حاجة غلط. يعني المخاطرة مش بس قانونية، فيه كمان انتباه مش مستحب. لو حد محتاج خصوصية فعلية (صحافي، باحث، مصدر)، الطريق الصح إنه يتكلم مع مؤسسة مختصة، مش إنه يجرّب لوحده.</p>
+    <p>واللي بنقوله بصراحة: لو الاستخدام مش واضح ومش مبرّر، متعملهوش.</p>
+  </div>
+
+  <h2>٦. مصادر تعليمية رسمية</h2>
+  <div class="card">
+    <p>دي الجهات اللي بتشرح الموضوع بجدية، وكلها اتفتحت واتأكدت:</p>
+    <a class="src" href="https://support.torproject.org/" target="_blank" rel="noopener noreferrer">Tor Project — الدعم الرسمي<span>شرح الشبكة والمتصفح والأسئلة الشائعة</span></a>
+    <a class="src" href="https://tb-manual.torproject.org/" target="_blank" rel="noopener noreferrer">Tor Browser — الدليل الرسمي<span>إعدادات الأمان ومستويات الحماية</span></a>
+    <a class="src" href="https://www.eff.org/ssd" target="_blank" rel="noopener noreferrer">EFF — Surveillance Self-Defense<span>دليل حماية نفسك من المراقبة، بأقسام حسب البلد</span></a>
+    <a class="src" href="https://freedom.press/digisec/" target="_blank" rel="noopener noreferrer">Freedom of the Press Foundation — Digital Security<span>تدريب أمن رقمي للصحافيين والمصادر</span></a>
+    <a class="src" href="https://securedrop.org/" target="_blank" rel="noopener noreferrer">SecureDrop<span>النظام اللي بتستخدمه المؤسسات لاستقبال وثائق بأمان</span></a>
+  </div>
+
+  <p class="foot">آخر تحقق من اللينكات: ١٦ ديسمبر ٢٠٢٦. الصفحة دي تعليمية بالكامل، ومفيش فيها أي عنوان على شبكة Tor ولا أي دعوة لاستخدام غير قانوني.</p>
+</div>
+</body>
+</html>

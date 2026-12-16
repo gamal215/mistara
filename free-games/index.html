@@ -2289,6 +2289,116 @@ var MORE4 = [
   }
   function cacheSet(k,v){ try{ localStorage.setItem(CK+k, JSON.stringify({t:Date.now(), v:v})); }catch(e){} }
 
+var MORE5 = [
+ {
+  "section": "الإنترنت — دليل تعليمي",
+  "note": "تعليم بس · مفيش ولا لينك لسوق أو خدمة غير قانونية، ولا عنوان .onion",
+  "items": [
+   {
+    "t": "الديب ويب والدارك ويب — دليل تعليمي",
+    "s": "شرح كامل: الفرق بين الديب ويب والدارك ويب، إزاي بيشتغل Tor، الاستخدامات القانونية، قواعد أمان صارمة، والحقيقة القانونية.",
+    "u": "deepweb/",
+    "img": "libimg/deepweb-guide.svg",
+    "k": "soft",
+    "tags": [
+     "دليل",
+     "تعليمي",
+     "أمان",
+     "تعليمي"
+    ],
+    "cta": "افتح الدليل",
+    "srcN": "صفحتنا — مكتوبة من مصادر رسمية",
+    "srcU": "deepweb/",
+    "acq": "أونلاين · من غير حساب · مفيش أي لينك غير قانوني"
+   },
+   {
+    "t": "Tor Project — الدعم الرسمي",
+    "s": "الجهة اللي بتطوّر الشبكة نفسها: شرح وإعدادات وأسئلة شائعة.",
+    "u": "https://support.torproject.org/",
+    "img": "libimg/tor-support.svg",
+    "k": "soft",
+    "tags": [
+     "Tor",
+     "رسمي",
+     "دليل",
+     "موثّق"
+    ],
+    "cta": "افتح الدعم",
+    "srcN": "Tor Project",
+    "srcU": "https://support.torproject.org/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "Tor Browser — الدليل الرسمي",
+    "s": "مستويات الأمان وإعدادات المتصفح الرسمي خطوة بخطوة.",
+    "u": "https://tb-manual.torproject.org/",
+    "img": "libimg/tor-manual.svg",
+    "k": "soft",
+    "tags": [
+     "Tor",
+     "رسمي",
+     "إعدادات",
+     "موثّق"
+    ],
+    "cta": "افتح الدليل",
+    "srcN": "Tor Project",
+    "srcU": "https://tb-manual.torproject.org/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "EFF — حماية نفسك من المراقبة",
+    "s": "دليل من مؤسسة الحقوق الرقمية، بأقسام حسب البلد والجهاز.",
+    "u": "https://www.eff.org/ssd",
+    "img": "libimg/eff-ssd.svg",
+    "k": "soft",
+    "tags": [
+     "خصوصية",
+     "أمان",
+     "دليل",
+     "موثّق"
+    ],
+    "cta": "افتح الدليل",
+    "srcN": "Electronic Frontier Foundation",
+    "srcU": "https://www.eff.org/ssd",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "Freedom of the Press — أمن رقمي",
+    "s": "تدريب أمن رقمي للصحافيين والمصادر، بتمارين عملية.",
+    "u": "https://freedom.press/digisec/",
+    "img": "libimg/fpf.svg",
+    "k": "soft",
+    "tags": [
+     "صحافة",
+     "أمان",
+     "تدريب",
+     "موثّق"
+    ],
+    "cta": "افتح الصفحة",
+    "srcN": "Freedom of the Press Foundation",
+    "srcU": "https://freedom.press/digisec/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "SecureDrop",
+    "s": "النظام اللي بتستخدمه المؤسسات الصحفية لاستقبال وثائق من مصادرها بأمان.",
+    "u": "https://securedrop.org/",
+    "img": "libimg/securedrop.svg",
+    "k": "soft",
+    "tags": [
+     "صحافة",
+     "خصوصية",
+     "أدوات",
+     "موثّق"
+    ],
+    "cta": "افتح SecureDrop",
+    "srcN": "Freedom of the Press Foundation",
+    "srcU": "https://securedrop.org/",
+    "acq": "أونلاين · مفتوح المصدر"
+   }
+  ]
+ }
+];
   // ---------- محفوظاتي + أرشيف ----------
   var SRC_NAME = {
     gamerpower:'GamerPower', loot:'GamerPower', freetogame:'FreeToGame', appstore:'App Store',
@@ -2686,7 +2796,7 @@ var MORE4 = [
 
   function staticItems(){
     var out = [];
-    STATIC.concat(MORE, MORE2, MORE3, MORE4).forEach(function(g){
+    STATIC.concat(MORE, MORE2, MORE3, MORE4, MORE5).forEach(function(g){
       g.items.forEach(function(it, i){
         var kk = /^(game|app|book|soft)$/.test(it.k) ? it.k : it.k === 'لعبة موبايل' ? 'game' : it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'opp' : it.k === 'فندق' ? 'travel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'money' : 'soft';
         var tt = it.k === 'لعبة موبايل' ? 'port' : it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'grant' : it.k === 'فندق' ? 'hotel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'bank' : 'soft';
