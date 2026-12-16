@@ -3278,7 +3278,7 @@ var MORE8 = [
   function loadAll(force){
     var jobs = [];
     SOURCES.forEach(function(src){
-      if(!force){
+      if(!force && src.key !== 'live'){
         var c = cacheGet(src.key);
         if(c){ jobs.push(Promise.resolve({key:src.key, cfg:src, items:c, cached:true})); return; }
       }
