@@ -432,6 +432,8 @@ function buildWorld(){
     npcs[fx2].ax = fsp.x; npcs[fx2].ay = fsp.y;
     npcs[fx2].rad = 10 + R() * 22;
     npcs[fx2].sp = 0.18 + R() * 0.22;
+    npcs[fx2].spd = 16 + R() * 12;
+    npcs[fx2].tx = npcs[fx2].x; npcs[fx2].ty = npcs[fx2].y;
     npcs[fx2].ph = R() * 6.28;
   }
   var tsp = findSpot(tuk.x, tuk.y, 18); tuk.x = tsp.x; tuk.y = tsp.y;
@@ -1667,36 +1669,94 @@ function drawPerson(x, y, dir, walk, colors, scale, tag, kind, dress){
     ctx.fillStyle = '#2b1d14';
     ctx.beginPath(); ctx.arc(0.5*s + dir*2*s, -34*s, 1.4*s, 0, 6.283); ctx.fill();
   }
-  /* ---- outfit variants ---- */
-  if (dress === 'shirt'){
+  /* ---- outfit variants: sleeves, collar, pockets so shapes read from far ---- */
+  if (dress === 'galabeya'){
+    /* wide sleeves + open collar + centre seam */
+    ctx.fillStyle = colors[0];
+    ctx.fillRect(-10*s, -29*s, 5*s, 9*s);
+    ctx.fillRect(6*s, -29*s, 5*s, 9*s);
+    ctx.strokeStyle = 'rgba(0,0,0,.28)'; ctx.lineWidth = 1.4*s;
+    ctx.beginPath(); ctx.moveTo(0.5*s, -28*s); ctx.lineTo(0.5*s, -15*s); ctx.stroke();
+    ctx.fillStyle = 'rgba(0,0,0,.34)';
+    ctx.beginPath();
+    ctx.moveTo(-3.4*s, -30*s); ctx.lineTo(4.4*s, -30*s); ctx.lineTo(0.5*s, -24*s);
+    ctx.closePath(); ctx.fill();
+    /* pocket */
+    ctx.strokeStyle = 'rgba(0,0,0,.22)'; ctx.lineWidth = 1.2*s;
+    ctx.beginPath(); ctx.moveTo(-5.6*s, -22*s); ctx.lineTo(-2.2*s, -22*s); ctx.stroke();
+  } else if (dress === 'shirt'){
     ctx.fillStyle = '#e9eaee';
-    ctx.fillRect(-6*s, -29*s, 12*s, 15*s);
+    ctx.fillRect(-6.2*s, -30*s, 12.4*s, 16*s);
+    /* short sleeves */
+    ctx.fillStyle = '#dfe1e6';
+    ctx.fillRect(-9.4*s, -29*s, 3.4*s, 7*s);
+    ctx.fillRect(6*s, -29*s, 3.4*s, 7*s);
+    /* collar */
     ctx.fillStyle = '#3b5a7a';
     ctx.beginPath();
-    ctx.moveTo(0.5*s, -29*s); ctx.lineTo(3.4*s, -26*s); ctx.lineTo(0.5*s, -23*s); ctx.lineTo(-2.4*s, -26*s);
+    ctx.moveTo(-3.2*s, -30*s); ctx.lineTo(4.2*s, -30*s); ctx.lineTo(0.5*s, -24*s);
     ctx.closePath(); ctx.fill();
+    /* buttons + belt */
+    ctx.fillStyle = '#8d94a0';
+    ctx.fillRect(-0.2*s, -22*s, 1.4*s, 1.4*s);
+    ctx.fillRect(-0.2*s, -18.5*s, 1.4*s, 1.4*s);
+    ctx.fillStyle = '#3b4a58';
+    ctx.fillRect(-6.2*s, -15.5*s, 12.4*s, 1.8*s);
   } else if (dress === 'suit'){
     ctx.fillStyle = '#2f3542';
-    ctx.fillRect(-7*s, -30*s, 14*s, 16*s);
+    ctx.fillRect(-7.2*s, -30.5*s, 14.4*s, 17.5*s);
+    /* sleeves */
+    ctx.fillStyle = '#262b36';
+    ctx.fillRect(-10.4*s, -29*s, 3.4*s, 11*s);
+    ctx.fillRect(7*s, -29*s, 3.4*s, 11*s);
+    /* shirt V + lapels */
     ctx.fillStyle = '#f0eee8';
     ctx.beginPath();
-    ctx.moveTo(-2.6*s, -30*s); ctx.lineTo(3.6*s, -30*s); ctx.lineTo(0.5*s, -18*s);
+    ctx.moveTo(-2.6*s, -30.5*s); ctx.lineTo(3.6*s, -30.5*s); ctx.lineTo(0.5*s, -17*s);
     ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#8a3b2e';
-    ctx.fillRect(-0.4*s, -27*s, 1.9*s, 9*s);
+    ctx.fillStyle = '#242a34';
+    ctx.beginPath();
+    ctx.moveTo(-7.2*s, -30.5*s); ctx.lineTo(-2.4*s, -30.5*s); ctx.lineTo(0.5*s, -17*s);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(7.2*s, -30.5*s); ctx.lineTo(2.4*s, -30.5*s); ctx.lineTo(0.5*s, -17*s);
+    ctx.closePath(); ctx.fill();
+    /* tie + pocket square */
+    ctx.fillStyle = '#a5342c';
+    ctx.beginPath();
+    ctx.moveTo(0.5*s, -29*s); ctx.lineTo(2.2*s, -26.5*s); ctx.lineTo(0.5*s, -18*s); ctx.lineTo(-1.2*s, -26.5*s);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#f0eee8';
+    ctx.fillRect(4.4*s, -25*s, 2.2*s, 1.6*s);
   } else if (dress === 'apron'){
-    ctx.fillStyle = '#f4f2ec';
-    ctx.fillRect(-5*s, -28*s, 10*s, 14*s);
-    ctx.strokeStyle = '#f4f2ec'; ctx.lineWidth = 1.5*s;
-    ctx.beginPath(); ctx.moveTo(-4.5*s, -30*s); ctx.lineTo(-1.5*s, -25*s); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(5.5*s, -30*s); ctx.lineTo(2.5*s, -25*s); ctx.stroke();
+    ctx.fillStyle = '#f6f4ee';
+    ctx.fillRect(-5.4*s, -27*s, 10.8*s, 14*s);
+    /* straps */
+    ctx.strokeStyle = '#f6f4ee'; ctx.lineWidth = 1.8*s;
+    ctx.beginPath(); ctx.moveTo(-4.6*s, -30*s); ctx.lineTo(-1.6*s, -26*s); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(5.6*s, -30*s); ctx.lineTo(2.6*s, -26*s); ctx.stroke();
+    /* pocket + hem line */
+    ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 1.1*s;
+    ctx.beginPath(); ctx.moveTo(-4.6*s, -22*s); ctx.lineTo(4.6*s, -22*s); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0.5*s, -19*s); ctx.lineTo(4.4*s, -19*s); ctx.stroke();
   } else if (dress === 'abaya'){
     ctx.fillStyle = '#22201f';
     ctx.beginPath();
-    ctx.moveTo(-10*s, 0); ctx.lineTo(-6.5*s, -30*s); ctx.lineTo(7*s, -30*s); ctx.lineTo(11*s, 0);
+    ctx.moveTo(-10.5*s, 0); ctx.lineTo(-6.5*s, -31*s); ctx.lineTo(7*s, -31*s); ctx.lineTo(11.5*s, 0);
     ctx.closePath(); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.10)';
-    ctx.fillRect(-1.5*s, -30*s, 1.2*s, 30*s);
+    /* sleeve edges + front seam */
+    ctx.fillStyle = '#2e2b29';
+    ctx.fillRect(-11*s, -26*s, 4*s, 10*s);
+    ctx.fillRect(7.5*s, -26*s, 4*s, 10*s);
+    ctx.fillStyle = 'rgba(255,255,255,.09)';
+    ctx.fillRect(-0.4*s, -30*s, 1.3*s, 30*s);
+  } else if (dress === 'tarha'){
+    /* shawl draped over the shoulders */
+    ctx.fillStyle = 'rgba(255,255,255,.16)';
+    ctx.beginPath();
+    ctx.moveTo(-8*s, -28*s); ctx.quadraticCurveTo(0.5*s, -20*s, 9*s, -28*s);
+    ctx.lineTo(7*s, -22*s); ctx.quadraticCurveTo(0.5*s, -14*s, -6*s, -22*s);
+    ctx.closePath(); ctx.fill();
   }
   ctx.restore();
 
@@ -1881,15 +1941,34 @@ function frame(ts){
     if (o.tx != null){ o.x = lerp(o.x, o.tx, 0.35); o.y = lerp(o.y, o.ty, 0.35); }
   }
 
-  /* --- npcs wander a little --- */
+  /* --- npcs walk from point to point --- */
   for (var wn = 0; wn < npcs.length; wn++){
     var nn2 = npcs[wn];
     if (!nn2.ax) continue;
-    var px2 = nn2.ax + Math.cos(now * nn2.sp + nn2.ph) * nn2.rad;
-    var py2 = nn2.ay + Math.sin(now * nn2.sp * 0.8 + nn2.ph) * nn2.rad * 0.6;
-    nn2.dirW = (px2 > nn2.x) ? 1 : -1;
-    nn2.walk = 0.6 + Math.sin(now * nn2.sp * 3 + nn2.ph) * 0.4;
-    nn2.x = px2; nn2.y = py2;
+    if (nn2.tx === undefined || nn2.tx === null){ nn2.tx = nn2.ax; nn2.ty = nn2.ay; nn2.stuck = 0; nn2.wait = 0; }
+    var kidBoost = (nn2.kind === 'kid') ? 2 : 1;
+    if (nn2.wait > 0){ nn2.wait -= dt; nn2.walk = 0.35 + Math.sin(now * 1.4 + nn2.ph) * 0.1; continue; }
+    var ddx2 = nn2.tx - nn2.x, ddy2 = nn2.ty - nn2.y;
+    var dl2 = Math.sqrt(ddx2*ddx2 + ddy2*ddy2);
+    if (dl2 < 6 || nn2.stuck > 2.2){
+      var reach = nn2.rad * (nn2.kind === 'kid' ? 3.2 : 1.8) + 14;
+      var nsp = findSpot(nn2.ax + (R() - .5) * reach * 2, nn2.ay + (R() - .5) * reach * 2, 12);
+      nn2.tx = nsp.x; nn2.ty = nsp.y; nn2.stuck = 0;
+      nn2.wait = 0.3 + R() * 1.6;
+      continue;
+    }
+    var stepPx = (nn2.spd || 20) * kidBoost * dt;
+    var nx2 = nn2.x + (ddx2 / dl2) * stepPx, ny2 = nn2.y + (ddy2 / dl2) * stepPx;
+    if (blocked(nx2, ny2, 8)){
+      nn2.stuck += dt;
+      var esc = findSpot(nn2.x, nn2.y, 18);
+      nn2.tx = esc.x; nn2.ty = esc.y;
+    } else {
+      nn2.dirW = (ddx2 > 0) ? 1 : -1;
+      nn2.x = nx2; nn2.y = ny2;
+      nn2.stuck = 0;
+      nn2.walk = 1;
+    }
   }
 
   /* --- cars driving along their lane --- */
@@ -2019,12 +2098,12 @@ function frame(ts){
     else if (e.k === 'n'){
       var dist = Math.hypot(o.x - player.x, o.y - player.y);
       var showName = (o === nearNpc && dist < 140 && dist >= 78);
-      drawPerson(o.x, o.y, o.dirW || 1, o.walk || 0, [o.c, '#e0b98f', o.kind === 'woman' || o.kind === 'girl' ? '#4a4a6a' : '#7a3b2e'], 1, showName ? o.name : null, o.kind);
+      drawPerson(o.x, o.y, o.dirW || 1, o.walk || 0, [o.c, '#e0b98f', o.kind === 'woman' || o.kind === 'girl' ? '#4a4a6a' : '#7a3b2e'], (o.hz || 1), showName ? o.name : null, o.kind, o.dress);
       var bubbleY = o.y - 112;
       var bubbleBlocked = false;
       for (var bchk = 0; bchk < buildings.length; bchk++){
         var bq = buildings[bchk];
-        if (o.x > bq.x - 6 && o.x < bq.x + bq.w + 6 && bubbleY + 26 > bq.y - bq.hgt && bubbleY < bq.y + bq.h) { bubbleBlocked = true; break; }
+        if (o.x + 96 > bq.x - 6 && o.x - 96 < bq.x + bq.w + 6 && bubbleY + 26 > bq.y - bq.hgt && bubbleY < bq.y + bq.h) { bubbleBlocked = true; break; }
       }
       if (o === nearNpc && dist < 78 && !bubbleBlocked){
         ctx.font = '12px system-ui,sans-serif';
