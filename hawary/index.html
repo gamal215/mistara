@@ -342,11 +342,25 @@ function buildWorld(){
       var wx = NILE_W + 60 + R()*(WORLD.w - NILE_W - 140), wy = 160 + R()*(WORLD.h - 240);
       if (blocked(wx, wy, 16)) continue;
       var kk = kinds[(R()*kinds.length)|0];
-      npcs.push({x: wx, y: wy, name: '', kind: kk,
+      npcs.push({hz: 0.9 + R()*0.26, x: wx, y: wy, name: '', kind: kk,
         line: ['على فين يا معلم؟','الدنيا زحمة النهاردة','ماشي أروح البيت','البضاعة غليت','سلام عليكم'][(R()*5)|0],
         c: ['#3b6ea5','#8a5a3b','#5d7a3a','#7a3b5d','#3b7a72','#8a6a2f','#5a4a7a'][(R()*7)|0], t: R()*6.28});
       break;
     }
+  }
+
+  /* ---- small street scenes: someone fixing a car, someone hanging washing, kids after a ball ---- */
+  var cars2 = props.filter(function(q){ return q.t === 'car'; });
+  for (var vc = 0; vc < 2 && vc < cars2.length; vc++){
+    var cc2 = cars2[vc * 3 % cars2.length];
+    npcs.push({hz: 0.98, x: cc2.x - 30, y: cc2.y + 16, name: 'الأسطى', kind: 'man',
+      line: 'العربية دي عايزة صبر', c: '#4a5a7a', t: R()*6.28});
+  }
+  var lau2 = props.filter(function(q){ return q.t === 'laundry'; });
+  for (var vl = 0; vl < 2 && vl < lau2.length; vl++){
+    var lc2 = lau2[vl * 2 % lau2.length];
+    npcs.push({hz: 0.94, x: lc2.x + 14, y: lc2.y + 22, name: 'أم يوسف', kind: 'woman',
+      line: 'الغسيل كتير النهاردة', c: '#7a3b5d', t: R()*6.28});
   }
 
   /* ---- fill the bare blocks with houses so the quarter has no empty fields ---- */
@@ -373,7 +387,7 @@ function buildWorld(){
     {x: 1880, y: 1860, k:'girl', n:'نيرة', l:'أنا رايحة الدرس، سلام'}
   ];
   for (var ch = 0; ch < chars.length; ch++){
-    npcs.push({x: chars[ch].x, y: chars[ch].y, name: chars[ch].n, kind: chars[ch].k,
+    npcs.push({hz: 0.9 + R()*0.26, x: chars[ch].x, y: chars[ch].y, name: chars[ch].n, kind: chars[ch].k,
       line: chars[ch].l, c: ['#3b6ea5','#8a5a3b','#5d7a3a','#7a3b5d','#3b7a72','#8a6a2f','#5a4a7a'][ch % 7], t: R()*6.28});
   }
 
@@ -492,6 +506,19 @@ function readKeys(){
 }
 
 /* ---------- collisions ---------- */
+function tagCovered(x, y){
+  for (var i = 0; i < buildings.length; i++){
+    var b = buildings[i];
+    if (y > b.y + 6 && x > b.x && x < b.x + b.w && y < b.y + b.h) return true;
+  }
+  for (var k = 0; k < props.length; k++){
+    var p = props[k];
+    if (p.t !== 'car' && p.t !== 'cart' && p.t !== 'karro' && p.t !== 'microbus' && p.t !== 'fulcart') continue;
+    if (p.y > y && p.y - y < 54 && Math.abs(p.x - x) < 52) return true;
+  }
+  return false;
+}
+
 function blocked(x, y, rad){
   if (x < NILE_W + 26) return true;
   if (x > WORLD.w - 40 || y < 60 || y > WORLD.h - 40) return true;
@@ -1004,15 +1031,18 @@ function drawBuilding(b){
     /* awning over the shop */
     ctx.fillStyle = '#c9a878';
     ctx.fillRect(sx2 - 6, sy2 - 10, sw + 12, 6);
-    if (b.sign){
+    if (b.sign && (sy2 - cam.y) < H - 200){
       ctx.font = 'bold 10px system-ui,sans-serif';
       ctx.textAlign = 'center';
       ctx.direction = 'rtl';
       var swd = Math.max(64, ctx.measureText(b.sign).width + 16);
+      var scx = b.x + b.w/2;
+      var lo = cam.x + swd/2 + 10, hi = cam.x + W - swd/2 - 10;
+      if (hi > lo) scx = Math.max(lo, Math.min(hi, scx));
       ctx.fillStyle = '#2f4f5f';
-      ctx.fillRect(b.x + b.w/2 - swd/2, sy2 - 32, swd, 16);
+      ctx.fillRect(scx - swd/2, sy2 - 32, swd, 16);
       ctx.fillStyle = '#f2e6cf';
-      ctx.fillText(b.sign, b.x + b.w/2, sy2 - 20);
+      ctx.fillText(b.sign, scx, sy2 - 20);
       ctx.direction = 'ltr';
     }
   } else if (b.door && b.h > 70){
@@ -1545,6 +1575,7 @@ function drawProp(p){
   }
 }
 
+var tagShown = true;
 function drawPerson(x, y, dir, walk, colors, scale, tag, kind){
   var s = scale || 1;
   if (kind === 'kid') s *= 0.74;
@@ -1612,7 +1643,7 @@ function drawPerson(x, y, dir, walk, colors, scale, tag, kind){
   }
   ctx.restore();
 
-  if (tag){
+  if (tag && tagShown){
     ctx.font = '11px system-ui,sans-serif';
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(20,14,10,.6)';
@@ -1945,7 +1976,13 @@ function frame(ts){
     }
     else if (e.k === 'i') drawItem(o);
     else if (e.k === 'o'){
-      drawPerson(o.x, o.y, o.dir || 1, now, ['#5a6fa8', '#e0b98f', '#2f3d63'], 1, o.name);
+      tagShown = false;
+      if (o.name){
+        var ddx = o.x - player.x, ddy = o.y - player.y;
+        tagShown = (ddx*ddx + ddy*ddy) < 190*190 && !tagCovered(o.x, o.y);
+      }
+      drawPerson(o.x, o.y, o.dir || 1, now, ['#5a6fa8', '#e0b98f', '#2f3d63'], (o.hz || 1), o.name);
+      tagShown = true;
     }
     else if (e.k === 'me'){
       drawPerson(player.x, player.y, player.dir, player.walk, ['#f2ead6', '#d8a878', '#8a3b2e'], 1.3, null);
