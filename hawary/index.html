@@ -1132,6 +1132,13 @@ function frame(ts){
     drawPalm(pp);
   }
 
+  /* flat ground props first (rugs lie on the ground) */
+  for (var rq = 0; rq < props.length; rq++){
+    if (props[rq].t !== 'rug') continue;
+    if (props[rq].x < x0 || props[rq].x > x1 || props[rq].y < y0 || props[rq].y > y1) continue;
+    drawProp(props[rq]);
+  }
+
   /* depth-sorted draw list */
   var list = [];
   for (var b = 0; b < buildings.length; b++){
@@ -1141,6 +1148,7 @@ function frame(ts){
   }
   for (var q = 0; q < props.length; q++){
     var pr = props[q];
+    if (pr.t === 'rug') continue;
     if (pr.x < x0 || pr.x > x1 || pr.y < y0 || pr.y > y1) continue;
     list.push({y: pr.y, k:'p', o:pr});
   }
