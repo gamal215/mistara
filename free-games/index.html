@@ -3341,7 +3341,8 @@ var MORE8 = [
           var tags = [];
           if(x.region === 'EG') tags.push('متاح في مصر');
           else if(x.region === 'global') tags.push('عالمي');
-          if(x.ends && !x.offer) tags.push('لحد ' + x.ends);
+          if(x.ends) tags.push('لحد ' + x.ends);
+          else if(x.ends_note) tags.push(x.ends_note);
           if(x.offer) tags.unshift(x.offer);
           var sub = x.desc || '';
           if(x.discount && x.price_new){

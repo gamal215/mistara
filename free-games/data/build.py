@@ -19,6 +19,7 @@ import os
 import re
 import ssl
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -212,9 +213,25 @@ def fetch_steam_deals():
             "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
             "offer": "خصم %d%%" % pct,
             "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي",
+            "ends": "",
+            "ends_note": "التاريخ مش معلن",
         })
     if not out:
         raise ValueError("no deals")
+
+    # تاريخ آخر يوم: من appdetails الرسمي، للعناصر اللي عليها خصم بس
+    for it in out:
+        appid = it["url"].rstrip("/").split("/")[-1]
+        try:
+            d = get_json("https://store.steampowered.com/api/appdetails?appids=%s&cc=EG&l=ar&filters=price_overview" % appid)
+            po = ((d.get(str(appid)) or {}).get("data") or {}).get("price_overview") or {}
+            exp = int(po.get("discount_expiration") or 0)
+            if exp:
+                it["ends"] = datetime.utcfromtimestamp(exp).strftime("%Y-%m-%d")
+                it["ends_note"] = ""
+        except Exception as e:
+            print("  [appdetails] %s: %s" % (appid, e), file=sys.stderr)
+        time.sleep(0.4)
     return out
 
 
