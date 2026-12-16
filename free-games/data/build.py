@@ -72,6 +72,8 @@ def fetch_epic():
             "ends": ends,
             "free_now": bool(off),
             "region": "EG",
+            "region_basis": "Epic بيدي عروضه عالميًا، والـAPI هنا مفلتر على مصر (country=EG)",
+            "offer": ("مجاني مؤقتًا — عرض Epic" + (" لحد " + ends if ends else "")) if off else "مش مجاني دلوقتي",
             "desc": (e.get("description") or "")[:200],
         })
     if not out:
@@ -105,6 +107,8 @@ def fetch_github():
             "url": rel.get("html_url") or ("https://github.com/%s" % repo),
             "published": (rel.get("published_at") or "")[:10],
             "region": "global",
+            "region_basis": "إصدار رسمي على GitHub — متاح للتحميل من أي مكان",
+            "offer": "مجاني للأبد — تحميل من المشروع",
             "desc": (rel.get("name") or "")[:120],
         })
     if not out:
@@ -133,6 +137,8 @@ def fetch_archive():
             "url": "https://archive.org/details/%s" % ident,
             "year": d.get("year") or "",
             "region": "global",
+            "region_basis": "أرشيف الإنترنت الرسمي — متاح من أي مكان",
+            "offer": "بيتلعب في المتصفح — مش محتاج تحميل",
             "desc": "بيتلعب في المتصفح بمشغّل المكتبة الرسمي",
         })
     if not out:

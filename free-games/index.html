@@ -283,6 +283,7 @@
     <div class="drawer" id="drawer">
       <div class="row filters" id="types"></div>
       <div class="row filters" id="platforms"></div>
+      <div class="row filters" id="regions"></div>
     </div>
   </div>
 
@@ -1850,7 +1851,7 @@ var MORE2 = [
 ];
   // ---------- حالة ----------
   var BUILTIN_SNAPSHOTS = [];
-  var state = { items:[], loading:0, errors:[], tab:'all', q:'', type:'', plat:'', sort:'end', saved:[], archive:[] };
+  var state = { items:[], loading:0, errors:[], tab:'all', q:'', type:'', plat:'', region:'', sort:'end', saved:[], archive:[] };
   var CK = 'freehub3:';
   var TTL = 20 * 60 * 1000;
   var STORES = {};
@@ -3339,9 +3340,11 @@ var MORE8 = [
           if(x.region === 'EG') tags.push('متاح في مصر');
           else if(x.region === 'global') tags.push('عالمي');
           if(x.ends) tags.push('لحد ' + x.ends);
+          if(x.offer) tags.unshift(x.offer);
           return { id:'live' + i + '-' + String(x.url).slice(-24), kind:'game', type:'f2p',
                    section:liveSection(x), sectionNote:'',
                    title:x.title, sub:x.desc || '', img:'', url:x.url,
+                   region:x.region || '', regionBasis:x.region_basis || '',
                    end:null, value:0, published:0, plats:[], tags:tags,
                    cta:'افتح الصفحة الرسمية', srcN:x.store || 'المصدر', srcU:x.url,
                    acq:(x.ends ? 'مجاني لحد ' + x.ends : 'لينك رسمي') };
@@ -3404,6 +3407,11 @@ var MORE8 = [
     {k:'hotel',   n:'فنادق'},
     {k:'bank',    n:'بنوك وعروض شركات'}
   ];
+  var REGIONS = [
+    {k:'',      n:'كل المناطق'},
+    {k:'EG',    n:'متاح في مصر'},
+    {k:'GLOBAL',n:'عالمي / بره مصر'}
+  ];
   var SORTS = [
     {k:'end',   n:'الأقرب للانتهاء'},
     {k:'new',   n:'الأحدث'},
@@ -3459,7 +3467,8 @@ var MORE8 = [
   function srcLine(it){
     if(!it.srcN) return '';
     return '<p class="srcline">المصدر: <a href="' + esc(it.srcU || it.url || '#') + '" target="_blank" rel="noopener noreferrer">' +
-      esc(it.srcN) + '</a>' + (it.acq ? ' · ' + esc(it.acq) : '') + '</p>';
+      esc(it.srcN) + '</a>' + (it.acq ? ' · ' + esc(it.acq) : '') + '</p>' +
+      (it.regionBasis ? '<p class="srcline">المنطقة: ' + esc(it.regionBasis) + '</p>' : '');
   }
 
   function addedHtml(it){
@@ -3542,6 +3551,11 @@ var MORE8 = [
     if(state.tab === 'opp' && it.kind !== 'opp') return false;
     if(state.type && it.type !== state.type) return false;
     if(state.plat && (it.plats || []).indexOf(state.plat) < 0) return false;
+    if(state.region){
+      var rg = it.region || 'global';
+      if(state.region === 'EG' && rg !== 'EG') return false;
+      if(state.region === 'GLOBAL' && rg === 'EG') return false;
+    }
     if(state.q){
       var q = state.q.toLowerCase();
       if((it.title + ' ' + (it.sub||'') + ' ' + (it.tags||[]).join(' ')).toLowerCase().indexOf(q) < 0) return false;
@@ -3665,6 +3679,7 @@ var MORE8 = [
     chips($('sorts'), SORTS, state.sort, function(k){ state.sort = k; render(); }, 'ترتيب');
     chips($('types'), TYPES, state.type, function(k){ state.type = k; render(); }, 'النوع');
     chips($('platforms'), PLATS, state.plat, function(k){ state.plat = k; render(); }, 'المنصة');
+    chips($('regions'), REGIONS, state.region, function(k){ state.region = k; render(); }, 'المنطقة');
     $('fcount').textContent = (state.type || state.plat) ? '•' : '';
 
     var items = tabPool().filter(match);
