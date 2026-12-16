@@ -2934,6 +2934,116 @@ var MORE7 = [
   }
   function num(s){ return parseFloat(String(s||'').replace(/[^0-9.]/g,'')) || 0; }
 
+var MORE8 = [
+ {
+  "section": "منصات تصنع لعبة بالوصف",
+  "note": "معلّم على كل واحدة: مجاني / خطة مجانية / أسعار / غير متحقق · ومحتاج حساب ولا لأ",
+  "items": [
+   {
+    "t": "Crayon AI — usecrayon.ai",
+    "s": "بتوصف اللعبة بالكلام وهي بتطلعلك لعبة تتلعب في المتصفح. لينكات المشاريع على الموقع محتاجة تسجيل دخول — اتأكدت بنفسي: الرابط المشترك بيفتح على شاشة Sign in.",
+    "u": "https://usecrayon.ai/",
+    "img": "libimg/ai-crayon.svg",
+    "k": "soft",
+    "tags": [
+     "AI",
+     "ألعاب",
+     "وصف",
+     "محتاج حساب"
+    ],
+    "cta": "افتح Crayon",
+    "srcN": "Crayon AI",
+    "srcU": "https://usecrayon.ai/",
+    "acq": "متصفح · محتاج حساب · مفيش تحميل"
+   },
+   {
+    "t": "Rosebud AI",
+    "s": "بتكتب وصف اللعبة وهي بتبنيها، والموقع بيقول إن فيه خطة مجانية، وفيه تصدير وتحميل للمشروع.",
+    "u": "https://www.rosebud.ai/",
+    "img": "libimg/ai-rosebud.svg",
+    "k": "soft",
+    "tags": [
+     "AI",
+     "ألعاب",
+     "خطة مجانية",
+     "فيه خطة مجانية"
+    ],
+    "cta": "افتح Rosebud",
+    "srcN": "Rosebud AI",
+    "srcU": "https://www.rosebud.ai/",
+    "acq": "متصفح · فيه خطة مجانية · محتاج حساب"
+   },
+   {
+    "t": "Ludo.ai",
+    "s": "مولّد أصول ألعاب (سبرايتات وشخصيات) وأفكار ألعاب — فيه صفحة أسعار، يعني مش كله مجاني.",
+    "u": "https://ludo.ai/",
+    "img": "libimg/ai-ludo.svg",
+    "k": "soft",
+    "tags": [
+     "AI",
+     "أصول ألعاب",
+     "أسعار",
+     "فيه أسعار"
+    ],
+    "cta": "افتح Ludo",
+    "srcN": "Ludo.ai",
+    "srcU": "https://ludo.ai/",
+    "acq": "متصفح · تصدير · أسعار للخطط"
+   },
+   {
+    "t": "Scenario",
+    "s": "أداة إنتاج أصول بصرية للألعاب بالـAI (شخصيات وبيئات بستايل ثابت). موجهة للمطورين والاستوديوهات.",
+    "u": "https://www.scenario.com/",
+    "img": "libimg/ai-scenario.svg",
+    "k": "soft",
+    "tags": [
+     "AI",
+     "أصول بصرية",
+     "استوديوهات",
+     "فيه أسعار"
+    ],
+    "cta": "افتح Scenario",
+    "srcN": "Scenario",
+    "srcU": "https://www.scenario.com/",
+    "acq": "متصفح · محتاج حساب · أسعار للخطط"
+   },
+   {
+    "t": "GDevelop",
+    "s": "محرك ألعاب مجاني بدون كود وفيه مساعد AI جواه، وبتصدّر منه ألعاب ويب وأندرويد — أقرب حاجة لـ«لعبة كاملة تطلع من عندك».",
+    "u": "https://gdevelop.io/",
+    "img": "libimg/ai-gdevelop.svg",
+    "k": "soft",
+    "tags": [
+     "محرك ألعاب",
+     "مجاني",
+     "بدون كود",
+     "مجاني"
+    ],
+    "cta": "افتح GDevelop",
+    "srcN": "GDevelop",
+    "srcU": "https://gdevelop.io/",
+    "acq": "تحميل مجاني · تصدير ويب وأندرويد"
+   },
+   {
+    "t": "Buildbox",
+    "s": "محرك ألعاب بدون كود معروف في ألعاب الموبايل. الصفحة اتفتحت بس السعر مش واضح من غير حساب — مش هقول إنه مجاني.",
+    "u": "https://www.buildbox.com/",
+    "img": "libimg/ai-buildbox.svg",
+    "k": "soft",
+    "tags": [
+     "محرك ألعاب",
+     "بدون كود",
+     "موبايل",
+     "سعر غير متحقق"
+    ],
+    "cta": "افتح Buildbox",
+    "srcN": "Buildbox",
+    "srcU": "https://www.buildbox.com/",
+    "acq": "تحميل · سعر غير متحقق"
+   }
+  ]
+ }
+];
   function normGiveaway(g){
     return { id:'gp'+g.id, kind:'game', type:'giveaway', src:'gamerpower',
       title:g.title, sub:g.description || '', img:g.image || g.thumbnail || '',
@@ -3254,7 +3364,7 @@ var MORE7 = [
 
   function staticItems(){
     var out = [];
-    STATIC.concat(MORE, MORE2, MORE3, MORE4, MORE5, MORE6, MORE7).forEach(function(g){
+    STATIC.concat(MORE, MORE2, MORE3, MORE4, MORE5, MORE6, MORE7, MORE8).forEach(function(g){
       g.items.forEach(function(it, i){
         var kk = /^(game|app|book|soft)$/.test(it.k) ? it.k : it.k === 'لعبة موبايل' ? 'game' : it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'opp' : it.k === 'فندق' ? 'travel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'money' : 'soft';
         var tt = it.k === 'لعبة موبايل' ? 'port' : it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'grant' : it.k === 'فندق' ? 'hotel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'bank' : 'soft';
