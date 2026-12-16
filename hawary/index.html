@@ -160,6 +160,7 @@ function buildWorld(){
   var crowd = ['بائع العطارة','ست واقفة','ولد بيجري','راجل بيشيل','بنت بتبيع','عم بيوزن','شاب بيرغي'];
   for (var cr = 0; cr < 7; cr++){
     npcs.push({x: 1950 + R()*560, y: 1380 + R()*500, name: crowd[cr],
+      kind: ['man','woman','kid','emp','girl','man','woman'][cr],
       line: ['اتفضل يا بيه، كله طازة','خدلك حتة ياسمين','السعر كده كده رخيص','الله يبارك، تعالى تاني'][(R()*4)|0],
       c: ['#7a3b5d','#3b6ea5','#8a6a2f','#5d7a3a','#8a5a3b','#3b7a72','#5a4a7a'][cr], t: R()*6.28});
   }
@@ -190,8 +191,10 @@ function buildWorld(){
     {x:900,  y:2200, name:'العمدة',   line:'خد بالك من الحواري الضيقة دي.'},
     {x:1300, y:900,  name:'وليد',     line:'لو لمّيت الحاجات كلها هبقى معجب بيك.'}
   ];
+  var kinds = ['man','woman','man','kid','emp','man','girl'];
   for (var n = 0; n < lines.length; n++){
     npcs.push({x:lines[n].x, y:lines[n].y, name:lines[n].name, line:lines[n].line,
+               kind: kinds[n],
                c:['#3b6ea5','#8a5a3b','#5d7a3a','#7a3b5d','#3b7a72','#8a6a2f','#5a4a7a'][n], t:R()*6.28});
   }
 
@@ -200,6 +203,20 @@ function buildWorld(){
   for (var s2 = 0; s2 < spots.length; s2++){
     var sp = findSpot(spots[s2][0], spots[s2][1], 26);
     items.push({x:sp.x, y:sp.y, name:spots[s2][2], got:false, t:0});
+  }
+
+  /* ---- government school ---- */
+  var scx = 1690, scy = 2180, scw = 250, sch = 160;
+  buildings = buildings.filter(function(bb){
+    return !(bb.x + bb.w > scx - 30 && bb.x < scx + scw + 30 && bb.y + bb.h > scy - 30 && bb.y < scy + sch + 30);
+  });
+  addBuilding(scx, scy, scw, sch, 'school');
+  buildings[buildings.length - 1].hgt = 42;
+  var kidLines = ['يلا بينا نتأخر', 'الامتحان النهاردة', 'معلش هقعد في الآخر', 'نسيت الكتاب في البيت'];
+  for (var kd = 0; kd < 4; kd++){
+    npcs.push({x: scx + 20 + kd * 46, y: scy + sch + 34 + (kd % 2) * 22, name: 'تلميذ',
+      kind: 'kid', line: kidLines[kd],
+      c: ['#3b6ea5','#5d7a3a','#8a6a2f','#7a3b5d'][kd], t: R()*6.28});
   }
 
   /* the city keeps going past the walkable edge */
@@ -214,6 +231,10 @@ function buildWorld(){
   for (var fx2 = 0; fx2 < npcs.length; fx2++){
     var fsp = findSpot(npcs[fx2].x, npcs[fx2].y, 14);
     npcs[fx2].x = fsp.x; npcs[fx2].y = fsp.y;
+    npcs[fx2].ax = fsp.x; npcs[fx2].ay = fsp.y;
+    npcs[fx2].rad = 10 + R() * 22;
+    npcs[fx2].sp = 0.18 + R() * 0.22;
+    npcs[fx2].ph = R() * 6.28;
   }
   var tsp = findSpot(tuk.x, tuk.y, 18); tuk.x = tsp.x; tuk.y = tsp.y;
   var bsp = findSpot(bike.x, bike.y, 18); bike.x = bsp.x; bike.y = bsp.y;
@@ -554,6 +575,44 @@ function drawBuilding(b){
   ctx.lineTo(b.x + b.w + 8, b.y + b.h + 14);
   ctx.lineTo(b.x + 8, b.y + b.h + 14);
   ctx.closePath(); ctx.fill();
+
+  /* special facades */
+  if (b.kind === 'school'){
+    ctx.fillStyle = '#e8dcc0';
+    ctx.fillRect(b.x, b.y - hgt, b.w, b.h + hgt);
+    ctx.fillStyle = '#3b6ea5';
+    ctx.fillRect(b.x, b.y - hgt + 30, b.w, 12);
+    ctx.fillRect(b.x, b.y + b.h - 26, b.w, 8);
+    for (var wx2 = 0; wx2 < 6; wx2++){
+      ctx.fillStyle = '#4a6b7a';
+      ctx.fillRect(b.x + 16 + wx2 * 38, b.y - hgt + 54, 24, 26);
+      ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1;
+      ctx.strokeRect(b.x + 16 + wx2 * 38, b.y - hgt + 54, 24, 26);
+    }
+    var gx2 = b.x + b.w/2 - 32, gy2 = b.y + b.h - 62;
+    ctx.fillStyle = '#2f4f5f';
+    ctx.beginPath();
+    ctx.moveTo(gx2, gy2 + 62); ctx.lineTo(gx2, gy2 + 22);
+    ctx.quadraticCurveTo(gx2 + 32, gy2 - 6, gx2 + 64, gy2 + 22);
+    ctx.lineTo(gx2 + 64, gy2 + 62); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#f2e6cf';
+    ctx.fillRect(b.x + 16, b.y - hgt + 8, 128, 18);
+    ctx.fillStyle = '#2b1d14';
+    ctx.font = 'bold 11px system-ui,sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('مدرسة الحارة الابتدائية', b.x + 140, b.y - hgt + 21);
+    ctx.strokeStyle = '#7a6a55'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(b.x + b.w - 22, b.y - hgt); ctx.lineTo(b.x + b.w - 22, b.y - hgt - 46); ctx.stroke();
+    ctx.fillStyle = '#c1493b'; ctx.fillRect(b.x + b.w - 22, b.y - hgt - 46, 24, 9);
+    ctx.fillStyle = '#f2e6cf'; ctx.fillRect(b.x + b.w - 22, b.y - hgt - 37, 24, 9);
+    ctx.fillStyle = '#2b2b2b'; ctx.fillRect(b.x + b.w - 22, b.y - hgt - 28, 24, 9);
+    ctx.strokeStyle = 'rgba(60,45,30,.55)'; ctx.lineWidth = 2;
+    for (var fx3 = 0; fx3 < b.w; fx3 += 18){
+      ctx.beginPath(); ctx.moveTo(b.x + fx3, b.y + b.h + 4); ctx.lineTo(b.x + fx3, b.y + b.h + 18); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(b.x, b.y + b.h + 8); ctx.lineTo(b.x + b.w, b.y + b.h + 8); ctx.stroke();
+    return;
+  }
 
   /* front wall */
   ctx.fillStyle = b.c1;
@@ -897,8 +956,9 @@ function drawProp(p){
   }
 }
 
-function drawPerson(x, y, dir, walk, colors, scale, tag){
+function drawPerson(x, y, dir, walk, colors, scale, tag, kind){
   var s = scale || 1;
+  if (kind === 'kid') s *= 0.74;
   ctx.save();
   ctx.translate(x, y);
   /* shadow */
@@ -906,27 +966,61 @@ function drawPerson(x, y, dir, walk, colors, scale, tag){
   ctx.beginPath(); ctx.ellipse(0, 1, 11*s, 4.6*s, 0, 0, 6.283); ctx.fill();
 
   var swing = Math.sin(walk * 9) * 3.2;
-  /* legs */
-  ctx.strokeStyle = '#3d2b1f'; ctx.lineWidth = 4*s; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(-2*s, -14*s); ctx.lineTo(-2*s + swing*s, -1*s); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(3*s, -14*s); ctx.lineTo(3*s - swing*s, -1*s); ctx.stroke();
-  /* galabeya */
-  ctx.fillStyle = colors[0];
-  ctx.beginPath();
-  ctx.moveTo(-7*s, -14*s);
-  ctx.lineTo(-5*s, -30*s);
-  ctx.lineTo(6*s, -30*s);
-  ctx.lineTo(8*s, -14*s);
-  ctx.closePath(); ctx.fill();
-  /* head */
-  ctx.fillStyle = colors[1];
-  ctx.beginPath(); ctx.arc(0.5*s, -34*s, 6*s, 0, 6.283); ctx.fill();
-  /* tarboosh / cap */
-  ctx.fillStyle = colors[2] || '#8a3b2e';
-  ctx.beginPath(); ctx.arc(0.5*s, -37*s, 5*s, Math.PI, 6.283); ctx.fill();
-  /* eye direction */
-  ctx.fillStyle = '#2b1d14';
-  ctx.beginPath(); ctx.arc(0.5*s + dir*2*s, -34*s, 1.4*s, 0, 6.283); ctx.fill();
+  if (kind === 'woman' || kind === 'girl'){
+    /* long dress */
+    ctx.fillStyle = colors[0];
+    ctx.beginPath();
+    ctx.moveTo(-9*s, 0); ctx.lineTo(-5*s, -30*s); ctx.lineTo(6*s, -30*s); ctx.lineTo(10*s, 0);
+    ctx.closePath(); ctx.fill();
+    if (kind === 'girl'){
+      ctx.fillStyle = '#7a4a2e';
+      ctx.fillRect(-7*s, -26*s, 6*s, 12*s);
+    }
+    /* head + scarf */
+    ctx.fillStyle = colors[1];
+    ctx.beginPath(); ctx.arc(0.5*s, -34*s, 6*s, 0, 6.283); ctx.fill();
+    ctx.fillStyle = colors[2] || '#3b3b5a';
+    ctx.beginPath();
+    ctx.arc(0.5*s, -35*s, 7*s, Math.PI * 0.95, Math.PI * 2.05);
+    ctx.lineTo(7.5*s, -26*s); ctx.lineTo(-6.5*s, -26*s);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#2b1d14';
+    ctx.beginPath(); ctx.arc(0.5*s + dir*2*s, -33*s, 1.3*s, 0, 6.283); ctx.fill();
+  } else if (kind === 'emp'){
+    /* trousers + shirt */
+    ctx.strokeStyle = '#2f3542'; ctx.lineWidth = 4*s; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-2*s, -14*s); ctx.lineTo(-2*s + swing*s, -1*s); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(3*s, -14*s); ctx.lineTo(3*s - swing*s, -1*s); ctx.stroke();
+    ctx.fillStyle = colors[0];
+    ctx.fillRect(-6*s, -30*s, 12*s, 17*s);
+    ctx.fillStyle = colors[1];
+    ctx.beginPath(); ctx.arc(0.5*s, -34*s, 6*s, 0, 6.283); ctx.fill();
+    ctx.fillStyle = '#22180f';
+    ctx.beginPath(); ctx.arc(0.5*s, -36*s, 6*s, Math.PI, 6.283); ctx.fill();
+    ctx.fillStyle = '#2b1d14';
+    ctx.beginPath(); ctx.arc(0.5*s + dir*2*s, -34*s, 1.3*s, 0, 6.283); ctx.fill();
+  } else {
+    /* legs */
+    ctx.strokeStyle = '#3d2b1f'; ctx.lineWidth = 4*s; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-2*s, -14*s); ctx.lineTo(-2*s + swing*s, -1*s); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(3*s, -14*s); ctx.lineTo(3*s - swing*s, -1*s); ctx.stroke();
+    /* galabeya */
+    ctx.fillStyle = colors[0];
+    ctx.beginPath();
+    ctx.moveTo(-7*s, -14*s);
+    ctx.lineTo(-5*s, -30*s);
+    ctx.lineTo(6*s, -30*s);
+    ctx.lineTo(8*s, -14*s);
+    ctx.closePath(); ctx.fill();
+    /* head */
+    ctx.fillStyle = colors[1];
+    ctx.beginPath(); ctx.arc(0.5*s, -34*s, 6*s, 0, 6.283); ctx.fill();
+    /* tarboosh / cap */
+    ctx.fillStyle = colors[2] || '#8a3b2e';
+    ctx.beginPath(); ctx.arc(0.5*s, -37*s, 5*s, Math.PI, 6.283); ctx.fill();
+    ctx.fillStyle = '#2b1d14';
+    ctx.beginPath(); ctx.arc(0.5*s + dir*2*s, -34*s, 1.4*s, 0, 6.283); ctx.fill();
+  }
   ctx.restore();
 
   if (tag){
@@ -1103,6 +1197,17 @@ function frame(ts){
     if (o.tx != null){ o.x = lerp(o.x, o.tx, 0.35); o.y = lerp(o.y, o.ty, 0.35); }
   }
 
+  /* --- npcs wander a little --- */
+  for (var wn = 0; wn < npcs.length; wn++){
+    var nn2 = npcs[wn];
+    if (!nn2.ax) continue;
+    var px2 = nn2.ax + Math.cos(now * nn2.sp + nn2.ph) * nn2.rad;
+    var py2 = nn2.ay + Math.sin(now * nn2.sp * 0.8 + nn2.ph) * nn2.rad * 0.6;
+    nn2.dirW = (px2 > nn2.x) ? 1 : -1;
+    nn2.walk = 0.6 + Math.sin(now * nn2.sp * 3 + nn2.ph) * 0.4;
+    nn2.x = px2; nn2.y = py2;
+  }
+
   updateCamera();
 
   /* --- draw --- */
@@ -1219,7 +1324,7 @@ function frame(ts){
     else if (e.k === 'n'){
       var dist = Math.hypot(o.x - player.x, o.y - player.y);
       var showName = (o === nearNpc && dist < 140 && dist >= 78);
-      drawPerson(o.x, o.y, 1, Math.sin(now * 0.8 + o.t) * 0.2, [o.c, '#e0b98f', '#7a3b2e'], 1, showName ? o.name : null);
+      drawPerson(o.x, o.y, o.dirW || 1, o.walk || 0, [o.c, '#e0b98f', o.kind === 'woman' || o.kind === 'girl' ? '#4a4a6a' : '#7a3b2e'], 1, showName ? o.name : null, o.kind);
       if (o === nearNpc && dist < 78){
         ctx.font = '12px system-ui,sans-serif';
         ctx.textAlign = 'center';
