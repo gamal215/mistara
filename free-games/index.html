@@ -1854,6 +1854,201 @@ var MORE2 = [
   var TTL = 20 * 60 * 1000;
   var STORES = {};
 
+var MORE3 = [
+ {
+  "section": "الفضاء والمراقبة الحقيقية",
+  "note": "معلّم على كل واحد: بيانات لحظية حقيقية ولا محاكاة · كله من غير حساب",
+  "items": [
+   {
+    "t": "مكتبة صور NASA",
+    "s": "أرشيف صور وفيديو رسمي من ناسا، ببحث وتنزيل. بيانات حقيقية مش لحظية — مراجع ومشاريع مدرسية.",
+    "u": "https://images.nasa.gov/",
+    "img": "libimg/nasa-images.svg",
+    "k": "soft",
+    "tags": [
+     "صور",
+     "أرشيف",
+     "رسمي",
+     "بيانات حقيقية (أرشيف)"
+    ],
+    "cta": "افتح المكتبة",
+    "srcN": "NASA",
+    "srcU": "https://images.nasa.gov/",
+    "acq": "أونلاين · تحميل · من غير حساب"
+   },
+   {
+    "t": "وكالة الفضاء الأوروبية — ESA",
+    "s": "مهام وصور وأخبار الفضاء الأوروبي، ومصدر رسمي لصور الكواكب والأقمار.",
+    "u": "https://www.esa.int/",
+    "img": "libimg/esa.svg",
+    "k": "soft",
+    "tags": [
+     "صور",
+     "أخبار",
+     "رسمي",
+     "بيانات حقيقية (أرشيف)"
+    ],
+    "cta": "افتح ESA",
+    "srcN": "ESA",
+    "srcU": "https://www.esa.int/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "Spot the Station — مواعيد مرور المحطة",
+    "s": "ناسا بتقولك المحطة الدولية هتعدي فوق مدينتك إمتى وفي أي اتجاه — تنبيهات حقيقية.",
+    "u": "https://spotthestation.nasa.gov/",
+    "img": "libimg/spot-station.svg",
+    "k": "soft",
+    "tags": [
+     "ISS",
+     "لحظي",
+     "رسمي",
+     "بيانات لحظية حقيقية"
+    ],
+    "cta": "افتح Spot the Station",
+    "srcN": "NASA",
+    "srcU": "https://spotthestation.nasa.gov/",
+    "acq": "أونلاين · تنبيهات · من غير حساب"
+   },
+   {
+    "t": "Heavens-Above — مرور الأقمار",
+    "s": "مواعيد مرور الأقمار الصناعية والمحطة فوق موقعك، بخرائط مسار دقيقة.",
+    "u": "https://heavens-above.com/",
+    "img": "libimg/heavens-above.svg",
+    "k": "soft",
+    "tags": [
+     "أقمار",
+     "لحظي",
+     "خرائط",
+     "بيانات لحظية حقيقية"
+    ],
+    "cta": "افتح Heavens-Above",
+    "srcN": "Heavens-Above",
+    "srcU": "https://heavens-above.com/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "CelesTrak — بيانات المدارات",
+    "s": "بيانات مدارات الأقمار (TLE) اللي بيستخدمها المتخصصون، ومصدر مفتوح للباحثين والطلبة.",
+    "u": "https://celestrak.org/",
+    "img": "libimg/celestrak.svg",
+    "k": "soft",
+    "tags": [
+     "مدارات",
+     "بيانات",
+     "باحثين",
+     "بيانات حقيقية"
+    ],
+    "cta": "افتح CelesTrak",
+    "srcN": "CelesTrak",
+    "srcU": "https://celestrak.org/",
+    "acq": "أونلاين · تحميل بيانات · من غير حساب"
+   },
+   {
+    "t": "SpaceWeatherLive — الطقس الفضائي",
+    "s": "نشاط الشمس والعواصف المغناطيسية والشفق القطبي ببيانات لحظية ورسوم.",
+    "u": "https://www.spaceweatherlive.com/",
+    "img": "libimg/spaceweather.svg",
+    "k": "soft",
+    "tags": [
+     "شمس",
+     "لحظي",
+     "شفق",
+     "بيانات لحظية حقيقية"
+    ],
+    "cta": "افتح SpaceWeatherLive",
+    "srcN": "SpaceWeatherLive",
+    "srcU": "https://www.spaceweatherlive.com/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "Zoom Earth — أقمار صناعية لحظية",
+    "s": "صور أقمار صناعية للطقس والحرائق والأعاصير بتتحدث لحظيًا على خريطة.",
+    "u": "https://zoom.earth/",
+    "img": "libimg/zoom-earth.svg",
+    "k": "soft",
+    "tags": [
+     "أقمار",
+     "طقس",
+     "لحظي",
+     "بيانات لحظية حقيقية"
+    ],
+    "cta": "افتح Zoom Earth",
+    "srcN": "Zoom Earth",
+    "srcU": "https://zoom.earth/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "Stellarium Web — خريطة السما",
+    "s": "خريطة سماوية تفاعلية تشوف فيها النجوم والكواكب من مكانك في أي وقت. العرض محاكاة على إحداثيات حقيقية.",
+    "u": "https://stellarium-web.org/",
+    "img": "libimg/stellarium-web.svg",
+    "k": "soft",
+    "tags": [
+     "نجوم",
+     "محاكاة",
+     "خريطة",
+     "محاكاة (إحداثيات حقيقية)"
+    ],
+    "cta": "افتح Stellarium",
+    "srcN": "Stellarium Web",
+    "srcU": "https://stellarium-web.org/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "Solar System Scope",
+    "s": "نموذج تفاعلي للمجموعة الشمسية والكواكب. محاكاة تعليمية مش بيانات مباشرة.",
+    "u": "https://www.solarsystemscope.com/",
+    "img": "libimg/solar-scope.svg",
+    "k": "soft",
+    "tags": [
+     "كواكب",
+     "محاكاة",
+     "تعليمي",
+     "محاكاة"
+    ],
+    "cta": "افتح Solar System Scope",
+    "srcN": "Solar System Scope",
+    "srcU": "https://www.solarsystemscope.com/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "NASA Eyes",
+    "s": "عرض تفاعلي للمحطة والمهام والكواكب — واجهة محاكاة مبنية على بيانات ناسا الحقيقية.",
+    "u": "https://eyes.nasa.gov/",
+    "img": "libimg/nasa-eyes.svg",
+    "k": "soft",
+    "tags": [
+     "محاكاة",
+     "مهام",
+     "رسمي",
+     "محاكاة على بيانات حقيقية"
+    ],
+    "cta": "افتح NASA Eyes",
+    "srcN": "NASA",
+    "srcU": "https://eyes.nasa.gov/",
+    "acq": "أونلاين · تطبيق · من غير حساب"
+   },
+   {
+    "t": "TheSkyLive — السما الليلة",
+    "s": "مواقع الكواكب والأقمار وحركاتها الليلة، وحالة الرصد من مكانك.",
+    "u": "https://theskylive.com/",
+    "img": "libimg/theskylive.svg",
+    "k": "soft",
+    "tags": [
+     "رصد",
+     "لحظي",
+     "كواكب",
+     "بيانات لحظية حقيقية"
+    ],
+    "cta": "افتح TheSkyLive",
+    "srcN": "TheSkyLive",
+    "srcU": "https://theskylive.com/",
+    "acq": "أونلاين · من غير حساب"
+   }
+  ]
+ }
+];
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
     return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
@@ -2262,7 +2457,7 @@ var MORE2 = [
 
   function staticItems(){
     var out = [];
-    STATIC.concat(MORE, MORE2).forEach(function(g){
+    STATIC.concat(MORE, MORE2, MORE3).forEach(function(g){
       g.items.forEach(function(it, i){
         var kk = /^(game|app|book|soft)$/.test(it.k) ? it.k : it.k === 'لعبة موبايل' ? 'game' : it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'opp' : it.k === 'فندق' ? 'travel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'money' : 'soft';
         var tt = it.k === 'لعبة موبايل' ? 'port' : it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'grant' : it.k === 'فندق' ? 'hotel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'bank' : 'soft';
