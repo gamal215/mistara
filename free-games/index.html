@@ -440,10 +440,10 @@ place();draw();timer=setInterval(tick,150);
 
   // ---------- المميز: شغل جمال أيمن ----------
   var FEATURED = [
-    { kind:'رواية', title:'ختم الغسق', sub:'ليث يفتح كتابًا بلا اسم، فيبدأ العالم ينسى. ٣٣ جزء منشور على واتباد، وبيتحدّث.',
+    { kind:'رواية', title:'ختم الغسق', sub:'ليث يفتح كتابًا بلا اسم، فيبدأ العالم ينسى. 33 جزء منشور على واتباد، وبيتحدّث.',
       url:'https://www.wattpad.com/story/420937524', meta:'عربي · واتباد', cta:'اقرا الرواية' },
-    { kind:'كتاب', title:'الخزانة', sub:'فانتازيا تاريخية في القاهرة الفاطمية أيام الشدة المستنصرية. ٥٩ فصلًا، وعليها مقتطف تقراه هنا.',
-      url:'https://gamal215.github.io/khizana/', meta:'رواية · ٥٩ فصلًا', cta:'شوف الخزانة' },
+    { kind:'كتاب', title:'الخزانة', sub:'فانتازيا تاريخية في القاهرة الفاطمية أيام الشدة المستنصرية. 59 فصلًا، وعليها مقتطف تقراه هنا.',
+      url:'https://gamal215.github.io/khizana/', meta:'رواية · 59 فصلًا', cta:'شوف الخزانة' },
     { kind:'منصة', title:'منصة نور', sub:'منهج الابتدائي المصري: دروس وألعاب للطالب، ومتابعة واضحة لولي الأمر.',
       url:'https://noor-platform-19f.pages.dev/', meta:'عربي · مجاني', cta:'افتح المنصة' },
   ];;
@@ -465,42 +465,42 @@ place();draw();timer=setInterval(tick,150);
 
   // ---------- منتجات وبرامج مجانية دايمًا (مراجعة يدويًا) ----------
   var STATIC = [
-    // ===== المكتبة المنسّقة (٨٩ عنصر) — مستوردة =====
-    { section:"مكتبتنا — ألعاب مفتوحة المصدر", note:"٢٣ لعبة مجانية قانونياً من المشاريع نفسها",
+    // ===== المكتبة المنسّقة (89 عنصر) — مستوردة =====
+    { section:"مكتبتنا — ألعاب مفتوحة المصدر", note:"23 لعبة مجانية قانونياً من المشاريع نفسها",
       items:[
         {"t": "صفر ميلادي — 0 A.D.", "s": "حرب قديمة في العصر الهلنستي: تبني مدينة، تجمع خشب وحجر، وتقود جيش قرطاج أو روما أو أثينا. عشرات الحضارات وخرائط ضخمة.", "u": "https://play0ad.com/", "img": "libimg/0ad.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "1540 ميجا"], "cta": "افتح الصفحة الرسمية"},
         {"t": "أوبن آر إيه — OpenRA", "s": "إعادة بناء حديثة لألعاب Command & Conquer و Red Alert و Dune 2000، بشاشة عريضة ودعم شبكة، ومحتوى مجاني جاهز معاها.", "u": "https://www.openra.net/", "img": "libimg/openra.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "58 ميجا"], "cta": "افتح الصفحة الرسمية"},
-        {"t": "وارزون ٢١٠٠ — Warzone 2100", "s": "استراتيجية حربية في المستقبل: تجمع وحداتك من بقايا الحرب، تبني قواعد متحركة، وتصمم أسلحتك بنفسك.", "u": "https://www.wz2100.net/", "img": "libimg/warzone.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "371 ميجا"], "cta": "افتح الصفحة الرسمية"},
+        {"t": "وارزون 2100 — Warzone 2100", "s": "استراتيجية حربية في المستقبل: تجمع وحداتك من بقايا الحرب، تبني قواعد متحركة، وتصمم أسلحتك بنفسك.", "u": "https://www.wz2100.net/", "img": "libimg/warzone.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "371 ميجا"], "cta": "افتح الصفحة الرسمية"},
         {"t": "وايدلاندز — Widelands", "s": "بناء وإدارة مستعمرة: تقطع الأخشاب، تزرع، تشق طرق ومناجم، وتوسّع مملكتك خطوة خطوة.", "u": "https://www.widelands.org/", "img": "libimg/widelands.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "437 ميجا"], "cta": "افتح الصفحة الرسمية"},
         {"t": "أوبن تي تي دي — OpenTTD", "s": "لعبة نقل وإدارة: تبني سكك وطرق ومطارات، وتنقل بضائع ومسافرين، وتوصل مدن كاملة ببعض.", "u": "https://www.openttd.org/", "img": "libimg/openttd.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "22 ميجا", "نسخة محفوظة"], "cta": "افتح الصفحة الرسمية", "snapUrl": "https://gamal215.github.io/free-games/archive/openttd-15.3-win64.zip"},
         {"t": "مايندستري — Mindustry", "s": "تبني مصانع وسيور نقل وتدافع عن قلبك ضد موجات أعداء آليين، بمئات البلوكات والأسلحة.", "u": "https://mindustrygame.github.io/", "img": "libimg/mindustry.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "84 ميجا"], "cta": "افتح الصفحة الرسمية"},
         {"t": "لوانتي — Luanti", "s": "محرك بناء كالمكعب: تزرع، تبني، تعدّن، وتنزّل عوالم وألعاب جاهزة من المجتمع بضغطة.", "u": "https://luanti.org/", "img": "libimg/luanti.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "11 ميجا", "نسخة محفوظة"], "cta": "افتح الصفحة الرسمية", "snapUrl": "https://gamal215.github.io/free-games/archive/luanti-5.18.1-win64.zip"},
         {"t": "سوبر تكس كارت — SuperTuxKart", "s": "سباق كارتوني بسيارات وشخصيات مضحكة، حلبات كتير وأسلحة وموسيقى حماسية، وبيلعب أونلاين.", "u": "https://supertuxkart.net/", "img": "libimg/supertuxkart.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "689 ميجا"], "cta": "افتح الصفحة الرسمية"},
         {"t": "سوبر تكس — SuperTux", "s": "منصات كلاسيكية: تقفز على الأعداء وتجمع العملات وتنقذ صديقتك بيني في عوالم ثلجية.", "u": "https://supertux.lethargik.org/", "img": "libimg/supertux.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "299 ميجا"], "cta": "افتح الصفحة الرسمية"},
-        {"t": "سونيك روبو بلاست ٢ — Sonic Robo Blast 2", "s": "سونيك ثلاثي الأبعاد مجاني بالكامل: جري سريع ودورانات ومراحل كتير بتصميم قريب من الألعاب الأصلية.", "u": "https://www.srb2.org/", "img": "libimg/srb2.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "172 ميجا"], "cta": "افتح الصفحة الرسمية"},
+        {"t": "سونيك روبو بلاست 2 — Sonic Robo Blast 2", "s": "سونيك ثلاثي الأبعاد مجاني بالكامل: جري سريع ودورانات ومراحل كتير بتصميم قريب من الألعاب الأصلية.", "u": "https://www.srb2.org/", "img": "libimg/srb2.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "172 ميجا"], "cta": "افتح الصفحة الرسمية"},
         {"t": "هيدج وورز — Hedgewars", "s": "مدفعية بالأدوار: كل فريق عنده قنافذ مسلحة، والرياح والمظلات والانفجارات هي اللي تحسم المباراة.", "u": "https://www.hedgewars.org/", "img": "libimg/hedgewars.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "169 ميجا"], "cta": "افتح الصفحة الرسمية"},
         {"t": "إندلس سكاي — Endless Sky", "s": "تجارة وقتال في الفضاء المفتوح: تشتري سفينة، تنقل بضائع، تخدم أسطول، وتستكشف نجوم بعيدة.", "u": "https://endless-sky.github.io/", "img": "libimg/endless-sky.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "346 ميجا"], "cta": "افتح الصفحة الرسمية"},
         {"t": "فيلورن — Veloren", "s": "عالم مفتوح ثلاثي الأبعاد بالكوبات: تستكشف جبال وغابات، تقاتل وحوش، وتلعب مع أصحابك أونلاين.", "u": "https://veloren.net/", "img": "libimg/veloren.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "399 ميجا"], "cta": "افتح الصفحة الرسمية"},
         {"t": "باينير — Pioneer", "s": "مغامرة فضاء واقعية: تشتري مركبة، تحط على كواكب، تنقل شحنات، وتحارب قراصنة في مجرة واسعة.", "u": "https://pioneerspacesim.net/", "img": "libimg/pioneer.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "542 ميجا"], "cta": "افتح الصفحة الرسمية"},
-        {"t": "شاترد بكسل دنجن — Shattered Pixel Dungeon", "s": "دنجن ببكسل آرت: ٢٦ عمق، أعداء وأدوات كتير، وكل محاولة مختلفة عن اللي قبلها.", "u": "https://shatteredpixel.com/", "img": "libimg/shattered-pd.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "103 ميجا"], "cta": "افتح الصفحة الرسمية"},
-        {"t": "دنچن كرول — Dungeon Crawl Stone Soup", "s": "روغلايك عميق في متاهات لا تنتهي: تختار شخصيتك وإلهك، وتنزل ١٥ مستوى، والموت نهائي.", "u": "https://crawl.develz.org/", "img": "libimg/crawl.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "26 ميجا"], "cta": "افتح الصفحة الرسمية"},
+        {"t": "شاترد بكسل دنجن — Shattered Pixel Dungeon", "s": "دنجن ببكسل آرت: 26 عمق، أعداء وأدوات كتير، وكل محاولة مختلفة عن اللي قبلها.", "u": "https://shatteredpixel.com/", "img": "libimg/shattered-pd.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "103 ميجا"], "cta": "افتح الصفحة الرسمية"},
+        {"t": "دنچن كرول — Dungeon Crawl Stone Soup", "s": "روغلايك عميق في متاهات لا تنتهي: تختار شخصيتك وإلهك، وتنزل 15 مستوى، والموت نهائي.", "u": "https://crawl.develz.org/", "img": "libimg/crawl.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "26 ميجا"], "cta": "افتح الصفحة الرسمية"},
         {"t": "كاتاكليزم — Cataclysm: Dark Days Ahead", "s": "بقاء بعد نهاية العالم: تجمع مؤن، تصنع أدوات، تعالج جروحك، وتنجو من زومبي وبرد وجوع في عالم مفتوح.", "u": "https://cataclysmdda.org/", "img": "libimg/cataclysm.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "320 ميجا"], "cta": "افتح الصفحة الرسمية"},
         {"t": "كسونوتيك — Xonotic", "s": "تصويب سريع في الساحات: قفز صاروخي، أسلحة غريبة، وسيرفرات فيها لاعبين كتير.", "u": "https://xonotic.org/", "img": "libimg/xonotic.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "1200 ميجا"], "cta": "افتح الصفحة الرسمية"},
         {"t": "أنفانكويشد — Unvanquished", "s": "تصويب مستقبلي: بشر ضد فضائيين زاحفين، وبناء قواعد وموارد في وسط المعركة.", "u": "https://www.unvanquished.net/", "img": "libimg/unvanquished.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "597 ميجا"], "cta": "افتح الصفحة الرسمية"},
         {"t": "فريدوم — Freedoom", "s": "محتوى Doom حر بالكامل: مراحل وأسلحة وصور بديلة مجانية، تشتغل مع أي محرك مفتوح.", "u": "https://freedoom.github.io/", "img": "libimg/freedoom.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "23 ميجا", "نسخة محفوظة"], "cta": "افتح الصفحة الرسمية", "snapUrl": "https://gamal215.github.io/free-games/archive/freedoom-0.13.0.zip"},
-        {"t": "تي وورلدز — Teeworlds", "s": "أكشن ثنائي الأبعاد سريع: تتعلق بالحبال وتضرب بالمسدس والسيف، وتحميله ٩ ميجا بس.", "u": "https://www.teeworlds.com/", "img": "libimg/teeworlds.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "9 ميجا", "نسخة محفوظة"], "cta": "افتح الصفحة الرسمية", "snapUrl": "https://gamal215.github.io/free-games/archive/teeworlds-0.7.5-win64.zip"},
+        {"t": "تي وورلدز — Teeworlds", "s": "أكشن ثنائي الأبعاد سريع: تتعلق بالحبال وتضرب بالمسدس والسيف، وتحميله 9 ميجا بس.", "u": "https://www.teeworlds.com/", "img": "libimg/teeworlds.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "9 ميجا", "نسخة محفوظة"], "cta": "افتح الصفحة الرسمية", "snapUrl": "https://gamal215.github.io/free-games/archive/teeworlds-0.7.5-win64.zip"},
         {"t": "أسترو مينس — AstroMenace", "s": "تصويب فضائي ثلاثي الأبعاد: مركبتك بتتطور، أسلحة كتير، وانفجارات حلوة على الشاشة.", "u": "https://www.viewizard.com/", "img": "libimg/astromenace.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "55 ميجا"], "cta": "افتح الصفحة الرسمية"},
         {"t": "بودر توي — The Powder Toy", "s": "صندوق رمل فيزيائي: تسقط رمل وماء ونار وتشوف التفاعلات، وتبني آلات ومفاعلات وتفجرها.", "u": "https://powdertoy.co.uk/", "img": "libimg/powdertoy.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مفتوحة المصدر", "4 ميجا", "نسخة محفوظة"], "cta": "افتح الصفحة الرسمية", "snapUrl": "https://gamal215.github.io/free-games/archive/powdertoy-win64.zip"},
       ]},
     { section:"مكتبتنا — كنوز الشركات", note:"حاجات الشركات نفسها نزّلتها مجاناً رسمياً",
       items:[
-        {"t": "The Elder Scrolls: Arena — 1994 · Bethesda", "s": "أول لعبة في سلسلة The Elder Scrolls (١٩٩٤): عالم مفتوح ضخم ومهمات حرة. بيثيسدا نزّلتها مجاناً رسمياً على GOG.", "u": "https://www.gog.com/en/game/the_elder_scrolls_arena", "img": "libimg/tes-arena.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مجاني", "GOG"], "cta": "افتح الصفحة الرسمية"},
-        {"t": "The Elder Scrolls II: Daggerfall — 1996 · Bethesda", "s": "الجزء التاني (١٩٩٦): خريطة بحجم بريطانيا، مدن وقبور وممالك. مجانية رسمياً على GOG.", "u": "https://www.gog.com/en/game/the_elder_scrolls_chapter_ii_daggerfall", "img": "libimg/tes-daggerfall.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مجاني", "GOG"], "cta": "افتح الصفحة الرسمية"},
+        {"t": "The Elder Scrolls: Arena — 1994 · Bethesda", "s": "أول لعبة في سلسلة The Elder Scrolls (1994): عالم مفتوح ضخم ومهمات حرة. بيثيسدا نزّلتها مجاناً رسمياً على GOG.", "u": "https://www.gog.com/en/game/the_elder_scrolls_arena", "img": "libimg/tes-arena.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مجاني", "GOG"], "cta": "افتح الصفحة الرسمية"},
+        {"t": "The Elder Scrolls II: Daggerfall — 1996 · Bethesda", "s": "الجزء التاني (1996): خريطة بحجم بريطانيا، مدن وقبور وممالك. مجانية رسمياً على GOG.", "u": "https://www.gog.com/en/game/the_elder_scrolls_chapter_ii_daggerfall", "img": "libimg/tes-daggerfall.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مجاني", "GOG"], "cta": "افتح الصفحة الرسمية"},
         {"t": "Beneath a Steel Sky — 1994 · Revolution", "s": "مغامرة نقطية كلاسيكية برسم ديف جيبونز: مدينة صناعية وأسرار وروبوت صديق. مجانية على GOG.", "u": "https://www.gog.com/en/game/beneath_a_steel_sky", "img": "libimg/steel-sky.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مجاني", "GOG"], "cta": "افتح الصفحة الرسمية"},
         {"t": "Teenagent — 1995 · Metropolis", "s": "مغامرة بولندية كلاسيكية: موظف بسيط بيتحول لعميل سري. مجانية على GOG.", "u": "https://www.gog.com/en/game/teenagent", "img": "libimg/teenagent.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مجاني", "GOG"], "cta": "افتح الصفحة الرسمية"},
         {"t": "Knytt Classic — 2006 · Nifflas", "s": "لعبة منصات هادئة: تقفز وتستكشف عالم غريب من غير أعداء تقريباً. مجانية على GOG.", "u": "https://www.gog.com/en/game/knytt_classic", "img": "libimg/knytt-classic.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مجاني", "GOG"], "cta": "افتح الصفحة الرسمية"},
-        {"t": "Team Fortress 2 — Valve · 2007", "s": "تصويب فرق مجاني من Valve: ٩ شخصيات لكل واحدة أسلوب لعب، ومليون لاعب أونلاين.", "u": "https://store.steampowered.com/app/440/Team_Fortress_2/", "img": "libimg/tf2.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مجاني", "Steam"], "cta": "افتح الصفحة الرسمية"},
-        {"t": "Alien Swarm — Valve · 2010", "s": "تصويب تعاوني من فوق: ٤ لاعبين ضد موجات فضائيين، والكود المصدري كله مفتوح.", "u": "https://store.steampowered.com/app/630/Alien_Swarm/", "img": "libimg/alien-swarm.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مجاني", "Steam"], "cta": "افتح الصفحة الرسمية"},
+        {"t": "Team Fortress 2 — Valve · 2007", "s": "تصويب فرق مجاني من Valve: 9 شخصيات لكل واحدة أسلوب لعب، ومليون لاعب أونلاين.", "u": "https://store.steampowered.com/app/440/Team_Fortress_2/", "img": "libimg/tf2.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مجاني", "Steam"], "cta": "افتح الصفحة الرسمية"},
+        {"t": "Alien Swarm — Valve · 2010", "s": "تصويب تعاوني من فوق: 4 لاعبين ضد موجات فضائيين، والكود المصدري كله مفتوح.", "u": "https://store.steampowered.com/app/630/Alien_Swarm/", "img": "libimg/alien-swarm.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مجاني", "Steam"], "cta": "افتح الصفحة الرسمية"},
         {"t": "Destiny 2 — Bungie", "s": "تصويب فضائي: حملات وكواكب وأسلحة كتير، والبداية مجانية بالكامل على Steam.", "u": "https://store.steampowered.com/app/1085660/Destiny_2/", "img": "libimg/destiny2.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مجاني", "Steam"], "cta": "افتح الصفحة الرسمية"},
         {"t": "Warframe — Digital Extremes", "s": "نينجا فضائي مجاني: مهمات سريعة، تطوير أسلحة وبدلات، ولعب مع فريق.", "u": "https://store.steampowered.com/app/230410/Warframe/", "img": "libimg/warframe.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مجاني", "Steam"], "cta": "افتح الصفحة الرسمية"},
         {"t": "Path of Exile — Grinding Gear Games", "s": "أكشن RPG مجاني بشجرة مهارات ضخمة وأشهر بديل لـ Diablo، ومفيش أي مقابل للعب.", "u": "https://store.steampowered.com/app/238960/Path_of_Exile/", "img": "libimg/poe.svg", "tag": "لعبة", "k": "game", "tags": ["لعبة", "مجاني", "Steam"], "cta": "افتح الصفحة الرسمية"},
@@ -509,8 +509,8 @@ place();draw();timer=setInterval(tick,150);
       items:[
         {"t": "OpenTTD على الأندرويد — Google Play", "s": "نفس لعبة النقل الكاملة على تليفونك: سكك وطرق ومطارات، مفتوحة المصدر ومجانية، وخفيفة على الأجهزة الضعيفة.", "u": "https://play.google.com/store/apps/details?id=org.openttd.sdl", "img": "libimg/m-openttd.svg", "tag": "موبايل", "k": "app", "tags": ["موبايل", "خفيف", "Play · مجاني"], "cta": "افتح الصفحة الرسمية"},
         {"t": "Unciv — Google Play", "s": "نسخة مفتوحة المصدر من Civilization: مدن وعلوم وحروب ودبلوماسية، بحجم صغير جداً وبدون نت.", "u": "https://play.google.com/store/apps/details?id=com.unciv.app", "img": "libimg/m-unciv.svg", "tag": "موبايل", "k": "app", "tags": ["موبايل", "خفيف", "Play · مجاني"], "cta": "افتح الصفحة الرسمية"},
-        {"t": "Shattered Pixel Dungeon — Google Play", "s": "الدنجن الكلاسيكي على الموبايل: تحكم باللمس، ٢٦ عمق، وأدوات كتير. مجاني بالكامل.", "u": "https://play.google.com/store/apps/details?id=com.shatteredpixel.shatteredpixeldungeon", "img": "libimg/m-spd.svg", "tag": "موبايل", "k": "app", "tags": ["موبايل", "خفيف", "Play · مجاني"], "cta": "افتح الصفحة الرسمية"},
-        {"t": "Simon Tatham's Puzzles — Google Play", "s": "أكثر من ٤٠ لغز منطقي في تطبيق واحد صغير، مفتوح المصدر، بيشتغل بدون نت.", "u": "https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles", "img": "libimg/m-sgt.svg", "tag": "موبايل", "k": "app", "tags": ["موبايل", "خفيف", "Play · مجاني"], "cta": "افتح الصفحة الرسمية"},
+        {"t": "Shattered Pixel Dungeon — Google Play", "s": "الدنجن الكلاسيكي على الموبايل: تحكم باللمس، 26 عمق، وأدوات كتير. مجاني بالكامل.", "u": "https://play.google.com/store/apps/details?id=com.shatteredpixel.shatteredpixeldungeon", "img": "libimg/m-spd.svg", "tag": "موبايل", "k": "app", "tags": ["موبايل", "خفيف", "Play · مجاني"], "cta": "افتح الصفحة الرسمية"},
+        {"t": "Simon Tatham's Puzzles — Google Play", "s": "أكثر من 40 لغز منطقي في تطبيق واحد صغير، مفتوح المصدر، بيشتغل بدون نت.", "u": "https://play.google.com/store/apps/details?id=name.boyle.chris.sgtpuzzles", "img": "libimg/m-sgt.svg", "tag": "موبايل", "k": "app", "tags": ["موبايل", "خفيف", "Play · مجاني"], "cta": "افتح الصفحة الرسمية"},
         {"t": "OpenMW — F-Droid", "s": "محرك مفتوح بيشغّل Morrowind على الأندرويد. المحرك مجاني، لكن محتاج ملفات اللعبة الأصلية من عندك.", "u": "https://f-droid.org/packages/com.libopenmw.openmw/", "img": "libimg/m-openmw.svg", "tag": "موبايل", "k": "app", "tags": ["موبايل", "خفيف", "F-Droid · مفتوح المصدر"], "cta": "افتح الصفحة الرسمية"},
         {"t": "OpenRCT2 — موقع المشروع", "s": "نقل مفتوح المصدر لـ RollerCoaster Tycoon 2 على الأندرويد. محتاج ملفات اللعبة الأصلية، والخطوات الرسمية على صفحة المشروع.", "u": "https://docs.openrct2.io/en/latest/installing/installing-on-android.html", "img": "libimg/m-openrct2.svg", "tag": "موبايل", "k": "app", "tags": ["موبايل", "خفيف", "دليل رسمي"], "cta": "افتح الصفحة الرسمية"},
       ]},
@@ -542,9 +542,9 @@ place();draw();timer=setInterval(tick,150);
         {"t": "فرانكنشتاين — Frankenstein", "s": "عالِم يخلق مخلوقاً حياً ثم يهرب منه، فيتحول المخلوق إلى وحش يطارد سيده.", "u": "https://www.gutenberg.org/ebooks/84", "img": "libimg/frankenstein.svg", "tag": "رواية", "k": "book", "tags": ["رواية", "ملكية", "إنجليزي", "نسخة محفوظة"], "cta": "اقرأ مجاناً", "snapUrl": "https://gamal215.github.io/free-games/archive/frankenstein.epub"},
         {"t": "دراكولا — Dracula", "s": "رسائل ويوميات عن كونت من ترانسيلفانيا، وأشهر مصاص دماء في الأدب، ومطاردة بين لندن وقلعته.", "u": "https://www.gutenberg.org/ebooks/345", "img": "libimg/dracula.svg", "tag": "رواية", "k": "book", "tags": ["رواية", "ملكية", "إنجليزي"], "cta": "اقرأ مجاناً"},
         {"t": "موبي ديك — Moby-Dick", "s": "كابتن أهاب يطارد حوتاً أبيض في كل بحار العالم، ورحلة صيد تتحول إلى هوس وانقام.", "u": "https://www.gutenberg.org/ebooks/2701", "img": "libimg/moby.svg", "tag": "رواية", "k": "book", "tags": ["رواية", "ملكية", "إنجليزي"], "cta": "اقرأ مجاناً"},
-        {"t": "آلة الزمن — The Time Machine", "s": "مخترع يسافر إلى سنة ٨٠٢٧٠١ فيجد بشراً منقسمين لنوعين، ويكتشف مصير الجنس البشري.", "u": "https://www.gutenberg.org/ebooks/35", "img": "libimg/time-machine.svg", "tag": "رواية", "k": "book", "tags": ["رواية", "ملكية", "إنجليزي", "نسخة محفوظة"], "cta": "اقرأ مجاناً", "snapUrl": "https://gamal215.github.io/free-games/archive/the-time-machine.epub"},
+        {"t": "آلة الزمن — The Time Machine", "s": "مخترع يسافر إلى سنة 802701 فيجد بشراً منقسمين لنوعين، ويكتشف مصير الجنس البشري.", "u": "https://www.gutenberg.org/ebooks/35", "img": "libimg/time-machine.svg", "tag": "رواية", "k": "book", "tags": ["رواية", "ملكية", "إنجليزي", "نسخة محفوظة"], "cta": "اقرأ مجاناً", "snapUrl": "https://gamal215.github.io/free-games/archive/the-time-machine.epub"},
         {"t": "أليس في بلاد العجائب — Alice's Adventures in Wonderland", "s": "أليس تسقط في جحر أرنب وتلاقي قطاً يضحك وشاياً مجنوناً وملكة تحكم بالصراخ. حكاية للأطفال والكبار.", "u": "https://www.gutenberg.org/ebooks/11", "img": "libimg/alice.svg", "tag": "رواية", "k": "book", "tags": ["رواية", "ملكية", "إنجليزي"], "cta": "اقرأ مجاناً"},
-        {"t": "مغامرات شيرلوك هولمز — The Adventures of Sherlock Holmes", "s": "١٢ قضية للمحقق الأشهر مع دكتور واطسون: لغز الهوية، والعصابة الحمراء، وفضيحة بوهيميا.", "u": "https://www.gutenberg.org/ebooks/1661", "img": "libimg/sherlock.svg", "tag": "رواية", "k": "book", "tags": ["رواية", "ملكية", "إنجليزي"], "cta": "اقرأ مجاناً"},
+        {"t": "مغامرات شيرلوك هولمز — The Adventures of Sherlock Holmes", "s": "12 قضية للمحقق الأشهر مع دكتور واطسون: لغز الهوية، والعصابة الحمراء، وفضيحة بوهيميا.", "u": "https://www.gutenberg.org/ebooks/1661", "img": "libimg/sherlock.svg", "tag": "رواية", "k": "book", "tags": ["رواية", "ملكية", "إنجليزي"], "cta": "اقرأ مجاناً"},
         {"t": "غاتسبي العظيم — The Great Gatsby", "s": "حفلات فخمة في نيويورك العشرينيات، ورجل غامض يحلم بحب قديم، وحلم أمريكي بيتكسر.", "u": "https://www.gutenberg.org/ebooks/64317", "img": "libimg/gatsby.svg", "tag": "رواية", "k": "book", "tags": ["رواية", "ملكية", "إنجليزي"], "cta": "اقرأ مجاناً"},
         {"t": "التحول — The Metamorphosis", "s": "موظف يصحى من نومه فيلاقي نفسه حشرة ضخمة، وأهله يحاولون التكيف مع اللي حصل له.", "u": "https://www.gutenberg.org/ebooks/5200", "img": "libimg/metamorphosis.svg", "tag": "رواية", "k": "book", "tags": ["رواية", "ملكية", "إنجليزي"], "cta": "اقرأ مجاناً"},
         {"t": "حرب العوالم — The War of the Worlds", "s": "مخلوقات من المريخ تنزل في إنجلترا بأجهزة قتال، والبشر يجرّبون ينجوا من نهاية قريبة.", "u": "https://www.gutenberg.org/ebooks/36", "img": "libimg/war-worlds.svg", "tag": "رواية", "k": "book", "tags": ["رواية", "ملكية", "إنجليزي"], "cta": "اقرأ مجاناً"},
@@ -562,10 +562,10 @@ place();draw();timer=setInterval(tick,150);
         {"t": "Audacity — صوت", "s": "تسجيل وتحرير صوت: تقطيع وتنقية وتصدير MP3، مفتوح المصدر.", "u": "https://www.audacityteam.org/download/", "img": "libimg/audacity.svg", "tag": "برنامج", "k": "soft", "tags": ["برنامج", "مجاني", "صوت"], "cta": "التحميل الرسمي"},
         {"t": "VS Code — كود", "s": "محرر كود من مايكروسوفت، مجاني، مع إضافات لكل لغة وتكامل مع Git.", "u": "https://code.visualstudio.com/", "img": "libimg/vscode.svg", "tag": "برنامج", "k": "soft", "tags": ["برنامج", "مجاني", "كود"], "cta": "التحميل الرسمي"},
         {"t": "AWS Free Tier — سحابة", "s": "رصيد وسيرفرات مجانية لمدة سنة للمشاريع الصغيرة، من أمازون.", "u": "https://aws.amazon.com/free/", "img": "libimg/aws-free.svg", "tag": "حساب", "k": "soft", "tags": ["حساب", "مجاني", "سحابة"], "cta": "التحميل الرسمي"},
-        {"t": "Azure Free — سحابة", "s": "حساب مجاني برصيد يبدأ من ٢٠٠ دولار لمدة ٣٠ يوم، وخدمات مجانية دائمة.", "u": "https://azure.microsoft.com/en-us/pricing/free-services", "img": "libimg/azure-free.svg", "tag": "حساب", "k": "soft", "tags": ["حساب", "مجاني", "سحابة"], "cta": "التحميل الرسمي"},
+        {"t": "Azure Free — سحابة", "s": "حساب مجاني برصيد يبدأ من 200 دولار لمدة 30 يوم، وخدمات مجانية دائمة.", "u": "https://azure.microsoft.com/en-us/pricing/free-services", "img": "libimg/azure-free.svg", "tag": "حساب", "k": "soft", "tags": ["حساب", "مجاني", "سحابة"], "cta": "التحميل الرسمي"},
         {"t": "Azure for Students — حساب طالب", "s": "حساب سحابي مجاني للطلبة: رصيد وخدمات، من غير كارت بنك، وبيتجدد سنوياً طول ما أنت طالب.", "u": "https://azure.microsoft.com/en-us/free/students/", "img": "libimg/azure-students.svg", "tag": "حساب", "k": "soft", "tags": ["حساب", "مجاني", "حساب طالب"], "cta": "التحميل الرسمي"},
         {"t": "GitHub Student Developer Pack — حساب طالب", "s": "حزمة أدوات مجانية للطلبة: نطاق ودومين، سيرفرات، رصيد سحابي، وأدوات تطوير.", "u": "https://education.github.com/pack", "img": "libimg/github-pack.svg", "tag": "حساب", "k": "soft", "tags": ["حساب", "مجاني", "حساب طالب"], "cta": "التحميل الرسمي"},
-        {"t": "Google Cloud Free — سحابة", "s": "رصيد تجريبي ٣٠٠ دولار لمدة ٩٠ يوم، وطبقة مجانية دائمة لخدمات كتير.", "u": "https://cloud.google.com/free", "img": "libimg/gcp-free.svg", "tag": "حساب", "k": "soft", "tags": ["حساب", "مجاني", "سحابة"], "cta": "التحميل الرسمي"},
+        {"t": "Google Cloud Free — سحابة", "s": "رصيد تجريبي 300 دولار لمدة 90 يوم، وطبقة مجانية دائمة لخدمات كتير.", "u": "https://cloud.google.com/free", "img": "libimg/gcp-free.svg", "tag": "حساب", "k": "soft", "tags": ["حساب", "مجاني", "سحابة"], "cta": "التحميل الرسمي"},
       ]},
     { section:"مكتبتنا — كورسات مجانية", note:"شهادات وكورسات من جامعات وشركات",
       items:[
@@ -594,8 +594,8 @@ place();draw();timer=setInterval(tick,150);
     // خطوط وأيقونات
     { section:'خطوط وأيقونات مجانية', note:'تنزّل وتستخدم من غير حساب',
       items:[
-        { t:'Google Fonts', s:'أكثر من ١٦٠٠ خط عربي ولاتيني، مجاني للاستخدام التجاري.', u:'https://fonts.google.com/', tag:'خطوط', k:'أصول' },
-        { t:'Iconify', s:'أكثر من ٢٠٠ ألف أيقونة في مجموعات جاهزة.', u:'https://icon-sets.iconify.design/', tag:'أيقونات', k:'أصول' }
+        { t:'Google Fonts', s:'أكثر من 1600 خط عربي ولاتيني، مجاني للاستخدام التجاري.', u:'https://fonts.google.com/', tag:'خطوط', k:'أصول' },
+        { t:'Iconify', s:'أكثر من 200 ألف أيقونة في مجموعات جاهزة.', u:'https://icon-sets.iconify.design/', tag:'أيقونات', k:'أصول' }
       ]},
     // مسابقات وجوايز
     { section:'مسابقات وجوايز مجانية', note:'التقديم مجاني — راجع الشروط والتواريخ في موقع كل جائزة',
@@ -620,7 +620,7 @@ place();draw();timer=setInterval(tick,150);
         { t:'إقامة عند الناس', s:'Airbnb: شقق وغرف بسعر أقل من الفنادق، وتقدر تفلتر بالميزانية.', u:'https://www.airbnb.com/', tag:'إقامة', k:'فندق' }
       ]},
     // بنوك مصر
-    { section:'خدمات وعروض بنوك — مصر', note:'لينكات رسمية للبنوك بس · مفيش أرقام أو أسعار من عندنا · اتأكدت ١٤ ديسمبر ٢٠٢٦',
+    { section:'خدمات وعروض بنوك — مصر', note:'لينكات رسمية للبنوك بس · مفيش أرقام أو أسعار من عندنا · اتأكدت 14 ديسمبر 2026',
       items:[
         { t:'بنك مصر — العروض والخدمات', s:'الصفحة الرسمية للبنك: الحسابات والبطاقات وعروض الشركاء. فتح حساب بيحتاج فرع ومستندات.', u:'https://www.banquemisr.com/', tag:'مصر', k:'بنك' },
         { t:'CIB — التجاري الدولي', s:'الصفحة الرسمية: حسابات وبطاقات وعروض. أي منتج ائتماني بيخضع لموافقة البنك وفحص الائتمان.', u:'https://www.cibeg.com/', tag:'مصر', k:'بنك' },
@@ -628,7 +628,7 @@ place();draw();timer=setInterval(tick,150);
         { t:'البنك العربي الأفريقي الدولي', s:'الصفحة الرسمية: حسابات وبطاقات وتمويل. الشروط والفوايد بتتحدد في الفرع.', u:'https://www.aaib.com/', tag:'مصر', k:'بنك' }
       ]},
     // بنوك وعروض عالمية
-    { section:'بنوك وعروض — أوروبا والعالم', note:'لينكات رسمية · الشروط والأسعار على موقع البنك نفسه · اتأكدت ١٤ ديسمبر ٢٠٢٦',
+    { section:'بنوك وعروض — أوروبا والعالم', note:'لينكات رسمية · الشروط والأسعار على موقع البنك نفسه · اتأكدت 14 ديسمبر 2026',
       items:[
         { t:'N26 — بنك أونلاين (أوروبا)', s:'حساب بنكي أونلاين لمن يقيم في دول أوروبية محددة. التسجيل مجاني، وفيه خطط مدفوعة.', u:'https://n26.com/', tag:'أوروبا', k:'بنك عالمي' },
         { t:'Wise — تحويل فلوس للخارج', s:'الصفحة الرسمية لأسعار التحويل والرسوم. بتحتاج حساب وتوثيق هوية.', u:'https://wise.com/', tag:'عالمي', k:'بنك عالمي' },
@@ -663,9 +663,9 @@ place();draw();timer=setInterval(tick,150);
         { t:'roadmap.sh', s:'خرايط طريق مجانية تقولك تتعلم إيه بالترتيب لكل مجال برمجة.', u:'https://roadmap.sh/', tag:'برمجة', k:'كورس' },
         { t:'The Odin Project', s:'منهج ويب كامل مجاني بمشاريع عملية من أول يوم.', u:'https://www.theodinproject.com/', tag:'برمجة', k:'كورس' }
       ]},
-    { section:'ألعاب الكمبيوتر على الموبايل', note:'بورتات ومحركات مفتوحة المصدر · مفيش أي ملفات ألعاب مدفوعة هنا · اتأكدت من اللينكات ١٤ ديسمبر ٢٠٢٦',
+    { section:'ألعاب الكمبيوتر على الموبايل', note:'بورتات ومحركات مفتوحة المصدر · مفيش أي ملفات ألعاب مدفوعة هنا · اتأكدت من اللينكات 14 ديسمبر 2026',
       items:[
-        { t:'DroidPorts — كتالوج البورتات', s:'فهرس بيتابع ١٢١ بورت للكمبيوتر على أندرويد، وبيقول لكل واحد: حالته، وهل محتاج ملفات نسختك، والتحكم. ٥١٪ منهم متأكدين شغالين و٧٦٪ محتاجين ملفات نسختك.', u:'https://droidports.com/platforms/pc/', tag:'فهرس · مرجع', k:'لعبة موبايل' },
+        { t:'DroidPorts — كتالوج البورتات', s:'فهرس بيتابع 121 بورت للكمبيوتر على أندرويد، وبيقول لكل واحد: حالته، وهل محتاج ملفات نسختك، والتحكم. 51٪ منهم متأكدين شغالين و76٪ محتاجين ملفات نسختك.', u:'https://droidports.com/platforms/pc/', tag:'فهرس · مرجع', k:'لعبة موبايل' },
         { t:'OpenTTD — مجاني بالكامل', s:'نقل بالسكك والقطارات، مفتوح المصدر، وفيه جرافيكس وصوت مجاني جوّاه فمش محتاج ملفات اللعبة الأصلية.', u:'https://github.com/OpenTTD/OpenTTD', tag:'مجاني بالكامل', k:'لعبة موبايل' },
         { t:'OpenRA — مجاني بالكامل', s:'إعادة بناء مفتوحة المصدر لألعاب Westwood الاستراتيجية، بأصول مجانية مرفقة مع المشروع.', u:'https://github.com/OpenRA/OpenRA', tag:'مجاني بالكامل', k:'لعبة موبايل' },
         { t:'Freedoom — أصول مجانية لمحركات Doom', s:'جرافيكس وأصوات وأسلحة مجانية بالكامل (رخصة حرة) تشتغل مع محركات Doom، فتلعب من غير ما تشتري اللعبة الأصلية.', u:'https://freedoom.github.io/', tag:'مجاني بالكامل', k:'لعبة موبايل' },
@@ -676,25 +676,25 @@ place();draw();timer=setInterval(tick,150);
         { t:'OpenMW — Morrowind', s:'محرك مفتوح المصدر بيشغّل Morrowind وبيحسّن الأداء. محتاج ملفات نسختك من اللعبة.', u:'https://github.com/OpenMW/openmw', tag:'محتاج ملفات نسختك', k:'لعبة موبايل' },
         { t:'GameNative — مكتبة Steam وEpic وGOG على أندرويد', s:'بيشغّل ألعاب الكمبيوتر اللي عندك على الموبايل من غير streaming. مش بيبيع ولا بيوزّع ألعاب — بتحتاج حسابك ومكتبتك.', u:'https://github.com/utkarshdalal/GameNative', tag:'محتاج مكتبتك', k:'لعبة موبايل' }
       ]},
-    { section:'عروض شركات — اليابان', note:'لينكات رسمية من الشركات نفسها · الأهلية على صفحتهم · اتأكدت ١٤ ديسمبر ٢٠٢٦',
+    { section:'عروض شركات — اليابان', note:'لينكات رسمية من الشركات نفسها · الأهلية على صفحتهم · اتأكدت 14 ديسمبر 2026',
       items:[
         { t:'MANGA Plus by SHUEISHA', s:'مانجا رسمية من شويشا: أول وآخر فصل من كل عمل مجاني بالكامل، وأغلب الفصول الوسطى بفلوس.', u:'https://mangaplus.shueisha.co.jp/', tag:'يابان · مانجا رسمية', k:'برنامج' },
         { t:'青空文庫 Aozora Bunko', s:'مكتبة إلكترونية يابانية للأعمال اللي انتهت حقوقها: تقراها مجانًا، والملفات نفسها مسموح تتنسخ وتتوزع.', u:'https://www.aozora.gr.jp/', tag:'يابان · ملكية عامة', k:'برنامج' },
         { t:'J-STAGE', s:'بوابة الأوراق العلمية اليابانية من منظمة JST: أبحاث كاملة مفتوحة للقراءة.', u:'https://www.jstage.jst.go.jp/', tag:'يابان · أبحاث', k:'برنامج' },
         { t:'Rakuten Viki', s:'دراما كورية ويابانية وصينية بترجمة، بمشاهدة مجانية بإعلانات.', u:'https://www.viki.com/', tag:'يابان · فيديو', k:'برنامج' }
       ]},
-    { section:'عروض شركات — أمريكا', note:'لينكات رسمية · الشروط والأرقام على صفحة كل شركة · اتأكدت ١٤ ديسمبر ٢٠٢٦',
+    { section:'عروض شركات — أمريكا', note:'لينكات رسمية · الشروط والأرقام على صفحة كل شركة · اتأكدت 14 ديسمبر 2026',
       items:[
         { t:'Microsoft Azure — حساب مجاني', s:'خدمات مجانية دائمة + رصيد تجربة للحساب الجديد. التسجيل بيطلب بيانات دفع للتحقق.', u:'https://azure.microsoft.com/en-us/free/', tag:'أمريكا · كلاود', k:'برنامج' },
-        { t:'AWS Free Tier', s:'طبقة مجانية دائمة، وللعملاء الجداد لحد ٢٠٠ دولار كريدت (١٠٠ أول ما تسجل و١٠٠ كمان).', u:'https://aws.amazon.com/free/', tag:'أمريكا · كلاود', k:'برنامج' },
+        { t:'AWS Free Tier', s:'طبقة مجانية دائمة، وللعملاء الجداد لحد 200 دولار كريدت (100 أول ما تسجل و100 كمان).', u:'https://aws.amazon.com/free/', tag:'أمريكا · كلاود', k:'برنامج' },
         { t:'Google Cloud — تجربة مجانية', s:'استخدام مجاني شهري لخدمات كتير، ورصيد تجربة للحسابات الجديدة.', u:'https://cloud.google.com/free', tag:'أمريكا · كلاود', k:'برنامج' },
         { t:'Oracle Cloud Free Tier', s:'سيرفرات وقواعد بيانات مجانية من غير حد زمني، على طول.', u:'https://www.oracle.com/cloud/free/', tag:'أمريكا · سيرفرات', k:'برنامج' },
-        { t:'GitHub Student Developer Pack', s:'حزمة أدوات وخدمات مجانية للطلاب (١٨ سنة أو أكتر) بعد التحقق من صفة الطالب.', u:'https://education.github.com/pack', tag:'أمريكا · طلاب', k:'برنامج' },
+        { t:'GitHub Student Developer Pack', s:'حزمة أدوات وخدمات مجانية للطلاب (18 سنة أو أكتر) بعد التحقق من صفة الطالب.', u:'https://education.github.com/pack', tag:'أمريكا · طلاب', k:'برنامج' },
         { t:'Microsoft 365 Education', s:'أوفيس مجاني للمدارس والطلبة عن طريق المدرسة أو الجامعة.', u:'https://www.microsoft.com/en-us/education/products/office', tag:'أمريكا · طلاب', k:'برنامج' },
         { t:'Figma for Education', s:'أدوات تصميم مجانية للطلبة والمدرسين بعد التحقق.', u:'https://www.figma.com/education/', tag:'أمريكا · تصميم', k:'برنامج' },
         { t:'Notion for Education', s:'خطة شخصية مجانية للطلبة والمدرسين.', u:'https://www.notion.com/product/notion-for-education', tag:'أمريكا · إنتاجية', k:'برنامج' }
       ]},
-    { section:'عروض شركات — الصين', note:'لينكات رسمية · الأهلية والشروط على صفحتهم · اتأكدت ١٤ ديسمبر ٢٠٢٦',
+    { section:'عروض شركات — الصين', note:'لينكات رسمية · الأهلية والشروط على صفحتهم · اتأكدت 14 ديسمبر 2026',
       items:[
         { t:'Alibaba Cloud — Free Trial', s:'تجربة مجانية لمنتجات كلاود للحسابات الجديدة، بشروط على صفحتهم.', u:'https://www.alibabacloud.com/campaign/free-trial', tag:'صين · كلاود', k:'برنامج' },
         { t:'Huawei Cloud', s:'خدمات مجانية وتجارب للمطورين، وبرامج للطلاب، من صفحتهم الدولية.', u:'https://www.huaweicloud.com/intl/en-us/', tag:'صين · كلاود', k:'برنامج' },
@@ -709,7 +709,7 @@ place();draw();timer=setInterval(tick,150);
   "items": [
    {
     "t": "Dungeon Crawl Stone Soup — في المتصفح",
-    "s": "أشهر روج لايك مفتوح المصدر: ٢٧ نوع شخصية وأكثر من ٢٠ خلفية، بيتلعب على سيرفر عام من غير تحميل.",
+    "s": "أشهر روج لايك مفتوح المصدر: 27 نوع شخصية وأكثر من 20 خلفية، بيتلعب على سيرفر عام من غير تحميل.",
     "u": "https://crawl.akrasiac.org/",
     "img": "libimg/dcss-web.svg",
     "k": "game",
@@ -725,7 +725,7 @@ place();draw();timer=setInterval(tick,150);
    },
    {
     "t": "Angband — في المتصفح",
-    "s": "روج لايك عميق: ١٠٠ مستوى تحت الأرض ووحوش بتزيد قوتها كل ما تنزل.",
+    "s": "روج لايك عميق: 100 مستوى تحت الأرض ووحوش بتزيد قوتها كل ما تنزل.",
     "u": "https://angband.live/",
     "img": "libimg/angband-web.svg",
     "k": "game",
@@ -741,7 +741,7 @@ place();draw();timer=setInterval(tick,150);
    },
    {
     "t": "NetHack — في المتصفح",
-    "s": "اللعبة الأم للروج لايك من ١٩٨٧، على سيرفر alt.org العام.",
+    "s": "اللعبة الأم للروج لايك من 1987، على سيرفر alt.org العام.",
     "u": "https://alt.org/nethack/",
     "img": "libimg/nethack-web.svg",
     "k": "game",
@@ -1283,7 +1283,7 @@ place();draw();timer=setInterval(tick,150);
    },
    {
     "t": "Wordle",
-    "s": "كلمة واحدة في اليوم، ٦ محاولات؛ من New York Times.",
+    "s": "كلمة واحدة في اليوم، 6 محاولات؛ من New York Times.",
     "u": "https://www.nytimes.com/games/wordle/index.html",
     "img": "libimg/wordle.svg",
     "k": "game",
@@ -1305,7 +1305,7 @@ place();draw();timer=setInterval(tick,150);
   "items": [
    {
     "t": "Poki",
-    "s": "أكبر بوابة ألعاب ويب: ١٥٠٠+ لعبة بتفتح فورًا من غير حساب.",
+    "s": "أكبر بوابة ألعاب ويب: 1500+ لعبة بتفتح فورًا من غير حساب.",
     "u": "https://poki.com/",
     "img": "libimg/poki.svg",
     "k": "game",
@@ -1449,7 +1449,7 @@ place();draw();timer=setInterval(tick,150);
    },
    {
     "t": "KBH Games",
-    "s": "فهرس ضخم (٢٩ ألف لعبة) لألعاب ويب قابلة للعب فورًا.",
+    "s": "فهرس ضخم (29 ألف لعبة) لألعاب ويب قابلة للعب فورًا.",
     "u": "https://kbhgames.com/",
     "img": "libimg/kbhgames.svg",
     "k": "game",
@@ -1503,7 +1503,7 @@ place();draw();timer=setInterval(tick,150);
    },
    {
     "t": "Project Gutenberg",
-    "s": "٧٥ ألف كتاب إنجليزي ملك عام بصيغ متعددة.",
+    "s": "75 ألف كتاب إنجليزي ملك عام بصيغ متعددة.",
     "u": "https://www.gutenberg.org/",
     "img": "libimg/gutenberg.svg",
     "k": "book",
@@ -1567,7 +1567,7 @@ place();draw();timer=setInterval(tick,150);
    },
    {
     "t": "ManyBooks",
-    "s": "٥٠ ألف كتاب مجاني بصيغ متعددة للتحميل.",
+    "s": "50 ألف كتاب مجاني بصيغ متعددة للتحميل.",
     "u": "https://manybooks.net/",
     "img": "libimg/manybooks.svg",
     "k": "book",
@@ -2535,8 +2535,8 @@ var MORE6 = [
     "acq": "قراءة واستعارة · حساب للاستعارة"
    },
    {
-    "t": "Ulysses — جيمس جويس (١٩٢٢)",
-    "s": "مُنع من دخول أمريكا ١٥ سنة بتهمة الفحش، وصادرته مصلحة البريد الأمريكية ١٩١٨ و١٩٣٠؛ اتشال المنع سنة ١٩٣٣ بعد قضية.",
+    "t": "Ulysses — جيمس جويس (1922)",
+    "s": "مُنع من دخول أمريكا 15 سنة بتهمة الفحش، وصادرته مصلحة البريد الأمريكية 1918 و1930؛ اتشال المنع سنة 1933 بعد قضية.",
     "u": "https://www.gutenberg.org/ebooks/4300",
     "img": "libimg/ulysses.svg",
     "k": "book",
@@ -2552,8 +2552,8 @@ var MORE6 = [
     "acq": "ملكية عامة · تحميل مباشر من Gutenberg · تاريخ المنع من أرشيف جامعة بنسلفانيا"
    },
    {
-    "t": "Candide — فولتير (١٧٥٩)",
-    "s": "جمارك أمريكا صادرت نسخ منه متجهة لهارفارد سنة ١٩٣٠ بتهمة الفحش، ومكتب البريد طلب شيله من كتالوج بالبريد سنة ١٩٤٤.",
+    "t": "Candide — فولتير (1759)",
+    "s": "جمارك أمريكا صادرت نسخ منه متجهة لهارفارد سنة 1930 بتهمة الفحش، ومكتب البريد طلب شيله من كتالوج بالبريد سنة 1944.",
     "u": "https://www.gutenberg.org/ebooks/19942",
     "img": "libimg/candide.svg",
     "k": "book",
@@ -2569,8 +2569,8 @@ var MORE6 = [
     "acq": "ملكية عامة · تحميل مباشر من Gutenberg · تاريخ المنع من أرشيف جامعة بنسلفانيا"
    },
    {
-    "t": "Lysistrata — أريستوفانيس (٤١١ ق.م)",
-    "s": "اتمنعت من بريد أمريكا لعقود تحت قانون كومستوك ١٨٧٣، واتمنعت تاني في اليونان سنة ١٩٦٧ أيام الحكم العسكري.",
+    "t": "Lysistrata — أريستوفانيس (411 ق.م)",
+    "s": "اتمنعت من بريد أمريكا لعقود تحت قانون كومستوك 1873، واتمنعت تاني في اليونان سنة 1967 أيام الحكم العسكري.",
     "u": "https://www.gutenberg.org/ebooks/7700",
     "img": "libimg/lysistrata.svg",
     "k": "book",
@@ -2586,7 +2586,7 @@ var MORE6 = [
     "acq": "ملكية عامة · تحميل مباشر من Gutenberg · تاريخ المنع من أرشيف جامعة بنسلفانيا"
    },
    {
-    "t": "The Canterbury Tales — تشوسر (١٣٨٧)",
+    "t": "The Canterbury Tales — تشوسر (1387)",
     "s": "من نفس قايمة المنع البريدية الأمريكية تحت قانون كومستوك، لسنين طويلة.",
     "u": "https://www.gutenberg.org/ebooks/2383",
     "img": "libimg/canterbury.svg",
@@ -2603,8 +2603,8 @@ var MORE6 = [
     "acq": "ملكية عامة · تحميل مباشر من Gutenberg · تاريخ المنع من أرشيف جامعة بنسلفانيا"
    },
    {
-    "t": "Leaves of Grass — والت ويتمان (١٨٥٥)",
-    "s": "اتسحبت من التداول في بوسطن سنة ١٨٨١ بعد تهديد المدعي العام بمحاكمة جنائية بسبب لغة بعض القصائد.",
+    "t": "Leaves of Grass — والت ويتمان (1855)",
+    "s": "اتسحبت من التداول في بوسطن سنة 1881 بعد تهديد المدعي العام بمحاكمة جنائية بسبب لغة بعض القصائد.",
     "u": "https://www.gutenberg.org/ebooks/1322",
     "img": "libimg/leaves-of-grass.svg",
     "k": "book",
@@ -2620,8 +2620,8 @@ var MORE6 = [
     "acq": "ملكية عامة · تحميل مباشر من Gutenberg · تاريخ المنع من أرشيف جامعة بنسلفانيا"
    },
    {
-    "t": "The Iron Heel — جاك لندن (١٩٠٨)",
-    "s": "النازية حرقته مع كتب لندن الاشتراكية، ويوغوسلافيا منعت كل أعماله سنة ١٩٢٩ ووصفتها بـ«راديكالية أكتر من اللازم».",
+    "t": "The Iron Heel — جاك لندن (1908)",
+    "s": "النازية حرقته مع كتب لندن الاشتراكية، ويوغوسلافيا منعت كل أعماله سنة 1929 ووصفتها بـ«راديكالية أكتر من اللازم».",
     "u": "https://www.gutenberg.org/ebooks/1164",
     "img": "libimg/iron-heel.svg",
     "k": "book",
@@ -2637,8 +2637,8 @@ var MORE6 = [
     "acq": "ملكية عامة · تحميل مباشر من Gutenberg · تاريخ المنع من أرشيف جامعة بنسلفانيا"
    },
    {
-    "t": "The Rights of Man — توماس بين (١٧٩١)",
-    "s": "اتهم بين بالخيانة في إنجلترا سنة ١٧٩٢ بسبب الكتاب، وأكثر من ناشر إنجليزي اتحاكم على طبعه.",
+    "t": "The Rights of Man — توماس بين (1791)",
+    "s": "اتهم بين بالخيانة في إنجلترا سنة 1792 بسبب الكتاب، وأكثر من ناشر إنجليزي اتحاكم على طبعه.",
     "u": "https://www.gutenberg.org/ebooks/3742",
     "img": "libimg/rights-of-man.svg",
     "k": "book",
@@ -2654,8 +2654,8 @@ var MORE6 = [
     "acq": "ملكية عامة · تحميل مباشر من Gutenberg · تاريخ المنع من أرشيف جامعة بنسلفانيا"
    },
    {
-    "t": "The Provincial Letters — باسكال (١٦٥٦)",
-    "s": "أمر لويس الرابع عشر في فرنسا سنة ١٦٦٠ بتقطيعه وحرقه.",
+    "t": "The Provincial Letters — باسكال (1656)",
+    "s": "أمر لويس الرابع عشر في فرنسا سنة 1660 بتقطيعه وحرقه.",
     "u": "https://www.gutenberg.org/ebooks/73959",
     "img": "libimg/provincial-letters.svg",
     "k": "book",
@@ -2671,8 +2671,8 @@ var MORE6 = [
     "acq": "ملكية عامة · تحميل مباشر من Gutenberg · تاريخ المنع من أرشيف جامعة بنسلفانيا"
    },
    {
-    "t": "Frankenstein — ماري شيلي (١٨١٨)",
-    "s": "جنوب أفريقيا في عهد الفصل العنصري منعته سنة ١٩٥٥ ووصفته بـ«غير لائق أو مستهجن أو فاحش».",
+    "t": "Frankenstein — ماري شيلي (1818)",
+    "s": "جنوب أفريقيا في عهد الفصل العنصري منعته سنة 1955 ووصفته بـ«غير لائق أو مستهجن أو فاحش».",
     "u": "https://www.gutenberg.org/ebooks/84",
     "img": "libimg/frankenstein.svg",
     "k": "book",
@@ -2688,8 +2688,8 @@ var MORE6 = [
     "acq": "ملكية عامة · تحميل مباشر من Gutenberg · تاريخ المنع من أرشيف جامعة بنسلفانيا"
    },
    {
-    "t": "Confessions — روسو (١٧٨٢)",
-    "s": "جمارك أمريكا منعته سنة ١٩٢٩ بحجة أنه «مضر بالأخلاق العامة»، وكتبه الفلسفية اتمنعت في الاتحاد السوفيتي ١٩٣٥.",
+    "t": "Confessions — روسو (1782)",
+    "s": "جمارك أمريكا منعته سنة 1929 بحجة أنه «مضر بالأخلاق العامة»، وكتبه الفلسفية اتمنعت في الاتحاد السوفيتي 1935.",
     "u": "https://www.gutenberg.org/ebooks/3913",
     "img": "libimg/confessions.svg",
     "k": "book",
@@ -3142,7 +3142,7 @@ var MORE8 = [
           if(g.published_date){
             var d = new Date(String(g.published_date).replace(' ','T'));
             if(!isNaN(d.getTime())){
-              it.tags = ['نزل ' + d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})].concat(it.tags || []);
+              it.tags = ['نزل ' + d.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'})].concat(it.tags || []);
             }
           }
           return it;
@@ -3164,7 +3164,7 @@ var MORE8 = [
               var st = new Date(c.startTimeSeconds*1000);
               var hrs = Math.round((c.durationSeconds||0)/3600*10)/10;
               return { id:'cf'+c.id, kind:'compete', type:'contest', src:'codeforces',
-                title:c.name, sub:'بيبدأ ' + st.toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}) + ' · مدته ' + hrs + ' ساعة',
+                title:c.name, sub:'بيبدأ ' + st.toLocaleString('ar-EG-u-nu-latn',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}) + ' · مدته ' + hrs + ' ساعة',
                 img:'', url:'https://codeforces.com/contest/'+c.id,
                 end:c.startTimeSeconds*1000, value:0, published:c.startTimeSeconds*1000,
                 plats:[], tags:['برمجة','أونلاين','مجاني'], cta:'سجّل' };
@@ -3213,7 +3213,7 @@ var MORE8 = [
               title:x.title, sub:(x.company_name||'') + ' · ' + (x.candidate_required_location || 'عن بعد'),
               img:x.company_logo || '', url:x.url,
               end:null, value:0, published:d && !isNaN(d.getTime()) ? d.getTime() : 0,
-              plats:[], tags:['شغل عن بعد'].concat(d && !isNaN(d.getTime()) ? ['نُشرت ' + d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})] : []),
+              plats:[], tags:['شغل عن بعد'].concat(d && !isNaN(d.getTime()) ? ['نُشرت ' + d.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'})] : []),
               cta:'شوف الوظيفة' };
           });
         });
@@ -3272,7 +3272,7 @@ var MORE8 = [
   function setStatus(){
     var t = $('stamp');
     if(state.loading > 0){ t.textContent = 'بيحدّث… (' + state.loading + ')'; $('dot').className = 'dot'; }
-    else { t.textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+    else { t.textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'});
       $('dot').className = 'dot live'; }
     $('refresh').disabled = state.loading > 0;
   }
@@ -3349,6 +3349,7 @@ var MORE8 = [
             sub = 'السعر: ' + (x.price_new / 100).toFixed(2) + ' ' + (x.currency || '') +
                   ' بدل ' + (x.price_old / 100).toFixed(2) + ' ' + (x.currency || '') +
                   ' · وفّر ' + x.discount + '%';
+            sub += ' · السعر بالدولار، والدفع بيتم بتحويل البنك';
           }
           return { id:'live' + i + '-' + String(x.url).slice(-24), kind:(x.kind || 'game'), type:'f2p',
                    discount:(x.discount || 0),
@@ -3419,7 +3420,7 @@ var MORE8 = [
     {k:'bank',    n:'بنوك وعروض شركات'}
   ];
   var DEALFILTER = [
-    {k:'90', n:'٩٠٪ وطالع'}
+    {k:'90', n:'90٪ وطالع'}
   ];
   var REGIONS = [
     {k:'',      n:'كل المناطق'},
@@ -3456,7 +3457,7 @@ var MORE8 = [
         out.push({ id:'st'+g.section+i, kind:kk, type:tt, src:'static',
           section:g.section, sectionNote:g.note,
           title:it.t, sub:it.s, img:(it.img||''), url:it.u, end:null, value:0, published:0,
-          added:'١٦ ديسمبر ٢٠٢٦', srcN:(it.srcN||''), srcU:(it.srcU||''), acq:(it.acq||''),
+          added:'16 ديسمبر 2026', srcN:(it.srcN||''), srcU:(it.srcU||''), acq:(it.acq||''),
           plats:[], tags:(it.tags && it.tags.length ? it.tags : [it.tag, 'مجاني']), cta:(it.cta||'افتح') });
       });
     });
@@ -3466,7 +3467,7 @@ var MORE8 = [
   function allItems(){ return state.items.concat(staticItems()); }
 
   // ---------- الكنز: بحث شامل، فاجئني، مفاجأة اليوم، تواريخ الإضافة ----------
-  var LAST_BUILD = '١٦ ديسمبر ٢٠٢٦';
+  var LAST_BUILD = '16 ديسمبر 2026';
   var SEEN_KEY = 'freehub3:seen';
   var SEEN = {};
   try{ SEEN = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {}; }catch(e){ SEEN = {}; }
@@ -3490,7 +3491,7 @@ var MORE8 = [
     if(it.added){ txt = 'أُضيف ' + it.added; }
     else if(SEEN[it.id]){
       var d = new Date(SEEN[it.id]);
-      if(!isNaN(d.getTime())) txt = 'أُضيف ' + d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'});
+      if(!isNaN(d.getTime())) txt = 'أُضيف ' + d.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'});
     }
     return txt ? '<p class="added">' + esc(txt) + '</p>' : '';
   }
@@ -3525,7 +3526,7 @@ var MORE8 = [
     var seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
     var pick = p[seed % p.length];
     box.innerHTML = '<div class="dtop"><b>مفاجأة اليوم</b><span>' +
-      esc(now.toLocaleDateString('ar-EG',{day:'numeric',month:'long'})) + '</span></div>' +
+      esc(now.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long'})) + '</span></div>' +
       '<h3 dir="auto">' + esc(pick.t) + '</h3>' +
       (pick.s ? '<p dir="auto">' + esc(pick.s) + '</p>' : '') +
       '<button class="dbtn" type="button" id="dailyBtn">افتح المفاجأة</button>';
@@ -3541,8 +3542,8 @@ var MORE8 = [
     if(last){
       var d = new Date(Number(last) || last);
       if(!isNaN(d.getTime())) txt += ' · العروض الحية اتقرأت: ' +
-        d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'}) + ' ' +
-        d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+        d.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'}) + ' ' +
+        d.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'});
     }
     el.textContent = txt;
   }
@@ -3664,12 +3665,12 @@ var MORE8 = [
     }).join('');
     if(it.end){
       var expired = it.end <= Date.now();
-      tags += '<span class="tag warn">'+esc(expired ? 'انتهى ' + new Date(it.end).toLocaleDateString('ar-EG',{day:'numeric',month:'short'}) : timeLeft(it.end))+'</span>';
+      tags += '<span class="tag warn">'+esc(expired ? 'انتهى ' + new Date(it.end).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'}) : timeLeft(it.end))+'</span>';
     }
     var snap = '';
     if(it.capturedAt){
       snap = '<div class="snap">' +
-        '<div class="snap-h">نسخة محفوظة · ' + esc(new Date(it.capturedAt).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})) +
+        '<div class="snap-h">نسخة محفوظة · ' + esc(new Date(it.capturedAt).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})) +
         ' · المصدر: ' + esc(it.source || 'المصدر') + '</div>' +
         (it.body ? '<p class="snap-b" dir="auto">' + esc(it.body) + '</p>' : '') +
         (it.url ? '<a class="snap-src" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">صفحة المصدر الأصلية</a>' : '') +
@@ -3883,19 +3884,19 @@ var MORE8 = [
   var LIB = [
     { id:'hayy', kind:'book', emoji:'📖', title:'حي بن يقظان', author:'ابن طفيل',
       note:'رواية فلسفية كاملة من القرن السادس الهجري، من غير أي اختصار.',
-      lic:'ملكية عامة (المؤلف متوفى ١١٨٥م)', src:'ويكي مصدر',
+      lic:'ملكية عامة (المؤلف متوفى 1185م)', src:'ويكي مصدر',
       url:'https://ar.wikisource.org/wiki/%D8%AD%D9%8A_%D8%A8%D9%86_%D9%8A%D9%82%D8%B8%D8%A7%D9%86',
-      captured:'١٤ ديسمبر ٢٠٢٦', cta:'اقرا هنا' },
+      captured:'14 ديسمبر 2026', cta:'اقرا هنا' },
     { id:'g-2048', kind:'game', emoji:'🔢', title:'2048 — نسخة كاملة عندنا',
-      author:'Gabriele Cirulli', note:'اللعبة الأصلية كاملة (٤٥ كيلو، ملف واحد) بتلعب هنا من غير نت، وممكن تنزّلها وتلعبها أوفلاين.',
+      author:'Gabriele Cirulli', note:'اللعبة الأصلية كاملة (45 كيلو، ملف واحد) بتلعب هنا من غير نت، وممكن تنزّلها وتلعبها أوفلاين.',
       lic:'MIT — مسموح بإعادة التوزيع', src:'GitHub', file:'play/2048.html',
-      url:'https://github.com/gabrielecirulli/2048', captured:'١٤ ديسمبر ٢٠٢٦', cta:'العب' },
+      url:'https://github.com/gabrielecirulli/2048', captured:'14 ديسمبر 2026', cta:'العب' },
     { id:'g-memory', kind:'game', emoji:'🃏', title:'لعبة الذاكرة — طابق الحروف',
-      author:'من صنعنا', note:'١٢ كارت، طابق كل حرفين. بتشتغل على الموبايل باللمس.',
-      lic:'شغلنا — مجاني للاستخدام', src:'الصفحة', url:'', captured:'١٤ ديسمبر ٢٠٢٦', cta:'العب' },
+      author:'من صنعنا', note:'12 كارت، طابق كل حرفين. بتشتغل على الموبايل باللمس.',
+      lic:'شغلنا — مجاني للاستخدام', src:'الصفحة', url:'', captured:'14 ديسمبر 2026', cta:'العب' },
     { id:'g-snake', kind:'game', emoji:'🐍', title:'الثعبان',
       author:'من صنعنا', note:'بالأسهم أو بالسحب على الموبايل. كل نقطة بتطوّل الثعبان.',
-      lic:'شغلنا — مجاني للاستخدام', src:'الصفحة', url:'', captured:'١٤ ديسمبر ٢٠٢٦', cta:'العب' }
+      lic:'شغلنا — مجاني للاستخدام', src:'الصفحة', url:'', captured:'14 ديسمبر 2026', cta:'العب' }
   ];
   var BOOKS = null, booksBusy = false;
 
