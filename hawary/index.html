@@ -341,7 +341,11 @@ var net = {online:false, others:{}, url:'', last:0, ip:''};
 function netInit(){
   if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
   fetch('/info').then(function(r){ return r.ok ? r.text() : null; }).then(function(t){
-    if (t && /^[0-9.]+$/.test(t.trim())){ net.online = true; net.ip = t.trim(); }
+    if (t && /^[0-9.]+$/.test(t.trim())){
+      net.online = true; net.ip = t.trim();
+      hint = 'صحابك يفتحوا على نفس الهوت سبوت: http://' + net.ip + ':8080';
+      hintT = 9;
+    }
   }).catch(function(){});
 }
 
