@@ -83,7 +83,7 @@ function mkFigure(x,y,sc,row,isPlayer){
 function reset(){
   G={
     t:0,left:60,sus:0,over:null,crowdPose:'idle',poseAt:0,windowMs:1250,
-    playerPose:'idle',judged:true,figs:[],lastHit:0,ok:0,bad:0
+    playerPose:'idle',judged:true,figs:[],lastHit:0,ok:0,bad:0,switchMs:2600
   };
   var back=[[64,300],[175,292],[288,302]];
   var mid=[[56,430],[175,440],[292,432]];
@@ -141,8 +141,11 @@ function loop(now){
     var el=(now-G.startAt)/1000;
     G.left=Math.max(0,60-el);
     document.getElementById('time').textContent=String(Math.ceil(G.left));
+    var ramp=Math.min(1,(60-G.left)/60);          // 0 at the start, 1 at the end
+    G.windowMs=1250-300*ramp;
+    G.switchMs=2600-800*ramp;
     if(!G.judged&&now-G.poseAt>G.windowMs)judge();
-    if(now-G.poseAt>2600){
+    if(now-G.poseAt>G.switchMs){
       var r=Math.random();
       var next=r<0.4?'hand':(r<0.72?'jump':'hide');
       if(next===G.crowdPose)next=next==='hand'?'jump':'hand';
@@ -263,6 +266,12 @@ function draw(now){
     figure(f.x,f.y,f.sc,f.pose,f.poseT,f.sway,f.player,now);
   });
   drawEye(now);
+  if(G.sus>60){
+    var pulse=(G.sus-60)/40*(0.5+0.5*Math.sin(now/220));
+    var rg=c.createRadialGradient(W/2,H*0.5,H*0.26,W/2,H*0.5,H*0.72);
+    rg.addColorStop(0,'rgba(138,59,50,0)');rg.addColorStop(1,'rgba(138,59,50,'+(0.42*pulse).toFixed(3)+')');
+    c.fillStyle=rg;c.fillRect(0,0,W,H);
+  }
   // vignette
   var vg=c.createRadialGradient(W/2,H*0.5,H*0.3,W/2,H*0.5,H*0.85);
   vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(27,25,22,.55)');
