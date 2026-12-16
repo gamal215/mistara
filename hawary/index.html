@@ -202,6 +202,14 @@ function buildWorld(){
     items.push({x:sp.x, y:sp.y, name:spots[s2][2], got:false, t:0});
   }
 
+  /* the city keeps going past the walkable edge */
+  for (var ex = 520; ex < WORLD.w + 240; ex += 150 + R()*70){
+    addBuilding(ex, WORLD.h + 24, 120 + R()*50, 110 + R()*50, 'house');
+  }
+  for (var ey = -100; ey < WORLD.h + 240; ey += 160 + R()*70){
+    addBuilding(WORLD.w + 24, ey, 130 + R()*50, 110 + R()*50, 'house');
+  }
+
   /* keep everyone out of the walls */
   for (var fx2 = 0; fx2 < npcs.length; fx2++){
     var fsp = findSpot(npcs[fx2].x, npcs[fx2].y, 14);
@@ -320,8 +328,8 @@ var hint = null, hintT = 0;
 
 function startGame(){
   started = true;
-  hint = 'خلي صحابك يفتحوا نفس اللينك على الهوت سبوت — هتشوفوا بعض';
-  hintT = 5.5;
+  hint = 'صحابك على نفس الهوت سبوت هيشوفوك';
+  hintT = 4;
 }
 
 function say(txt, secs){ toast = txt; toastT = secs || 2.4; }
@@ -343,8 +351,8 @@ function netInit(){
   fetch('/info').then(function(r){ return r.ok ? r.text() : null; }).then(function(t){
     if (t && /^[0-9.]+$/.test(t.trim())){
       net.online = true; net.ip = t.trim();
-      hint = 'صحابك يفتحوا على نفس الهوت سبوت: http://' + net.ip + ':8080';
-      hintT = 9;
+      hint = 'صحابك يفتحوا: http://' + net.ip + ':8080';
+      hintT = 4;
     }
   }).catch(function(){});
 }
@@ -1210,7 +1218,8 @@ function frame(ts){
     }
     else if (e.k === 'n'){
       var dist = Math.hypot(o.x - player.x, o.y - player.y);
-      drawPerson(o.x, o.y, 1, Math.sin(now * 0.8 + o.t) * 0.2, [o.c, '#e0b98f', '#7a3b2e'], 1, dist < 110 ? o.name : null);
+      var showName = (o === nearNpc && dist < 140 && dist >= 78);
+      drawPerson(o.x, o.y, 1, Math.sin(now * 0.8 + o.t) * 0.2, [o.c, '#e0b98f', '#7a3b2e'], 1, showName ? o.name : null);
       if (o === nearNpc && dist < 78){
         ctx.font = '12px system-ui,sans-serif';
         ctx.textAlign = 'center';
@@ -1330,15 +1339,18 @@ function drawHUD(){
 
   if (hint && hintT > 0){
     hintT -= 1/60;
+    var ha = hintT > 1 ? 0.85 : Math.max(0, hintT);
+    ctx.globalAlpha = ha;
     ctx.font = '12px system-ui,sans-serif';
     ctx.textAlign = 'center';
-    var hw = Math.min(W - 24, ctx.measureText(hint).width + 24);
-    ctx.fillStyle = 'rgba(24,16,10,.7)';
+    var hw = Math.min(W - 24, ctx.measureText(hint).width + 22);
+    ctx.fillStyle = 'rgba(24,16,10,.62)';
     ctx.beginPath();
-    if (ctx.roundRect){ ctx.roundRect(W/2 - hw/2, 48, hw, 40, 10); } else { ctx.rect(W/2 - hw/2, 48, hw, 40); }
+    if (ctx.roundRect){ ctx.roundRect(W/2 - hw/2, 46, hw, 24, 8); } else { ctx.rect(W/2 - hw/2, 46, hw, 24); }
     ctx.fill();
     ctx.fillStyle = '#f3d9a4';
-    ctx.fillText(hint, W/2, 72);
+    ctx.fillText(hint, W/2, 62);
+    ctx.globalAlpha = 1;
   }
 
   /* footer */
