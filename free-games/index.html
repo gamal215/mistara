@@ -123,6 +123,17 @@
   }
   .err{font-size:12px;color:#e2a0a0;background:#2a1c1e;border:1px solid #43292d;border-radius:9px;padding:7px 11px;margin:0 0 8px}
   .empty{color:var(--muted);font-size:13px;padding:18px 0}
+  .added{font-size:10.5px;color:#6f7f8c;margin:6px 0 0}
+  .built{font-size:11px;color:#6f7f8c;margin:8px 0 0}
+  .daily{margin:14px 0 2px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(180deg,#17212b,#131a22)}
+  .daily .dtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
+  .daily .dtop b{color:var(--teal);font-weight:700}
+  .daily h3{margin:6px 0 2px;font-size:17px;line-height:1.45}
+  .daily p{margin:0 0 9px;font-size:12.5px;color:var(--muted)}
+  .daily .dbtn{border:1px solid #2f6f61;color:#bfeedf;border-radius:8px;padding:7px 14px;
+    font-size:12.5px;background:none;cursor:pointer;font-family:inherit}
+  #lucky{border-color:#2f6f61;color:#bfeedf}
   .add{background:linear-gradient(180deg,#2b6b5b,#215448);border-color:#3f8a76;color:#e8fff8}
   .modal{position:fixed;inset:0;z-index:40;background:rgba(4,7,9,.72);display:flex;align-items:flex-end;justify-content:center;padding:0}
   .modal[hidden]{display:none}
@@ -246,6 +257,7 @@
       <button class="ghost" id="refresh" type="button">حدّث دلوقتي</button>
       <button class="ghost add" id="addBtn" type="button">أضف حاجة مجانية</button>
     </div>
+    <p class="built" id="built"></p>
   </header>
 
   <div class="featured" id="featuredBlock">
@@ -260,6 +272,7 @@
     <div class="searchrow">
       <input id="q" type="search" placeholder="دوّر على لعبة أو كتاب أو برنامج…" autocomplete="off">
       <button class="chip" id="drawerBtn" type="button" aria-expanded="false" aria-controls="drawer">فلاتر <b id="fcount"></b></button>
+      <button class="chip" id="lucky" type="button">🎲 فاجئني</button>
     </div>
     <div class="row tabs" id="tabs"></div>
     <div class="row tabs" id="sorts"></div>
@@ -268,6 +281,8 @@
       <div class="row filters" id="platforms"></div>
     </div>
   </div>
+
+  <div id="daily" hidden></div>
 
   <div id="sections"></div>
 
@@ -1054,6 +1069,7 @@ place();draw();timer=setInterval(tick,150);
       var nowTs = Date.now();
       state.items = all.filter(function(it){ return !it.end || it.end > nowTs; });
       state.errors = errs;
+      if(all.length){ try{ localStorage.setItem('freehub3:lastok', String(Date.now())); }catch(e){} }
       render();
     });
   }
@@ -1120,6 +1136,7 @@ place();draw();timer=setInterval(tick,150);
         out.push({ id:'st'+g.section+i, kind:kk, type:tt, src:'static',
           section:g.section, sectionNote:g.note,
           title:it.t, sub:it.s, img:(it.img||''), url:it.u, end:null, value:0, published:0,
+          added:'١٦ ديسمبر ٢٠٢٦',
           plats:[], tags:(it.tags && it.tags.length ? it.tags : [it.tag, 'مجاني']), cta:(it.cta||'افتح') });
       });
     });
@@ -1127,6 +1144,81 @@ place();draw();timer=setInterval(tick,150);
   }
 
   function allItems(){ return state.items.concat(staticItems()); }
+
+  // ---------- الكنز: بحث شامل، فاجئني، مفاجأة اليوم، تواريخ الإضافة ----------
+  var LAST_BUILD = '١٦ ديسمبر ٢٠٢٦';
+  var SEEN_KEY = 'freehub3:seen';
+  var SEEN = {};
+  try{ SEEN = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {}; }catch(e){ SEEN = {}; }
+
+  function markSeen(){
+    var ids = allItems().map(function(x){ return x.id; }).concat(LIB.map(function(x){ return x.id; }));
+    var now = Date.now(), ch = false;
+    ids.forEach(function(id){ if(!SEEN[id]){ SEEN[id] = now; ch = true; } });
+    if(ch){ try{ localStorage.setItem(SEEN_KEY, JSON.stringify(SEEN)); }catch(e){} }
+  }
+
+  function addedHtml(it){
+    var txt = '';
+    if(it.added){ txt = 'أُضيف ' + it.added; }
+    else if(SEEN[it.id]){
+      var d = new Date(SEEN[it.id]);
+      if(!isNaN(d.getTime())) txt = 'أُضيف ' + d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'});
+    }
+    return txt ? '<p class="added">' + esc(txt) + '</p>' : '';
+  }
+
+  function luckyPool(){
+    var p = allItems().map(function(it){ return {t:it.title, s:it.sub||'', it:it, lib:false}; });
+    LIB.forEach(function(x){ p.push({t:x.title, s:x.note||'', it:x, lib:true}); });
+    return p;
+  }
+
+  function openPoolItem(e){
+    if(!e) return;
+    if(e.lib){
+      var sel = e.it.kind === 'game' ? '[data-game="' + e.it.id + '"]' : '[data-book="' + e.it.id + '"]';
+      var b = document.querySelector(sel);
+      if(b){ b.click(); return; }
+    }
+    if(e.it.url) window.open(e.it.url, '_blank', 'noopener');
+  }
+
+  function lucky(){
+    var p = luckyPool();
+    if(!p.length) return;
+    openPoolItem(p[Math.floor(Math.random() * p.length)]);
+  }
+
+  function renderDaily(){
+    var box = $('daily'); if(!box) return;
+    var p = luckyPool();
+    if(!p.length){ box.hidden = true; return; }
+    var now = new Date();
+    var seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+    var pick = p[seed % p.length];
+    box.innerHTML = '<div class="dtop"><b>مفاجأة اليوم</b><span>' +
+      esc(now.toLocaleDateString('ar-EG',{day:'numeric',month:'long'})) + '</span></div>' +
+      '<h3 dir="auto">' + esc(pick.t) + '</h3>' +
+      (pick.s ? '<p dir="auto">' + esc(pick.s) + '</p>' : '') +
+      '<button class="dbtn" type="button" id="dailyBtn">افتح المفاجأة</button>';
+    box.hidden = false;
+    $('dailyBtn').onclick = function(){ openPoolItem(pick); };
+  }
+
+  function renderBuilt(){
+    var el = $('built'); if(!el) return;
+    var txt = 'الصفحة اتبنت: ' + LAST_BUILD;
+    var last = '';
+    try{ last = localStorage.getItem('freehub3:lastok') || ''; }catch(e){}
+    if(last){
+      var d = new Date(Number(last) || last);
+      if(!isNaN(d.getTime())) txt += ' · العروض الحية اتقرأت: ' +
+        d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'}) + ' ' +
+        d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+    }
+    el.textContent = txt;
+  }
   function tabPool(){
     if(state.tab === 'saved') return state.saved.slice();
     if(state.tab === 'archive') return state.archive.slice();
@@ -1253,13 +1345,14 @@ place();draw();timer=setInterval(tick,150);
     return '<article class="card reveal" style="--d:'+dl+'ms">' + thumb +
       '<div class="body"><h3 dir="auto">'+esc(it.title)+'</h3>' +
       (it.sub ? '<p class="sub" dir="auto">'+esc(it.sub)+'</p>' : '') +
-      '<div class="tags">'+tags+'</div>' + snap +
+      '<div class="tags">'+tags+'</div>' + addedHtml(it) + snap +
       (it.url ? '<a class="cta" href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer">'+esc(it.cta||'افتح')+'</a>' : '') +
       '<button class="savebtn'+(isSaved(it.id)?' on':'')+'" type="button" data-id="'+esc(it.id)+'" aria-pressed="'+(isSaved(it.id)?'true':'false')+'">'+(isSaved(it.id)?'✓ محفوظ':'احفظ')+'</button>' +
       '</div></article>';
   }
 
   function render(){
+    markSeen();
     // شرائح
     chips($('tabs'), TABS, state.tab, function(k){
       if(k === 'lib'){ var lb = $('libsec'); if(lb && lb.scrollIntoView) lb.scrollIntoView({behavior:'smooth', block:'start'}); return; }
@@ -1304,6 +1397,8 @@ place();draw();timer=setInterval(tick,150);
     });
     if(!shown && state.loading > 0 && !state.q){
       html = '<div class="grid">' + new Array(9).join('<div class="skel"></div>') + '</div>';
+    } else if(!shown && state.q && libHits().length){
+      html = '<p class="empty">لقيت ' + libHits().length + ' حاجة في «مكتبتنا — نسخ محفوظة» تحت ↓</p>';
     } else if(!shown){
       html += '<p class="empty">' + (state.tab === 'saved'
         ? 'لسه مفيش حاجة محفوظة. دوس «احفظ» على أي كارت، وهتلاقيه هنا في أي وقت من نفس الجهاز.'
@@ -1356,6 +1451,7 @@ place();draw();timer=setInterval(tick,150);
     var it = allItems().concat(state.saved, state.archive).filter(function(x){ return x.id === id; })[0];
     if(it) toggleSave(it);
   });
+  $('lucky').addEventListener('click', lucky);
   $('addBtn').addEventListener('click', openAdd);
   $('f_cancel').addEventListener('click', closeAdd);
   $('f_send').addEventListener('click', submitAdd);
@@ -1401,6 +1497,7 @@ place();draw();timer=setInterval(tick,150);
         countTo(c, parseInt(c.getAttribute('data-n'), 10) || 0, '');
       });
       countTo($('total'), shown, shown ? ' نتيجة' : '');
+      renderLib(); renderDaily(); renderBuilt();
     }, 95);
   }
 
@@ -1466,9 +1563,18 @@ place();draw();timer=setInterval(tick,150);
   ];
   var BOOKS = null, booksBusy = false;
 
+  function libMatch(x){
+    if(!state.q) return true;
+    var q = state.q.toLowerCase();
+    return (x.title + ' ' + (x.note||'') + ' ' + (x.author||'') + ' ' + (x.lic||'') + ' ' + (x.src||''))
+      .toLowerCase().indexOf(q) > -1;
+  }
+  function libHits(){ return LIB.filter(libMatch); }
+
   function renderLib(){
     var el = $('lib'); if(!el) return;
-    el.innerHTML = LIB.map(function(x, i){
+    var list = libHits();
+    el.innerHTML = list.map(function(x, i){
       var act = x.kind === 'game'
         ? '<button class="cta" type="button" data-game="'+esc(x.id)+'">'+esc(x.cta)+'</button>'
         : '<button class="cta" type="button" data-book="'+esc(x.id)+'">'+esc(x.cta)+'</button>';
@@ -1485,8 +1591,8 @@ place();draw();timer=setInterval(tick,150);
         '<p class="snap-b" dir="auto">المصدر: '+esc(x.src)+'</p>' +
         (x.url ? '<a class="snap-src" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">صفحة المصدر الأصلية</a>' : '') +
         '</div>' + act + dl + '</div></article>';
-    }).join('');
-    var c = $('libcnt'); if(c) c.textContent = LIB.length;
+    }).join('') || (state.q ? '<p class="empty">مفيش حاجة في «مكتبتنا» بالبحث ده.</p>' : '');
+    var c = $('libcnt'); if(c) c.textContent = list.length;
   }
 
   function loadBooks(){
