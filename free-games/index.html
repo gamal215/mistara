@@ -6951,9 +6951,11 @@ var MORE10 = [
       }
     }
     var imgSrc = (it.img && !isNsfw(it)) ? it.img : (stored || coverFor(it));
-    var local = /^(libimg\/|data:image\/svg)/.test(String(imgSrc));
-    var thumb = '<div class="thumb"><img ' + (local ? 'loading="eager" decoding="sync"' : 'loading="lazy"') + ' src="'+esc(imgSrc)+'" alt="" ' +
-      'onerror="this.parentNode.textContent=\''+letter+'\'"></div>';
+    var local = /^libimg\//.test(String(imgSrc));
+    var thumb = local
+      ? '<div class="thumb" role="img" style="background-image:url(\'' + esc(imgSrc) + '\');background-size:cover;background-position:center;background-repeat:no-repeat"></div>'
+      : '<div class="thumb"><img loading="lazy" src="'+esc(imgSrc)+'" alt="" ' +
+        'onerror="this.parentNode.textContent=\''+letter+'\'"></div>';
     var tags = (it.tags||[]).slice(0,3).map(function(t){
       var cls = /مجاني|ملكية|مجاني للأبد/.test(t) ? ' free' : '';
       return '<span class="tag'+cls+'">'+esc(t)+'</span>';
