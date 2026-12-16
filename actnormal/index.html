@@ -160,12 +160,12 @@ function figure(x,y,sc,pose,poseT,sway,isPlayer,now){
   var t=Math.min(1,(now-poseT)/170);
   var lift=0,crouch=0,armUp=(pose==='hand'),hide=(pose==='hide');
   if(pose==='jump')lift=(15+7*Math.sin(Math.min(1,t)*Math.PI))*sc;   // held in the air, not a blink
-  if(hide)crouch=13*sc*t;
+  if(hide)crouch=24*sc*t;
   var bob=Math.sin(now/620+sway)*1.2*sc;
   c.fillStyle='rgba(24,22,18,.34)';
   c.beginPath();c.ellipse(x,y+9*sc,16*sc,5*sc,0,0,6.283);c.fill();
   var bx=x,by=y-crouch-lift+bob;
-  var bw=30*sc,bh=(hide?32:40)*sc;
+  var bw=30*sc,bh=(hide?24:40)*sc;
   // torso: chunky matte body, shoulders wider, no outline
   c.fillStyle=P.ink;
   c.fillRect(bx-bw/2,by-bh,bw,bh);
@@ -178,7 +178,7 @@ function figure(x,y,sc,pose,poseT,sway,isPlayer,now){
   c.fillRect(bx-11*sc,by,9*sc,(hide?8:12)*sc);
   c.fillRect(bx+2*sc,by,9*sc,(hide?8:12)*sc);
   // head
-  var hy=by-bh-9*sc;
+  var hy=by-bh-(hide?5:9)*sc;
   c.fillStyle=P.ink;
   c.beginPath();c.arc(bx,hy,9*sc,0,6.283);c.fill();
   c.fillStyle=P.lit;
@@ -189,9 +189,10 @@ function figure(x,y,sc,pose,poseT,sway,isPlayer,now){
     c.fillRect(bx+bw/2-2*sc,hy-22*sc,6.5*sc,30*sc);
     c.fillStyle=P.mid;c.fillRect(bx+bw/2-2.5*sc,hy-27*sc,8*sc,9*sc);
   }else if(hide){
-    c.fillRect(bx-bw/2-3*sc,by-bh+12*sc,7*sc,14*sc);
-    c.fillRect(bx+bw/2-4*sc,by-bh+12*sc,7*sc,14*sc);
-    c.fillStyle=P.mid;c.fillRect(bx-bw/2-2*sc,by-bh+9*sc,bw+4*sc,7*sc);
+    // arms folded over the head: the shape reads as "ducked" at 360
+    c.fillRect(bx-bw/2-4*sc,hy-2*sc,7*sc,10*sc);
+    c.fillRect(bx+bw/2-3*sc,hy-2*sc,7*sc,10*sc);
+    c.fillStyle=P.mid;c.fillRect(bx-bw/2-3*sc,hy-6*sc,bw+6*sc,8*sc);
   }else{
     c.fillRect(bx-bw/2-3*sc,by-bh+11*sc,6.5*sc,20*sc);
     c.fillRect(bx+bw/2-3.5*sc,by-bh+11*sc,6.5*sc,20*sc);
@@ -200,6 +201,44 @@ function figure(x,y,sc,pose,poseT,sway,isPlayer,now){
     c.strokeStyle='rgba(176,163,146,.55)';c.lineWidth=1.5;
     c.beginPath();c.ellipse(x,y+10*sc,19*sc,6.5*sc,0,0,6.283);c.stroke();
   }
+}
+function mix(a,b,t){
+  function hx(v){return [parseInt(v.slice(1,3),16),parseInt(v.slice(3,5),16),parseInt(v.slice(5,7),16)]}
+  var A=hx(a),B=hx(b),o='#';
+  for(var i=0;i<3;i++){var v=Math.round(A[i]+(B[i]-A[i])*t).toString(16);o+=v.length<2?'0'+v:v}
+  return o;
+}
+function drawEye(now){
+  var cx=W/2, cy=H*0.135, rw=W*0.185, rh=W*0.104;
+  var sus=G.sus/100;
+  var ph=(now%4600)/4600;
+  var lid=ph>0.94?Math.sin((ph-0.94)/0.06*Math.PI):0;
+  lid=Math.max(lid,0.10+sus*0.42);
+  // soft halo so it sits in the room light
+  var hg=c.createRadialGradient(cx,cy,6,cx,cy,rw*2.1);
+  hg.addColorStop(0,'rgba(176,163,146,.20)');hg.addColorStop(1,'rgba(176,163,146,0)');
+  c.fillStyle=hg;c.fillRect(cx-rw*2.2,cy-rw*2.2,rw*4.4,rw*4.4);
+  c.save();
+  c.beginPath();c.ellipse(cx,cy,rw,rh,0,0,6.283);c.clip();
+  c.fillStyle=P.hi;c.fillRect(cx-rw,cy-rh,rw*2,rh*2);
+  c.fillStyle='rgba(78,66,51,.22)';c.fillRect(cx-rw,cy+rh*0.30,rw*2,rh);
+  var me=G.figs.filter(function(f){return f.player})[0];
+  var look=me?Math.max(-1,Math.min(1,(me.x-cx)/(W*0.5))):0;
+  var ir=rh*0.62;
+  c.fillStyle=sus>0.55?mix('#4E4233','#8A3B32',Math.min(1,(sus-0.55)/0.35)):'#4E4233';
+  c.beginPath();c.arc(cx+look*rw*0.42,cy,ir,0,6.283);c.fill();
+  c.fillStyle=P.ink;
+  c.beginPath();c.arc(cx+look*rw*0.42,cy,ir*0.46,0,6.283);c.fill();
+  c.fillStyle='rgba(230,222,210,.75)';
+  c.beginPath();c.arc(cx+look*rw*0.42-ir*0.30,cy-ir*0.30,ir*0.16,0,6.283);c.fill();
+  // lids close from top and bottom
+  c.fillStyle=P.ink;
+  c.fillRect(cx-rw,cy-rh,rw*2,rh*lid);
+  c.fillRect(cx-rw,cy+rh-rh*lid,rw*2,rh*lid);
+  c.restore();
+  // the lid edge: one soft line, no outline anywhere else
+  c.strokeStyle='rgba(35,33,28,.55)';c.lineWidth=1;
+  c.beginPath();c.ellipse(cx,cy,rw,rh,0,0,6.283);c.stroke();
 }
 function draw(now){
   // concrete wall
@@ -223,10 +262,7 @@ function draw(now){
   order.forEach(function(f){
     figure(f.x,f.y,f.sc,f.pose,f.poseT,f.sway,f.player,now);
   });
-  // the eye that watches: a soft warm glow top-right, no text
-  var eg=c.createRadialGradient(W-30,60,4,W-30,60,120);
-  eg.addColorStop(0,'rgba(176,163,146,.13)');eg.addColorStop(1,'rgba(176,163,146,0)');
-  c.fillStyle=eg;c.fillRect(0,0,W,220);
+  drawEye(now);
   // vignette
   var vg=c.createRadialGradient(W/2,H*0.5,H*0.3,W/2,H*0.5,H*0.85);
   vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(27,25,22,.55)');
