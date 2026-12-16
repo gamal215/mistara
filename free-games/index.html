@@ -1663,6 +1663,190 @@ place();draw();timer=setInterval(tick,150);
 ];
 ;
 
+var MORE2 = [
+ {
+  "section": "القرآن والتلاوة والتجويد",
+  "note": "كلها مجانية ومن غير حساب · التجويد الملوّن جوه Quran.com والمصحف الإلكتروني",
+  "items": [
+   {
+    "t": "Quran.com — قراءة وتلاوة وتفسير",
+    "s": "المصحف كامل بخط واضح، تلاوات لعشرات القرّاء، تفسير جنب الآية، ومصحف تجويد ملوّن في نفس الموقع.",
+    "u": "https://quran.com/",
+    "img": "libimg/quran-com.svg",
+    "k": "book",
+    "tags": [
+     "قرآن",
+     "عربي وإنجليزي",
+     "مجاني"
+    ],
+    "cta": "افتح Quran.com",
+    "srcN": "Quran.com",
+    "srcU": "https://quran.com/",
+    "acq": "أونلاين · من غير حساب · فيه تطبيق مجاني"
+   },
+   {
+    "t": "Tanzil — نص المصحف والترجمات",
+    "s": "نص المصحف بالرسم العثماني مع ترجمات، وتقدر تنزّل النص كامل للاستخدام في برنامجك أو بحثك.",
+    "u": "https://tanzil.net/",
+    "img": "libimg/tanzil.svg",
+    "k": "book",
+    "tags": [
+     "قرآن",
+     "نص",
+     "تحميل"
+    ],
+    "cta": "افتح Tanzil",
+    "srcN": "Tanzil",
+    "srcU": "https://tanzil.net/",
+    "acq": "أونلاين · تحميل النص · من غير حساب"
+   },
+   {
+    "t": "QuranWBW — كلمة بكلمة",
+    "s": "ترجمة ونقل حرفي لكل كلمة في الآية، مفيد لغير العربي أو لللي بيتعلم معاني الكلمات.",
+    "u": "https://quranwbw.com/",
+    "img": "libimg/quranwbw.svg",
+    "k": "book",
+    "tags": [
+     "قرآن",
+     "كلمة بكلمة",
+     "إنجليزي"
+    ],
+    "cta": "افتح QuranWBW",
+    "srcN": "QuranWBW",
+    "srcU": "https://quranwbw.com/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "الباحث القرآني — tafsir.app",
+    "s": "تفسير الطبري وابن كثير والقرطبي والسعدي وغيرهم مجموعة في بحث واحد، بالآية والموضوع.",
+    "u": "https://tafsir.app/",
+    "img": "libimg/tafsir-app.svg",
+    "k": "book",
+    "tags": [
+     "تفسير",
+     "عربي",
+     "بحث"
+    ],
+    "cta": "افتح الباحث القرآني",
+    "srcN": "الباحث القرآني",
+    "srcU": "https://tafsir.app/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "موقع التفسير — altafsir.com",
+    "s": "كتب التفاسير وعلوم القرآن مرتبة، مع فهرس للسور والآيات.",
+    "u": "https://www.altafsir.com/",
+    "img": "libimg/altafsir.svg",
+    "k": "book",
+    "tags": [
+     "تفسير",
+     "علوم القرآن",
+     "عربي"
+    ],
+    "cta": "افتح موقع التفسير",
+    "srcN": "موقع التفسير",
+    "srcU": "https://www.altafsir.com/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "المصحف الإلكتروني — جامعة الملك سعود",
+    "s": "مشروع جامعي: المصحف بسبع خطوط مع التفسير والتلاوة، ومفيد للتدريس والمقارنة بين الخطوط.",
+    "u": "https://quran.ksu.edu.sa/",
+    "img": "libimg/quran-ksu.svg",
+    "k": "book",
+    "tags": [
+     "قرآن",
+     "تفسير",
+     "جامعي"
+    ],
+    "cta": "افتح المصحف الإلكتروني",
+    "srcN": "جامعة الملك سعود",
+    "srcU": "https://quran.ksu.edu.sa/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "EveryAyah — تلاوة آية بآية",
+    "s": "تلاوات مقسمة آية بآية بصيغة mp3 — تنزّلها وتستخدمها في التحضير أو الحفظ أو العرض في الفصل.",
+    "u": "https://everyayah.com/",
+    "img": "libimg/everyayah.svg",
+    "k": "book",
+    "tags": [
+     "تلاوة",
+     "mp3",
+     "تحميل"
+    ],
+    "cta": "افتح EveryAyah",
+    "srcN": "EveryAyah",
+    "srcU": "https://everyayah.com/",
+    "acq": "تحميل mp3 · من غير حساب"
+   },
+   {
+    "t": "mp3quran — المكتبة الصوتية",
+    "s": "مكتبة صوتية ضخمة للقرآن: استماع وتحميل لكل السور ولعشرات القرّاء.",
+    "u": "https://mp3quran.net/ar",
+    "img": "libimg/mp3quran.svg",
+    "k": "book",
+    "tags": [
+     "تلاوة",
+     "mp3",
+     "عربي"
+    ],
+    "cta": "افتح mp3quran",
+    "srcN": "mp3quran",
+    "srcU": "https://mp3quran.net/ar",
+    "acq": "استماع وتحميل · من غير حساب"
+   },
+   {
+    "t": "Sunnah.com — الحديث",
+    "s": "كتب الحديث الأساسية (البخاري ومسلم والسنن) بالعربي والإنجليزي مع بحث وروابط بين الكتب.",
+    "u": "https://sunnah.com/",
+    "img": "libimg/sunnah.svg",
+    "k": "book",
+    "tags": [
+     "حديث",
+     "عربي وإنجليزي",
+     "بحث"
+    ],
+    "cta": "افتح Sunnah.com",
+    "srcN": "Sunnah.com",
+    "srcU": "https://sunnah.com/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "الدرر السنية",
+    "s": "أحاديث وأحكام وفتاوى مرتبة بالموضوع، مع تخريج ودرجة الحديث.",
+    "u": "https://dorar.net/",
+    "img": "libimg/dorar.svg",
+    "k": "book",
+    "tags": [
+     "حديث",
+     "أحكام",
+     "عربي"
+    ],
+    "cta": "افتح الدرر السنية",
+    "srcN": "الدرر السنية",
+    "srcU": "https://dorar.net/",
+    "acq": "أونلاين · من غير حساب"
+   },
+   {
+    "t": "مجمع الملك فهد — مصحف المدينة",
+    "s": "الجهة الرسمية اللي بتطبع مصحف المدينة: نسخ PDF للنشر والتحميل من موقعها.",
+    "u": "https://qurancomplex.gov.sa/",
+    "img": "libimg/qurancomplex.svg",
+    "k": "book",
+    "tags": [
+     "مصحف",
+     "PDF",
+     "رسمي"
+    ],
+    "cta": "افتح المجمع",
+    "srcN": "مجمع الملك فهد لطباعة المصحف الشريف",
+    "srcU": "https://qurancomplex.gov.sa/",
+    "acq": "تحميل PDF · من غير حساب"
+   }
+  ]
+ }
+];
   // ---------- حالة ----------
   var BUILTIN_SNAPSHOTS = [];
   var state = { items:[], loading:0, errors:[], tab:'all', q:'', type:'', plat:'', sort:'end', saved:[], archive:[] };
@@ -2078,7 +2262,7 @@ place();draw();timer=setInterval(tick,150);
 
   function staticItems(){
     var out = [];
-    STATIC.concat(MORE).forEach(function(g){
+    STATIC.concat(MORE, MORE2).forEach(function(g){
       g.items.forEach(function(it, i){
         var kk = /^(game|app|book|soft)$/.test(it.k) ? it.k : it.k === 'لعبة موبايل' ? 'game' : it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'opp' : it.k === 'فندق' ? 'travel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'money' : 'soft';
         var tt = it.k === 'لعبة موبايل' ? 'port' : it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'grant' : it.k === 'فندق' ? 'hotel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'bank' : 'soft';
