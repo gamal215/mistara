@@ -284,6 +284,7 @@
       <div class="row filters" id="types"></div>
       <div class="row filters" id="platforms"></div>
       <div class="row filters" id="regions"></div>
+      <div class="row filters" id="dealsrow"></div>
     </div>
   </div>
 
@@ -1851,7 +1852,7 @@ var MORE2 = [
 ];
   // ---------- حالة ----------
   var BUILTIN_SNAPSHOTS = [];
-  var state = { items:[], loading:0, errors:[], tab:'all', q:'', type:'', plat:'', region:'', sort:'end', saved:[], archive:[] };
+  var state = { items:[], loading:0, errors:[], tab:'all', q:'', type:'', plat:'', region:'', d90:false, sort:'end', saved:[], archive:[] };
   var CK = 'freehub3:';
   var TTL = 20 * 60 * 1000;
   var STORES = {};
@@ -3320,6 +3321,7 @@ var MORE8 = [
     if(st.indexOf('Epic') > -1) return 'Epic Games Store — مجاني دلوقتي';
     if(st.indexOf('GitHub') > -1) return 'إصدارات جديدة من المشاريع المفتوحة';
     if(st.indexOf('Archive') > -1) return 'ألعاب قديمة بتتلعب في المتصفح (أرشيف رسمي)';
+    if(st.indexOf('Steam') > -1) return 'خصومات مجنونة — Steam';
     return 'لينكات رسمية';
   }
   SOURCES.unshift({
@@ -3341,9 +3343,16 @@ var MORE8 = [
           else if(x.region === 'global') tags.push('عالمي');
           if(x.ends && !x.offer) tags.push('لحد ' + x.ends);
           if(x.offer) tags.unshift(x.offer);
-          return { id:'live' + i + '-' + String(x.url).slice(-24), kind:'game', type:'f2p',
+          var sub = x.desc || '';
+          if(x.discount && x.price_new){
+            sub = 'السعر: ' + (x.price_new / 100).toFixed(2) + ' ' + (x.currency || '') +
+                  ' بدل ' + (x.price_old / 100).toFixed(2) + ' ' + (x.currency || '') +
+                  ' · وفّر ' + x.discount + '%';
+          }
+          return { id:'live' + i + '-' + String(x.url).slice(-24), kind:(x.kind || 'game'), type:'f2p',
+                   discount:(x.discount || 0),
                    section:liveSection(x), sectionNote:'',
-                   title:x.title, sub:x.desc || '', img:'', url:x.url,
+                   title:x.title, sub:sub, img:'', url:x.url,
                    region:x.region || '', regionBasis:x.region_basis || '',
                    end:null, value:0, published:0, plats:[], tags:tags,
                    cta:'افتح الصفحة الرسمية', srcN:x.store || 'المصدر', srcU:x.url,
@@ -3389,6 +3398,7 @@ var MORE8 = [
     {k:'money', n:'بنوك'},
     {k:'saved', n:'محفوظاتي'},
     {k:'archive', n:'نسخ محفوظة'},
+    {k:'deal', n:'خصومات'},
     {k:'lib', n:'مكتبتنا'}
   ];
   var TYPES = [
@@ -3406,6 +3416,9 @@ var MORE8 = [
     {k:'grant',   n:'منح'},
     {k:'hotel',   n:'فنادق'},
     {k:'bank',    n:'بنوك وعروض شركات'}
+  ];
+  var DEALFILTER = [
+    {k:'90', n:'٩٠٪ وطالع'}
   ];
   var REGIONS = [
     {k:'',      n:'كل المناطق'},
@@ -3548,9 +3561,11 @@ var MORE8 = [
     if(state.tab === 'compete' && it.kind !== 'compete') return false;
     if(state.tab === 'travel' && it.kind !== 'travel') return false;
     if(state.tab === 'app' && it.kind !== 'app') return false;
+    if(state.tab === 'deal' && it.kind !== 'deal') return false;
     if(state.tab === 'opp' && it.kind !== 'opp') return false;
     if(state.type && it.type !== state.type) return false;
     if(state.plat && (it.plats || []).indexOf(state.plat) < 0) return false;
+    if(state.d90 && (it.discount || 0) < 90) return false;
     if(state.region){
       var rg = it.region || 'global';
       if(state.region === 'EG' && rg !== 'EG') return false;
@@ -3680,6 +3695,7 @@ var MORE8 = [
     chips($('types'), TYPES, state.type, function(k){ state.type = k; render(); }, 'النوع');
     chips($('platforms'), PLATS, state.plat, function(k){ state.plat = k; render(); }, 'المنصة');
     chips($('regions'), REGIONS, state.region, function(k){ state.region = k; render(); }, 'المنطقة');
+    chips($('dealsrow'), DEALFILTER, state.d90 ? '90' : '', function(k){ state.d90 = (k === '90'); render(); }, 'الخصم');
     $('fcount').textContent = (state.type || state.plat) ? '•' : '';
 
     var items = tabPool().filter(match);

@@ -186,7 +186,40 @@ def fetch_freetogame():
     return out
 
 
+
+# ---------------------------------------------------------------- Steam deals (official)
+def fetch_steam_deals():
+    """Steam's own featured categories, priced for Egypt (cc=EG)."""
+    data = get_json("https://store.steampowered.com/api/featuredcategories?cc=EG&l=ar")
+    items = (data.get("specials") or {}).get("items") or []
+    out = []
+    for it in items:
+        appid = it.get("id")
+        name = (it.get("name") or "").strip()
+        pct = int(it.get("discount_percent") or 0)
+        if not appid or not name or pct <= 0:
+            continue
+        out.append({
+            "title": name,
+            "store": "Steam",
+            "url": "https://store.steampowered.com/app/%s/" % appid,
+            "kind": "deal",
+            "discount": pct,
+            "price_old": it.get("original_price") or 0,
+            "price_new": it.get("final_price") or 0,
+            "currency": it.get("currency") or "",
+            "region": "EG",
+            "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+            "offer": "خصم %d%%" % pct,
+            "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي",
+        })
+    if not out:
+        raise ValueError("no deals")
+    return out
+
+
 PUBLISH = [("epic", "Epic Games Store (رسمي)", fetch_epic),
+           ("steam", "Steam (خصومات رسمية)", fetch_steam_deals),
            ("github", "GitHub releases (رسمي)", fetch_github),
            ("archive", "Internet Archive (رسمي)", fetch_archive)]
 LEADS = [("gamerpower", "GamerPower (لينكات تحويل)", fetch_gamerpower),

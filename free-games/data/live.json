@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T18:56:38Z",
+ "generated_at": "2026-12-16T18:58:40Z",
  "country": "EG",
  "publishable": [
   {
@@ -12,6 +12,146 @@
    "region_basis": "Epic بيدي عروضه عالميًا، والـAPI هنا مفلتر على مصر (country=EG)",
    "offer": "مجاني مؤقتًا — عرض Epic لحد 2026-12-17",
    "desc": "Skull and Bones Deluxe Edition"
+  },
+  {
+   "title": "Grand Theft Auto V Enhanced",
+   "store": "Steam",
+   "url": "https://store.steampowered.com/app/3240220/",
+   "kind": "deal",
+   "discount": 50,
+   "price_old": 2999,
+   "price_new": 1499,
+   "currency": "USD",
+   "region": "EG",
+   "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+   "offer": "خصم 50%",
+   "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+  },
+  {
+   "title": "Resident Evil Requiem",
+   "store": "Steam",
+   "url": "https://store.steampowered.com/app/3764200/",
+   "kind": "deal",
+   "discount": 43,
+   "price_old": 5249,
+   "price_new": 2991,
+   "currency": "USD",
+   "region": "EG",
+   "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+   "offer": "خصم 43%",
+   "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+  },
+  {
+   "title": "Dirt Town",
+   "store": "Steam",
+   "url": "https://store.steampowered.com/app/5275590/",
+   "kind": "deal",
+   "discount": 20,
+   "price_old": 1399,
+   "price_new": 1119,
+   "currency": "USD",
+   "region": "EG",
+   "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+   "offer": "خصم 20%",
+   "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+  },
+  {
+   "title": "Witchfire",
+   "store": "Steam",
+   "url": "https://store.steampowered.com/app/3156770/",
+   "kind": "deal",
+   "discount": 30,
+   "price_old": 2000,
+   "price_new": 1400,
+   "currency": "USD",
+   "region": "EG",
+   "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+   "offer": "خصم 30%",
+   "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+  },
+  {
+   "title": "ACE COMBAT 8: WINGS OF THEVE",
+   "store": "Steam",
+   "url": "https://store.steampowered.com/app/2288340/",
+   "kind": "deal",
+   "discount": 30,
+   "price_old": 4619,
+   "price_new": 3233,
+   "currency": "USD",
+   "region": "EG",
+   "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+   "offer": "خصم 30%",
+   "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+  },
+  {
+   "title": "Dying Light 2: Reloaded Edition",
+   "store": "Steam",
+   "url": "https://store.steampowered.com/app/129576/",
+   "kind": "deal",
+   "discount": 90,
+   "price_old": 3999,
+   "price_new": 399,
+   "currency": "USD",
+   "region": "EG",
+   "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+   "offer": "خصم 90%",
+   "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+  },
+  {
+   "title": "Marathon",
+   "store": "Steam",
+   "url": "https://store.steampowered.com/app/3065800/",
+   "kind": "deal",
+   "discount": 50,
+   "price_old": 2799,
+   "price_new": 1399,
+   "currency": "USD",
+   "region": "EG",
+   "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+   "offer": "خصم 50%",
+   "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+  },
+  {
+   "title": "ARMORED CORE™ VI FIRES OF RUBICON™",
+   "store": "Steam",
+   "url": "https://store.steampowered.com/app/1888160/",
+   "kind": "deal",
+   "discount": 50,
+   "price_old": 3999,
+   "price_new": 1999,
+   "currency": "USD",
+   "region": "EG",
+   "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+   "offer": "خصم 50%",
+   "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+  },
+  {
+   "title": "ICARUS",
+   "store": "Steam",
+   "url": "https://store.steampowered.com/app/1149460/",
+   "kind": "deal",
+   "discount": 90,
+   "price_old": 1949,
+   "price_new": 194,
+   "currency": "USD",
+   "region": "EG",
+   "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+   "offer": "خصم 90%",
+   "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+  },
+  {
+   "title": "ASTRONEER",
+   "store": "Steam",
+   "url": "https://store.steampowered.com/app/361420/",
+   "kind": "deal",
+   "discount": 90,
+   "price_old": 1499,
+   "price_new": 149,
+   "currency": "USD",
+   "region": "EG",
+   "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+   "offer": "خصم 90%",
+   "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
   },
   {
    "title": "Luanti 5.18.1",
@@ -1417,7 +1557,7 @@
    "status": "ok",
    "count": 1,
    "publishable": true,
-   "last_success": "2026-12-16T18:56:38Z",
+   "last_success": "2026-12-16T18:58:40Z",
    "items": [
     {
      "title": "Skull and Bones Deluxe Edition",
@@ -1432,12 +1572,161 @@
     }
    ]
   },
+  "steam": {
+   "label": "Steam (خصومات رسمية)",
+   "status": "ok",
+   "count": 10,
+   "publishable": true,
+   "last_success": "2026-12-16T18:58:40Z",
+   "items": [
+    {
+     "title": "Grand Theft Auto V Enhanced",
+     "store": "Steam",
+     "url": "https://store.steampowered.com/app/3240220/",
+     "kind": "deal",
+     "discount": 50,
+     "price_old": 2999,
+     "price_new": 1499,
+     "currency": "USD",
+     "region": "EG",
+     "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+     "offer": "خصم 50%",
+     "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+    },
+    {
+     "title": "Resident Evil Requiem",
+     "store": "Steam",
+     "url": "https://store.steampowered.com/app/3764200/",
+     "kind": "deal",
+     "discount": 43,
+     "price_old": 5249,
+     "price_new": 2991,
+     "currency": "USD",
+     "region": "EG",
+     "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+     "offer": "خصم 43%",
+     "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+    },
+    {
+     "title": "Dirt Town",
+     "store": "Steam",
+     "url": "https://store.steampowered.com/app/5275590/",
+     "kind": "deal",
+     "discount": 20,
+     "price_old": 1399,
+     "price_new": 1119,
+     "currency": "USD",
+     "region": "EG",
+     "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+     "offer": "خصم 20%",
+     "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+    },
+    {
+     "title": "Witchfire",
+     "store": "Steam",
+     "url": "https://store.steampowered.com/app/3156770/",
+     "kind": "deal",
+     "discount": 30,
+     "price_old": 2000,
+     "price_new": 1400,
+     "currency": "USD",
+     "region": "EG",
+     "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+     "offer": "خصم 30%",
+     "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+    },
+    {
+     "title": "ACE COMBAT 8: WINGS OF THEVE",
+     "store": "Steam",
+     "url": "https://store.steampowered.com/app/2288340/",
+     "kind": "deal",
+     "discount": 30,
+     "price_old": 4619,
+     "price_new": 3233,
+     "currency": "USD",
+     "region": "EG",
+     "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+     "offer": "خصم 30%",
+     "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+    },
+    {
+     "title": "Dying Light 2: Reloaded Edition",
+     "store": "Steam",
+     "url": "https://store.steampowered.com/app/129576/",
+     "kind": "deal",
+     "discount": 90,
+     "price_old": 3999,
+     "price_new": 399,
+     "currency": "USD",
+     "region": "EG",
+     "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+     "offer": "خصم 90%",
+     "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+    },
+    {
+     "title": "Marathon",
+     "store": "Steam",
+     "url": "https://store.steampowered.com/app/3065800/",
+     "kind": "deal",
+     "discount": 50,
+     "price_old": 2799,
+     "price_new": 1399,
+     "currency": "USD",
+     "region": "EG",
+     "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+     "offer": "خصم 50%",
+     "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+    },
+    {
+     "title": "ARMORED CORE™ VI FIRES OF RUBICON™",
+     "store": "Steam",
+     "url": "https://store.steampowered.com/app/1888160/",
+     "kind": "deal",
+     "discount": 50,
+     "price_old": 3999,
+     "price_new": 1999,
+     "currency": "USD",
+     "region": "EG",
+     "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+     "offer": "خصم 50%",
+     "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+    },
+    {
+     "title": "ICARUS",
+     "store": "Steam",
+     "url": "https://store.steampowered.com/app/1149460/",
+     "kind": "deal",
+     "discount": 90,
+     "price_old": 1949,
+     "price_new": 194,
+     "currency": "USD",
+     "region": "EG",
+     "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+     "offer": "خصم 90%",
+     "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+    },
+    {
+     "title": "ASTRONEER",
+     "store": "Steam",
+     "url": "https://store.steampowered.com/app/361420/",
+     "kind": "deal",
+     "discount": 90,
+     "price_old": 1499,
+     "price_new": 149,
+     "currency": "USD",
+     "region": "EG",
+     "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
+     "offer": "خصم 90%",
+     "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي"
+    }
+   ]
+  },
   "github": {
    "label": "GitHub releases (رسمي)",
    "status": "ok",
    "count": 4,
    "publishable": true,
-   "last_success": "2026-12-16T18:56:38Z",
+   "last_success": "2026-12-16T18:58:40Z",
    "items": [
     {
      "title": "Luanti 5.18.1",
@@ -1486,7 +1775,7 @@
    "status": "ok",
    "count": 15,
    "publishable": true,
-   "last_success": "2026-12-16T18:56:38Z",
+   "last_success": "2026-12-16T18:58:40Z",
    "items": [
     {
      "title": "Orient Foundation for Arts and Culture TRDC Database",
@@ -1645,7 +1934,7 @@
    "status": "ok",
    "count": 103,
    "publishable": false,
-   "last_success": "2026-12-16T18:56:38Z",
+   "last_success": "2026-12-16T18:58:40Z",
    "items": []
   },
   "freetogame": {
@@ -1653,7 +1942,7 @@
    "status": "ok",
    "count": 80,
    "publishable": false,
-   "last_success": "2026-12-16T18:56:38Z",
+   "last_success": "2026-12-16T18:58:40Z",
    "items": []
   }
  }
