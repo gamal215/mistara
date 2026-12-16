@@ -781,9 +781,9 @@ function addAvatar(t,st){
     for(var c2=0;c2<=cols;c2++){
       var u=c2/cols-0.5,v=r/rows;
       var wave=Math.sin(v*3.4+t*2.6+u*3.0)*0.10*v*(1+air*1.6);
-      var x=u*(0.34+v*(0.24+air*0.10));
+      var x=u*(0.34+v*(0.24-air*0.06));
       var y=1.48-v*(1.26-air*0.20)+air*(v*v*0.30);
-      var z=-0.15-v*(air?0.95:0.26)-v*v*(air?0.30:0.10)+wave*0.55;
+      var z=-0.15-v*(air?1.20:0.26)-v*v*(air?0.45:0.10)+wave*0.55;
       row.push(tp(bodyM,px,base,pz,x+Math.sin(t*1.5)*0.02*v,y,z+wave*0.30));
     }
     grid.push(row);
@@ -943,8 +943,11 @@ function buildGlows(t){
     var b=BEACONS[i];
     if(!b.lit)continue;
     var pulse=0.55+0.45*Math.sin(t*1.4+i*1.7);
-    addQuad(GLV,b.x,b.y+46,b.z,2.6,52,1.0,0.88,0.6,0.26+pulse*0.12);
-    addQuad(GLV,b.x,b.y+46,b.z,6.5,52,1.0,0.80,0.5,0.10+pulse*0.05);
+    var dc=Math.hypot(CAM.x-b.x,CAM.z-b.z);
+    if(dc<30)continue;
+    var df=Math.min(1,Math.max(0.15,(dc-30)/70));
+    addQuad(GLV,b.x,b.y+46,b.z,2.2,52,1.0,0.88,0.6,(0.10+pulse*0.05)*df);
+    addQuad(GLV,b.x,b.y+46,b.z,5.5,52,1.0,0.80,0.5,(0.05+pulse*0.03)*df);
   }
   var lg=0.5+0.12*Math.sin(t*3.1);
   addQuad(GLV,P.x+Math.sin(P.yaw)*0.35,P.y+0.85,P.z+Math.cos(P.yaw)*0.35,0.26,0.26,1.0,0.9,0.7,lg*0.45);
