@@ -329,6 +329,7 @@ function buildWorld(){
   scatter('tree', 22, 26);
   scatter('lamp', 16, 14);
   scatter('car', 12, 40, function(o, i){
+    o.moving = false;
     o.c = ['#b8463a','#2a9d8f','#3b6ea5','#e9b949','#8a8a8a','#7a3b5d','#5d7a3a','#d9803a'][i % 8];
     o.d = R() < .5 ? 1 : -1;
   });
@@ -347,6 +348,21 @@ function buildWorld(){
         c: ['#3b6ea5','#8a5a3b','#5d7a3a','#7a3b5d','#3b7a72','#8a6a2f','#5a4a7a'][(R()*7)|0], t: R()*6.28});
       break;
     }
+  }
+
+  /* ---- a few cars actually drive along their lane ---- */
+  var movingCars = 0;
+  for (var mc = 0; mc < props.length && movingCars < 5; mc++){
+    var cp = props[mc];
+    if (cp.t !== 'car') continue;
+    var lane = true;
+    for (var lx = -140; lx <= 140; lx += 20){
+      if (blocked(cp.x + lx, cp.y, 26)){ lane = false; break; }
+    }
+    if (!lane) continue;
+    cp.moving = true; cp.x0 = cp.x - 140; cp.x1 = cp.x + 140;
+    cp.spd = 14 + R()*10; cp.ph2 = R()*10;
+    movingCars++;
   }
 
   /* ---- small street scenes: someone fixing a car, someone hanging washing, kids after a ball ---- */
@@ -1833,6 +1849,17 @@ function frame(ts){
     nn2.dirW = (px2 > nn2.x) ? 1 : -1;
     nn2.walk = 0.6 + Math.sin(now * nn2.sp * 3 + nn2.ph) * 0.4;
     nn2.x = px2; nn2.y = py2;
+  }
+
+  /* --- cars driving along their lane --- */
+  for (var mc2 = 0; mc2 < props.length; mc2++){
+    var car2 = props[mc2];
+    if (!car2.moving) continue;
+    var span = car2.x1 - car2.x0;
+    var tt = (now * car2.spd / span + car2.ph2) % 2;
+    if (tt > 1) tt = 2 - tt;
+    car2.x = car2.x0 + tt * span;
+    car2.dir = (tt < 1) ? 1 : -1;
   }
 
   updateCamera();
