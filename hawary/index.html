@@ -1785,12 +1785,17 @@ function frame(ts){
       var dist = Math.hypot(o.x - player.x, o.y - player.y);
       var showName = (o === nearNpc && dist < 140 && dist >= 78);
       drawPerson(o.x, o.y, o.dirW || 1, o.walk || 0, [o.c, '#e0b98f', o.kind === 'woman' || o.kind === 'girl' ? '#4a4a6a' : '#7a3b2e'], 1, showName ? o.name : null, o.kind);
-      var nearWall = hitsBuilding(o.x, o.y + 6, 34);
-      if (o === nearNpc && dist < 78 && !nearWall){
+      var bubbleY = o.y - 112;
+      var bubbleBlocked = false;
+      for (var bchk = 0; bchk < buildings.length; bchk++){
+        var bq = buildings[bchk];
+        if (o.x > bq.x - 6 && o.x < bq.x + bq.w + 6 && bubbleY + 26 > bq.y - bq.hgt && bubbleY < bq.y + bq.h) { bubbleBlocked = true; break; }
+      }
+      if (o === nearNpc && dist < 78 && !bubbleBlocked){
         ctx.font = '12px system-ui,sans-serif';
         ctx.textAlign = 'center';
         var tw = ctx.measureText(o.line).width + 18;
-        var bxx = o.x - tw/2, byy = o.y - 112;
+        var bxx = o.x - tw/2, byy = bubbleY;
         ctx.fillStyle = 'rgba(24,16,10,.85)';
         ctx.beginPath();
         if (ctx.roundRect) { ctx.roundRect(bxx, byy, tw, 26, 8); } else { ctx.rect(bxx, byy, tw, 26); }
@@ -1945,10 +1950,10 @@ function drawHUD(){
     var hw = Math.min(W - 24, ctx.measureText(hint).width + 22);
     ctx.fillStyle = 'rgba(24,16,10,.62)';
     ctx.beginPath();
-    if (ctx.roundRect){ ctx.roundRect(W/2 - hw/2, 78, hw, 24, 8); } else { ctx.rect(W/2 - hw/2, 78, hw, 24); }
+    if (ctx.roundRect){ ctx.roundRect(W/2 - hw/2, 112, hw, 24, 8); } else { ctx.rect(W/2 - hw/2, 112, hw, 24); }
     ctx.fill();
     ctx.fillStyle = '#f3d9a4';
-    ctx.fillText(hint, W/2, 94);
+    ctx.fillText(hint, W/2, 128);
     ctx.globalAlpha = 1;
   }
 
