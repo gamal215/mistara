@@ -1267,7 +1267,7 @@ place();draw();timer=setInterval(tick,150);
 
     var items = tabPool().filter(match);
     var groups = {}, order = [];
-    SOURCES.concat(STATIC.map(function(g){ return {section:g.section, note:g.note}; })).forEach(function(s){
+    STATIC.map(function(g){ return {section:g.section, note:g.note}; }).concat(SOURCES).forEach(function(s){
       if(!groups[s.section]){ groups[s.section] = {note:s.note, items:[]}; order.push(s.section); }
     });
     items.forEach(function(it){
