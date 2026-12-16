@@ -1526,6 +1526,10 @@ function drawProp(p){
     ctx.beginPath(); ctx.arc(3, -13, 2.2, 0, 6.283); ctx.fill();
     ctx.restore();
   } else if (p.t === 'pitch'){
+    for (var pb = 0; pb < buildings.length; pb++){
+      var pbb = buildings[pb];
+      if (p.x + 92 > pbb.x && p.x - 92 < pbb.x + pbb.w && p.y + 62 > pbb.y && p.y - 62 < pbb.y + pbb.h) return;
+    }
     ctx.save(); ctx.translate(p.x, p.y);
     ctx.globalAlpha = .5;
     ctx.fillStyle = '#8a9a6a';
@@ -2161,10 +2165,15 @@ function drawHUD(){
 
   /* action button */
   var ax = W - 74, ay = H - 96;
-  ctx.globalAlpha = actBtn.down ? .85 : .45;
+  ctx.globalAlpha = .55;
+  ctx.fillStyle = 'rgba(20,14,10,.55)';
+  ctx.beginPath(); ctx.arc(ax, ay + 2, 42, 0, 6.283); ctx.fill();
+  ctx.globalAlpha = actBtn.down ? 1 : .92;
   ctx.fillStyle = '#e9b949';
   ctx.beginPath(); ctx.arc(ax, ay, 34, 0, 6.283); ctx.fill();
   ctx.globalAlpha = 1;
+  ctx.strokeStyle = 'rgba(43,29,20,.45)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(ax, ay, 34, 0, 6.283); ctx.stroke();
   ctx.fillStyle = '#2b1d14';
   ctx.font = 'bold 13px system-ui,sans-serif';
   ctx.textAlign = 'center';
