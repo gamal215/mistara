@@ -124,6 +124,8 @@
   .err{font-size:12px;color:#e2a0a0;background:#2a1c1e;border:1px solid #43292d;border-radius:9px;padding:7px 11px;margin:0 0 8px}
   .empty{color:var(--muted);font-size:13px;padding:18px 0}
   .added{font-size:10.5px;color:#6f7f8c;margin:6px 0 0}
+  .srcline{font-size:11px;color:#8fa3b3;margin:6px 0 0;line-height:1.5}
+  .srcline a{color:#8fb8d6;text-decoration:none}
   .built{font-size:11px;color:#6f7f8c;margin:8px 0 0}
   .daily{margin:14px 0 2px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;
     background:linear-gradient(180deg,#17212b,#131a22)}
@@ -712,7 +714,987 @@ place();draw();timer=setInterval(tick,150);
         { t:'Huawei Cloud', s:'خدمات مجانية وتجارب للمطورين، وبرامج للطلاب، من صفحتهم الدولية.', u:'https://www.huaweicloud.com/intl/en-us/', tag:'صين · كلاود', k:'برنامج' },
         { t:'DeepSeek', s:'شات ذكاء اصطناعي مجاني على الويب من شركة صينية.', u:'https://www.deepseek.com/', tag:'صين · أداة مجانية', k:'برنامج' }
       ]},
-  ];
+  ]
+
+  var MORE = [
+ {
+  "section": "روج لايك مجانية — العب في المتصفح",
+  "note": "بتلعب من المتصفح على السيرفرات الرسمية، من غير تحميل ولا حساب",
+  "items": [
+   {
+    "t": "Dungeon Crawl Stone Soup — في المتصفح",
+    "s": "أشهر روج لايك مفتوح المصدر: ٢٧ نوع شخصية وأكثر من ٢٠ خلفية، بيتلعب على سيرفر عام من غير تحميل.",
+    "u": "https://crawl.akrasiac.org/",
+    "img": "libimg/dcss-web.svg",
+    "k": "game",
+    "tags": [
+     "روج لايك",
+     "متصفح",
+     "مجاني"
+    ],
+    "cta": "العب في المتصفح",
+    "srcN": "سيرفر Crawl Akrasiac الرسمي",
+    "srcU": "https://crawl.akrasiac.org/",
+    "acq": "بيتلعب في المتصفح · من غير حساب"
+   },
+   {
+    "t": "Angband — في المتصفح",
+    "s": "روج لايك عميق: ١٠٠ مستوى تحت الأرض ووحوش بتزيد قوتها كل ما تنزل.",
+    "u": "https://angband.live/",
+    "img": "libimg/angband-web.svg",
+    "k": "game",
+    "tags": [
+     "روج لايك",
+     "متصفح",
+     "مجاني"
+    ],
+    "cta": "العب في المتصفح",
+    "srcN": "Angband Live",
+    "srcU": "https://angband.live/",
+    "acq": "بيتلعب في المتصفح · من غير حساب"
+   },
+   {
+    "t": "NetHack — في المتصفح",
+    "s": "اللعبة الأم للروج لايك من ١٩٨٧، على سيرفر alt.org العام.",
+    "u": "https://alt.org/nethack/",
+    "img": "libimg/nethack-web.svg",
+    "k": "game",
+    "tags": [
+     "روج لايك",
+     "متصفح",
+     "مجاني"
+    ],
+    "cta": "العب في المتصفح",
+    "srcN": "سيرفر alt.org العام",
+    "srcU": "https://alt.org/nethack/",
+    "acq": "بيتلعب في المتصفح · من غير حساب"
+   }
+  ]
+ },
+ {
+  "section": "روج لايك — نزّلها على جهازك",
+  "note": "نسخ رسمية تنزّلها وتلعبها أوفلاين · كلها مفتوحة المصدر",
+  "items": [
+   {
+    "t": "Dungeon Crawl Stone Soup",
+    "s": "نسخة كاملة تنزّلها: نفس اللعبة اللي في المتصفح بس على جهازك، بلا نت.",
+    "u": "https://crawl.develz.org/",
+    "img": "libimg/dcss.svg",
+    "k": "game",
+    "tags": [
+     "روج لايك",
+     "تحميل",
+     "مفتوح المصدر"
+    ],
+    "cta": "نزّلها",
+    "srcN": "الموقع الرسمي لـDCSS",
+    "srcU": "https://crawl.develz.org/",
+    "acq": "تحميل مجاني · ويندوز وماك ولينكس"
+   },
+   {
+    "t": "Cataclysm: Dark Days Ahead",
+    "s": "عالم مفتوح بعد نهاية الحضارة: تصنيع وبناء ومئات المهارات، وبيركّز على البقاء أكتر من القتال.",
+    "u": "https://cataclysmdda.org/",
+    "img": "libimg/cdda.svg",
+    "k": "game",
+    "tags": [
+     "روج لايك",
+     "تحميل",
+     "مفتوح المصدر"
+    ],
+    "cta": "نزّلها",
+    "srcN": "الموقع الرسمي لـCataclysm DDA",
+    "srcU": "https://cataclysmdda.org/",
+    "acq": "تحميل مجاني"
+   },
+   {
+    "t": "Angband",
+    "s": "النسخة الأصلية الكلاسيكية اللي Angband Live شغال عليها.",
+    "u": "https://rephial.org/",
+    "img": "libimg/angband.svg",
+    "k": "game",
+    "tags": [
+     "روج لايك",
+     "تحميل",
+     "مفتوح المصدر"
+    ],
+    "cta": "نزّلها",
+    "srcN": "الموقع الرسمي لـAngband",
+    "srcU": "https://rephial.org/",
+    "acq": "تحميل مجاني"
+   },
+   {
+    "t": "Brogue — Community Edition",
+    "s": "روج لايك بواجهة بسيطة وجمال نادر في التصميم، بيتعلّم في نص ساعة.",
+    "u": "https://github.com/tmewett/BrogueCE",
+    "img": "libimg/brogue.svg",
+    "k": "game",
+    "tags": [
+     "روج لايك",
+     "تحميل",
+     "مفتوح المصدر"
+    ],
+    "cta": "نزّلها من GitHub",
+    "srcN": "BrogueCE على GitHub",
+    "srcU": "https://github.com/tmewett/BrogueCE",
+    "acq": "تحميل مجاني"
+   },
+   {
+    "t": "NetHack",
+    "s": "نسخة تنزّلها وتلعبها أوفلاين، بنفس عمق نسخة المتصفح.",
+    "u": "https://www.nethack.org/",
+    "img": "libimg/nethack.svg",
+    "k": "game",
+    "tags": [
+     "روج لايك",
+     "تحميل",
+     "مفتوح المصدر"
+    ],
+    "cta": "نزّلها",
+    "srcN": "الموقع الرسمي لـNetHack",
+    "srcU": "https://www.nethack.org/",
+    "acq": "تحميل مجاني"
+   },
+   {
+    "t": "Shattered Pixel Dungeon",
+    "s": "روج لايك للموبايل بواجهة لمس مظبوطة، مفتوح المصدر ومجاني بالكامل.",
+    "u": "https://shatteredpixel.com/",
+    "img": "libimg/spd.svg",
+    "k": "game",
+    "tags": [
+     "روج لايك",
+     "موبايل",
+     "مفتوح المصدر"
+    ],
+    "cta": "نزّلها",
+    "srcN": "الموقع الرسمي لـShattered Pixel Dungeon",
+    "srcU": "https://shatteredpixel.com/",
+    "acq": "تحميل مجاني · أندرويد وديسكتوب"
+   }
+  ]
+ },
+ {
+  "section": "خصم AI قوي — ألعاب مفتوحة المصدر",
+  "note": "ألعاب خصم الكمبيوتر فيها حقيقي ومفتوح المصدر · مش كلها بتتعلم",
+  "items": [
+   {
+    "t": "Battle for Wesnoth",
+    "s": "استراتيجية على شبكة سداسية: خصم الكمبيوتر بيقيّم الجبهات وينسحب ويعيد التنظيم، وسكربتات الـAI مفتوحة وتقدر تعدّلها.",
+    "u": "https://wesnoth.org/",
+    "img": "libimg/wesnoth.svg",
+    "k": "game",
+    "tags": [
+     "استراتيجية",
+     "خصم AI",
+     "مفتوح المصدر"
+    ],
+    "cta": "نزّلها",
+    "srcN": "الموقع الرسمي لـWesnoth",
+    "srcU": "https://wesnoth.org/",
+    "acq": "تحميل مجاني"
+   },
+   {
+    "t": "OpenTTD — شركات منافسة",
+    "s": "بتنافس شركات نقل بيديرها الـAI، ومكتبة اللعبة فيها AIs مفتوحة تنزّلها وتشوف كودها.",
+    "u": "https://www.openttd.org/",
+    "img": "libimg/openttd-ai.svg",
+    "k": "game",
+    "tags": [
+     "إدارة",
+     "خصم AI",
+     "مفتوح المصدر"
+    ],
+    "cta": "نزّلها",
+    "srcN": "الموقع الرسمي لـOpenTTD",
+    "srcU": "https://www.openttd.org/",
+    "acq": "تحميل مجاني"
+   },
+   {
+    "t": "0 A.D. — خصم AI",
+    "s": "استراتيجية حربية قديمة بخصم كمبيوتر بيبني جيش ويهاجم بخطط، والكود كله مفتوح.",
+    "u": "https://play0ad.com/",
+    "img": "libimg/0ad-ai.svg",
+    "k": "game",
+    "tags": [
+     "استراتيجية",
+     "خصم AI",
+     "مفتوح المصدر"
+    ],
+    "cta": "نزّلها",
+    "srcN": "الموقع الرسمي لـ0 A.D.",
+    "srcU": "https://play0ad.com/",
+    "acq": "تحميل مجاني"
+   },
+   {
+    "t": "Hedgewars",
+    "s": "مدفعية بالأدوار بشخصيات قنافذ، خصم الكمبيوتر فيه بيصوّب حسابيًا وبيستخدم الرياح.",
+    "u": "https://hedgewars.org/",
+    "img": "libimg/hedgewars.svg",
+    "k": "game",
+    "tags": [
+     "مدفعية",
+     "خصم AI",
+     "مفتوح المصدر"
+    ],
+    "cta": "نزّلها",
+    "srcN": "الموقع الرسمي لـHedgewars",
+    "srcU": "https://hedgewars.org/",
+    "acq": "تحميل مجاني"
+   },
+   {
+    "t": "Warzone 2100 — خصم AI",
+    "s": "استراتيجية مستقبلية بتصميم وحدات، والـAI بيبني قواعد متحركة ويهاجم بالموارد.",
+    "u": "https://wz2100.net/",
+    "img": "libimg/warzone-ai.svg",
+    "k": "game",
+    "tags": [
+     "استراتيجية",
+     "خصم AI",
+     "مفتوح المصدر"
+    ],
+    "cta": "نزّلها",
+    "srcN": "الموقع الرسمي لـWarzone 2100",
+    "srcU": "https://wz2100.net/",
+    "acq": "تحميل مجاني"
+   }
+  ]
+ },
+ {
+  "section": "AI بيتعلم يلعب — توثيق",
+  "note": "توثيق لتجارب AI بيتعلم يلعب · فيديوهات بس، مفيش تحميل",
+  "items": [
+   {
+    "t": "MarI/O — شبكة عصبية بتتعلم تلعب ماريو",
+    "s": "الفيديو الأصلي لـSethBling: شبكة عصبية بتبدأ من الصفر وتتعلم تلعب بالتجربة والخطأ. توثيق، مفيش تحميل.",
+    "u": "https://www.youtube.com/watch?v=qv6UVOQ0F44",
+    "img": "libimg/mario-ai.svg",
+    "k": "game",
+    "tags": [
+     "فيديو",
+     "AI",
+     "توثيق"
+    ],
+    "cta": "شوف الفيديو",
+    "srcN": "قناة SethBling على يوتيوب",
+    "srcU": "https://www.youtube.com/watch?v=qv6UVOQ0F44",
+    "acq": "فيديو يوتيوب · مفيش تحميل"
+   }
+  ]
+ },
+ {
+  "section": "ألعاب اتعملت بالـAI",
+  "note": "ألعاب اتعملت بمساعدة AI · لينكات رسمية بس",
+  "items": [
+   {
+    "t": "ألعاب itch.io المعلمة AI Assisted",
+    "s": "صفحة itch.io الرسمية للألعاب اللي اتعملت أو اتعدلت بمساعدة AI — أغلبها مجاني وبيتلعب في المتصفح.",
+    "u": "https://itch.io/games/tag-ai-generated",
+    "img": "libimg/itch-ai.svg",
+    "k": "game",
+    "tags": [
+     "ألعاب",
+     "AI",
+     "متصفح"
+    ],
+    "cta": "افتح الصفحة",
+    "srcN": "itch.io",
+    "srcU": "https://itch.io/games/tag-ai-generated",
+    "acq": "بيتلعب في المتصفح أو تحميل حسب اللعبة"
+   }
+  ]
+ },
+ {
+  "section": "تلعب في المتصفح فورًا — من غير تحميل",
+  "note": "بتفتح وتلعب في المتصفح فورًا، أغلبها من غير حساب",
+  "items": [
+   {
+    "t": "TETR.IO",
+    "s": "تتريس تنافسي سريع أونلاين، بيلعب في المتصفح فورًا.",
+    "u": "https://tetr.io/",
+    "img": "libimg/tetrio.svg",
+    "k": "game",
+    "tags": [
+     "ألغاز",
+     "متصفح",
+     "أونلاين"
+    ],
+    "cta": "العب",
+    "srcN": "TETR.IO",
+    "srcU": "https://tetr.io/",
+    "acq": "بيتلعب في المتصفح · حساب اختياري"
+   },
+   {
+    "t": "Little Alchemy 2",
+    "s": "بتخلط عناصر وتكتشف عناصر جديدة؛ ألغاز هادية بلا مؤقت.",
+    "u": "https://littlealchemy2.com/",
+    "img": "libimg/littlealchemy.svg",
+    "k": "game",
+    "tags": [
+     "ألغاز",
+     "متصفح",
+     "استرخاء"
+    ],
+    "cta": "العب",
+    "srcN": "Little Alchemy 2",
+    "srcU": "https://littlealchemy2.com/",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "Neal.fun",
+    "s": "مجموعة تجارب صغيرة تفاعلية (الفضاء، الأعماق، أزرار) — كله في المتصفح.",
+    "u": "https://neal.fun/",
+    "img": "libimg/nealfun.svg",
+    "k": "game",
+    "tags": [
+     "تجارب",
+     "متصفح",
+     "استرخاء"
+    ],
+    "cta": "افتح",
+    "srcN": "Neal.fun",
+    "srcU": "https://neal.fun/",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "skribbl.io",
+    "s": "رسم وتخمين مع أصحابك في غرفة واحدة، تبعتلهم لينك وتلعبوا.",
+    "u": "https://skribbl.io/",
+    "img": "libimg/skribbl.svg",
+    "k": "game",
+    "tags": [
+     "مع الأصحاب",
+     "متصفح",
+     "أونلاين"
+    ],
+    "cta": "العب",
+    "srcN": "skribbl.io",
+    "srcU": "https://skribbl.io/",
+    "acq": "بيتلعب في المتصفح · من غير حساب"
+   },
+   {
+    "t": "Gartic Phone",
+    "s": "لعبة التليفون: رسم ووصف بيتنقل بين اللاعبين ويطلع كوميديا.",
+    "u": "https://garticphone.com/",
+    "img": "libimg/gartic.svg",
+    "k": "game",
+    "tags": [
+     "مع الأصحاب",
+     "متصفح",
+     "أونلاين"
+    ],
+    "cta": "العب",
+    "srcN": "Gartic Phone",
+    "srcU": "https://garticphone.com/",
+    "acq": "بيتلعب في المتصفح · من غير حساب"
+   },
+   {
+    "t": "Agar.io",
+    "s": "بتاكل خلايا أصغر وتكبر، أونلاين مع لاعبين تانيين.",
+    "u": "https://agar.io/",
+    "img": "libimg/agar.svg",
+    "k": "game",
+    "tags": [
+     "أونلاين",
+     "متصفح",
+     "سريع"
+    ],
+    "cta": "العب",
+    "srcN": "Agar.io",
+    "srcU": "https://agar.io/",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "Slither.io",
+    "s": "تتحكم في دودة وتاكل نور وتكبر؛ أونلاين.",
+    "u": "https://slither.io/",
+    "img": "libimg/slither.svg",
+    "k": "game",
+    "tags": [
+     "أونلاين",
+     "متصفح",
+     "سريع"
+    ],
+    "cta": "العب",
+    "srcN": "Slither.io",
+    "srcU": "https://slither.io/",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "Krunker",
+    "s": "شوتر أونلاين سريع في المتصفح، من غير تحميل.",
+    "u": "https://krunker.io/",
+    "img": "libimg/krunker.svg",
+    "k": "game",
+    "tags": [
+     "شوتر",
+     "أونلاين",
+     "متصفح"
+    ],
+    "cta": "العب",
+    "srcN": "Krunker",
+    "srcU": "https://krunker.io/",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "Shell Shockers",
+    "s": "شوتر بيض مسلح، أونلاين في المتصفح.",
+    "u": "https://shellshock.io/",
+    "img": "libimg/shellshock.svg",
+    "k": "game",
+    "tags": [
+     "شوتر",
+     "أونلاين",
+     "متصفح"
+    ],
+    "cta": "العب",
+    "srcN": "Shell Shockers",
+    "srcU": "https://shellshock.io/",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "Moto X3M",
+    "s": "موتوكروس بألغاز وفيزياء؛ الجلسة دقايق.",
+    "u": "https://poki.com/en/g/moto-x3m",
+    "img": "libimg/motox3m.svg",
+    "k": "game",
+    "tags": [
+     "سباق",
+     "متصفح",
+     "سريع"
+    ],
+    "cta": "العب على Poki",
+    "srcN": "Poki",
+    "srcU": "https://poki.com/en/g/moto-x3m",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "Stickman Hook",
+    "s": "تتعلق بحبال وتتأرجح لحد آخر المرحلة.",
+    "u": "https://poki.com/en/g/stickman-hook",
+    "img": "libimg/stickmanhook.svg",
+    "k": "game",
+    "tags": [
+     "أركيد",
+     "متصفح",
+     "سريع"
+    ],
+    "cta": "العب على Poki",
+    "srcN": "Poki",
+    "srcU": "https://poki.com/en/g/stickman-hook",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "Drift Boss",
+    "s": "عربية بتلف على حافة طريق ضيقة؛ لعبة إيقاع ودقة.",
+    "u": "https://poki.com/en/g/drift-boss",
+    "img": "libimg/driftboss.svg",
+    "k": "game",
+    "tags": [
+     "سباق",
+     "متصفح",
+     "سريع"
+    ],
+    "cta": "العب على Poki",
+    "srcN": "Poki",
+    "srcU": "https://poki.com/en/g/drift-boss",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "Slow Roads",
+    "s": "قيادة هادية بلا هدف ولا وقت، بمناظر مولدة برمجيًا. ترخيص CC BY-NC-ND.",
+    "u": "https://slowroads.io/",
+    "img": "libimg/slowroads.svg",
+    "k": "game",
+    "tags": [
+     "استرخاء",
+     "متصفح",
+     "قيادة"
+    ],
+    "cta": "العب",
+    "srcN": "Slow Roads",
+    "srcU": "https://slowroads.io/",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "Universal Paperclips",
+    "s": "لعبة عن مصنع مشابك ورق بيتحول لهوس؛ بتخلص في ساعة.",
+    "u": "https://www.decisionproblem.com/paperclips/index2.html",
+    "img": "libimg/paperclips.svg",
+    "k": "game",
+    "tags": [
+     "إدارة",
+     "متصفح",
+     "قصة"
+    ],
+    "cta": "العب",
+    "srcN": "Universal Paperclips",
+    "srcU": "https://www.decisionproblem.com/paperclips/index2.html",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "Cookie Clicker",
+    "s": "اللعبة الأم لبازار الكليكات؛ بتكبر على مدى أيام.",
+    "u": "https://orteil.dashnet.org/cookieclicker/",
+    "img": "libimg/cookieclicker.svg",
+    "k": "game",
+    "tags": [
+     "كليكر",
+     "متصفح",
+     "إدمان"
+    ],
+    "cta": "العب",
+    "srcN": "Cookie Clicker",
+    "srcU": "https://orteil.dashnet.org/cookieclicker/",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "Lichess",
+    "s": "شطرنج مجاني بالكامل، بلا إعلانات، وأونلاين مع لاعبين.",
+    "u": "https://lichess.org/",
+    "img": "libimg/lichess.svg",
+    "k": "game",
+    "tags": [
+     "شطرنج",
+     "أونلاين",
+     "بلا إعلانات"
+    ],
+    "cta": "العب",
+    "srcN": "Lichess",
+    "srcU": "https://lichess.org/",
+    "acq": "بيتلعب في المتصفح · من غير حساب"
+   },
+   {
+    "t": "CardGames.io",
+    "s": "كوتشينة وطاولة (طرنيب، سوليتير، دومينو) تلعبها فورًا.",
+    "u": "https://cardgames.io/",
+    "img": "libimg/cardgamesio.svg",
+    "k": "game",
+    "tags": [
+     "كوتشينة",
+     "متصفح",
+     "سريع"
+    ],
+    "cta": "العب",
+    "srcN": "CardGames.io",
+    "srcU": "https://cardgames.io/",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "GeoGuessr",
+    "s": "بتتحط في مكان عشوائي على الخريطة وتحاول تعرف فين؛ المجاني محدود.",
+    "u": "https://www.geoguessr.com/",
+    "img": "libimg/geoguessr.svg",
+    "k": "game",
+    "tags": [
+     "استكشاف",
+     "متصفح",
+     "مجاني محدود"
+    ],
+    "cta": "العب",
+    "srcN": "GeoGuessr",
+    "srcU": "https://www.geoguessr.com/",
+    "acq": "متصفح · المجاني محدود · محتاج حساب للعب المتكرر"
+   },
+   {
+    "t": "Wordle",
+    "s": "كلمة واحدة في اليوم، ٦ محاولات؛ من New York Times.",
+    "u": "https://www.nytimes.com/games/wordle/index.html",
+    "img": "libimg/wordle.svg",
+    "k": "game",
+    "tags": [
+     "كلمات",
+     "يومي",
+     "متصفح"
+    ],
+    "cta": "العب",
+    "srcN": "The New York Times",
+    "srcU": "https://www.nytimes.com/games/wordle/index.html",
+    "acq": "بيتلعب في المتصفح · من غير حساب"
+   }
+  ]
+ },
+ {
+  "section": "بوابات ألعاب ويب مجانية",
+  "note": "بوابات كبيرة، بتلعب منها على طول · بعضها بيعرض إعلانات",
+  "items": [
+   {
+    "t": "Poki",
+    "s": "أكبر بوابة ألعاب ويب: ١٥٠٠+ لعبة بتفتح فورًا من غير حساب.",
+    "u": "https://poki.com/",
+    "img": "libimg/poki.svg",
+    "k": "game",
+    "tags": [
+     "بوابة",
+     "متصفح",
+     "إعلانات"
+    ],
+    "cta": "افتح Poki",
+    "srcN": "Poki",
+    "srcU": "https://poki.com/",
+    "acq": "بيتلعب في المتصفح · إعلانات: أيوه"
+   },
+   {
+    "t": "CrazyGames",
+    "s": "بوابة كبيرة بألعاب ويب ويونتي، بتفتح فورًا.",
+    "u": "https://www.crazygames.com/",
+    "img": "libimg/crazygames.svg",
+    "k": "game",
+    "tags": [
+     "بوابة",
+     "متصفح",
+     "مجاني"
+    ],
+    "cta": "افتح CrazyGames",
+    "srcN": "CrazyGames",
+    "srcU": "https://www.crazygames.com/",
+    "acq": "بيتلعب في المتصفح · من غير حساب"
+   },
+   {
+    "t": "itch.io",
+    "s": "ألعاب مستقلة، أغلبها مجاني وبيتلعب في المتصفح أو تنزّله.",
+    "u": "https://itch.io/games",
+    "img": "libimg/itchiogames.svg",
+    "k": "game",
+    "tags": [
+     "بوابة",
+     "مستقل",
+     "متصفح"
+    ],
+    "cta": "افتح itch.io",
+    "srcN": "itch.io",
+    "srcU": "https://itch.io/games",
+    "acq": "بيتلعب في المتصفح أو تحميل"
+   },
+   {
+    "t": "Coolmath Games",
+    "s": "بوابة ألعاب منطق وتفكير، مناسبة للمدرسة والبيت.",
+    "u": "https://www.coolmathgames.com/",
+    "img": "libimg/coolmath.svg",
+    "k": "game",
+    "tags": [
+     "بوابة",
+     "تعليمي",
+     "متصفح"
+    ],
+    "cta": "افتح Coolmath",
+    "srcN": "Coolmath Games",
+    "srcU": "https://www.coolmathgames.com/",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "Newgrounds",
+    "s": "أقدم مجتمع ألعاب ويب مستقلة، فيه فلاش وألعاب HTML5.",
+    "u": "https://www.newgrounds.com/games",
+    "img": "libimg/newgrounds.svg",
+    "k": "game",
+    "tags": [
+     "بوابة",
+     "مستقل",
+     "متصفح"
+    ],
+    "cta": "افتح Newgrounds",
+    "srcN": "Newgrounds",
+    "srcU": "https://www.newgrounds.com/games",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "Armor Games",
+    "s": "بوابة ألعاب أكشن واستراتيجية بتصنيف واضح.",
+    "u": "https://armorgames.com/",
+    "img": "libimg/armorgames.svg",
+    "k": "game",
+    "tags": [
+     "بوابة",
+     "أكشن",
+     "متصفح"
+    ],
+    "cta": "افتح Armor Games",
+    "srcN": "Armor Games",
+    "srcU": "https://armorgames.com/",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "Miniclip",
+    "s": "بوابة ألعاب سريعة ورياضة، خفيفة على الموبايل.",
+    "u": "https://www.miniclip.com/",
+    "img": "libimg/miniclip.svg",
+    "k": "game",
+    "tags": [
+     "بوابة",
+     "رياضة",
+     "متصفح"
+    ],
+    "cta": "افتح Miniclip",
+    "srcN": "Miniclip",
+    "srcU": "https://www.miniclip.com/",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "Kongregate",
+    "s": "بوابة بألعاب ويب وتحديات وشارات للمجتمع.",
+    "u": "https://www.kongregate.com/",
+    "img": "libimg/kongregate.svg",
+    "k": "game",
+    "tags": [
+     "بوابة",
+     "مجتمع",
+     "متصفح"
+    ],
+    "cta": "افتح Kongregate",
+    "srcN": "Kongregate",
+    "srcU": "https://www.kongregate.com/",
+    "acq": "بيتلعب في المتصفح · إعلانات: أيوه"
+   },
+   {
+    "t": "Y8",
+    "s": "بوابة ضخمة بألعاب ويب بكل الأنواع.",
+    "u": "https://www.y8.com/",
+    "img": "libimg/y8.svg",
+    "k": "game",
+    "tags": [
+     "بوابة",
+     "متصفح",
+     "مجاني"
+    ],
+    "cta": "افتح Y8",
+    "srcN": "Y8",
+    "srcU": "https://www.y8.com/",
+    "acq": "بيتلعب في المتصفح"
+   },
+   {
+    "t": "KBH Games",
+    "s": "فهرس ضخم (٢٩ ألف لعبة) لألعاب ويب قابلة للعب فورًا.",
+    "u": "https://kbhgames.com/",
+    "img": "libimg/kbhgames.svg",
+    "k": "game",
+    "tags": [
+     "بوابة",
+     "فهرس",
+     "متصفح"
+    ],
+    "cta": "افتح KBH Games",
+    "srcN": "KBH Games",
+    "srcU": "https://kbhgames.com/",
+    "acq": "بيتلعب في المتصفح"
+   }
+  ]
+ },
+ {
+  "section": "مواقع كتب وروايات قانونية",
+  "note": "مواقع كتب قانونية بس · مفيش قرصنة ولا تحميل غير قانوني",
+  "items": [
+   {
+    "t": "مؤسسة هنداوي",
+    "s": "آلاف الكتب العربية ملك عام مجانًا بصيغ PDF وEPUB و Kindle.",
+    "u": "https://www.hindawi.org/",
+    "img": "libimg/hindawi.svg",
+    "k": "book",
+    "tags": [
+     "كتب",
+     "عربي",
+     "ملكية عامة"
+    ],
+    "cta": "افتح هنداوي",
+    "srcN": "مؤسسة هنداوي",
+    "srcU": "https://www.hindawi.org/",
+    "acq": "تحميل مجاني · من غير حساب"
+   },
+   {
+    "t": "مكتبة نور",
+    "s": "أكبر مكتبة عربية مفتوحة؛ ابحث عن كتابك بصيغة PDF.",
+    "u": "https://www.noor-book.com/",
+    "img": "libimg/noorbook.svg",
+    "k": "book",
+    "tags": [
+     "كتب",
+     "عربي",
+     "مكتبة"
+    ],
+    "cta": "افتح مكتبة نور",
+    "srcN": "مكتبة نور",
+    "srcU": "https://www.noor-book.com/",
+    "acq": "تحميل · حسب الكتاب"
+   },
+   {
+    "t": "ويكي مصدر — عربي",
+    "s": "نصوص عربية حرة ملك عام، بتحرير تعاوني وتنسيق نضيف.",
+    "u": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9_%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9",
+    "img": "libimg/wikisource-ar.svg",
+    "k": "book",
+    "tags": [
+     "كتب",
+     "عربي",
+     "ملكية عامة"
+    ],
+    "cta": "افتح ويكي مصدر",
+    "srcN": "ويكي مصدر",
+    "srcU": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9_%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9",
+    "acq": "قراءة أونلاين · من غير حساب"
+   },
+   {
+    "t": "Project Gutenberg",
+    "s": "٧٥ ألف كتاب إنجليزي ملك عام بصيغ متعددة.",
+    "u": "https://www.gutenberg.org/",
+    "img": "libimg/gutenberg.svg",
+    "k": "book",
+    "tags": [
+     "كتب",
+     "إنجليزي",
+     "ملكية عامة"
+    ],
+    "cta": "افتح Gutenberg",
+    "srcN": "Project Gutenberg",
+    "srcU": "https://www.gutenberg.org/",
+    "acq": "تحميل مجاني · من غير حساب"
+   },
+   {
+    "t": "Standard Ebooks",
+    "s": "نسخ مصقولة من كتب ملك عام بجودة تحرير عالية وتنسيق جميل.",
+    "u": "https://standardebooks.org/",
+    "img": "libimg/standardebooks.svg",
+    "k": "book",
+    "tags": [
+     "كتب",
+     "إنجليزي",
+     "ملكية عامة"
+    ],
+    "cta": "افتح Standard Ebooks",
+    "srcN": "Standard Ebooks",
+    "srcU": "https://standardebooks.org/",
+    "acq": "تحميل مجاني · من غير حساب"
+   },
+   {
+    "t": "Open Library",
+    "s": "فهرس كتب ضخم مع استعارة رقمية لكتب كثيرة.",
+    "u": "https://openlibrary.org/",
+    "img": "libimg/openlibrary.svg",
+    "k": "book",
+    "tags": [
+     "كتب",
+     "فهرس",
+     "استعارة"
+    ],
+    "cta": "افتح Open Library",
+    "srcN": "Open Library",
+    "srcU": "https://openlibrary.org/",
+    "acq": "استعارة رقمية · محتاج حساب"
+   },
+   {
+    "t": "Internet Archive — نصوص",
+    "s": "ملايين الكتب والوثائق للمطالعة والاستعارة الرقمية.",
+    "u": "https://archive.org/details/texts",
+    "img": "libimg/archive-texts.svg",
+    "k": "book",
+    "tags": [
+     "كتب",
+     "أرشيف",
+     "استعارة"
+    ],
+    "cta": "افتح Internet Archive",
+    "srcN": "Internet Archive",
+    "srcU": "https://archive.org/details/texts",
+    "acq": "قراءة واستعارة · محتاج حساب للاستعارة"
+   },
+   {
+    "t": "ManyBooks",
+    "s": "٥٠ ألف كتاب مجاني بصيغ متعددة للتحميل.",
+    "u": "https://manybooks.net/",
+    "img": "libimg/manybooks.svg",
+    "k": "book",
+    "tags": [
+     "كتب",
+     "إنجليزي",
+     "مجاني"
+    ],
+    "cta": "افتح ManyBooks",
+    "srcN": "ManyBooks",
+    "srcU": "https://manybooks.net/",
+    "acq": "تحميل مجاني"
+   },
+   {
+    "t": "Wattpad",
+    "s": "قصص وروايات يكتبها الهواة، وفيها عربي كتير.",
+    "u": "https://www.wattpad.com/",
+    "img": "libimg/wattpad.svg",
+    "k": "book",
+    "tags": [
+     "روايات",
+     "مجتمع",
+     "عربي"
+    ],
+    "cta": "افتح Wattpad",
+    "srcN": "Wattpad",
+    "srcU": "https://www.wattpad.com/",
+    "acq": "قراءة · محتاج حساب لبعض القصص"
+   },
+   {
+    "t": "Royal Road",
+    "s": "روايات ويب (فانتازيا وليترPG) بتنزل فصول بفصول.",
+    "u": "https://www.royalroad.com/",
+    "img": "libimg/royalroad.svg",
+    "k": "book",
+    "tags": [
+     "روايات",
+     "فانتازيا",
+     "مجاني"
+    ],
+    "cta": "افتح Royal Road",
+    "srcN": "Royal Road",
+    "srcU": "https://www.royalroad.com/",
+    "acq": "قراءة أونلاين · من غير حساب"
+   },
+   {
+    "t": "Archive of Our Own",
+    "s": "أكبر أرشيف لقصص المعجبين، بلا إعلانات وفيه فلترة قوية.",
+    "u": "https://archiveofourown.org/",
+    "img": "libimg/ao3.svg",
+    "k": "book",
+    "tags": [
+     "قصص",
+     "أرشيف",
+     "بلا إعلانات"
+    ],
+    "cta": "افتح AO3",
+    "srcN": "Archive of Our Own",
+    "srcU": "https://archiveofourown.org/",
+    "acq": "قراءة أونلاين · من غير حساب"
+   },
+   {
+    "t": "Scribble Hub",
+    "s": "قصص ويب أصلية من كتاب هواة، بتحديث مستمر.",
+    "u": "https://www.scribblehub.com/",
+    "img": "libimg/scribblehub.svg",
+    "k": "book",
+    "tags": [
+     "قصص",
+     "مجتمع",
+     "مجاني"
+    ],
+    "cta": "افتح Scribble Hub",
+    "srcN": "Scribble Hub",
+    "srcU": "https://www.scribblehub.com/",
+    "acq": "قراءة أونلاين · من غير حساب"
+   },
+   {
+    "t": "LibriVox",
+    "s": "كتب ملك عام بصوت متطوعين، مجانًا وبلا إعلانات.",
+    "u": "https://librivox.org/",
+    "img": "libimg/librivox.svg",
+    "k": "book",
+    "tags": [
+     "كتب صوتية",
+     "ملكية عامة",
+     "مجاني"
+    ],
+    "cta": "افتح LibriVox",
+    "srcN": "LibriVox",
+    "srcU": "https://librivox.org/",
+    "acq": "استماع وتحميل مجاني"
+   }
+  ]
+ }
+];
+;
 
   // ---------- حالة ----------
   var BUILTIN_SNAPSHOTS = [];
@@ -1129,14 +2111,14 @@ place();draw();timer=setInterval(tick,150);
 
   function staticItems(){
     var out = [];
-    STATIC.forEach(function(g){
+    STATIC.concat(MORE).forEach(function(g){
       g.items.forEach(function(it, i){
         var kk = /^(game|app|book|soft)$/.test(it.k) ? it.k : it.k === 'لعبة موبايل' ? 'game' : it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'opp' : it.k === 'فندق' ? 'travel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'money' : 'soft';
         var tt = it.k === 'لعبة موبايل' ? 'port' : it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'grant' : it.k === 'فندق' ? 'hotel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'bank' : 'soft';
         out.push({ id:'st'+g.section+i, kind:kk, type:tt, src:'static',
           section:g.section, sectionNote:g.note,
           title:it.t, sub:it.s, img:(it.img||''), url:it.u, end:null, value:0, published:0,
-          added:'١٦ ديسمبر ٢٠٢٦',
+          added:'١٦ ديسمبر ٢٠٢٦', srcN:(it.srcN||''), srcU:(it.srcU||''), acq:(it.acq||''),
           plats:[], tags:(it.tags && it.tags.length ? it.tags : [it.tag, 'مجاني']), cta:(it.cta||'افتح') });
       });
     });
@@ -1156,6 +2138,12 @@ place();draw();timer=setInterval(tick,150);
     var now = Date.now(), ch = false;
     ids.forEach(function(id){ if(!SEEN[id]){ SEEN[id] = now; ch = true; } });
     if(ch){ try{ localStorage.setItem(SEEN_KEY, JSON.stringify(SEEN)); }catch(e){} }
+  }
+
+  function srcLine(it){
+    if(!it.srcN) return '';
+    return '<p class="srcline">المصدر: <a href="' + esc(it.srcU || it.url || '#') + '" target="_blank" rel="noopener noreferrer">' +
+      esc(it.srcN) + '</a>' + (it.acq ? ' · ' + esc(it.acq) : '') + '</p>';
   }
 
   function addedHtml(it){
@@ -1345,7 +2333,7 @@ place();draw();timer=setInterval(tick,150);
     return '<article class="card reveal" style="--d:'+dl+'ms">' + thumb +
       '<div class="body"><h3 dir="auto">'+esc(it.title)+'</h3>' +
       (it.sub ? '<p class="sub" dir="auto">'+esc(it.sub)+'</p>' : '') +
-      '<div class="tags">'+tags+'</div>' + addedHtml(it) + snap +
+      '<div class="tags">'+tags+'</div>' + srcLine(it) + addedHtml(it) + snap +
       (it.url ? '<a class="cta" href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer">'+esc(it.cta||'افتح')+'</a>' : '') +
       '<button class="savebtn'+(isSaved(it.id)?' on':'')+'" type="button" data-id="'+esc(it.id)+'" aria-pressed="'+(isSaved(it.id)?'true':'false')+'">'+(isSaved(it.id)?'✓ محفوظ':'احفظ')+'</button>' +
       '</div></article>';
