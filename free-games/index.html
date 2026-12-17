@@ -94,6 +94,14 @@
     display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
     border-radius:12px;overflow:hidden;box-shadow:var(--shadow)
   }
+  .secnav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 0 2px}
+  .secnav .lbl{font-size:12px;opacity:.6;margin-inline-end:4px}
+  .secnav a.chip{text-decoration:none;font-size:12px}
+  .secnav a.chip b{opacity:.55;font-weight:400;margin-inline-start:4px}
+  .totop{position:fixed;inset-inline-start:14px;bottom:16px;z-index:60;width:42px;height:42px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.18);background:rgba(20,26,34,.92);color:inherit;font-size:18px;
+    display:none;cursor:pointer;backdrop-filter:blur(6px)}
+  .totop.on{display:block}
   .card .thumb{
     aspect-ratio:16/9;background:var(--card2);display:flex;align-items:center;justify-content:center;
     font-size:26px;font-weight:700;color:#2b3945;overflow:hidden
@@ -290,6 +298,7 @@
 
   <div id="daily" hidden></div>
 
+  <div class="secnav" id="secnav" hidden></div>
   <div id="sections"></div>
 
 
@@ -344,7 +353,8 @@ cards.forEach(function(c){var d=document.createElement('div');d.className='c';d.
      if(done===L.length)st.textContent='خلصت في '+moves+' حركة ✓';}
    else{lock=true;var o=open;open=[];setTimeout(function(){o.forEach(function(x){x.d.classList.remove('open');x.d.textContent='?'});lock=false;},700);}
   }};g.appendChild(d);});
-</script></body></html></template>
+</script><button class="totop" id="toTop" type="button" aria-label="فوق">↑</button>
+</body></html></template>
 <template id="g-snake">
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>*{box-sizing:border-box}body{margin:0;background:#0c1014;color:#e8eef4;font-family:Tahoma,Arial,sans-serif;padding:8px;text-align:center}
@@ -3517,6 +3527,371 @@ var MORE9 = [
  }
 ];
 
+var MORE16 = [
+ {
+  "section": "ألعاب متصفح — تلعبها مع أصحابك",
+  "note": "أونلاين في المتصفح · مفيش تحميل ومفيش حساب",
+  "items": [
+   {
+    "t": "Haxball",
+    "s": "كرة قدم أونلاين في المتصفح — غرف سريعة وتلعب مع أصحابك في ثواني.",
+    "u": "https://www.haxball.com/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "رياضة",
+     "أونلاين"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://www.haxball.com/",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "Agar.io",
+    "s": "بتكبر كل ما تاكل خلايا أصغر — أشهر لعبة أونلاين جماعية في المتصفح.",
+    "u": "https://agar.io/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "أونلاين",
+     "أونلاين"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://agar.io/",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "Diep.io",
+    "s": "دبابة بتطوّرها وتقاتل بيها لاعبين تانيين في نفس اللحظة.",
+    "u": "https://diep.io/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "أونلاين",
+     "أونلاين"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://diep.io/",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "Territorial.io",
+    "s": "لعبة خرائط واستيلاء على الأراضي مع لاعبين أو ضد الكمبيوتر.",
+    "u": "https://territorial.io/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "استراتيجية",
+     "أونلاين"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://territorial.io/",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "Board Game Arena",
+    "s": "ألعاب لوحية حقيقية أونلاين (شطرنج، كاتان، وغيرها) مع أصحابك.",
+    "u": "https://boardgamearena.com/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "جماعية",
+     "أونلاين"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://boardgamearena.com/",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "Tabletopia",
+    "s": "ألعاب لوحية ثلاثية الأبعاد تلعبها مع أصحابك أونلاين.",
+    "u": "https://tabletopia.com/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "جماعية",
+     "أونلاين"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://tabletopia.com/",
+    "acq": "أونلاين · من غير تحميل"
+   }
+  ]
+ },
+ {
+  "section": "ألعاب يومية وتحديات ذكاء",
+  "note": "لعبة واحدة كل يوم · بتخلص في دقايق",
+  "items": [
+   {
+    "t": "Wordle",
+    "s": "كلمة واحدة كل يوم في 6 محاولات — اللعبة اللي خلت الناس تصحى بدري.",
+    "u": "https://www.nytimes.com/games/wordle/index.html",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "كلمات",
+     "يومية"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://www.nytimes.com/games/wordle/index.html",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "Connections",
+    "s": "رتّب 16 كلمة في 4 مجموعات مترابطة — تحدّي يومي.",
+    "u": "https://www.nytimes.com/games/connections",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "كلمات",
+     "يومية"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://www.nytimes.com/games/connections",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "Semantle",
+    "s": "خمّن كلمة سرية بالمعنى مش بالحروف — كل تخمين بيقولك قربت قد إيه.",
+    "u": "https://semantle.com/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "كلمات",
+     "يومية"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://semantle.com/",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "Worldle",
+    "s": "خمّن الدولة من شكلها على الخريطة في 6 محاولات.",
+    "u": "https://worldle.teuteuf.fr/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "جغرافيا",
+     "يومية"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://worldle.teuteuf.fr/",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "Sudoku.com",
+    "s": "سودوكو بكل المستويات، من السهل للخبير، في المتصفح.",
+    "u": "https://sudoku.com/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "تفكير",
+     "يومية"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://sudoku.com/",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "Jigsaw Planet",
+    "s": "بازل بآلاف الصور — تركّبها بالماوس أو باللمس.",
+    "u": "https://www.jigsawplanet.com/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "بازل",
+     "يومية"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://www.jigsawplanet.com/",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "Sporcle",
+    "s": "اختبارات معرفة في كل حاجة تقريبًا — جغرافيا وتاريخ ورياضة.",
+    "u": "https://www.sporcle.com/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "معلومات",
+     "يومية"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://www.sporcle.com/",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "FreeRice",
+    "s": "كل سؤال تجاوب عليه صح بيتبرع برز لأشخاص محتاجين — من برنامج الأغذية العالمي.",
+    "u": "https://freerice.com/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "تعليم",
+     "يومية"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://freerice.com/",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "Quick, Draw!",
+    "s": "ارسم والـAI يخمّن — من جوجل، وبيساعد في تدريب نماذج الرسم.",
+    "u": "https://quickdraw.withgoogle.com/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "رسم",
+     "يومية"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://quickdraw.withgoogle.com/",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "Human Benchmark",
+    "s": "اختبر سرعة رد فعلك وذاكرتك وقارن نفسك بالناس.",
+    "u": "https://humanbenchmark.com/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "اختبارات",
+     "يومية"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://humanbenchmark.com/",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "Monkeytype",
+    "s": "اختبار سرعة كتابة نضيف وهادي، بواجهة بتعجبك.",
+    "u": "https://monkeytype.com/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "كتابة",
+     "يومية"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://monkeytype.com/",
+    "acq": "أونلاين · من غير تحميل"
+   },
+   {
+    "t": "Zetamac",
+    "s": "تدريب حساب ذهني سريع — تحدي 2 دقيقة.",
+    "u": "https://arithmetic.zetamac.com/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "حساب",
+     "يومية"
+    ],
+    "cta": "العب",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://arithmetic.zetamac.com/",
+    "acq": "أونلاين · من غير تحميل"
+   }
+  ]
+ },
+ {
+  "section": "بوابات ومتاجر ألعاب مجانية",
+  "note": "صفحات رسمية بتجمع المجاني في مكان واحد",
+  "items": [
+   {
+    "t": "CrazyGames",
+    "s": "آلاف ألعاب المتصفح المجانية، بتشتغل على طول من غير تحميل.",
+    "u": "https://www.crazygames.com/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "بوابة ألعاب",
+     "بوابة"
+    ],
+    "cta": "افتح",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://www.crazygames.com/",
+    "acq": "رسمي · مجاني"
+   },
+   {
+    "t": "Poki",
+    "s": "بوابة ألعاب ويب مجانية بواجهة بسيطة وسريعة.",
+    "u": "https://poki.com/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "بوابة ألعاب",
+     "بوابة"
+    ],
+    "cta": "افتح",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://poki.com/",
+    "acq": "رسمي · مجاني"
+   },
+   {
+    "t": "itch.io — ألعاب مجانية",
+    "s": "أكبر مكتبة ألعاب مستقلة، فيها قسم كامل مجاني — كتير منها بيتلعب في المتصفح.",
+    "u": "https://itch.io/games/free",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "ألعاب مستقلة",
+     "بوابة"
+    ],
+    "cta": "افتح",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://itch.io/games/free",
+    "acq": "رسمي · مجاني"
+   },
+   {
+    "t": "Steam — ألعاب مجانية",
+    "s": "كل الألعاب المجانية على Steam في صفحة واحدة، رسمي من المتجر.",
+    "u": "https://store.steampowered.com/genre/Free%20to%20Play/",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "متجر",
+     "بوابة"
+    ],
+    "cta": "افتح",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://store.steampowered.com/genre/Free%20to%20Play/",
+    "acq": "رسمي · مجاني"
+   },
+   {
+    "t": "GOG — ألعاب مجانية",
+    "s": "ألعاب مجانية بدون حماية رقمية (DRM-free) من متجر GOG الرسمي.",
+    "u": "https://www.gog.com/en/games?priceRange=0,0&order=desc:score",
+    "img": "",
+    "k": "game",
+    "tags": [
+     "متجر",
+     "بوابة"
+    ],
+    "cta": "افتح",
+    "srcN": "الموقع الرسمي",
+    "srcU": "https://www.gog.com/en/games?priceRange=0,0&order=desc:score",
+    "acq": "رسمي · مجاني"
+   }
+  ]
+ }
+];
 var MORE15 = [
  {
   "section": "عندك اللعبة؟ شغّلها أحسن",
@@ -7263,7 +7638,7 @@ var MORE10 = [
 
   function staticItems(){
     var out = [];
-    STATIC.concat(MORE, MORE2, MORE3, MORE4, MORE5, MORE6, MORE7, MORE8, MORE9, MORE10, MORE11, MORE12, MORE13, MORE14, MORE15).forEach(function(g){
+    STATIC.concat(MORE, MORE2, MORE3, MORE4, MORE5, MORE6, MORE7, MORE8, MORE9, MORE10, MORE11, MORE12, MORE13, MORE14, MORE15, MORE16).forEach(function(g){
       g.items.forEach(function(it, i){
         var kk = /^(game|app|book|soft)$/.test(it.k) ? it.k : it.k === 'لعبة موبايل' ? 'game' : it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'opp' : it.k === 'فندق' ? 'travel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'money' : 'soft';
         var tt = it.k === 'لعبة موبايل' ? 'port' : it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'grant' : it.k === 'فندق' ? 'hotel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'bank' : 'soft';
@@ -7645,6 +8020,42 @@ var MORE10 = [
     setTimeout(fin, dur + 260);
   }
 
+
+  // فهرس أقسام الصفحة — بيتولد من الأقسام اللي اترسمت
+  function buildSecNav(root){
+    var nav = $('secnav'); if(!nav) return;
+    var chips = [];
+    Array.prototype.forEach.call(root.querySelectorAll('section'), function(sc, i){
+      var h = sc.querySelector('h2'); if(!h) return;
+      sc.id = 'sec' + i;
+      var c = sc.querySelector('.cnt');
+      var n = c ? (c.getAttribute('data-n') || c.textContent || '') : '';
+      chips.push('<a class="chip" href="#sec' + i + '" data-sec="sec' + i + '">' + esc(h.textContent) +
+        (n ? ' <b>' + esc(String(n)) + '</b>' : '') + '</a>');
+    });
+    if(chips.length < 5){ nav.hidden = true; nav.innerHTML = ''; return; }
+    nav.innerHTML = '<span class="lbl">أقسام الصفحة (' + chips.length + ')</span>' + chips.join('');
+    nav.hidden = false;
+  }
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('#secnav a[data-sec]');
+    if(!a) return;
+    e.preventDefault();
+    var t = document.getElementById(a.getAttribute('data-sec'));
+    if(!t) return;
+    window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth'});
+  });
+
+  (function(){
+    var b = $('toTop');
+    if(!b) return;
+    b.addEventListener('click', function(){ window.scrollTo({top: 0, behavior: 'smooth'}); });
+    window.addEventListener('scroll', function(){
+      if(window.scrollY > 900) b.classList.add('on'); else b.classList.remove('on');
+    }, {passive: true});
+  })();
+
   function paint(html, shown){
     var el = $('sections');
     el.classList.add('out');
@@ -7656,6 +8067,7 @@ var MORE10 = [
         countTo(c, parseInt(c.getAttribute('data-n'), 10) || 0, '');
       });
       countTo($('total'), shown, shown ? ' نتيجة' : '');
+      buildSecNav(el);
       renderLib(); renderDaily(); renderBuilt();
     }, 95);
   }
