@@ -985,7 +985,17 @@ function updatePlayer(dt,mv){
     if(lift){P.vy+=LIFT*dt;P.light=Math.max(0,P.light-0.30*dt);}
     P.vy-=GRAV*dt;
     if(P.vy<-26)P.vy=-26;
-    if(P.y<-70){P.vy+=60*dt;P.light=Math.min(1,P.light+0.05*dt);}
+    if(P.y<-6&&!P.resp){
+      P.resp=true;
+      var bi=0,bd=1e9;
+      for(var ii=0;ii<ISL.length;ii++){
+        var dd=(ISL[ii].x-P.x)*(ISL[ii].x-P.x)+(ISL[ii].z-P.z)*(ISL[ii].z-P.z);
+        if(dd<bd){bd=dd;bi=ii;}
+      }
+      P.x=ISL[bi].x;P.z=ISL[bi].z;P.y=ISL[bi].y+3.0;P.vx=0;P.vy=0;P.vz=0;
+      if(typeof toast==='function')toast('الريح رجّعتك للجزيرة',2600);
+      setTimeout(function(){P.resp=false;},1200);
+    }
     if(lift&&len<0.1)P.vz+=Math.cos(CAM.yaw)*6*dt,P.vx+=Math.sin(CAM.yaw)*6*dt;
   }
   P.x+=P.vx*dt;P.y+=P.vy*dt;P.z+=P.vz*dt;
