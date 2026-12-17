@@ -89,6 +89,10 @@
   .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;flex-wrap:wrap}
   .sec-head h2{font-size:17.5px;margin:0}
   .sec-head .note{font-size:12px;color:var(--muted)}
+  .game-facts{font-size:12.5px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere;margin:.2rem 0 .55rem}
+  .game-facts a{color:#8ee2cf;text-decoration:underline;text-underline-offset:2px}
+  .game-facts p,.game-description p{margin:.25rem 0}
+  #official-games{scroll-margin-top:1rem}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:11px}
   .card{
     display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
@@ -239,6 +243,7 @@
       <span><span class="dot" id="dot"></span> <span id="stamp">بيحمّل…</span></span>
       <span id="total"></span>
       <button class="ghost" id="refresh" type="button">حدّث دلوقتي</button>
+      <button class="ghost" id="jump-games" type="button">مكتبة الألعاب</button>
       <button class="ghost add" id="addBtn" type="button">أضف حاجة مجانية</button>
     </div>
   </header>
@@ -618,7 +623,7 @@ place();draw();timer=setInterval(tick,150);
     gamerpower:'GamerPower', loot:'GamerPower', freetogame:'FreeToGame', appstore:'App Store',
     remotive:'Remotive', codeforces:'Codeforces', wikisource:'ويكي مصدر',
     openlibrary:'Open Library', iaar:'أرشيف الإنترنت', static:'الصفحة الرسمية', popular:'الموقع الرسمي',
-    epic:'Epic Games Store', github:'المشروع الرسمي على GitHub'
+    epic:'Epic Games Store', official:'الناشر أو المشروع الرسمي'
   };
   function sourceName(it){ return SRC_NAME[it.src] || 'المصدر'; }
   function snapshotOf(it){
@@ -662,7 +667,7 @@ place();draw();timer=setInterval(tick,150);
       var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       var timer = setTimeout(function(){ done = true; if(ctl) ctl.abort(); reject(new Error('timeout')); }, ms);
       var options = ctl ? {signal: ctl.signal} : {};
-      if(url === 'data/live.json') options.cache = 'no-cache';
+      if(url === 'data/live.json' || url === 'data/catalog.json') options.cache = 'no-cache';
       fetch(url, options).then(function(r){
         if(!r.ok) throw new Error('HTTP '+r.status);
         return r.json();
@@ -727,19 +732,28 @@ place();draw();timer=setInterval(tick,150);
 
   // ---------- المصادر اللي بتتحدّث لوحدها ----------
   var SOURCES = [
-    { key:'verified-games', section:'ألعاب مجانية من المصدر الرسمي', note:'العروض المؤقتة بتختفي عند انتهائها', kind:'game',
+    { key:'official-library-v1', section:'مكتبة الألعاب المجانية', note:'مصادر رسمية · الحجم للنسخة المكتوبة على الكارت', kind:'game',
+      load:function(){ return fetchJSON('data/catalog.json').then(function(data){
+        return ((data && data.items) || []).filter(function(g){
+          return g && /^https:\/\//.test(g.url) && /^https:\/\//.test(g.license_url) &&
+            Array.isArray(g.description) && g.description.length === 2 && g.size && g.variant && g.genre && g.license;
+        }).map(function(g){
+          return {id:'catalog:'+g.id,kind:'game',type:'f2p',src:'official',title:g.title,sub:g.description.join(' '),
+            description:g.description,img:'',url:g.url,genre:g.genre,license:g.license,licenseUrl:g.license_url,
+            size:g.size,variant:g.variant,plats:/Android/.test(g.variant)?['mobile']:['pc'],tags:['مجاني',g.genre],
+            cta:'صفحة التنزيل الرسمية'};
+        });
+      }); } },
+
+    { key:'epic-offers-v1', section:'ألعاب مجانية لفترة محدودة', note:'العرض المؤقت بيختفي عند انتهائه', kind:'game',
       load:function(){ return fetchJSON('data/live.json').then(function(data){
-        return ((data && data.publishable) || []).map(function(g){
-          var epic = g.store === 'Epic Games Store' && g.free_now === true &&
+        return ((data && data.publishable) || []).filter(function(g){
+          return g.store === 'Epic Games Store' && g.free_now === true && Date.parse(g.ends) > Date.now() &&
             /^https:\/\/store\.epicgames\.com\/ar\/p\/[A-Za-z0-9._-]+$/.test(g.url);
-          var open = g.store === 'GitHub (المشروع الرسمي)' &&
-            /^https:\/\/github\.com\/(luanti-org\/luanti|CleverRaven\/Cataclysm-DDA|OpenTTD\/OpenTTD|SuperTuxKart\/stk-code)(\/releases\/tag\/[^?#]+)?$/i.test(g.url);
-          var end = epic ? Date.parse(g.ends) : null;
-          if ((!epic && !open) || (epic && !(end > Date.now()))) return null;
-          return { id:'official:'+g.url, kind:'game', type:epic?'giveaway':'f2p', src:epic?'epic':'github',
-            title:g.title, sub:g.offer, img:'', url:g.url, end:end, value:0, published:Date.parse(g.published)||0,
-            plats:['pc'], tags:[epic?'مجاني مؤقتًا':'مجاني للأبد'], cta:'افتح المصدر الرسمي' };
-        }).filter(Boolean);
+        }).map(function(g){
+          return {id:'official:'+g.url,kind:'game',type:'giveaway',src:'epic',title:g.title,sub:g.offer,
+            img:'',url:g.url,end:Date.parse(g.ends),value:0,plats:['pc'],tags:['مجاني مؤقتًا'],cta:'افتح المصدر الرسمي'};
+        });
       }); } },
 
     { key:'popular', section:'الأكثر شعبية دلوقتي', note:'قوايم رسمية بتتحدّث من عندهم — مش تخمين', kind:'game',
@@ -1062,12 +1076,24 @@ place();draw();timer=setInterval(tick,150);
         '<rect x="184" y="24" width="64" height="64" rx="10"/><rect x="264" y="24" width="64" height="64" rx="10"/>' +
         '<rect x="344" y="24" width="64" height="64" rx="10"/></g>';
     }
+    if(it.genre){
+      var glyphs = {
+        race:'<circle cx="240" cy="132" r="48"/><circle cx="240" cy="132" r="17"/><path d="M198 112h84m-42 37v29"/>',
+        strategy:'<path d="M154 167h172v26H154zM170 167v-58h35v-35h34v35h38V74h33v93M202 167v-30h76v30"/>',
+        arcade:'<path d="M192 103h96l27 53-16 20-32-24h-55l-32 24-16-20zM199 124v25m-12-12h24m62-4h1m16 12h1"/>',
+        sim:'<circle cx="240" cy="131" r="45"/><path d="M240 62v24m0 90v24M171 131h24m90 0h24m-101-34 27 26 47-38"/>',
+        explore:'<circle cx="240" cy="131" r="57"/><path d="m264 104-14 42-36 16 13-39zM240 52v14m0 130v14m-79-79h14m130 0h14"/>',
+        story:'<path d="M240 109q-30-28-67-14v80q37-13 67 13 30-26 67-13V95q-37-14-67 14v79m-52-62 32 7m38 0 32-7"/>'
+      };
+      var g = /سباق|قيادة/.test(it.genre)?'race': /ste|استراتيجية|حضارات|بناء|مصانع/.test(it.genre)?'strategy':
+        /محاكاة/.test(it.genre)?'sim': /رواية/.test(it.genre)?'story': /منصات|مهارة|أكشن في/.test(it.genre)?'arcade':'explore';
+      art += '<g stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".74">'+glyphs[g]+'</g>';
+    }
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">' +
       '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs>' +
       '<rect width="480" height="270" fill="url(#g)"/>' + art +
-      '<text x="240" y="176" text-anchor="middle" font-family="Georgia,Times,serif" font-size="104" ' +
-      'fill="#ffffff" opacity="0.16">' + letter.replace(/[<&>]/g,'') + '</text></svg>';
+      (it.genre ? '' : '<text x="240" y="176" text-anchor="middle" font-family="Georgia,Times,serif" font-size="104" fill="#ffffff" opacity="0.16">' + letter.replace(/[<&>]/g,'') + '</text>') + '</svg>';
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
   // غلاف مش لائق لجمهور مدرسين وأطفال: بنشيل الصورة ونحط الغلاف المولّد، واللعبة تفضل زي ما هي
@@ -1084,7 +1110,7 @@ place();draw();timer=setInterval(tick,150);
         if(String(it.title).indexOf(BOOK_COVERS[bi].m) > -1){ stored = BOOK_COVERS[bi].src; break; }
       }
     }
-    var imgSrc = (it.img && !isNsfw(it)) ? it.img : (stored || coverFor(it));
+    var imgSrc = it.genre ? coverFor(it) : (it.img && !isNsfw(it)) ? it.img : (stored || coverFor(it));
     var thumb = '<div class="thumb"><img loading="lazy" src="'+esc(imgSrc)+'" alt="" ' +
       'onerror="this.parentNode.textContent=\''+letter+'\'"></div>';
     var tags = (it.tags||[]).slice(0,3).map(function(t){
@@ -1104,11 +1130,15 @@ place();draw();timer=setInterval(tick,150);
         (it.url ? '<a class="snap-src" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">صفحة المصدر الأصلية</a>' : '') +
         '</div>';
     }
+    var details = it.license ? '<div class="game-facts"><p>حجم التنزيل: <bdi>'+esc(it.size)+'</bdi> · <bdi>'+esc(it.variant)+'</bdi></p>' +
+      '<p>الرخصة: <a href="'+esc(it.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(it.license)+'</a></p></div>' : '';
+    var description = it.description ? '<div class="sub game-description">'+it.description.map(function(line){
+      return '<p dir="auto">'+esc(line)+'</p>';
+    }).join('')+'</div>' : (it.sub ? '<p class="sub" dir="auto">'+esc(it.sub)+'</p>' : '');
     var dl = ((i || 0) % 6) * 45;
     return '<article class="card reveal" style="--d:'+dl+'ms">' + thumb +
       '<div class="body"><h3 dir="auto">'+esc(it.title)+'</h3>' +
-      (it.sub ? '<p class="sub" dir="auto">'+esc(it.sub)+'</p>' : '') +
-      '<div class="tags">'+tags+'</div>' + snap +
+      description + '<div class="tags">'+tags+'</div>' + details + snap +
       (it.url ? '<a class="cta" href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer">'+esc(it.cta||'افتح')+'</a>' : '') +
       '<button class="savebtn'+(isSaved(it.id)?' on':'')+'" type="button" data-id="'+esc(it.id)+'" aria-pressed="'+(isSaved(it.id)?'true':'false')+'">'+(isSaved(it.id)?'✓ محفوظ':'احفظ')+'</button>' +
       '</div></article>';
@@ -1151,7 +1181,7 @@ place();draw();timer=setInterval(tick,150);
       var more = (!noCap && list.length > capped.length)
         ? '<button class="morebtn" type="button" data-more="'+esc(sec)+'">شوف الـ' + list.length + ' كلهم ↓</button>'
         : '';
-      html += '<section class="reveal"><div class="sec-head"><h2>'+esc(sec)+'</h2>' +
+      html += '<section class="reveal"'+(sec === 'مكتبة الألعاب المجانية' ? ' id="official-games"' : '')+'><div class="sec-head"><h2>'+esc(sec)+'</h2>' +
         (g.note ? '<span class="note">'+esc(g.note)+'</span>' : '') +
         '<span class="cnt" data-n="'+list.length+'">'+list.length+'</span>' +
         (more ? '' : (list.length > capped.length ? '<span class="note">· بيظهر '+capped.length+'</span>' : '')) +
@@ -1204,6 +1234,10 @@ place();draw();timer=setInterval(tick,150);
     this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   $('refresh').addEventListener('click', function(){ loadAll(true); });
+  $('jump-games').addEventListener('click', function(){
+    state.tab='game'; state.q=''; state.type=''; state.plat=''; $('q').value=''; render();
+    var library=$('official-games'); if(library) library.scrollIntoView({block:'start'});
+  });
   document.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.savebtn') : null;
     if(!b) return;
