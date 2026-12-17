@@ -205,7 +205,7 @@ function renderField(){
       hv=h[i]>1.30?1.30:h[i];
       ts=hv<0.12?0:(hv-0.12)/1.18;
       wt=wet[i];
-      sr=186+66*ts; sg=160+82*ts; sb=112+96*ts;
+      sr=168+26*ts; sg=142+32*ts; sb=96+38*ts;
       sr-=28*wt; sg-=25*wt; sb-=18*wt;
       hx=h[i]-(h[i-GW-1]||0);
       hy=(h[i+GW+1]||0)-h[i];
@@ -221,7 +221,7 @@ function renderField(){
         t=t*0.92+0.08*Math.min(1,wv/0.45);
         wr=122-100*t; wg=210-98*t; wb=224-74*t;
         var ca=Math.sin(x*0.13+y*0.21+G.t*0.7)*0.5+Math.sin(x*0.31-y*0.17-G.t*1.1)*0.5;
-        var cam=ca*(6+16*t);
+        var cam=ca*(1.6+3.2*t);
         wr+=cam*0.9; wg+=cam; wb+=cam*0.7;
         mix=(dy+1.5)/4.0; if(mix<0) mix=0; if(mix>1) mix=1;
         mix=mix*mix*0.82+0.18*mix;
