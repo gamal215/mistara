@@ -404,7 +404,7 @@ place();draw();timer=setInterval(tick,150);
 
   <footer>
     مجاني — صفحة بيجمعها <a href="https://gamal215.github.io/start/">جمال أيمن</a> · © جمال أيمن<br>
-    المصادر بتتحدّث تلقائيًا من GamerPower و CheapShark و FreeToGame وويكي مصدر وأرشيف الإنترنت و Open Library.
+    الألعاب المجانية من المتاجر والمشاريع الرسمية. مصادر الكتب مستقلة عن الألعاب.
   </footer>
 </div>
 
@@ -618,7 +618,7 @@ place();draw();timer=setInterval(tick,150);
     gamerpower:'GamerPower', loot:'GamerPower', freetogame:'FreeToGame', appstore:'App Store',
     remotive:'Remotive', codeforces:'Codeforces', wikisource:'ويكي مصدر',
     openlibrary:'Open Library', iaar:'أرشيف الإنترنت', static:'الصفحة الرسمية', popular:'الموقع الرسمي',
-    mobile:'GamerPower · موبايل'
+    epic:'Epic Games Store', github:'المشروع الرسمي على GitHub'
   };
   function sourceName(it){ return SRC_NAME[it.src] || 'المصدر'; }
   function snapshotOf(it){
@@ -690,34 +690,6 @@ place();draw();timer=setInterval(tick,150);
   }
   function num(s){ return parseFloat(String(s||'').replace(/[^0-9.]/g,'')) || 0; }
 
-  function normGiveaway(g){
-    return { id:'gp'+g.id, kind:'game', type:'giveaway', src:'gamerpower',
-      title:g.title, sub:g.description || '', img:g.image || g.thumbnail || '',
-      url:g.open_giveaway_url || g.gamerpower_url || '', end:endTime(g.end_date),
-      value:num(g.worth), published:endTime(g.published_date) || 0,
-      plats:platList(g.platforms), tags:[g.platforms||'', g.type||''].filter(Boolean), cta:'خد الهدية' };
-  }
-  function normLoot(g){
-    var it = normGiveaway(g);
-    it.id = 'loot'+g.id; it.type = 'loot'; it.src = 'loot';
-    it.tags = ['جوه اللعبة', g.platforms||''].filter(Boolean); it.cta = 'خد الكود';
-    return it;
-  }
-  function normDeal(d){
-    var store = STORES[d.storeID] || 'متجر';
-    if(Math.abs(parseFloat(d.salePrice) || 0) > 0.001) return null;   // لازم يكون مجاني فعلًا
-    return { id:'cs'+d.dealID, kind:'game', type:'deal', src:'cheapshark',
-      title:d.title, sub:store, img:d.thumb || '',
-      url:'https://www.cheapshark.com/redirect?dealID='+encodeURIComponent(d.dealID),
-      end:null, value:num(d.normalPrice), published:0, plats:['pc'],
-      tags:[store, 'كان $'+d.normalPrice], cta:'خد العرض' };
-  }
-  function normF2P(g){
-    return { id:'ftg'+g.id, kind:'game', type:'f2p', src:'freetogame',
-      title:g.title, sub:g.short_description || '', img:g.thumbnail || '',
-      url:g.freetogame_profile_url || g.game_url || '', end:null, value:0, published:0,
-      plats:['pc'], tags:[g.genre||'', 'مجاني للأبد'].filter(Boolean), cta:'شوف اللعبة' };
-  }
   function normWiki(j, label){
     var pages = (j && j.query && j.query.pages) ? j.query.pages : {}, out = [];
     Object.keys(pages).forEach(function(k){
@@ -753,54 +725,23 @@ place();draw();timer=setInterval(tick,150);
 
   // ---------- المصادر اللي بتتحدّث لوحدها ----------
   var SOURCES = [
-    { key:'gp', section:'هدايا مجانية دلوقتي', note:'كل المنصات · GamerPower', kind:'game',
-      load:function(){ return fetchJSON('https://www.gamerpower.com/api/giveaways?type=game&sort-by=value')
-        .then(function(j){ return (j||[]).map(normGiveaway); }); } },
-
-    { key:'mobile', section:'ألعاب مجانية على الموبايل', note:'أندرويد وآيفون · هدايا بتخلص بسرعة · GamerPower', kind:'game',
-      load:function(){
-        var urls = ['https://www.gamerpower.com/api/giveaways?platform=android',
-                    'https://www.gamerpower.com/api/giveaways?platform=ios'];
-        return Promise.all(urls.map(function(u){
-          return fetchJSON(u).then(function(j){ return j || []; }).catch(function(){ return []; });
-        })).then(function(parts){
-          var out = [], seen = {};
-          parts.forEach(function(arr){
-            arr.forEach(function(g){
-              if(!g || seen[g.id]) return; seen[g.id] = 1;
-              var it = normGiveaway(g);
-              it.id = 'mob' + g.id; it.src = 'mobile';
-              it.tags = ['موبايل', g.platforms || ''].filter(Boolean);
-              out.push(it);
-            });
-          });
-          return out;
-        });
-      } },
-
-    { key:'loot', section:'أكواد ومكافآت جوه الألعاب', note:'أكواد تفعيل وعناصر مجانية · الأكواد بتنتهي بسرعة، والتاريخ اللي على الكارت هو تاريخ نزول الكود · GamerPower', kind:'product',
-      load:function(){ return fetchJSON('https://www.gamerpower.com/api/giveaways?type=loot')
-        .then(function(j){ return (j||[]).slice(0,30).map(function(g){
-          var it = normLoot(g);
-          if(g.published_date){
-            var d = new Date(String(g.published_date).replace(' ','T'));
-            if(!isNaN(d.getTime())){
-              it.tags = ['نزل ' + d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})].concat(it.tags || []);
-            }
-          }
-          return it;
-        }); }); } },
+    { key:'verified-games', section:'ألعاب مجانية من المصدر الرسمي', note:'العروض المؤقتة بتختفي عند انتهائها', kind:'game',
+      load:function(){ return fetchJSON('data/live.json').then(function(data){
+        return ((data && data.publishable) || []).map(function(g){
+          var epic = g.store === 'Epic Games Store' && g.free_now === true &&
+            /^https:\/\/store\.epicgames\.com\/ar\/p\/[A-Za-z0-9._-]+$/.test(g.url);
+          var open = g.store === 'GitHub (المشروع الرسمي)' &&
+            /^https:\/\/github\.com\/(luanti-org\/luanti|CleverRaven\/Cataclysm-DDA|OpenTTD\/OpenTTD|SuperTuxKart\/stk-code)(\/releases\/tag\/[^?#]+)?$/.test(g.url);
+          var end = epic ? Date.parse(g.ends) : null;
+          if ((!epic && !open) || (epic && !(end > Date.now()))) return null;
+          return { id:'official:'+g.url, kind:'game', type:epic?'giveaway':'f2p', src:epic?'epic':'github',
+            title:g.title, sub:g.offer, img:'', url:g.url, end:end, value:0, published:Date.parse(g.published)||0,
+            plats:['pc'], tags:[epic?'مجاني مؤقتًا':'مجاني للأبد'], cta:'افتح المصدر الرسمي' };
+        }).filter(Boolean);
+      }); } },
 
     { key:'popular', section:'الأكثر شعبية دلوقتي', note:'قوايم رسمية بتتحدّث من عندهم — مش تخمين', kind:'game',
       load:function(){ return Promise.resolve([
-        { id:'pop1', kind:'game', type:'pop', src:'popular', title:'الأكثر لعبًا على Steam',
-          sub:'ستيم بيعرض أكتر الألعاب لعبًا في آخر ساعة، مباشرة من عندهم.',
-          img:'', url:'https://store.steampowered.com/charts/mostplayed',
-          end:null, value:0, published:0, plats:['pc'], tags:['Steam','كمبيوتر'], cta:'شوف القائمة' },
-        { id:'pop2', kind:'game', type:'pop', src:'popular', title:'الأكثر بيعًا على Steam',
-          sub:'قائمة ستيم الرسمية للألعاب الأعلى مبيعًا دلوقتي.',
-          img:'', url:'https://store.steampowered.com/search/?filter=topsellers',
-          end:null, value:0, published:0, plats:['pc'], tags:['Steam','كمبيوتر'], cta:'شوف القائمة' },
         { id:'pop3', kind:'game', type:'pop', src:'popular', title:'أشهر ألعاب الموبايل المجانية',
           sub:'أكواد وألعاب الموبايل الأعلى تحميلًا على آب ستور مصر — فوق في قسم آيفون، وده لينك القائمة الرسمية.',
           img:'', url:'https://apps.apple.com/eg/charts/iphone/free-games/6014',
@@ -810,10 +751,6 @@ place();draw();timer=setInterval(tick,150);
           img:'', url:'https://play.google.com/store/apps/collection/topselling_free?hl=ar&gl=EG',
           end:null, value:0, published:0, plats:['mobile'], tags:['أندرويد','موبايل'], cta:'شوف القائمة' }
       ]); } },
-
-    { key:'ftg', section:'ألعاب مجانية للأبد', note:'تلعبها من غير ما تدفع · FreeToGame', kind:'game',
-      load:function(){ return fetchJSON('https://www.freetogame.com/api/games?sort-by=popularity')
-        .then(function(j){ return (j||[]).slice(0,48).map(normF2P); }); } },
 
     { key:'codeforces', section:'مسابقات برمجة مفتوحة', note:'مسابقات أونلاين مجانية لأي حد · Codeforces', kind:'compete',
       load:function(){
