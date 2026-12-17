@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Build-time data fetch for the «مجاني» page.
 
-Runs headless (daily, from our own scheduler). Writes free-games/data/live.json:
+Runs headless (weekly, from our own scheduler). Writes free-games/data/live.json:
 
   generated_at      when this file was produced
   publishable[]     items that have an OFFICIAL store/project link (safe to show)
@@ -10,7 +10,7 @@ Runs headless (daily, from our own scheduler). Writes free-games/data/live.json:
   sources{}         per-source status: ok/error, count, last_success, message
 
 Rules baked in:
-  * a source that fails keeps its previous items and its last_success date
+  * a source that fails keeps its previous, still-valid items and last_success date
   * if every source fails, the old file is left untouched (no empty commits)
   * nothing is published unless its link is the store's or project's own page
 """
@@ -19,7 +19,6 @@ import os
 import re
 import ssl
 import sys
-import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -61,24 +60,31 @@ def fetch_epic():
         slug = str(slug).strip()
         if not title or not slug or slug in ("[]", "null", "None") or not re.match(r"^[A-Za-z0-9._-]+$", slug):
             continue
-        promos = (e.get("promotions") or {})
-        off = promos.get("promotionalOffers") or []
+        now = now_iso()
+        promos = (e.get("promotions") or {}).get("promotionalOffers") or []
+        price = (e.get("price") or {}).get("totalPrice") or {}
+        if price.get("discountPrice") != 0:
+            continue
         ends = ""
-        if off and off[0].get("promotionalOffers"):
-            ends = (off[0]["promotionalOffers"][0].get("endDate") or "")[:10]
+        for group in promos:
+            for offer in group.get("promotionalOffers", []):
+                start = offer.get("startDate", "").split(".")[0].removesuffix("Z") + "Z"
+                end = offer.get("endDate", "").split(".")[0].removesuffix("Z") + "Z"
+                if start < now < end and start != "Z":
+                    ends = max(ends, end)
+        if not ends:
+            continue
         out.append({
             "title": title,
             "store": "Epic Games Store",
             "url": "https://store.epicgames.com/ar/p/%s" % slug,
             "ends": ends,
-            "free_now": bool(off),
+            "free_now": True,
             "region": "EG",
             "region_basis": "Epic بيدي عروضه عالميًا، والـAPI هنا مفلتر على مصر (country=EG)",
-            "offer": ("مجاني مؤقتًا — عرض Epic" + (" لحد " + ends if ends else "")) if off else "مش مجاني دلوقتي",
+            "offer": "مجاني مؤقتًا — عرض Epic",
             "desc": (e.get("description") or "")[:200],
         })
-    if not out:
-        raise ValueError("no items")
     return out
 
 
@@ -114,36 +120,6 @@ def fetch_github():
         })
     if not out:
         raise ValueError("no releases")
-    return out
-
-
-# ---------------------------------------------------------------- Internet Archive (official)
-def fetch_archive():
-    q = ('https://archive.org/advancedsearch.php?q=collection%3Asoftwarelibrary_'
-         'msdos_games+AND+mediatype%3Asoftware&fl%5B%5D=identifier&fl%5B%5D=title'
-         '&fl%5B%5D=year&rows=15&page=1&output=json')
-    data = get_json(q)
-    docs = data["response"]["docs"]
-    out = []
-    for d in docs:
-        ident = d.get("identifier")
-        title = d.get("title")
-        if isinstance(title, list):
-            title = title[0] if title else ""
-        if not ident or not title:
-            continue
-        out.append({
-            "title": title,
-            "store": "Internet Archive",
-            "url": "https://archive.org/details/%s" % ident,
-            "year": d.get("year") or "",
-            "region": "global",
-            "region_basis": "أرشيف الإنترنت الرسمي — متاح من أي مكان",
-            "offer": "بيتلعب في المتصفح — مش محتاج تحميل",
-            "desc": "بيتلعب في المتصفح بمشغّل المكتبة الرسمي",
-        })
-    if not out:
-        raise ValueError("no items")
     return out
 
 
@@ -188,57 +164,8 @@ def fetch_freetogame():
 
 
 
-# ---------------------------------------------------------------- Steam deals (official)
-def fetch_steam_deals():
-    """Steam's own featured categories, priced for Egypt (cc=EG)."""
-    data = get_json("https://store.steampowered.com/api/featuredcategories?cc=EG&l=ar")
-    items = (data.get("specials") or {}).get("items") or []
-    out = []
-    for it in items:
-        appid = it.get("id")
-        name = (it.get("name") or "").strip()
-        pct = int(it.get("discount_percent") or 0)
-        if not appid or not name or pct <= 0:
-            continue
-        out.append({
-            "title": name,
-            "store": "Steam",
-            "url": "https://store.steampowered.com/app/%s/" % appid,
-            "kind": "deal",
-            "discount": pct,
-            "price_old": it.get("original_price") or 0,
-            "price_new": it.get("final_price") or 0,
-            "currency": it.get("currency") or "",
-            "region": "EG",
-            "region_basis": "أسعار Steam مسحوبة بـcc=EG (مصر) وبعملة المتجر نفسه",
-            "offer": "خصم %d%%" % pct,
-            "desc": "خصم على Steam — السعر والخصم من API ستيم الرسمي",
-            "ends": "",
-            "ends_note": "التاريخ مش معلن",
-        })
-    if not out:
-        raise ValueError("no deals")
-
-    # تاريخ آخر يوم: من appdetails الرسمي، للعناصر اللي عليها خصم بس
-    for it in out:
-        appid = it["url"].rstrip("/").split("/")[-1]
-        try:
-            d = get_json("https://store.steampowered.com/api/appdetails?appids=%s&cc=EG&l=ar&filters=price_overview" % appid)
-            po = ((d.get(str(appid)) or {}).get("data") or {}).get("price_overview") or {}
-            exp = int(po.get("discount_expiration") or 0)
-            if exp:
-                it["ends"] = datetime.utcfromtimestamp(exp).strftime("%Y-%m-%d")
-                it["ends_note"] = ""
-        except Exception as e:
-            print("  [appdetails] %s: %s" % (appid, e), file=sys.stderr)
-        time.sleep(0.4)
-    return out
-
-
 PUBLISH = [("epic", "Epic Games Store (رسمي)", fetch_epic),
-           ("steam", "Steam (خصومات رسمية)", fetch_steam_deals),
-           ("github", "GitHub releases (رسمي)", fetch_github),
-           ("archive", "Internet Archive (رسمي)", fetch_archive)]
+           ("github", "GitHub releases (رسمي)", fetch_github)]
 LEADS = [("gamerpower", "GamerPower (لينكات تحويل)", fetch_gamerpower),
          ("freetogame", "FreeToGame (لينكات داخلية)", fetch_freetogame)]
 
@@ -256,6 +183,7 @@ def main():
     result = {"generated_at": now_iso(), "country": COUNTRY, "publishable": [],
               "leads": {}, "sources": {}}
     failures = 0
+    publish_failures = 0
 
     for key, label, fn in PUBLISH:
         old = (prev.get("sources") or {}).get(key) or {}
@@ -268,7 +196,10 @@ def main():
             print("  [ok]   %-34s %3d عنصر" % (label, len(items)))
         except Exception as e:
             failures += 1
-            kept = old.get("items") or []
+            publish_failures += 1
+            kept = [it for it in (old.get("items") or [])
+                    if key != "epic" or (it.get("free_now") is True
+                        and len(it.get("ends", "")) == 20 and it["ends"] > result["generated_at"])]
             result["sources"][key] = {"label": label, "status": "error", "count": len(kept),
                                       "publishable": True,
                                       "last_success": old.get("last_success") or "",
@@ -295,18 +226,17 @@ def main():
                                       "message": str(e)[:160], "items": []}
             print("  [fail] %-34s %s" % (label, e))
 
-    if failures >= len(PUBLISH) + len(LEADS):
-        print("[fatal] كل المصادر فشلت — الملف القديم زي ما هو، مفيش كتابة.")
+    if publish_failures:
+        print("[fatal] مصدر رسمي فشل — الملف القديم زي ما هو، مفيش كتابة.")
         return 1
     if not result["publishable"]:
         print("[fatal] مفيش ولا عنصر بلينك رسمي — مش هكتب ملف فاضي.")
         return 1
 
-    changed = True
-    old_pub = prev.get("publishable") or []
-    if old_pub and [(i.get("url"), i.get("title")) for i in old_pub] == \
-            [(i.get("url"), i.get("title")) for i in result["publishable"]]:
-        changed = False
+    changed = any(result.get(k) != prev.get(k) for k in ("publishable", "leads"))
+    if not changed:
+        print("[ok] مفيش تغيير — الملف القديم زي ما هو.")
+        return 0
 
     tmp = OUT + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
