@@ -1,0 +1,507 @@
+{
+  "verified_on": "2026-12-17",
+  "items": [
+    {
+      "id": "supertuxkart",
+      "title": "SuperTuxKart",
+      "genre": "سباقات",
+      "description": [
+        "سابق بشخصيات كرتونية على حلبات مليانة مطبات واختصارات.",
+        "اختار العربية والحلبة والعب سباق سريع أو تحدي أطول."
+      ],
+      "license": "GPL-3.0-or-later للكود؛ تراخيص متعددة للأصول",
+      "license_url": "https://raw.githubusercontent.com/supertuxkart/stk-code/master/COPYING",
+      "url": "https://github.com/SuperTuxKart/stk-code/releases/tag/1.5",
+      "size": "690 MB",
+      "variant": "Windows 64-bit",
+      "asset_url": "https://github.com/supertuxkart/stk-code/releases/download/1.5/SuperTuxKart-1.5-installer-x86_64.exe",
+      "size_source": "https://github.com/supertuxkart/stk-code/releases/expanded_assets/1.5",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "mindustry",
+      "title": "Mindustry",
+      "genre": "مصانع ودفاع",
+      "description": [
+        "ابنِ خطوط إنتاج وانقل الخامات على السيور عشان تشغّل مصنعك.",
+        "استخدم الإنتاج في تقوية الدفاع قبل وصول الموجة الجاية."
+      ],
+      "license": "GPL-3.0",
+      "license_url": "https://raw.githubusercontent.com/Anuken/Mindustry/master/LICENSE",
+      "url": "https://github.com/Anuken/Mindustry/releases/tag/v160.8",
+      "size": "84.5 MB",
+      "variant": "كمبيوتر، Java JAR",
+      "asset_url": "https://github.com/Anuken/Mindustry/releases/download/v160.8/Mindustry.jar",
+      "size_source": "https://github.com/Anuken/Mindustry/releases/expanded_assets/v160.8",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "cataclysm-dda",
+      "title": "Cataclysm: Dark Days Ahead",
+      "genre": "نجاة بالأدوار",
+      "description": [
+        "دَوّر على الأكل والأدوات في عالم ما بعد الكارثة، وحوّل أي مكان آمن لملجأ.",
+        "اللعب بالأدوار؛ تقدر تفكر في كل حركة قبل ما تنفّذها."
+      ],
+      "license": "CC BY-SA 3.0؛ تراخيص مستقلة لبعض المكونات",
+      "license_url": "https://raw.githubusercontent.com/CleverRaven/Cataclysm-DDA/master/LICENSE.txt",
+      "url": "https://github.com/CleverRaven/Cataclysm-DDA/releases/tag/0.I-1",
+      "size": "161 MB",
+      "variant": "Android ARM64",
+      "asset_url": "https://github.com/CleverRaven/Cataclysm-DDA/releases/download/0.I-1/cdda-android-x64-2026-09-19-2324.apk",
+      "size_source": "https://github.com/CleverRaven/Cataclysm-DDA/releases/expanded_assets/0.I-1",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "endless-sky",
+      "title": "Endless Sky",
+      "genre": "فضاء وتجارة",
+      "description": [
+        "ابدأ بسفينة صغيرة وسافر بين الكواكب في مهمات نقل وتجارة.",
+        "طوّر سفينتك، أو جرّب القتال والاستكشاف برا خطوط التجارة."
+      ],
+      "license": "GPL-3.0-or-later للكود؛ CC BY-SA 4.0 وتراخيص أخرى للأصول",
+      "license_url": "https://raw.githubusercontent.com/endless-sky/endless-sky/master/copyright",
+      "url": "https://github.com/endless-sky/endless-sky/releases/tag/v0.11.4",
+      "size": "347 MB",
+      "variant": "Windows 64-bit",
+      "asset_url": "https://github.com/endless-sky/endless-sky/releases/download/v0.11.4/EndlessSky-v0.11.4-win64-setup.exe",
+      "size_source": "https://github.com/endless-sky/endless-sky/releases/expanded_assets/v0.11.4",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "shattered-pixel-dungeon",
+      "title": "Shattered Pixel Dungeon",
+      "genre": "روج لايك",
+      "description": [
+        "انزل سرداب بيتغير مع كل محاولة، واختار إمتى تستخدم أدواتك السحرية.",
+        "كل حركة بتحصل بالدور، واكتشاف وظيفة الأدوات جزء من التحدي."
+      ],
+      "license": "GPL-3.0 للكود",
+      "license_url": "https://raw.githubusercontent.com/00-Evan/shattered-pixel-dungeon/master/LICENSE.txt",
+      "url": "https://github.com/00-Evan/shattered-pixel-dungeon/releases/tag/v4.0.4",
+      "size": "29.2 MB",
+      "variant": "Android",
+      "asset_url": "https://github.com/00-Evan/shattered-pixel-dungeon/releases/download/v4.0.4/ShatteredPD-v4.0.4-Android.apk",
+      "size_source": "https://github.com/00-Evan/shattered-pixel-dungeon/releases/expanded_assets/v4.0.4",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "supertux",
+      "title": "SuperTux",
+      "genre": "منصات",
+      "description": [
+        "اقفز بالبطريق Tux بين منصات ثلجية واتخطَّ الأعداء والحفر.",
+        "جرّب المراحل واحدة واحدة واجمع العملات في طريقك."
+      ],
+      "license": "GPL-3.0 للكود",
+      "license_url": "https://raw.githubusercontent.com/SuperTux/supertux/master/LICENSE.txt",
+      "url": "https://github.com/SuperTux/supertux/releases/tag/v0.7.0.1",
+      "size": "299 MB",
+      "variant": "Windows 64-bit",
+      "asset_url": "https://github.com/SuperTux/supertux/releases/download/v0.7.0.1/SuperTux-v0.7.0.1-win64.msi",
+      "size_source": "https://github.com/SuperTux/supertux/releases/expanded_assets/v0.7.0.1",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "warzone-2100",
+      "title": "Warzone 2100",
+      "genre": "استراتيجية لحظية",
+      "description": [
+        "ابنِ قاعدة وسط عالم مدمر، وافتح تقنيات جديدة عشان ترجع تتوسع.",
+        "ركّب عربياتك القتالية من بدن وسلاح ونظام حركة بدل التشكيلات الجاهزة."
+      ],
+      "license": "GPL-3.0 مع شروط إضافية؛ تراخيص مستقلة لبعض الملفات",
+      "license_url": "https://raw.githubusercontent.com/Warzone2100/warzone2100/master/COPYING",
+      "url": "https://github.com/Warzone2100/warzone2100/releases/tag/4.7.0",
+      "size": "371 MB",
+      "variant": "Windows",
+      "asset_url": "https://github.com/Warzone2100/warzone2100/releases/download/4.7.0/warzone2100_win_installer.exe",
+      "size_source": "https://github.com/Warzone2100/warzone2100/releases/expanded_assets/4.7.0",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "widelands",
+      "title": "Widelands",
+      "genre": "بناء واقتصاد",
+      "description": [
+        "أسّس مستوطنة ووصل المباني بطرق علشان العمال ينقلوا الخامات.",
+        "وسّع خطوط الإنتاج وخطط للمخزون قبل ما تقابل منافسيك."
+      ],
+      "license": "GPL-2.0",
+      "license_url": "https://raw.githubusercontent.com/widelands/widelands/master/COPYING",
+      "url": "https://github.com/Widelands/widelands/releases/tag/v1.3.1",
+      "size": "437 MB",
+      "variant": "Windows 64-bit",
+      "asset_url": "https://github.com/widelands/widelands/releases/download/v1.3.1/Widelands-1.3.1-x64.exe",
+      "size_source": "https://github.com/widelands/widelands/releases/expanded_assets/v1.3.1",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "openclonk",
+      "title": "OpenClonk",
+      "genre": "أكشن وبناء",
+      "description": [
+        "احفر في الأرض واجمع المواد وابنِ أشياء تساعدك على عبور الخريطة.",
+        "ممكن تلعب تحديات بمنظور جانبي أو تدخل سيناريو مع أصحابك."
+      ],
+      "license": "ISC للكود؛ بعض المجلدات بشروط مختلفة",
+      "license_url": "https://raw.githubusercontent.com/openclonk/openclonk/master/COPYING",
+      "url": "https://github.com/OpenClonk/openclonk/releases",
+      "size": "152 MB",
+      "variant": "Windows 64-bit، نسخة تجريبية",
+      "asset_url": "https://github.com/openclonk/openclonk/releases/download/nightly/OpenClonk-nightly-windows-x64.zip",
+      "size_source": "https://github.com/openclonk/openclonk/releases/expanded_assets/nightly",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "the-powder-toy",
+      "title": "The Powder Toy",
+      "genre": "محاكاة وتجارب",
+      "description": [
+        "جرّب تحط مواد مختلفة في مساحة رسم وشوف إزاي بتتفاعل.",
+        "اللعبة تحاكي الحرارة والسوائل والهواء، ومفيهاش هدف أو نهاية مفروضة."
+      ],
+      "license": "GPL-3.0 للكود",
+      "license_url": "https://raw.githubusercontent.com/The-Powder-Toy/The-Powder-Toy/master/LICENSE",
+      "url": "https://github.com/The-Powder-Toy/The-Powder-Toy/releases/tag/v100.1.400",
+      "size": "3.66 MB",
+      "variant": "Android ARM64",
+      "asset_url": "https://github.com/The-Powder-Toy/The-Powder-Toy/releases/download/v100.1.400/powder-v100.1.400-aarch64-android-bionic.apk",
+      "size_source": "https://github.com/The-Powder-Toy/The-Powder-Toy/releases/expanded_assets/v100.1.400",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "rigs-of-rods",
+      "title": "Rigs of Rods",
+      "genre": "محاكاة قيادة",
+      "description": [
+        "سُق شاحنات ومركبات بتتفـاعل مع المطبات والاصطدامات بدل ما تفضل صلبة.",
+        "اختار مركبة ومكان للقيادة الحرة، من غير سباق إجباري."
+      ],
+      "license": "GPL-3.0 للكود",
+      "license_url": "https://raw.githubusercontent.com/RigsOfRods/rigs-of-rods/master/COPYING",
+      "url": "https://github.com/RigsOfRods/rigs-of-rods/releases/tag/2026.01",
+      "size": "151 MB",
+      "variant": "Windows",
+      "asset_url": "https://github.com/RigsOfRods/rigs-of-rods/releases/download/2026.01/rigs-of-rods-2026.01.exe",
+      "size_source": "https://github.com/RigsOfRods/rigs-of-rods/releases/expanded_assets/2026.01",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "dungeon-crawl-stone-soup",
+      "title": "Dungeon Crawl Stone Soup",
+      "genre": "روج لايك",
+      "description": [
+        "اختار شخصية وانزل سرداب كل طابق فيه مخاطرة مختلفة.",
+        "حافظ على مواردك وقرّر إمتى تواجه وحش وإمتى تنسحب."
+      ],
+      "license": "GPL-2.0-or-later؛ أغلب الرسومات CC0",
+      "license_url": "https://raw.githubusercontent.com/crawl/crawl/master/LICENSE",
+      "url": "https://github.com/crawl/crawl/releases/tag/0.35.0",
+      "size": "35.9 MB",
+      "variant": "Linux 64-bit، رسومات",
+      "asset_url": "https://github.com/crawl/crawl/releases/download/0.35.0/dcss-0.35.0-linux-tiles.x86_64.AppImage",
+      "size_source": "https://github.com/crawl/crawl/releases/expanded_assets/0.35.0",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "angband",
+      "title": "Angband",
+      "genre": "روج لايك",
+      "description": [
+        "ابدأ من بلدة صغيرة وادخل سرداب تلاقي فيه أدوات ووحوش جديدة.",
+        "ارجع للبلدة بين الجولات وجهّز شخصيتك قبل النزول أعمق."
+      ],
+      "license": "GPL-2.0 أو رخصة Angband؛ بعض الرسومات منفصلة",
+      "license_url": "https://raw.githubusercontent.com/angband/angband/master/docs/copying.rst",
+      "url": "https://github.com/angband/angband/releases/tag/4.2.6",
+      "size": "23.4 MB",
+      "variant": "Windows",
+      "asset_url": "https://github.com/angband/angband/releases/download/4.2.6/Angband-4.2.6-win.zip",
+      "size_source": "https://github.com/angband/angband/releases/expanded_assets/4.2.6",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "unciv",
+      "title": "Unciv",
+      "genre": "حضارات بالأدوار",
+      "description": [
+        "ابنِ مدن وابحث عن تقنيات، وخلّي حضارتك تكبر دور ورا دور.",
+        "اختار بين التوسع والتجارة والدبلوماسية أثناء منافسة الحضارات التانية."
+      ],
+      "license": "MPL-2.0 للكود",
+      "license_url": "https://raw.githubusercontent.com/yairm210/Unciv/master/LICENSE",
+      "url": "https://github.com/yairm210/Unciv/releases/tag/5.0.7",
+      "size": "26.4 MB",
+      "variant": "Android",
+      "asset_url": "https://github.com/yairm210/Unciv/releases/download/5.0.7/Unciv-signed.apk",
+      "size_source": "https://github.com/yairm210/Unciv/releases/expanded_assets/5.0.7",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "teeworlds",
+      "title": "Teeworlds",
+      "genre": "أكشن جماعي",
+      "description": [
+        "اتحرك في ملعب ثنائي الأبعاد واستخدم الخطاف عشان تأرجح وتغيّر اتجاهك.",
+        "العب ضد لاعبين في مباريات سريعة عبر الخوادم."
+      ],
+      "license": "رخصة zlib-like للكود؛ الأصول CC BY-SA 3.0 ما لم يُذكر غير ذلك",
+      "license_url": "https://raw.githubusercontent.com/teeworlds/teeworlds/master/license.txt",
+      "url": "https://github.com/teeworlds/teeworlds/releases/tag/0.7.5",
+      "size": "9.78 MB",
+      "variant": "Windows 64-bit",
+      "asset_url": "https://github.com/teeworlds/teeworlds/releases/download/0.7.5/teeworlds-0.7.5-win64.zip",
+      "size_source": "https://github.com/teeworlds/teeworlds/releases/expanded_assets/0.7.5",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "openhv",
+      "title": "OpenHV",
+      "genre": "استراتيجية لحظية",
+      "description": [
+        "ابنِ قاعدة مستقبلية بتصميم بيكسل، واجمع الموارد قبل خصمك.",
+        "كوّن وحدات متنوعة وتابع المعركة على خريطة مفتوحة."
+      ],
+      "license": "GPL-3.0 للكود؛ تراخيص الأصول حسب المصدر",
+      "license_url": "https://raw.githubusercontent.com/OpenHV/OpenHV/main/COPYING",
+      "url": "https://github.com/OpenHV/OpenHV/releases/tag/20250725",
+      "size": "134 MB",
+      "variant": "Windows 64-bit",
+      "asset_url": "https://github.com/OpenHV/OpenHV/releases/download/20250725/OpenHV-20250725-x64.exe",
+      "size_source": "https://github.com/OpenHV/OpenHV/releases/expanded_assets/20250725",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "flare-empyrean",
+      "title": "FLARE: Empyrean Campaign",
+      "genre": "تقمّص أدوار وأكشن",
+      "description": [
+        "اختار أسلوب القتال وطوّر مهارات شخصيتك مع كل مهمة.",
+        "امشي بين قرى وسراديب من منظور مائل في حملة خيال كاملة."
+      ],
+      "license": "GPL-3.0 للمحرّك؛ CC BY-SA 3.0 للحملة",
+      "license_url": "https://raw.githubusercontent.com/flareteam/flare-game/master/LICENSE.txt",
+      "url": "https://github.com/flareteam/flare-game/releases/tag/v1.15",
+      "size": "608 MB",
+      "variant": "Windows",
+      "asset_url": "https://github.com/flareteam/flare-game/releases/download/v1.15/flare-win-v1.15.exe",
+      "size_source": "https://github.com/flareteam/flare-game/releases/expanded_assets/v1.15",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "triplea",
+      "title": "TripleA",
+      "genre": "استراتيجية بالأدوار",
+      "description": [
+        "حرّك قوات ومعدات على خريطة كبيرة، ووزّع مواردك بين الجبهات.",
+        "اختار سيناريو مجانياً من داخل اللعبة والعب دورك على مهلك."
+      ],
+      "license": "GPL-3.0 للكود",
+      "license_url": "https://raw.githubusercontent.com/triplea-game/triplea/main/LICENSE",
+      "url": "https://github.com/triplea-game/triplea/releases/tag/2026-12.16.15931",
+      "size": "86.4 MB",
+      "variant": "Windows 64-bit",
+      "asset_url": "https://github.com/triplea-game/triplea/releases/download/2026-12.16.15931/TripleA_2026-12.16.15931_windows-64bit.exe",
+      "size_source": "https://github.com/triplea-game/triplea/releases/expanded_assets/2026-12.16.15931",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "red-eclipse",
+      "title": "Red Eclipse",
+      "genre": "أكشن في حلبة",
+      "description": [
+        "ادخل حلبات ثلاثية الأبعاد واستغل حركة الباركور لتقطع المسافات.",
+        "اختار من أوضاع لعب مختلفة بدل الالتزام بمعركة واحدة."
+      ],
+      "license": "zlib للكود؛ CC BY-SA 4.0-or-later افتراضيًا للأصول مع استثناءات",
+      "license_url": "https://github.com/red-eclipse/base/blob/master/doc/license.txt",
+      "url": "https://github.com/redeclipse/base/releases/tag/v2.0.0",
+      "size": "923 MB",
+      "variant": "Windows",
+      "asset_url": "https://github.com/redeclipse/base/releases/download/v2.0.0/redeclipse_2.0.0_win.zip",
+      "size_source": "https://github.com/redeclipse/base/releases/expanded_assets/v2.0.0",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "unvanquished",
+      "title": "Unvanquished",
+      "genre": "أكشن واستراتيجية",
+      "description": [
+        "العب ضمن فريق البشر أو فريق الكائنات الفضائية في مباريات ثلاثية الأبعاد.",
+        "حماية القاعدة واختيار مكان بنائها مهمين زي الحركة والقتال."
+      ],
+      "license": "GPL للكود؛ CC BY-SA 2.5 للمحتوى مع استثناءات",
+      "license_url": "https://raw.githubusercontent.com/Unvanquished/Unvanquished/master/COPYING.txt",
+      "url": "https://github.com/Unvanquished/Unvanquished/releases/tag/v0.56.2",
+      "size": "598 MB",
+      "variant": "حزمة ZIP الرسمية",
+      "asset_url": "https://github.com/Unvanquished/Unvanquished/releases/download/v0.56.2/unvanquished_0.56.2.zip",
+      "size_source": "https://github.com/Unvanquished/Unvanquished/releases/expanded_assets/v0.56.2",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "openra",
+      "title": "OpenRA",
+      "genre": "استراتيجية لحظية",
+      "description": [
+        "جرّب إعادة تقديم Red Alert وألعاب استراتيجية كلاسيكية بواجهة أحدث.",
+        "لما تفتح أحد الأطوار الرسمية، البرنامج ينزّل الأصول اللازمة من المسار المسموح به."
+      ],
+      "license": "GPL-3.0 للمحرّك؛ ملفات C&C الأصلية وفق شروط صاحب الحقوق",
+      "license_url": "https://www.openra.net/download/",
+      "url": "https://github.com/OpenRA/OpenRA/releases/tag/release-20250330",
+      "size": "58.4 MB",
+      "variant": "Windows 64-bit، قبل الأصول الإضافية",
+      "asset_url": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-release-20250330-x64.exe",
+      "size_source": "https://github.com/OpenRA/OpenRA/releases/expanded_assets/release-20250330",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "veloren",
+      "title": "Veloren",
+      "genre": "تقمّص أدوار واستكشاف",
+      "description": [
+        "استكشف عالم مكعبات واسع، واجمع مواد وجرّب أسلحة ومعدات مختلفة.",
+        "تقدر تنضم للعب الجماعي، أو تمشي في مغامرتك على مهلك."
+      ],
+      "license": "GPL-3.0 للكود",
+      "license_url": "https://raw.githubusercontent.com/veloren/veloren/master/LICENSE",
+      "url": "https://github.com/veloren/veloren/releases/tag/weekly",
+      "size": "500 MB",
+      "variant": "Windows 64-bit، بناء أسبوعي",
+      "asset_url": "https://github.com/veloren/veloren/releases/download/weekly/weekly-windows-x86_64-2026-12-16T20_13.zip",
+      "size_source": "https://github.com/veloren/veloren/releases/expanded_assets/weekly",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "0ad",
+      "title": "0 A.D.",
+      "genre": "استراتيجية لحظية",
+      "description": [
+        "ابنِ مدينة من حضارة قديمة، واجمع الموارد ووسّع حدودك.",
+        "اختار حضارتك والعب ضد الكمبيوتر أو مع لاعبين."
+      ],
+      "license": "GPL-2.0-or-later للكود؛ CC BY-SA 3.0 لأصول اللعبة مع استثناءات",
+      "license_url": "https://docs.wildfiregames.com/pyrogenesis/md__home_docker_jenkins_workspace_technical_docs_LICENSE.html",
+      "url": "https://play0ad.com/download/win/",
+      "size": "1.542 GB",
+      "variant": "Windows 64-bit، إصدار 28",
+      "size_source": "https://play0ad.com/download/win/",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "wesnoth",
+      "title": "Battle for Wesnoth",
+      "genre": "استراتيجية بالأدوار",
+      "description": [
+        "حرّك فرقة صغيرة على خريطة مربعات سداسية، واستغل الأرض وتوقيت الهجوم.",
+        "جرّب حملات خيال مستقلة فيها شخصيات ووحدات بتتطور مع اللعب."
+      ],
+      "license": "GPL-3.0-or-later وبعض الأصول CC BY-SA 4.0",
+      "license_url": "https://wiki.wesnoth.org/Download",
+      "url": "https://wesnoth.itch.io/battle-for-wesnoth",
+      "size": "492 MB",
+      "variant": "Windows، إصدار 1.18.8",
+      "size_source": "https://wesnoth.itch.io/battle-for-wesnoth",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "openttd",
+      "title": "OpenTTD",
+      "genre": "محاكاة نقل",
+      "description": [
+        "ابنِ شركة نقل تربط المدن والمصانع بالقطار والشاحنات والسفن.",
+        "تقدر تستخدم حزمة OpenGFX المجانية من غير ما تشتري اللعبة الأصلية."
+      ],
+      "license": "GPL-2.0 للكود؛ بعض المكونات برخص منفصلة",
+      "license_url": "https://raw.githubusercontent.com/OpenTTD/OpenTTD/master/COPYING.md",
+      "url": "https://www.openttd.org/downloads/openttd-releases/latest",
+      "size": "8.9 MB",
+      "variant": "Windows 64-bit، قبل تنزيل الرسومات المجانية",
+      "size_source": "https://cdn.openttd.org/openttd-releases/15.3/openttd-15.3-windows-win64.exe",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "freeciv",
+      "title": "Freeciv",
+      "genre": "حضارات بالأدوار",
+      "description": [
+        "أسّس مدن ووازن بين البحث العلمي والدفاع والعلاقات مع الدول التانية.",
+        "خطط على مهلك لأن كل طرف بيلعب دوره قبل اللي بعده."
+      ],
+      "license": "GPL-2.0 للكود",
+      "license_url": "https://raw.githubusercontent.com/freeciv/freeciv/main/COPYING",
+      "url": "https://www.freeciv.org/download.html",
+      "size": "50.3 MB",
+      "variant": "Windows 64-bit، GTK4 3.2.7",
+      "size_source": "https://files.freeciv.org/packages/windows/Freeciv-3.2.7-msys2-win64-10-gtk4-setup.exe",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "neverball",
+      "title": "Neverball",
+      "genre": "مهارة وتوازن",
+      "description": [
+        "ميل الأرض عشان تدحرج الكرة على ممرات ضيقة وتتجنب إنها تقع.",
+        "لمّ العملات وافتح المخرج قبل انتهاء الوقت."
+      ],
+      "license": "GPL-2.0-or-later مع رخص منفصلة لبعض الملفات",
+      "license_url": "https://raw.githubusercontent.com/Neverball/neverball/master/LICENSE.md",
+      "url": "https://neverball.org/download.php",
+      "size": "73 MB",
+      "variant": "Windows، إصدار 1.6.0",
+      "size_source": "https://neverball.org/download.php",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "nethack",
+      "title": "NetHack",
+      "genre": "روج لايك",
+      "description": [
+        "اختار شخصية وانزل سرداب بتطلع لك فيه مفاجآت مع كل جولة.",
+        "استخدم الأدوات بطرق مختلفة، وكل قرار بيتحسب عليك بالدور."
+      ],
+      "license": "NetHack General Public License",
+      "license_url": "https://www.nethack.org/common/license.html",
+      "url": "https://www.nethack.org/v500/ports/download-win.html",
+      "size": "13.4 MB",
+      "variant": "Windows 64-bit، إصدار 5.0.0",
+      "size_source": "https://www.nethack.org/download/5.0.0/nethack-500-win-x64-4.zip",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "froggy-pot",
+      "title": "Froggy Pot",
+      "genre": "رواية تفاعلية",
+      "description": [
+        "اقعد مع ضفدع رافض يطلع من الوعاء، وحاول تقنعه قبل ما الميه تغلي.",
+        "حكاية قصيرة وخطية، فيها إشارات للفقد ومشاعر الحزن. الإضافات المدفوعة مش مطلوبة."
+      ],
+      "license": "تحميل مجاني من المنشئ؛ لا يوجد إذن منشور بإعادة التوزيع",
+      "license_url": "https://cantusmori.itch.io/froggy-pot/purchase",
+      "url": "https://cantusmori.itch.io/froggy-pot",
+      "size": "67 MB",
+      "variant": "Windows، النسخة الأساسية",
+      "size_source": "https://cantusmori.itch.io/froggy-pot/purchase",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "sacramento",
+      "title": "Sacramento",
+      "genre": "تجربة استكشاف",
+      "description": [
+        "امشِ بين مناظر هادية كأنها صفحات خارجة من دفتر رسم.",
+        "استكشف ذكريات عابرة من غير مؤقت أو أهداف تفرض عليك اتجاه معين."
+      ],
+      "license": "تحميل مجاني من المنشئ؛ لا يوجد إذن منشور بإعادة التوزيع",
+      "license_url": "https://dziff.itch.io/sacramento/purchase",
+      "url": "https://dziff.itch.io/sacramento",
+      "size": "127 MB",
+      "variant": "Windows",
+      "size_source": "https://dziff.itch.io/sacramento/purchase",
+      "cover": "original-abstract"
+    }
+  ]
+}
