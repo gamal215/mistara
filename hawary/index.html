@@ -1175,6 +1175,10 @@ function trackDist(x, y){
   return best;
 }
 function drawTrack(){
+  /* cull the whole circuit when it is far outside the view */
+  var tb = TRACK.r + 260;
+  if (TRACK.cx + tb < cam.x || TRACK.cx - tb > cam.x + W ||
+      TRACK.cy + tb < cam.y || TRACK.cy - tb > cam.y + H) return;
   var pts = TRACK.pts;
   if (!pts || !pts.length) return;
   ctx.save();
@@ -1368,6 +1372,7 @@ function drawGround(){
   for (var p = 0; p < 260; p++){
     var px = rr() * WORLD.w, py = rr() * WORLD.h;
     if (px < NILE_W + 130) continue;
+    if (px > 540 && px < 1900) continue;   /* hidden under the paving */
     if (px < x0 - 80 || px > x1 + 80 || py < y0 - 80 || py > y1 + 80) continue;
     ctx.globalAlpha = .35;
     ctx.fillStyle = (p % 2) ? P.sand2 : P.sand3;
@@ -1772,7 +1777,7 @@ function drawBuilding(b){
   var wcount = Math.max(1, Math.floor(b.w / 46));
   var latticePath = '';
   var room = (b.h + hgt) - 72;
-  var rows = Math.max(1, Math.min(3, Math.floor(room / 54) + 1));
+  var rows = Math.max(1, Math.min(2, Math.floor(room / 54) + 1));
   for (var wr = 0; wr < rows; wr++){
     for (var k = 0; k < wcount; k++){
       var wx = b.x + 14 + k * (b.w - 20) / wcount;
@@ -3806,8 +3811,6 @@ function frame(ts){
   updateCamera();
 
   /* --- draw --- */
-  ctx.fillStyle = P.sand;
-  ctx.fillRect(0, 0, W, H);
   drawGround();
   drawTrack();
 
@@ -4040,7 +4043,6 @@ function frame(ts){
   drawRace();
   drawLight();
   drawSkyLife();
-  drawDust();
   drawGrade();
   drawHUD();
 
