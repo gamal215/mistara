@@ -661,7 +661,9 @@ place();draw();timer=setInterval(tick,150);
       var done = false;
       var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       var timer = setTimeout(function(){ done = true; if(ctl) ctl.abort(); reject(new Error('timeout')); }, ms);
-      fetch(url, ctl ? {signal: ctl.signal} : {}).then(function(r){
+      var options = ctl ? {signal: ctl.signal} : {};
+      if(url === 'data/live.json') options.cache = 'no-cache';
+      fetch(url, options).then(function(r){
         if(!r.ok) throw new Error('HTTP '+r.status);
         return r.json();
       }).then(function(j){
@@ -731,7 +733,7 @@ place();draw();timer=setInterval(tick,150);
           var epic = g.store === 'Epic Games Store' && g.free_now === true &&
             /^https:\/\/store\.epicgames\.com\/ar\/p\/[A-Za-z0-9._-]+$/.test(g.url);
           var open = g.store === 'GitHub (المشروع الرسمي)' &&
-            /^https:\/\/github\.com\/(luanti-org\/luanti|CleverRaven\/Cataclysm-DDA|OpenTTD\/OpenTTD|SuperTuxKart\/stk-code)(\/releases\/tag\/[^?#]+)?$/.test(g.url);
+            /^https:\/\/github\.com\/(luanti-org\/luanti|CleverRaven\/Cataclysm-DDA|OpenTTD\/OpenTTD|SuperTuxKart\/stk-code)(\/releases\/tag\/[^?#]+)?$/i.test(g.url);
           var end = epic ? Date.parse(g.ends) : null;
           if ((!epic && !open) || (epic && !(end > Date.now()))) return null;
           return { id:'official:'+g.url, kind:'game', type:epic?'giveaway':'f2p', src:epic?'epic':'github',
