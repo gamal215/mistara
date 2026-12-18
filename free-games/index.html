@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; connect-src 'self' https://www.gamerpower.com https://www.freetogame.com https://itunes.apple.com https://remotive.com https://codeforces.com https://ar.wikisource.org https://openlibrary.org https://archive.org https://covers.openlibrary.org; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; frame-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; connect-src 'self' https://www.gamerpower.com https://www.freetogame.com https://itunes.apple.com https://remotive.com https://codeforces.com https://ar.wikisource.org https://openlibrary.org https://archive.org https://covers.openlibrary.org; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; frame-src 'self' blob: data: https://www.youtube-nocookie.com">
 <title>مجاني · ألعاب وكتب وبرامج وعروض مجانية</title>
 <meta name="description" content="ألعاب وكتب وبرامج ودورات مجانية في مكان واحد.">
 <style>
@@ -96,6 +96,18 @@
   #official-games .card h3{font-size:15px;overflow-wrap:anywhere}
   @media(max-width:360px){#official-games .grid{grid-template-columns:minmax(0,1fr)}}
   #official-games{scroll-margin-top:1rem}
+  #sections{scroll-margin-top:1rem}
+  #platforms[hidden]{display:none!important}
+  .film-card .body{gap:9px}.film-card .film-summary{font-size:13px;color:var(--muted);line-height:1.63;margin:0}
+  .film-art{display:flex;min-height:76px;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(135deg,#233b3c,#284e5a);color:#ddf3eb;font-size:12px;font-weight:700;gap:8px}
+  .film-world .film-art{background:linear-gradient(135deg,#392a3d,#5c4258)}.film-doc .film-art{background:linear-gradient(135deg,#393323,#5b4d35)}.film-anime .film-art{background:linear-gradient(135deg,#26314b,#384d6c)}
+  .film-icon{border:1px solid #d8eceb80;border-radius:50%;width:33px;height:33px;display:grid;place-items:center;flex-shrink:0}
+  .film-facts{font-size:12px;color:var(--muted);line-height:1.6;margin:0;overflow-wrap:anywhere}.film-facts a{color:#8ee2cf;text-decoration:underline;text-underline-offset:2px}
+  .film-card button.cta{margin-top:auto;cursor:pointer;width:100%;font:inherit;font-size:13px;margin-bottom:0;background:#193a34;color:#cef5e6;border:1px solid #5c9b8c}
+  #film-dialog{padding:12px;background:#101920;color:var(--text,#ecf5fc);border:1px solid var(--line);width:min(calc(100% - 24px),780px);max-width:none;border-radius:17px;max-height:90dvh}
+  #film-dialog::backdrop{background:#05090ce0}.film-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}.film-dialog-head h2{font-size:1.05rem;margin:0}.film-dialog-head button{flex-shrink:0}
+  #film-frame{aspect-ratio:16/9;background:#05080a;border-radius:10px;overflow:hidden;margin-bottom:8px}#film-frame iframe{width:100%;height:100%;border:0;display:block}
+  @media(max-width:350px){.film-art{padding-inline:9px}.film-card .body{gap:7px}}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:11px}
   .card{
     display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
@@ -241,12 +253,13 @@
 
   <header class="top">
     <h1>كل ما هو <span>مجاني</span> في مكان واحد</h1>
-    <p class="lead">ألعاب وكتب وروايات وبرامج ودورات مجانية. تُحدَّث القوائم تلقائيًا من مصادرها.</p>
+    <p class="lead">ألعاب وكتب وأفلام ومسلسلات وبرامج ودورات مجانية. تُحدَّث القوائم من مصادرها.</p>
     <div class="bar">
       <span><span class="dot" id="dot"></span> <span id="stamp">جارٍ التحميل…</span></span>
       <span id="total"></span>
       <button class="ghost" id="refresh" type="button">حدِّث الآن</button>
       <button class="ghost" id="jump-games" type="button">مكتبة الألعاب</button>
+      <button class="ghost" id="jump-films" type="button">الأفلام والمسلسلات</button>
       <button class="ghost add" id="addBtn" type="button">اقترح إضافة مجانية</button>
     </div>
   </header>
@@ -261,7 +274,7 @@
 
   <div class="controls">
     <div class="searchrow">
-      <input id="q" type="search" placeholder="ابحث عن لعبة أو كتاب أو برنامج…" autocomplete="off">
+      <input id="q" type="search" placeholder="ابحث عن لعبة أو كتاب أو فيلم…" autocomplete="off">
       <button class="chip" id="drawerBtn" type="button" aria-expanded="false" aria-controls="drawer">تصفية <b id="fcount"></b></button>
     </div>
     <div class="row tabs" id="tabs"></div>
@@ -272,7 +285,12 @@
     </div>
   </div>
 
-  <div id="sections"></div>
+  <div id="sections" tabindex="-1"></div>
+  <dialog id="film-dialog" aria-labelledby="film-dialog-title">
+    <div class="film-dialog-head"><h2 id="film-dialog-title"></h2><button class="ghost" id="film-close" type="button">إغلاق</button></div>
+    <div id="film-frame"></div>
+    <p class="film-facts">يعمل الفيديو من خلال مشغّل الناشر. قد تختلف الإتاحة بحسب البلد. <a id="film-source" target="_blank" rel="noopener noreferrer">افتح صفحة الناشر</a>.</p>
+  </dialog>
 
 
   <section id="libsec">
@@ -670,7 +688,7 @@ place();draw();timer=setInterval(tick,150);
       var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       var timer = setTimeout(function(){ done = true; if(ctl) ctl.abort(); reject(new Error('timeout')); }, ms);
       var options = ctl ? {signal: ctl.signal} : {};
-      if(url === 'data/live.json' || url === 'data/catalog.json') options.cache = 'no-cache';
+      if(url === 'data/live.json' || url === 'data/catalog.json' || url === 'data/films.json') options.cache = 'no-cache';
       fetch(url, options).then(function(r){
         if(!r.ok) throw new Error('HTTP '+r.status);
         return r.json();
@@ -734,6 +752,27 @@ place();draw();timer=setInterval(tick,150);
   }
 
   // ---------- المصادر اللي بتتحدّث لوحدها ----------
+  var filmGroups = [
+    ['eg','كلاسيكيات مصرية'], ['world','عالمية'], ['doc','وثائقيات'], ['anime','أنيمي']
+  ];
+  var filmPromise = null;
+  function getFilms(){
+    if(!filmPromise) filmPromise = fetchJSON('data/films.json').catch(function(error){filmPromise=null;throw error;});
+    return filmPromise;
+  }
+  var filmSources = filmGroups.map(function(group){
+    return {key:'films-'+group[0]+'-v1',section:group[1],kind:'film',note:'مشاهدة مجانية من الناشر',load:function(){
+      return getFilms().then(function(data){
+        return ((data && data.items) || []).filter(function(f){
+          return f && f.genre===group[1] && /^[A-Za-z0-9_-]{11}$/.test(f.id) && /^https:\/\//.test(f.rights_url);
+        }).map(function(f){
+          return {id:'film:'+f.id,videoId:f.id,filmGroup:group[0],kind:'film',type:'film-'+group[0],
+            title:f.title,sub:f.summary,year:f.year,duration:f.duration,publisher:f.publisher,rights:f.rights,
+            rightsUrl:f.rights_url,url:'https://www.youtube.com/watch?v='+f.id,tags:[f.genre,'مجاني',f.publisher,String(f.year)],published:Date.UTC(f.year,0,1)};
+        });
+      });
+    }};
+  });
   var SOURCES = [
     { key:'official-library-v2', section:'مكتبة الألعاب المجانية', note:'مصادر رسمية · الحجم للنسخة المذكورة في البطاقة', kind:'game',
       load:function(){ return fetchJSON('data/catalog.json').then(function(data){
@@ -867,7 +906,7 @@ place();draw();timer=setInterval(tick,150);
           return all;
         });
       } }
-  ];
+  ].concat(filmSources);
 
   // ---------- المميز ----------
   function renderFeatured(){
@@ -897,6 +936,7 @@ place();draw();timer=setInterval(tick,150);
   }
 
   function loadAll(force){
+    if(force) filmPromise=null;
     var jobs = [];
     SOURCES.forEach(function(src){
       if(!force){
@@ -934,6 +974,7 @@ place();draw();timer=setInterval(tick,150);
   var TABS = [
     {k:'all',  n:'الكل'},
     {k:'game', n:'ألعاب'},
+    {k:'film', n:'أفلام ومسلسلات'},
     {k:'book', n:'كتب'},
     {k:'product', n:'عروض'},
     {k:'soft', n:'برامج'},
@@ -951,6 +992,10 @@ place();draw();timer=setInterval(tick,150);
     {k:'giveaway',n:'هدية مجانية'},
     {k:'loot',    n:'مكافأة داخل اللعبة'},
     {k:'f2p',     n:'مجاني دائمًا'},
+    {k:'film-eg', n:'كلاسيكيات مصرية'},
+    {k:'film-world', n:'عالمية'},
+    {k:'film-doc', n:'وثائقيات'},
+    {k:'film-anime', n:'أنيمي'},
     {k:'book',    n:'كتب وروايات'},
     {k:'soft',    n:'برامج ودورات'},
     {k:'contest', n:'مسابقات برمجة'},
@@ -1008,6 +1053,7 @@ place();draw();timer=setInterval(tick,150);
   function match(it){
     if(state.tab === 'saved' || state.tab === 'archive'){ return true; }
     if(state.tab === 'game' && it.kind !== 'game') return false;
+    if(state.tab === 'film' && it.kind !== 'film') return false;
     if(state.tab === 'money' && it.kind !== 'money') return false;
     if(state.tab === 'book' && it.kind !== 'book') return false;
     if(state.tab === 'product' && it.kind !== 'product') return false;
@@ -1105,7 +1151,17 @@ place();draw();timer=setInterval(tick,150);
     if(!it.img) return false;
     return NSFW_RE.test(String(it.title || '') + ' ' + (it.tags || []).join(' '));
   }
+  function filmCard(it){
+    return '<article class="card film-card film-'+esc(it.filmGroup)+'">' +
+      '<div class="film-art"><span>'+esc(it.tags[0])+'</span><span class="film-icon" aria-hidden="true">▶</span></div>' +
+      '<div class="body"><h3 dir="auto">'+esc(it.title)+'</h3><p class="film-facts">سنة العرض: <bdi dir="ltr">'+esc(it.year)+'</bdi> · المدّة: <bdi>'+esc(it.duration)+'</bdi></p>' +
+      '<p class="film-summary" dir="auto">'+esc(it.sub)+'</p>' +
+      '<p class="film-facts">المصدر: <a href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer">'+esc(it.publisher)+'</a></p>' +
+      '<p class="film-facts">'+esc(it.rights)+' <a href="'+esc(it.rightsUrl)+'" target="_blank" rel="noopener noreferrer">بيان المصدر أو الرخصة</a></p>' +
+      '<button class="cta" type="button" data-watch="'+esc(it.videoId)+'">شاهد هنا</button></div></article>';
+  }
   function card(it, i){
+    if(it.kind === 'film' && it.videoId) return filmCard(it);
     var letter = esc(String(it.title).slice(0,1));
     var stored = '';
     if(!it.img || isNsfw(it)){
@@ -1151,10 +1207,13 @@ place();draw();timer=setInterval(tick,150);
     // شرائح
     chips($('tabs'), TABS, state.tab, function(k){
       if(k === 'lib'){ var lb = $('libsec'); if(lb && lb.scrollIntoView) lb.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+      if(k==='film'||state.tab==='film'){state.type='';state.plat='';}
       state.tab = k; render();
     });
     chips($('sorts'), SORTS, state.sort, function(k){ state.sort = k; render(); }, 'ترتيب');
-    chips($('types'), TYPES, state.type, function(k){ state.type = k; render(); }, 'النوع');
+    var types=state.tab==='film'?TYPES.filter(function(t){return !t.k||t.k.indexOf('film-')===0;}):TYPES;
+    chips($('types'), types, state.type, function(k){ state.type = k; render(); }, 'النوع');
+    $('platforms').hidden=state.tab==='film';
     chips($('platforms'), PLATS, state.plat, function(k){ state.plat = k; render(); }, 'المنصة');
     $('fcount').textContent = (state.type || state.plat) ? '•' : '';
 
@@ -1236,7 +1295,24 @@ place();draw();timer=setInterval(tick,150);
     var d = $('drawer'), open = d.classList.toggle('open');
     this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
-  $('refresh').addEventListener('click', function(){ loadAll(true); });
+  $('refresh').addEventListener('click', function(){ filmPromise=null; loadAll(true); });
+  $('jump-films').addEventListener('click', function(){
+    state.tab='film'; state.q=''; state.type=''; state.plat=''; $('q').value=''; render(); $('sections').scrollIntoView({block:'start'});
+  });
+  var filmDialog=$('film-dialog');
+  $('film-close').addEventListener('click',function(){filmDialog.close();});
+  filmDialog.addEventListener('close',function(){$('film-frame').replaceChildren();});
+  $('sections').addEventListener('click',function(e){
+    var trigger=e.target.closest('button[data-watch]'); if(!trigger) return;
+    var v=state.items.find(function(row){return row.videoId===trigger.dataset.watch;});
+    if(!v||!/^[A-Za-z0-9_-]{11}$/.test(v.videoId)) return;
+    if(!filmDialog.showModal){window.location.assign(v.url);return;}
+    $('film-dialog-title').textContent=v.title; $('film-source').href=v.url;
+    var frame=document.createElement('iframe'); frame.title=v.title; frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.allow='encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen=true;
+    frame.src='https://www.youtube-nocookie.com/embed/'+v.videoId;
+    $('film-frame').replaceChildren(frame); filmDialog.showModal();
+  });
   $('jump-games').addEventListener('click', function(){
     state.tab='game'; state.q=''; state.type=''; state.plat=''; $('q').value=''; render();
     var library=$('official-games'); if(library) library.scrollIntoView({block:'start'});
