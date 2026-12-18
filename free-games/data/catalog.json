@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-17",
+  "verified_on": "2026-12-18",
   "items": [
     {
       "id": "supertuxkart",
@@ -501,6 +501,159 @@
       "size": "127 MB",
       "variant": "Windows",
       "size_source": "https://dziff.itch.io/sacramento/purchase",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "luanti",
+      "title": "Luanti",
+      "genre": "بناء عوالم",
+      "description": [
+        "ابنِ عوالم من مكعبات مع لاعبين آخرين على خوادم مفتوحة.",
+        "يسمح المحرّك بإضافة ألعاب ووحدات يكتبها المجتمع، ويمكن اللعب منفردًا."
+      ],
+      "license": "LGPL-2.1 للكود؛ CC BY-SA للوسائط",
+      "license_url": "https://github.com/luanti-org/luanti",
+      "url": "https://github.com/luanti-org/luanti/releases/tag/5.18.1",
+      "size": "17.0 MB",
+      "variant": "Windows 64-bit",
+      "asset_url": "https://github.com/luanti-org/luanti/releases/download/5.18.1/luanti-5.18.1-win64.zip",
+      "size_source": "https://github.com/luanti-org/luanti/releases/tag/5.18.1",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "terasology",
+      "title": "Terasology",
+      "genre": "استكشاف وصناعة",
+      "description": [
+        "استكشف عالمًا مفتوحًا تُبنى تضاريسه أثناء اللعب، مع أنظمة صناعة وحِرَف.",
+        "صُمّم المحرّك ليقبل إضافات يكتبها اللاعبون ويغيّرون بها قواعد اللعب."
+      ],
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/MovingBlocks/Terasology/blob/develop/LICENSE",
+      "url": "https://github.com/MovingBlocks/Terasology/releases/tag/v5.4.0",
+      "size": "169.4 MB",
+      "variant": "Windows 64-bit",
+      "asset_url": "https://github.com/MovingBlocks/Terasology/releases/download/v5.4.0/TerasologyOmega.zip",
+      "size_source": "https://github.com/MovingBlocks/Terasology/releases/tag/v5.4.0",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "armagetronad",
+      "title": "Armagetron Advanced",
+      "genre": "سباقات",
+      "description": [
+        "قُد مركبة خفيفة في ممر ضوئي وحاول أن تحاصر خصومك بالجدران.",
+        "تعمل اللعبة على خوادم شبكية وتدعم اللعب الجماعي بأدوار مختلفة."
+      ],
+      "license": "GPL-2.0",
+      "license_url": "https://github.com/ArmagetronAD/armagetronad",
+      "url": "https://github.com/ArmagetronAd/armagetronad/releases/tag/v0.2.9.3.1",
+      "size": "2.8 MB",
+      "variant": "Windows",
+      "asset_url": "https://github.com/ArmagetronAd/armagetronad/releases/download/v0.2.9.3.1/armagetronad-0.2.9.3.1.win32.exe",
+      "size_source": "https://github.com/ArmagetronAd/armagetronad/releases/tag/v0.2.9.3.1",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "naev",
+      "title": "NAEV",
+      "genre": "فضاء واستكشاف",
+      "description": [
+        "قُد سفينة فضاء بين النجوم، وتاجر أو قاتل أو استكشف.",
+        "تعتمد الحملات على أحداث متغيّرة وحوارات مع شخصيات في الكون."
+      ],
+      "license": "GPL-3.0 للكود؛ تراخيص منفصلة للفنون",
+      "license_url": "https://github.com/naev/naev/blob/main/LICENSE",
+      "url": "https://github.com/naev/naev/releases/tag/v0.12.6",
+      "size": "456.1 MB",
+      "variant": "Windows 64-bit",
+      "asset_url": "https://github.com/naev/naev/releases/download/v0.12.6/naev-0.12.6-win64.exe",
+      "size_source": "https://github.com/naev/naev/releases/tag/v0.12.6",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "cdogs-sdl",
+      "title": "C-Dogs SDL",
+      "genre": "أكشن",
+      "description": [
+        "اختر مهمة وأسلحة، ثم نفّذ العملية بمفردك أو مع أصدقائك على الشاشة نفسها.",
+        "تدعم اللعبة حملات وأطوارًا مختلفة، وتسمح بتعديل المهام."
+      ],
+      "license": "GPL-2.0",
+      "license_url": "https://github.com/cxong/cdogs-sdl",
+      "url": "https://github.com/cxong/cdogs-sdl/releases/tag/2.5.0",
+      "size": "32.5 MB",
+      "variant": "Windows 32-bit",
+      "asset_url": "https://github.com/cxong/cdogs-sdl/releases/download/2.5.0/C-Dogs.SDL-2.5.0-win32.zip",
+      "size_source": "https://github.com/cxong/cdogs-sdl/releases/tag/2.5.0",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "xonotic",
+      "title": "Xonotic",
+      "genre": "تصويب",
+      "description": [
+        "لعبة تصويب سريعة الحركة تعتمد على الحركة والقفز وتغيير الأسلحة.",
+        "تعمل على خوادم مفتوحة وتدعم اللعب الجماعي بأطوار متعددة."
+      ],
+      "license": "GPL-2.0-or-later للكود؛ CC BY-SA 3.0 للوسائط",
+      "license_url": "https://xonotic.org/",
+      "url": "https://xonotic.org/download/",
+      "size": "1.18 GB",
+      "variant": "Windows، أرشيف ZIP",
+      "asset_url": "https://dl.xonotic.org/xonotic-0.8.6.zip",
+      "size_source": "https://dl.xonotic.org/xonotic-0.8.6.zip",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "hedgewars",
+      "title": "Hedgewars",
+      "genre": "استراتيجية بالأدوار",
+      "description": [
+        "قُد فريقًا من القنافذ في معركة بالمدافع والقنابل على أرض متغيّرة.",
+        "تعتمد على الأدوار وتسمح باللعب مع أصدقائك على الجهاز نفسه أو شبكيًا."
+      ],
+      "license": "GPL-2.0 للكود؛ تراخيص منفصلة للوسائط",
+      "license_url": "https://www.hedgewars.org/",
+      "url": "https://www.hedgewars.org/download.html",
+      "size": "169.3 MB",
+      "variant": "Windows، ملف تثبيت",
+      "asset_url": "https://www.hedgewars.org/download/releases/Hedgewars-1.0.0.exe",
+      "size_source": "https://www.hedgewars.org/download/releases/Hedgewars-1.0.0.exe",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "bzflag",
+      "title": "BZFlag",
+      "genre": "دبابات جماعية",
+      "description": [
+        "قُد دبابة في ساحة معركة ثلاثية الأبعاد، واجمع الرايات مع فريقك.",
+        "تعمل اللعبة على خوادم شبكية، وتسمح بتعديل قواعد الساحة."
+      ],
+      "license": "LGPL-2.1",
+      "license_url": "https://www.bzflag.org/",
+      "url": "https://www.bzflag.org/downloads/",
+      "size": "23.2 MB",
+      "variant": "Windows، ملف تثبيت",
+      "asset_url": "https://download.bzflag.org/bzflag/windows/2.4.32/bzflag-2.4.32.exe",
+      "size_source": "https://download.bzflag.org/bzflag/windows/2.4.32/bzflag-2.4.32.exe",
+      "cover": "original-abstract"
+    },
+    {
+      "id": "megaglest",
+      "title": "MegaGlest",
+      "genre": "استراتيجية وقت حقيقي",
+      "description": [
+        "ابنِ قاعدة، واجمع الموارد، وقُد جيشًا في معارك وقت حقيقي.",
+        "تتيح اللعبة اختيار حضارات مختلفة واللعب الجماعي على الشبكة."
+      ],
+      "license": "GPL-3.0 للكود؛ CC BY-SA 3.0 للوسائط",
+      "license_url": "https://megaglest.org/",
+      "url": "https://github.com/MegaGlest/megaglest-source/releases/tag/3.13.0",
+      "size": "246.3 MB",
+      "variant": "Windows 64-bit",
+      "asset_url": "https://github.com/MegaGlest/megaglest-source/releases/download/3.13.0/MegaGlest-Installer-3.13.0_windows_64bit.exe",
+      "size_source": "https://megaglest.org/download",
       "cover": "original-abstract"
     }
   ]
