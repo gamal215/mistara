@@ -4,188 +4,419 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أفلام اتمنعت · كتالوج تاريخي</title>
-<meta name="description" content="كتالوج تاريخي لأفلام مصرية وعربية مُنعت من العرض أو حُذفت أو سُحبت: سبب المنع، ومصيره بعد ذلك، ومكان مشاهدته قانونيًا إن كان متاحًا.">
+<meta name="description" content="كتالوج تاريخي لأربعين فيلمًا مصريًا وعربيًا وعالميًا مُنعت من العرض أو حُذفت أو سُحبت، ومشاريع لم تكتمل.">
 <style>
 :root{--bg:#0c1417;--card:#121e22;--line:#22343a;--text:#e9f4f2;--muted:#93a8ab;--accent:#8ee2cf}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 "Segoe UI",Tahoma,system-ui,sans-serif;padding:0 0 48px}
 .wrap{max-width:820px;margin:0 auto;padding:0 14px}
-header{padding:30px 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}
-h1{font-size:1.55rem;margin:0 0 8px;line-height:1.4}
-h1 span{color:var(--accent)}
-.lead{color:var(--muted);font-size:14.5px;margin:0 0 10px}
-.notice{background:#152327;border:1px solid var(--line);border-right:3px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:13.5px;color:#cfe4e0;margin:14px 0 0}
+nav.top{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+nav.top a{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:5px 10px}
+nav.top a.on{color:#0c1417;background:var(--accent);border-color:var(--accent);font-weight:700}
+header{padding:18px 0 14px}
+h1{font-size:1.5rem;margin:0 0 8px;line-height:1.4}h1 span{color:var(--accent)}
+.lead{color:var(--muted);font-size:14px;margin:0 0 10px}
+.notice{background:#152327;border:1px solid var(--line);border-right:3px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:13px;color:#cfe4e0;margin:12px 0 0}
 .notice b{color:var(--accent)}
-.count{color:var(--muted);font-size:13px;margin:14px 0 0}
+.tools{position:sticky;top:0;z-index:5;background:#0c1417f2;backdrop-filter:blur(6px);padding:10px 0;border-bottom:1px solid var(--line);margin:12px 0 6px;display:grid;gap:8px}
+.tools input,.tools select{width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;font-size:13px}
+.tools .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.count{color:var(--muted);font-size:12.5px;margin:6px 0 14px}
+h2.sec{font-size:1.15rem;margin:26px 0 6px;color:#fff}
+h2.sec small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:3px}
 .film{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
 .head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
 .num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--muted)}
-.head h3{margin:0;font-size:1.1rem;line-height:1.4}
+.head h3{margin:0;font-size:1.08rem;line-height:1.4}
 .meta{margin:2px 0 0;color:var(--muted);font-size:12.5px}
 .tag{margin-inline-start:auto;background:#1d3330;color:#a9e8d9;border:1px solid #2f514a;border-radius:999px;padding:2px 10px;font-size:11.5px;white-space:nowrap}
-.block{margin:12px 0 0}
-.block h4{margin:0 0 3px;font-size:12.5px;color:var(--accent);font-weight:600;letter-spacing:.2px}
+.tag.warn{background:#33241f;color:#f0c3b3;border-color:#5a3a2f}
+.block{margin:12px 0 0}.block h4{margin:0 0 3px;font-size:12.5px;color:var(--accent);font-weight:600}
 .block p{margin:0;font-size:14px;color:#dbe9e7}
 a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
-.where{font-weight:600}
-.none{color:#e0b3a8}
-details{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
-summary{cursor:pointer;color:#a9c3c0}
-.src{margin:8px 0 0;padding-inline-start:18px}
-.src li{margin:0 0 5px;line-height:1.6}
+.where{font-weight:600}.none{color:#e0b3a8}
+details{margin:12px 0 0;font-size:12.5px;color:var(--muted)}summary{cursor:pointer;color:#a9c3c0}
+.src{margin:8px 0 0;padding-inline-start:18px}.src li{margin:0 0 5px;line-height:1.6}
+.empty{color:var(--muted);font-size:14px;padding:18px 0}
 footer{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12.5px;text-align:center}
 @media(max-width:380px){.head h3{font-size:1rem}.film{padding:13px}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="top">
+    <a href="./">المجاني</a>
+    <a href="./#official-games">ألعاب مجانية</a>
+    <a href="./#films-anchor">أفلام ومسلسلات مجانية</a>
+    <a class="on" href="banned-films.html">أفلام ممنوعة</a>
+  </nav>
   <header>
     <h1>أفلام <span>اتمنعت</span></h1>
-    <p class="lead">كتالوج تاريخي لأفلام مصرية وعربية مُنعت من العرض، أو حُذفت منها مشاهد، أو سُحبت من دور السينما. لكل فيلم: سنة العرض، والمخرج، وسبب المنع، ومصيره بعد ذلك، ومكان مشاهدته قانونيًا إن كان متاحًا.</p>
+    <p class="lead">كتالوج تاريخي لأفلام مصرية وعربية وعالمية مُنعت من العرض، أو حُذفت منها مشاهد، أو سُحبت من دور السينما، ومعه مشاريع لم تكتمل. لكل فيلم: سنة العرض، والمخرج، وسبب المنع، ومصيره بعد ذلك، ومكان مشاهدته قانونيًا إن كان متاحًا.</p>
     <p class="notice"><b>هذه الصفحة تاريخ وحكايات، وليست مكتبة أفلام.</b> لا توجد لدينا نسخ من أي فيلم، ولا روابط تحميل، ولا روابط بث غير مرخّص. وحين لا يتوفر مصدر قانوني، نذكرها صريحة: <b>غير متاح قانونيًا</b>. أسباب المنع منقولة من المصادر المذكورة أسفل كل فيلم.</p>
-    <p class="count">20 فيلمًا · آخر مراجعة للمصادر: 18 ديسمبر 2026</p>
   </header>
-    <article class="film" id="lashin">
+  <div class="tools">
+    <input id="q" type="search" placeholder="ابحث باسم الفيلم أو المخرج…" autocomplete="off" aria-label="بحث">
+    <div class="row2">
+      <select id="fy" aria-label="السنة"><option value="">كل السنوات</option><option value="1930">1930–1939</option><option value="1950">1950–1959</option><option value="1960">1960–1969</option><option value="1970">1970–1979</option><option value="1980">1980–1989</option><option value="1990">1990–1999</option><option value="2000">2000–2009</option><option value="2010">2010–2019</option><option value="2020">2020–2029</option></select>
+      <select id="fc" aria-label="البلد"><option value="">كل البلدان</option><option value="إيطاليا">إيطاليا</option><option value="الجزائر">الجزائر</option><option value="المغرب">المغرب</option><option value="الولايات المتحدة">الولايات المتحدة</option><option value="بريطانيا">بريطانيا</option><option value="بلدان عربية عدّة">بلدان عربية عدّة</option><option value="تشيلي">تشيلي</option><option value="جنوب أفريقيا">جنوب أفريقيا</option><option value="فرنسا">فرنسا</option><option value="لبنان">لبنان</option><option value="مصر">مصر</option><option value="مصر والاتحاد السوفيتي">مصر والاتحاد السوفيتي</option></select>
+    </div>
+    <select id="fr" aria-label="نوع السبب"><option value="">كل أنواع الأسباب</option><option value="سياسي">سياسي</option><option value="ديني">ديني</option><option value="أخلاقي">أخلاقي</option><option value="إداري">إداري أو قضائي</option></select>
+  </div>
+  <p class="count" id="count"></p>
+  <h2 class="sec">أفلام مُنعت أو حُذفت أو سُحبت <small>أربعون فيلمًا، مرتبة من الأقدم إلى الأحدث</small></h2>
+  <div id="list">
+    <article class="film" id="lashin" data-year="1938" data-country="مصر" data-reason="سياسي" data-text="لاشين فريتز كرامب رأت سلطات العهد الملكي أن ثورة الناس على الحاكم في الفيلم تحمل إساءة إلى الملكية، فرفعت العمل من دور العرض بعد بدء عرضه. أُعيد عرضه بعد تغيير النهاية بحيث لا يُخلع الحاكم في النسخة المسموح بها.">
       <div class="head"><span class="num">1</span><div><h3>لاشين</h3><p class="meta">1938 · إخراج فريتز كرامب · مصر</p></div><span class="tag">سحب من دور العرض</span></div>
       <div class="block"><h4>سبب المنع</h4><p>رأت سلطات العهد الملكي أن ثورة الناس على الحاكم في الفيلم تحمل إساءة إلى الملكية، فرفعت العمل من دور العرض بعد بدء عرضه.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>أُعيد عرضه بعد تغيير النهاية بحيث لا يُخلع الحاكم في النسخة المسموح بها.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.aljazeera.net/arts/2021/10/29/%d9%85%d9%85%d9%86%d9%88%d8%b9%d8%a9-%d9%85%d9%86-%d8%a7%d9%84%d8%b9%d8%b1%d8%b6-%d8%a3%d8%b4%d9%87%d8%b1-10-%d8%a3%d9%81%d9%84%d8%a7%d9%85-%d9%88%d9%82%d8%b9%d8%aa-%d8%aa%d8%ad%d8%aa" target="_blank" rel="noopener noreferrer">مُنعت من العرض.. أشهر 10 أفلام مصرية وقعت تحت نيران السياسيين والإعلاميين | فن | الجزيرة نت</a></li><li><a href="https://www.masrawy.com/arts/cinema/details/2017/7/11/1118345/%D8%A3%D9%81%D9%84%D8%A7%D9%85-%D9%85-%D9%86%D8%B9%D8%AA-%D9%85%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%B6-%D8%A8%D9%8A%D9%86%D9%87%D8%A7-%D8%B9%D9%85%D9%84-%D8%B0%D9%87%D8%A8-%D9%88%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D8%B4%D9%85%D8%B3-" target="_blank" rel="noopener noreferrer">أفلام مُنعت من العرض.. بينها عمل ذهب &quot;وراء الشمس&quot; | مصراوي</a></li><li><a href="https://www.almasryalyoum.com/news/details/206923" target="_blank" rel="noopener noreferrer">لاشين والنيل والسلطان | المصري اليوم</a></li></ul></details>
     </article>
-    <article class="film" id="mismar">
+    <article class="film" id="mismar" data-year="1952" data-country="مصر" data-reason="سياسي" data-text="مسمار جحا إبراهيم عمارة اعترضت الرقابة على الإشارات السياسية التي قرأتها على أنها تمسّ الملك فاروق، فأوقفت الترخيص في البداية. أُفرج عن الفيلم بعد نقاش بين صُنّاعه وإدارة المطبوعات، ووصل إلى دور العرض في سنة إنتاجه.">
       <div class="head"><span class="num">2</span><div><h3>مسمار جحا</h3><p class="meta">1952 · إخراج إبراهيم عمارة · مصر</p></div><span class="tag">منع سابق للعرض</span></div>
       <div class="block"><h4>سبب المنع</h4><p>اعترضت الرقابة على الإشارات السياسية التي قرأتها على أنها تمسّ الملك فاروق، فأوقفت الترخيص في البداية.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>أُفرج عن الفيلم بعد نقاش بين صُنّاعه وإدارة المطبوعات، ووصل إلى دور العرض في سنة إنتاجه.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://elcinema.com/work/1004932/marginal" target="_blank" rel="noopener noreferrer">هوامش: فيلم - مسمار جحا - 1952</a></li><li><a href="https://www.alarabiya.net/culture-and-art/2016/09/07/%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%89-%D8%A3%D8%A8%D8%B1%D8%B2-9-%D8%A3%D9%81%D9%84%D8%A7%D9%85-%D9%85%D9%86%D8%B9%D8%AA-%D9%85%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%B6-%D8%A8%D8%A7%D9%84%D8%B3%D9%8A%D9%86%D9%85%D8%A7-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-" target="_blank" rel="noopener noreferrer">تعرف على أبرز 9 أفلام منعت من العرض بالسينما المصرية</a></li></ul></details>
     </article>
-    <article class="film" id="mustafa">
+    <article class="film" id="mustafa" data-year="1952" data-country="مصر" data-reason="سياسي" data-text="مصطفى كامل أحمد بدرخان مُنعت سيرة الزعيم الوطني في العهد الملكي. تربط الدراسات التي ينقلها المصدر المنع بموضوع مقاومة الاحتلال البريطاني والمخاوف السياسية المحيطة به. أُجيز الفيلم بعد ثورة يوليو، وعُرض للجمهور في 14 ديسمبر 1952.">
       <div class="head"><span class="num">3</span><div><h3>مصطفى كامل</h3><p class="meta">1952 · إخراج أحمد بدرخان · مصر</p></div><span class="tag">منع سابق للعرض</span></div>
       <div class="block"><h4>سبب المنع</h4><p>مُنعت سيرة الزعيم الوطني في العهد الملكي. تربط الدراسات التي ينقلها المصدر المنع بموضوع مقاومة الاحتلال البريطاني والمخاوف السياسية المحيطة به.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>أُجيز الفيلم بعد ثورة يوليو، وعُرض للجمهور في 14 ديسمبر 1952.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.youm7.com/story/2020/12/14/%D8%B3%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D8%B4%D8%AD%D8%A7%D8%AA-%D9%8A%D9%83%D8%AA%D8%A8-%D8%B0%D8%A7%D8%AA-%D9%8A%D9%88%D9%85-14-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-1952-%D8%B9%D8%B1%D8%B6-%D9%81%D9%8A%D9%84%D9%85/5111534" target="_blank" rel="noopener noreferrer">سعيد الشحات يكتب.. ذات يوم 14 ديسمبر 1952.. عرض فيلم «مصطفى كامل» بعد منعه فى العهد الملكى.. و«عبدالناصر» يشاهده ويخاف على الزعيم الوطنى من الموت - اليوم السابع</a></li></ul></details>
     </article>
-    <article class="film" id="sheikh">
+    <article class="film" id="sheikh" data-year="1954" data-country="مصر" data-reason="ديني" data-text="الشيخ حسن (ليلة القدر) حسين صدقي واجه الفيلم اعتراضات دينية على قصة زواج شيخ مسلم من امرأة مسيحية. تذكر الصحافة أن العرض أُوقف بعد هذه الاعتراضات. حمل العمل عنوان «ليلة القدر» في عرضه الأول، ثم ظهر بعنوان «الشيخ حسن». وتختلف الروايات في تواريخ المنع والإجازة؛ سنة 1954 هي سنة العرض المسجّلة في فهارس الفيلم.">
       <div class="head"><span class="num">4</span><div><h3>الشيخ حسن (ليلة القدر)</h3><p class="meta">1954 · إخراج حسين صدقي · مصر</p></div><span class="tag">سحب من دور العرض</span></div>
       <div class="block"><h4>سبب المنع</h4><p>واجه الفيلم اعتراضات دينية على قصة زواج شيخ مسلم من امرأة مسيحية. تذكر الصحافة أن العرض أُوقف بعد هذه الاعتراضات.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>حمل العمل عنوان «ليلة القدر» في عرضه الأول، ثم ظهر بعنوان «الشيخ حسن». وتختلف الروايات في تواريخ المنع والإجازة؛ سنة 1954 هي سنة العرض المسجّلة في فهارس الفيلم.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.youm7.com/story/2014/10/10/%D8%B9%D8%B7%D8%B1-%D8%A7%D9%84%D8%A3%D8%AD%D8%A8%D8%A7%D8%A8-%D8%B9%D9%8F%D8%B1%D8%B6-%D8%A3%D9%88%D9%84%D8%A7-%D8%A8%D8%A7%D8%B3%D9%85-%C2%AB%D9%84%D9%8A%D9%84%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D8%B1%C2%BB%D9%81%D8%A7%D8%AD%D8%AA%D8%AC-%D8%B9%D9%84%D9%8A%D9%87-%D8%A8%D8%B9%D8%B6-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D9%85%D9%8A%D9%86/1899394" target="_blank" rel="noopener noreferrer">عطر الأحباب..عُرض أولا باسم «ليلة القدر»فاحتج عليه بعض المسلمين والمسيحيين منذ 62 سنة!.«الشيخ حسن»..أجرأ فيلم فى تـــــــــــــاريخ السينما المصرية.. محمد نجيب يأمر برفعه من دور العـرض بسبب الاعتراضات - اليوم السابع</a></li><li><a href="https://www.aljazeera.net/arts/2021/10/29/%d9%85%d9%85%d9%86%d9%88%d8%b9%d8%a9-%d9%85%d9%86-%d8%a7%d9%84%d8%b9%d8%b1%d8%b6-%d8%a3%d8%b4%d9%87%d8%b1-10-%d8%a3%d9%81%d9%84%d8%a7%d9%85-%d9%88%d9%82%d8%b9%d8%aa-%d8%aa%d8%ad%d8%aa" target="_blank" rel="noopener noreferrer">مُنعت من العرض.. أشهر 10 أفلام مصرية وقعت تحت نيران السياسيين والإعلاميين | فن | الجزيرة نت</a></li><li><a href="https://www.alarabiya.net/culture-and-art/2016/09/07/%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%89-%D8%A3%D8%A8%D8%B1%D8%B2-9-%D8%A3%D9%81%D9%84%D8%A7%D9%85-%D9%85%D9%86%D8%B9%D8%AA-%D9%85%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%B6-%D8%A8%D8%A7%D9%84%D8%B3%D9%8A%D9%86%D9%85%D8%A7-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-" target="_blank" rel="noopener noreferrer">تعرف على أبرز 9 أفلام منعت من العرض بالسينما المصرية</a></li></ul></details>
     </article>
-    <article class="film" id="allah">
+    <article class="film" id="allah" data-year="1955" data-country="مصر" data-reason="سياسي" data-text="الله معنا أحمد بدرخان اعترضت السلطات على معالجة أحداث الضبّاط الأحرار وتسلسل الحكم بعد يوليو، ومنها حضور شخصية محمد نجيب في النسخة الأولى. سُمح بعرض الفيلم عام 1955 بعد تعديلات. لا ننسب قرار كل حذف إلى جهة بعينها، لأن روايات الكواليس ليست متطابقة.">
       <div class="head"><span class="num">5</span><div><h3>الله معنا</h3><p class="meta">1955 · إخراج أحمد بدرخان · مصر</p></div><span class="tag">تعليق عرض وتعديلات</span></div>
       <div class="block"><h4>سبب المنع</h4><p>اعترضت السلطات على معالجة أحداث الضبّاط الأحرار وتسلسل الحكم بعد يوليو، ومنها حضور شخصية محمد نجيب في النسخة الأولى.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>سُمح بعرض الفيلم عام 1955 بعد تعديلات. لا ننسب قرار كل حذف إلى جهة بعينها، لأن روايات الكواليس ليست متطابقة.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.masrawy.com/arts/cinema/details/2017/7/11/1118345/%D8%A3%D9%81%D9%84%D8%A7%D9%85-%D9%85-%D9%86%D8%B9%D8%AA-%D9%85%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%B6-%D8%A8%D9%8A%D9%86%D9%87%D8%A7-%D8%B9%D9%85%D9%84-%D8%B0%D9%87%D8%A8-%D9%88%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D8%B4%D9%85%D8%B3-" target="_blank" rel="noopener noreferrer">أفلام مُنعت من العرض.. بينها عمل ذهب &quot;وراء الشمس&quot; | مصراوي</a></li><li><a href="https://www.madamasr.com/en/2016/12/17/feature/culture/a-brief-history-of-film-censorship-in-egypt/" target="_blank" rel="noopener noreferrer">A brief history of film censorship in Egypt</a></li></ul></details>
     </article>
-    <article class="film" id="nile">
+    <article class="film" id="nile" data-year="1968" data-country="مصر والاتحاد السوفيتي" data-reason="سياسي" data-text="الناس والنيل (النسخة الأولى) يوسف شاهين لم يُجز الشريكان المصري والسوفيتي النسخة الأولى من الإنتاج المشترك عن بناء السد العالي. اختلفت رؤيتهما الرسمية عن تركيز شاهين على تجارب العاملين وتفاصيل حياتهم. أخرج شاهين نسخة أخرى باسم «النيل والحياة». واستعاد أرشيف الفيلم الأصلي حضوره لاحقًا، ومنها عرض النسخة المرمّمة في مهرجان القاهرة السينمائي.">
       <div class="head"><span class="num">6</span><div><h3>الناس والنيل (النسخة الأولى)</h3><p class="meta">1968 · إخراج يوسف شاهين · مصر والاتحاد السوفيتي</p></div><span class="tag">حجب النسخة الأولى</span></div>
       <div class="block"><h4>سبب المنع</h4><p>لم يُجز الشريكان المصري والسوفيتي النسخة الأولى من الإنتاج المشترك عن بناء السد العالي. اختلفت رؤيتهما الرسمية عن تركيز شاهين على تجارب العاملين وتفاصيل حياتهم.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>أخرج شاهين نسخة أخرى باسم «النيل والحياة». واستعاد أرشيف الفيلم الأصلي حضوره لاحقًا، ومنها عرض النسخة المرمّمة في مهرجان القاهرة السينمائي.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://misrinternationalfilms.com/media_content/el-nass-wal-nile-people-and-the-nile" target="_blank" rel="noopener noreferrer">Single Media | MIF Site</a></li><li><a href="https://www.bu.edu/wll/ala-younis/" target="_blank" rel="noopener noreferrer">Counterfactual Models in a UAR–USSR Film on The High Dam | World Languages &amp; Literatures</a></li><li><a href="https://www.ciff.org.eg/ar/program/films/the-people-and-the-nile-2" target="_blank" rel="noopener noreferrer">الناس والنيل — مهرجان القاهرة السينمائي الدولي</a></li><li><a href="https://lbraly.com/archives/48071" target="_blank" rel="noopener noreferrer">«الناس والنيل».. كواليس حكاية سينمائية أعادها يوسف شاهين إلى الشاشة في مهرجان القاهرة السينمائي - ليبرالي</a></li></ul></details>
     </article>
-    <article class="film" id="sparrow">
+    <article class="film" id="sparrow" data-year="1972" data-country="مصر" data-reason="سياسي" data-text="العصفور يوسف شاهين منعت الرقابة عرضه بسبب نقده للفساد والقيادة السياسية في سياق هزيمة 1967. تشير بعض برامج العروض الدولية إلى الفيلم بسنة 1973. عُرض خارج مصر، ومن ذلك عرض في لبنان، ثم سمحت الرقابة بعرضه في مصر بعد حرب أكتوبر.">
       <div class="head"><span class="num">7</span><div><h3>العصفور</h3><p class="meta">1972 · إخراج يوسف شاهين · مصر</p></div><span class="tag">منع مؤقت</span></div>
       <div class="block"><h4>سبب المنع</h4><p>منعت الرقابة عرضه بسبب نقده للفساد والقيادة السياسية في سياق هزيمة 1967. تشير بعض برامج العروض الدولية إلى الفيلم بسنة 1973.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>عُرض خارج مصر، ومن ذلك عرض في لبنان، ثم سمحت الرقابة بعرضه في مصر بعد حرب أكتوبر.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.madamasr.com/en/2016/12/17/feature/culture/a-brief-history-of-film-censorship-in-egypt/" target="_blank" rel="noopener noreferrer">A brief history of film censorship in Egypt</a></li><li><a href="https://bfidatadigipres.github.io/drama%20and%20desire%3Cbr%3E%20the%20films%20of%20youssef%20chahine/2023/07/10/sparrow/" target="_blank" rel="noopener noreferrer">The Sparrow - BFI Southbank Programme Notes</a></li><li><a href="https://misrinternationalfilms.com/ar/media_content/al-asfour-the-sparrow" target="_blank" rel="noopener noreferrer">Single Media | MIF Site</a></li><li><a href="https://www.aljazeera.net/arts/2022/1/25/%d8%a8%d8%aa%d9%87%d9%85%d8%a9-%d8%a7%d9%84%d8%a5%d8%b3%d8%a7%d8%a1%d8%a9-%d9%84%d8%b3%d9%85%d8%b9%d8%a9-%d9%85%d8%b5%d8%b1-%d8%a3%d8%b2%d9%85%d8%a7%d8%aa-%d9%8a%d9%88%d8%b3%d9%81" target="_blank" rel="noopener noreferrer">بتهمة &quot;الإساءة لسمعة مصر&quot;.. أزمات يوسف شاهين مع الرقابة | فن | الجزيرة نت</a></li></ul></details>
     </article>
-    <article class="film" id="dawn">
+    <article class="film" id="dawn" data-year="1973" data-country="مصر" data-reason="سياسي" data-text="زائر الفجر ممدوح شكري سُحب الفيلم بعد أسبوع من عرضه التجاري، على خلفية تناوله الاعتقالات السياسية والفساد. انتهى تصويره في 1972، وبدأ عرضه التجاري في 1973. سمحت الرقابة بإعادة عرضه عام 1975 بعد حذف عدد من المشاهد، ولم تكن نسخة العرض هي النسخة الأصلية الكاملة.">
       <div class="head"><span class="num">8</span><div><h3>زائر الفجر</h3><p class="meta">1973 · إخراج ممدوح شكري · مصر</p></div><span class="tag">سحب من دور العرض</span></div>
       <div class="block"><h4>سبب المنع</h4><p>سُحب الفيلم بعد أسبوع من عرضه التجاري، على خلفية تناوله الاعتقالات السياسية والفساد. انتهى تصويره في 1972، وبدأ عرضه التجاري في 1973.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>سمحت الرقابة بإعادة عرضه عام 1975 بعد حذف عدد من المشاهد، ولم تكن نسخة العرض هي النسخة الأصلية الكاملة.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.alaraby.com/news/%D9%85%D8%A7%D8%AA-%D9%85%D8%AE%D8%B1%D8%AC%D9%87-%D8%A8%D8%B9%D8%AF-%D9%85%D9%86%D8%B9%D9%87-%D9%88%D8%A3%D9%81%D9%84%D8%B3%D8%AA-%D9%85%D9%86%D8%AA%D8%AC%D8%AA%D9%87-%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D8%AD%D8%B8%D8%B1-%D9%81%D9%8A%D9%84%D9%85-%D8%B2%D8%A7%D8%A6%D8%B1-%D8%A7%D9%84%D9%81%D8%AC%D8%B1-%D9%88%D9%85%D8%A7-%D8%B9%D9%84%D8%A7%D9%82%D8%AA%D9%87-%D8%A8%D9%87%D8%B2%D9%8A%D9%85%D8%A9-1967" target="_blank" rel="noopener noreferrer">مات مخرجه بعد منعه وأفلست منتجته.. لماذا حُظر فيلم &quot;زائر الفجر&quot;؟ وما علاقته بهزيمة 1967؟ | التلفزيون العربي</a></li><li><a href="https://www.aljazeera.net/arts/2021/10/29/%d9%85%d9%85%d9%86%d9%88%d8%b9%d8%a9-%d9%85%d9%86-%d8%a7%d9%84%d8%b9%d8%b1%d8%b6-%d8%a3%d8%b4%d9%87%d8%b1-10-%d8%a3%d9%81%d9%84%d8%a7%d9%85-%d9%88%d9%82%d8%b9%d8%aa-%d8%aa%d8%ad%d8%aa" target="_blank" rel="noopener noreferrer">مُنعت من العرض.. أشهر 10 أفلام مصرية وقعت تحت نيران السياسيين والإعلاميين | فن | الجزيرة نت</a></li><li><a href="https://www.madamasr.com/en/2016/12/17/feature/culture/a-brief-history-of-film-censorship-in-egypt/" target="_blank" rel="noopener noreferrer">A brief history of film censorship in Egypt</a></li></ul></details>
     </article>
-    <article class="film" id="guilty">
+    <article class="film" id="guilty" data-year="1976" data-country="مصر" data-reason="سياسي" data-text="المذنبون سعيد مرزوق تعرض الفيلم لحذف متكرر خلال عرضه التجاري. أُحيل عدد من موظفي الرقابة إلى التحقيق بعد السماح بعرضه، على الرغم من حصوله على جائزة من وزارة الثقافة. استمرّ تداول نسخ خضعت لتعديلات رقابية. هذه حالة حذف أثناء العرض، لا دليل هنا على منع شامل لكل نسخه.">
       <div class="head"><span class="num">9</span><div><h3>المذنبون</h3><p class="meta">1976 · إخراج سعيد مرزوق · مصر</p></div><span class="tag">حذف أثناء العرض</span></div>
       <div class="block"><h4>سبب المنع</h4><p>تعرض الفيلم لحذف متكرر خلال عرضه التجاري. أُحيل عدد من موظفي الرقابة إلى التحقيق بعد السماح بعرضه، على الرغم من حصوله على جائزة من وزارة الثقافة.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>استمرّ تداول نسخ خضعت لتعديلات رقابية. هذه حالة حذف أثناء العرض، لا دليل هنا على منع شامل لكل نسخه.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.madamasr.com/en/2016/12/17/feature/culture/a-brief-history-of-film-censorship-in-egypt/" target="_blank" rel="noopener noreferrer">A brief history of film censorship in Egypt</a></li></ul></details>
     </article>
-    <article class="film" id="khamsa">
+    <article class="film" id="khamsa" data-year="1983" data-country="مصر" data-reason="سياسي" data-text="خمسة باب نادر جلال أوقف وزير الثقافة عرض الفيلم بعد نحو أسبوع من بدايته. وتذكر بطلته نادية الجندي أن مبرّر القرار كان الإضرار بصورة مصر. عاد الفيلم إلى دور العرض بعد نزاع استمرّ سنوات. يذكر تقرير «اليوم السابع» أن التوقف دام ثماني سنوات.">
       <div class="head"><span class="num">10</span><div><h3>خمسة باب</h3><p class="meta">1983 · إخراج نادر جلال · مصر</p></div><span class="tag">سحب من دور العرض</span></div>
       <div class="block"><h4>سبب المنع</h4><p>أوقف وزير الثقافة عرض الفيلم بعد نحو أسبوع من بدايته. وتذكر بطلته نادية الجندي أن مبرّر القرار كان الإضرار بصورة مصر.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>عاد الفيلم إلى دور العرض بعد نزاع استمرّ سنوات. يذكر تقرير «اليوم السابع» أن التوقف دام ثماني سنوات.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.youm7.com/story/2023/8/8/40-%D8%B9%D8%A7%D9%85%D9%8B%D8%A7-%D8%B9%D9%84%D9%89-%D9%81%D9%8A%D9%84%D9%85-%D8%AE%D9%85%D8%B3%D8%A9-%D8%A8%D8%A7%D8%A8-%D9%88%D9%82%D8%B5%D8%A9-%D8%B9%D8%B1%D8%B6%D9%87-%D8%A8%D8%B9%D8%AF-%D8%AA%D9%88%D9%82%D9%81/6264908" target="_blank" rel="noopener noreferrer">40 عامًا على فيلم &quot;خمسة باب&quot; وقصة عرضه بعد توقف 8 سنوات - اليوم السابع</a></li><li><a href="https://www.madamasr.com/en/2016/12/17/feature/culture/a-brief-history-of-film-censorship-in-egypt/" target="_blank" rel="noopener noreferrer">A brief history of film censorship in Egypt</a></li></ul></details>
     </article>
-    <article class="film" id="darb">
+    <article class="film" id="darb" data-year="1983" data-country="مصر" data-reason="أخلاقي" data-text="درب الهوى حسام الدين مصطفى سُحب ترخيص العرض بقرار وزاري بعد أسابيع من نزوله، وسط اعتراضات على تصوير شخصيات من عالم البغاء. تذكر التغطية أنه مُنع نحو ثماني سنوات قبل عودته للعرض، وليس فيلمًا مفقودًا.">
       <div class="head"><span class="num">11</span><div><h3>درب الهوى</h3><p class="meta">1983 · إخراج حسام الدين مصطفى · مصر</p></div><span class="tag">سحب الترخيص</span></div>
       <div class="block"><h4>سبب المنع</h4><p>سُحب ترخيص العرض بقرار وزاري بعد أسابيع من نزوله، وسط اعتراضات على تصوير شخصيات من عالم البغاء.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>تذكر التغطية أنه مُنع نحو ثماني سنوات قبل عودته للعرض، وليس فيلمًا مفقودًا.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="http://www.3ain.net/Article/23591/%D8%A3%D8%B3%D8%B1%D8%A7%D8%B1-%D8%B9%D9%86-%D9%81%D9%8A%D9%84%D9%85-%C2%AB%D8%AF%D8%B1%D8%A8-%D8%A7%D9%84%D9%87%D9%88%D9%89%C2%BB-%D9%85%D9%86%D9%87%D8%A7-%D9%85%D9%86%D8%B9-%D8%B9%D8%B1%D8%B6%D9%87-%D9%84%D9%808-%D8%B3%D9%86%D9%88%D8%A7%D8%AA" target="_blank" rel="noopener noreferrer">أسرار عن فيلم «درب الهوى».. منها منع عرضه لـ8 سنوات بقرار وزارى - عين</a></li><li><a href="https://www.madamasr.com/en/2016/12/17/feature/culture/a-brief-history-of-film-censorship-in-egypt/" target="_blank" rel="noopener noreferrer">A brief history of film censorship in Egypt</a></li></ul></details>
     </article>
-    <article class="film" id="baree">
+    <article class="film" id="baree" data-year="1986" data-country="مصر" data-reason="سياسي" data-text="البريء عاطف الطيب احتفظ العرض التجاري بنسخة حُذفت منها النهاية الأصلية بعد اعتراضات أمنية على مشهد داخل معسكر اعتقال. عرض المهرجان القومي للسينما النسخة الكاملة في 2005، ضمن تكريم أحمد زكي.">
       <div class="head"><span class="num">12</span><div><h3>البريء</h3><p class="meta">1986 · إخراج عاطف الطيب · مصر</p></div><span class="tag">حذف النهاية</span></div>
       <div class="block"><h4>سبب المنع</h4><p>احتفظ العرض التجاري بنسخة حُذفت منها النهاية الأصلية بعد اعتراضات أمنية على مشهد داخل معسكر اعتقال.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>عرض المهرجان القومي للسينما النسخة الكاملة في 2005، ضمن تكريم أحمد زكي.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.masrawy.com/arts/cinema/details/2021/12/26/2147741/-%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%A1-%D9%84%D8%B9%D8%A7%D8%B7%D9%81-%D8%A7%D9%84%D8%B7%D9%8A%D8%A8-%D8%AC%D9%87%D8%A7%D8%AA-%D8%B3%D9%8A%D8%A7%D8%AF%D9%8A%D8%A9-%D8%AA%D8%AF%D8%AE%D9%84%D8%AA-%D9%84%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1-%D9%86%D9%87%D8%A7%D9%8A%D8%AA%D9%87-%D9%88%D8%A3%D8%AD%D9%85%D8%AF-%D8%B2%D9%83%D9%8A-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%B9%D9%86-%D8%A5%D9%86%D8%AA%D8%A7%D8%AC%D9%87" target="_blank" rel="noopener noreferrer">&quot;البريء&quot; لعاطف الطيب.. جهات سيادية تدخلت لتغيير نهايته وأحمد زكي تراجع عن إنتاجه | مصراوي</a></li></ul></details>
     </article>
-    <article class="film" id="emigrant">
+    <article class="film" id="emigrant" data-year="1994" data-country="مصر" data-reason="ديني" data-text="المهاجر يوسف شاهين رُفعت دعوى بعد إجازة الفيلم، اعتراضًا على أوجه الشبه بين بطله وقصّة النبي يوسف عليه السلام. قضت محكمة أدنى بوقف العرض. ألغت محكمة الاستئناف المنع في 1995. ويحتفظ المنتج ببطاقة رسمية للفيلم في مكتبته.">
       <div class="head"><span class="num">13</span><div><h3>المهاجر</h3><p class="meta">1994 · إخراج يوسف شاهين · مصر</p></div><span class="tag">منع قضائي مؤقت</span></div>
       <div class="block"><h4>سبب المنع</h4><p>رُفعت دعوى بعد إجازة الفيلم، اعتراضًا على أوجه الشبه بين بطله وقصّة النبي يوسف عليه السلام. قضت محكمة أدنى بوقف العرض.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>ألغت محكمة الاستئناف المنع في 1995. ويحتفظ المنتج ببطاقة رسمية للفيلم في مكتبته.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://variety.com/1995/scene/markets-festivals/court-lifts-ban-on-emigrant-99127489/" target="_blank" rel="noopener noreferrer">Court lifts ban on &#x27;Emigrant&#x27;</a></li><li><a href="https://misrinternationalfilms.com/ar/media_content/al-mohager-the-emigrant" target="_blank" rel="noopener noreferrer">Single Media | MIF Site</a></li><li><a href="https://www.aljazeera.net/arts/2022/1/25/%d8%a8%d8%aa%d9%87%d9%85%d8%a9-%d8%a7%d9%84%d8%a5%d8%b3%d8%a7%d8%a1%d8%a9-%d9%84%d8%b3%d9%85%d8%b9%d8%a9-%d9%85%d8%b5%d8%b1-%d8%a3%d8%b2%d9%85%d8%a7%d8%aa-%d9%8a%d9%88%d8%b3%d9%81" target="_blank" rel="noopener noreferrer">بتهمة &quot;الإساءة لسمعة مصر&quot;.. أزمات يوسف شاهين مع الرقابة | فن | الجزيرة نت</a></li></ul></details>
     </article>
-    <article class="film" id="halawa">
+    <article class="film" id="halawa" data-year="2014" data-country="مصر" data-reason="أخلاقي" data-text="حلاوة روح سامح عبد العزيز أوقف رئيس الوزراء عرض الفيلم وسط اعتراضات على مضمونه ومشاركة طفل فيه، بعد أن بدأ عرضه في دور السينما. قضت محكمة القضاء الإداري في نوفمبر 2014 بوقف تنفيذ قرار الحظر، فصار عرضه ممكنًا من جديد.">
       <div class="head"><span class="num">14</span><div><h3>حلاوة روح</h3><p class="meta">2014 · إخراج سامح عبد العزيز · مصر</p></div><span class="tag">وقف العرض بقرار حكومي</span></div>
       <div class="block"><h4>سبب المنع</h4><p>أوقف رئيس الوزراء عرض الفيلم وسط اعتراضات على مضمونه ومشاركة طفل فيه، بعد أن بدأ عرضه في دور السينما.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>قضت محكمة القضاء الإداري في نوفمبر 2014 بوقف تنفيذ قرار الحظر، فصار عرضه ممكنًا من جديد.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.bbc.com/arabic/artandculture/2014/11/141126_haifa_wahbi_film_ban_revoked" target="_blank" rel="noopener noreferrer">محكمة مصرية تنقض الحظر على فيلم &quot;حلاوة روح&quot; لهيفاء وهبي - BBC News عربي</a></li><li><a href="https://www.masrawy.com/arts/cinema/details/2017/7/11/1118345/%D8%A3%D9%81%D9%84%D8%A7%D9%85-%D9%85-%D9%86%D8%B9%D8%AA-%D9%85%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%B6-%D8%A8%D9%8A%D9%86%D9%87%D8%A7-%D8%B9%D9%85%D9%84-%D8%B0%D9%87%D8%A8-%D9%88%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D8%B4%D9%85%D8%B3-" target="_blank" rel="noopener noreferrer">أفلام مُنعت من العرض.. بينها عمل ذهب &quot;وراء الشمس&quot; | مصراوي</a></li></ul></details>
     </article>
-    <article class="film" id="lastcity">
+    <article class="film" id="lastcity" data-year="2016" data-country="مصر" data-reason="سياسي" data-text="آخر أيام المدينة تامر السعيد تعثر عرضه في مهرجانات مصرية وفي دور العرض. برّر مهرجان القاهرة استبعاده بقواعد المشاركة، ولم تُقدَّم هذه الواقعة على أنها قرار حظر دائم. في 2021 ألزمت محكمة القضاء الإداري جهاز الرقابة بإصدار ترخيص العرض العام للفيلم.">
       <div class="head"><span class="num">15</span><div><h3>آخر أيام المدينة</h3><p class="meta">2016 · إخراج تامر السعيد · مصر</p></div><span class="tag">تعطّل ترخيص العرض</span></div>
       <div class="block"><h4>سبب المنع</h4><p>تعثر عرضه في مهرجانات مصرية وفي دور العرض. برّر مهرجان القاهرة استبعاده بقواعد المشاركة، ولم تُقدَّم هذه الواقعة على أنها قرار حظر دائم.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>في 2021 ألزمت محكمة القضاء الإداري جهاز الرقابة بإصدار ترخيص العرض العام للفيلم.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.masrawy.com/arts/zoom/details/2021/7/25/2061848/-%D8%A3%D8%AE%D8%B1-%D8%A3%D9%8A%D8%A7%D9%85-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D9%84%D9%82%D8%B5%D8%A9-%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9-%D9%85%D9%86-%D9%85%D9%86%D8%B9-%D8%A7%D9%84%D9%81%D9%8A%D9%84%D9%85-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%B9%D8%B1%D8%B6-%D8%A8%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A1-%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A" target="_blank" rel="noopener noreferrer">&quot;أخر أيام المدينة&quot;.. القصة الكاملة من منع الفيلم إلى العرض بحكم القضاء الإداري | مصراوي</a></li></ul></details>
     </article>
-    <article class="film" id="karma">
+    <article class="film" id="karma" data-year="2018" data-country="مصر" data-reason="إداري" data-text="كارما خالد يوسف سحبت هيئة الرقابة الترخيص قبل العرض، وقالت إن شروط الترخيص لم تُحترم، دون إعلان تفاصيل المخالفة. تراجعت الجهة المختصّة سريعًا وعاد إلى برنامج عروض عيد الفطر بحسب التغطية المعاصرة للقرار.">
       <div class="head"><span class="num">16</span><div><h3>كارما</h3><p class="meta">2018 · إخراج خالد يوسف · مصر</p></div><span class="tag">سحب ترخيص مؤقت</span></div>
       <div class="block"><h4>سبب المنع</h4><p>سحبت هيئة الرقابة الترخيص قبل العرض، وقالت إن شروط الترخيص لم تُحترم، دون إعلان تفاصيل المخالفة.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>تراجعت الجهة المختصّة سريعًا وعاد إلى برنامج عروض عيد الفطر بحسب التغطية المعاصرة للقرار.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://english.ahram.org.eg/NewsContentP/5/302279/Arts--Culture/Egyptian-film-Karma-will-be-screened-in-cinemas-as.aspx" target="_blank" rel="noopener noreferrer">Egyptian film Karma will be screened in cinemas as previously permitted, says director Khaled Youssef - Screens - Arts &amp; Culture - Ahram Online</a></li><li><a href="https://www.arabnews.com/art-culture/egyptian-khaled-yousefs-karma-to-be-shown-in-cinemas-during-eid-after-censorship-controversy-1320436" target="_blank" rel="noopener noreferrer">Arab News | Egyptian Khaled Yousef’s ‘Karma’ to be shown in cinemas during ‘Eid’ after censorship controversy</a></li></ul></details>
     </article>
-    <article class="film" id="message">
+    <article class="film" id="message" data-year="1976" data-country="بلدان عربية عدّة" data-reason="ديني" data-text="الرسالة مصطفى العقاد واجه الفيلم رفضًا رقابيًا في بلدان عربية بسبب الاعتراض على طريقة تقديم شخصيات من صدر الإسلام، على الرغم من عدم تصوير النبي محمد في الفيلم. عُرضت نسخة مرمّمة في مهرجان دبي في 2017، ثم أُتيح عرض الفيلم في صالات السعودية في 2018.">
       <div class="head"><span class="num">17</span><div><h3>الرسالة</h3><p class="meta">1976 · إخراج مصطفى العقاد · بلدان عربية عدّة</p></div><span class="tag">منع وترخيص مختلف بحسب البلد</span></div>
       <div class="block"><h4>سبب المنع</h4><p>واجه الفيلم رفضًا رقابيًا في بلدان عربية بسبب الاعتراض على طريقة تقديم شخصيات من صدر الإسلام، على الرغم من عدم تصوير النبي محمد في الفيلم.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>عُرضت نسخة مرمّمة في مهرجان دبي في 2017، ثم أُتيح عرض الفيلم في صالات السعودية في 2018.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.thenationalnews.com/arts-culture/film/malek-akkad-s-battle-with-censors-to-re-release-father-s-film-the-message-1.735210" target="_blank" rel="noopener noreferrer">Malek Akkad’s battle with censors to re-release father&#x27;s film &#x27;The Message&#x27;  | The National</a></li><li><a href="https://www.islam.museum/ar/screen/al-risala-1976/" target="_blank" rel="noopener noreferrer">الرسالة</a></li><li><a href="https://tv.apple.com/ie/movie/al-risalah/umc.cmc.4balj1xd9flype1bkk2tl4ztq" target="_blank" rel="noopener noreferrer">‎Al Risalah - Apple TV</a></li></ul></details>
     </article>
-    <article class="film" id="lion">
+    <article class="film" id="lion" data-year="1981" data-country="إيطاليا" data-reason="سياسي" data-text="عمر المختار: أسد الصحراء مصطفى العقاد مُنِع عرضه في إيطاليا طويلًا لأن السلطات رأت أن تصويره للحملة الاستعمارية على ليبيا يسيء إلى سمعة الجيش الإيطالي. عرضته شبكة Sky Italia عام 2009 بعد رفع الحظر، أي بعد ما يقرب من ثلاثة عقود من إنتاجه.">
       <div class="head"><span class="num">18</span><div><h3>عمر المختار: أسد الصحراء</h3><p class="meta">1981 · إخراج مصطفى العقاد · إيطاليا</p></div><span class="tag">منع العرض لسنوات</span></div>
       <div class="block"><h4>سبب المنع</h4><p>مُنِع عرضه في إيطاليا طويلًا لأن السلطات رأت أن تصويره للحملة الاستعمارية على ليبيا يسيء إلى سمعة الجيش الإيطالي.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>عرضته شبكة Sky Italia عام 2009 بعد رفع الحظر، أي بعد ما يقرب من ثلاثة عقود من إنتاجه.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://variety.com/2009/film/news/italy-lifts-ban-on-lion-1118004909/" target="_blank" rel="noopener noreferrer">Italy lifts ban on &#x27;Lion&#x27;</a></li><li><a href="https://tg24.sky.it/spettacolo/2009/06/11/Il_Leone_del_deserto_torna_a_ruggire_su_SKY" target="_blank" rel="noopener noreferrer">Il Leone del deserto torna a ruggire su SKY | Sky TG24</a></li><li><a href="https://tv.apple.com/eg/movie/lion-of-the-desert/umc.cmc.4cxoftv7rt7f6n4p0jslcfrtb" target="_blank" rel="noopener noreferrer">‎Lion Of The Desert - Apple TV</a></li></ul></details>
     </article>
-    <article class="film" id="much">
+    <article class="film" id="much" data-year="2015" data-country="المغرب" data-reason="أخلاقي" data-text="الزين اللي فيك نبيل عيوش قرّرت السلطات المغربية عدم السماح بعرض الفيلم محليًا بعد عرضه في مهرجان كان. ارتبط القرار بطريقة تقديمه حياة عاملات الجنس في مراكش. استمرّ عرض الفيلم خارج المغرب، وتوثّق صفحة «أسبوع المخرجين» مشاركته في كان. توجد له صفحة رسمية على Netflix.">
       <div class="head"><span class="num">19</span><div><h3>الزين اللي فيك</h3><p class="meta">2015 · إخراج نبيل عيوش · المغرب</p></div><span class="tag">منع العرض المحلي</span></div>
       <div class="block"><h4>سبب المنع</h4><p>قرّرت السلطات المغربية عدم السماح بعرض الفيلم محليًا بعد عرضه في مهرجان كان. ارتبط القرار بطريقة تقديمه حياة عاملات الجنس في مراكش.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>استمرّ عرض الفيلم خارج المغرب، وتوثّق صفحة «أسبوع المخرجين» مشاركته في كان. توجد له صفحة رسمية على Netflix.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p><a class="where" href="https://www.netflix.com/eg/title/80060037" target="_blank" rel="noopener noreferrer">نتفليكس</a> · الفيلم متاح على نتفليكس في صفحته الرسمية.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.hollywoodreporter.com/movies/movie-news/morocco-bans-nabil-ayouchs-cannes-798788/" target="_blank" rel="noopener noreferrer">Morocco Bans Nabil Ayouch’s Cannes Title ‘Much Loved’</a></li><li><a href="https://www.quinzaine-cineastes.fr/en/film/much-loved" target="_blank" rel="noopener noreferrer">Much Loved | Quinzaine des cinéastes</a></li><li><a href="https://www.netflix.com/eg/title/80060037" target="_blank" rel="noopener noreferrer">Watch Much Loved | Netflix</a></li></ul></details>
     </article>
-    <article class="film" id="algiers">
+    <article class="film" id="algiers" data-year="1966" data-country="فرنسا" data-reason="سياسي" data-text="معركة الجزائر جيلو بونتيكورفو مُنِع الفيلم الجزائري الإيطالي رسميًا في فرنسا مدة ثلاثة أشهر، في سياق الجدل حول تصوير حرب الاستقلال وممارسات الاحتلال. بحسب معهد الفيلم البريطاني، استمرّ غيابه عن دور العرض الفرنسية نحو خمس سنوات، وهي مدة أطول من مدة قرار المنع نفسه.">
       <div class="head"><span class="num">20</span><div><h3>معركة الجزائر</h3><p class="meta">1966 · إخراج جيلو بونتيكورفو · فرنسا</p></div><span class="tag">منع مؤقت وتأخير العرض</span></div>
       <div class="block"><h4>سبب المنع</h4><p>مُنِع الفيلم الجزائري الإيطالي رسميًا في فرنسا مدة ثلاثة أشهر، في سياق الجدل حول تصوير حرب الاستقلال وممارسات الاحتلال.</p></div>
       <div class="block"><h4>ما حدث بعد ذلك</h4><p>بحسب معهد الفيلم البريطاني، استمرّ غيابه عن دور العرض الفرنسية نحو خمس سنوات، وهي مدة أطول من مدة قرار المنع نفسه.</p></div>
       <div class="block"><h4>المشاهدة القانونية</h4><p><a class="where" href="https://www.criterionchannel.com/films/cBStiwzF/the-battle-of-algiers" target="_blank" rel="noopener noreferrer">Criterion Channel (أمريكا وكندا فقط)</a> · المنصة تقصر خدمتها على أمريكا وكندا، فهي غير متاحة من مصر.</p></div>
       <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.bfi.org.uk/features/battle-algiers-gillo-pontecorvo" target="_blank" rel="noopener noreferrer">The Battle of Algiers at 55: the revolutionary classic’s long arm of influence | BFI</a></li><li><a href="https://www.criterionchannel.com/films/cBStiwzF/the-battle-of-algiers" target="_blank" rel="noopener noreferrer">The Battle of Algiers | Criterion Channel</a></li><li><a href="https://criterionchannel.zendesk.com/hc/en-us/articles/29453648094620-If-I-live-outside-of-the-United-States-and-Canada-can-I-stream-movies-from-the-Criterion-Channel" target="_blank" rel="noopener noreferrer">If I live outside of the United States and Canada, can I stream movies from the Criterion Channel? – Criterion Channel</a></li></ul></details>
     </article>
+    <article class="film" id="awlad" data-year="1932" data-country="مصر" data-reason="سياسي" data-text="أولاد الذوات محمد كريم أول فيلم مصري ناطق، وأثار جدلًا في فرنسا لأن قصته مبنية على واقعة زواج مصري من فرنسية. تدخّلت الجهات الرسمية الفرنسية، فسُحب الفيلم من العرض. ظلّ الفيلم في دائرة الجدل الدبلوماسي، ثم عاد للعرض، ويُذكر اليوم بوصفه بداية السينما المصرية الناطقة.">
+      <div class="head"><span class="num">21</span><div><h3>أولاد الذوات</h3><p class="meta">1932 · إخراج محمد كريم · مصر</p></div><span class="tag">سحب من دور العرض</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>أول فيلم مصري ناطق، وأثار جدلًا في فرنسا لأن قصته مبنية على واقعة زواج مصري من فرنسية. تدخّلت الجهات الرسمية الفرنسية، فسُحب الفيلم من العرض.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>ظلّ الفيلم في دائرة الجدل الدبلوماسي، ثم عاد للعرض، ويُذكر اليوم بوصفه بداية السينما المصرية الناطقة.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.dostor.org/2068507" target="_blank" rel="noopener noreferrer">من «أولاد الذوات» لـ«بنت الصحراء».. أفلام أثارت عاصفة دبلوماسية</a></li></ul></details>
+    </article>
+    <article class="film" id="layla" data-year="1937" data-country="مصر" data-reason="سياسي" data-text="ليلى بنت الصحراء بهيجة حافظ اعترضت إيران على قصة الفيلم ورأت فيها إساءة إلى شخصية كسرى أنوشروان، فسُحب الفيلم من مهرجان البندقية. وتربط الروايات الصحفية منعه في مصر بقرار من الملك فاروق. ظلّ الفيلم بعيدًا عن الشاشات سنوات، وتُعدّ نسخه من أندر أفلام السينما المصرية.">
+      <div class="head"><span class="num">22</span><div><h3>ليلى بنت الصحراء</h3><p class="meta">1937 · إخراج بهيجة حافظ · مصر</p></div><span class="tag">سحب ومنع عرض</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>اعترضت إيران على قصة الفيلم ورأت فيها إساءة إلى شخصية كسرى أنوشروان، فسُحب الفيلم من مهرجان البندقية. وتربط الروايات الصحفية منعه في مصر بقرار من الملك فاروق.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>ظلّ الفيلم بعيدًا عن الشاشات سنوات، وتُعدّ نسخه من أندر أفلام السينما المصرية.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.vetogate.com/4481404" target="_blank" rel="noopener noreferrer">ما السر وراء منع الملك فاروق عرض فيلم بهيجة حافظ «ليلى بنت الصحراء»</a></li></ul></details>
+    </article>
+    <article class="film" id="shay2" data-year="1969" data-country="مصر" data-reason="سياسي" data-text="شيء من الخوف حسين كمال قرأت الرقابة في شخصية «عتريس» رمزًا للطغيان، ومنعته مرتين في عهد عبد الناصر، ثم رُفع من دور السينما بعد عشرة أيام من عرضه. اضطر المؤلف ثروت أباظة إلى تقديم تعهّد بأن الشخصية ترمز إلى الاستعمار وأعوانه، وعاد الفيلم بعد ذلك ليُعدّ من أهم أفلام السينما المصرية.">
+      <div class="head"><span class="num">23</span><div><h3>شيء من الخوف</h3><p class="meta">1969 · إخراج حسين كمال · مصر</p></div><span class="tag">منع مرتين وسحب بعد عشرة أيام</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>قرأت الرقابة في شخصية «عتريس» رمزًا للطغيان، ومنعته مرتين في عهد عبد الناصر، ثم رُفع من دور السينما بعد عشرة أيام من عرضه.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>اضطر المؤلف ثروت أباظة إلى تقديم تعهّد بأن الشخصية ترمز إلى الاستعمار وأعوانه، وعاد الفيلم بعد ذلك ليُعدّ من أهم أفلام السينما المصرية.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.vetogate.com/5082133" target="_blank" rel="noopener noreferrer">شيء من الخوف.. حكاية فيلم منعته الرقابة مرتين</a></li></ul></details>
+    </article>
+    <article class="film" id="mummy" data-year="1969" data-country="مصر" data-reason="إداري" data-text="المومياء شادي عبد السلام رفضت الرقابة الترخيص للفيلم سنوات، وتذكر الروايات أن المنتج نفسه طلب رفضه في البداية خوفًا من الخسارة. تغيّر القرار في عهد يوسف السباعي، فعُرض الفيلم وأصبح من أشهر الأفلام العربية عالميًا.">
+      <div class="head"><span class="num">24</span><div><h3>المومياء</h3><p class="meta">1969 · إخراج شادي عبد السلام · مصر</p></div><span class="tag">رفض الترخيص خمس سنوات</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>رفضت الرقابة الترخيص للفيلم سنوات، وتذكر الروايات أن المنتج نفسه طلب رفضه في البداية خوفًا من الخسارة.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>تغيّر القرار في عهد يوسف السباعي، فعُرض الفيلم وأصبح من أشهر الأفلام العربية عالميًا.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.vetogate.com/5255543" target="_blank" rel="noopener noreferrer">شادي عبد السلام.. سر رفض الرقابة عرض «المومياء»</a></li></ul></details>
+    </article>
+    <article class="film" id="karnak" data-year="1975" data-country="مصر" data-reason="سياسي" data-text="الكرنك علي بدرخان مُنع الفيلم ثم أُجيز بعد تدخّل من رئاسة الجمهورية، وعُرض في 29 ديسمبر 1975. وتناول اعتقالات طلاب الجامعة بعد يوليو وتهمًا سياسية وُجّهت إليهم. عُرض الفيلم بعد طول مماطلة، ويُصنّف اليوم بين أهم الأفلام السياسية المصرية.">
+      <div class="head"><span class="num">25</span><div><h3>الكرنك</h3><p class="meta">1975 · إخراج علي بدرخان · مصر</p></div><span class="tag">منع ثم إفراج بتدخّل رئاسي</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>مُنع الفيلم ثم أُجيز بعد تدخّل من رئاسة الجمهورية، وعُرض في 29 ديسمبر 1975. وتناول اعتقالات طلاب الجامعة بعد يوليو وتهمًا سياسية وُجّهت إليهم.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>عُرض الفيلم بعد طول مماطلة، ويُصنّف اليوم بين أهم الأفلام السياسية المصرية.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.youm7.com/story/2025/12/29/50-%D8%B9%D8%A7%D9%85%D8%A7-%D8%B9%D9%84%D9%89-%D9%81%D9%8A%D9%84%D9%85-%D8%A7%D9%84%D9%83%D8%B1%D9%86%D9%83-%D9%82%D8%B5%D8%A9-%D9%85%D9%86%D8%B9%D9%87-%D9%88%D8%AA%D8%AF%D8%AE%D9%84-%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%A7%D8%AA-%D9%84%D8%B9%D8%B1%D8%B6%D9%87/7249646" target="_blank" rel="noopener noreferrer">50 عامًا على فيلم الكرنك.. قصة منعه وتدخل السادات لعرضه</a></li></ul></details>
+    </article>
+    <article class="film" id="ghou" data-year="1983" data-country="مصر" data-reason="سياسي" data-text="الغول سمير سيف أوقفت الرقابة العرض الأول قبل ساعات من طرحه في السينما، ورأت تشابهًا بين اغتيال شخصية الفيلم واغتيال الرئيس السادات قبل عامين. عادت الرقابة عن قرارها وسمحت بالعرض بعد أسابيع، وذكر كاتب السيناريو وحيد حامد أن الرقابة كتبت أن العمل «يؤلّب الطبقات».">
+      <div class="head"><span class="num">26</span><div><h3>الغول</h3><p class="meta">1983 · إخراج سمير سيف · مصر</p></div><span class="tag">وقف العرض ساعات قبل طرحه</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>أوقفت الرقابة العرض الأول قبل ساعات من طرحه في السينما، ورأت تشابهًا بين اغتيال شخصية الفيلم واغتيال الرئيس السادات قبل عامين.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>عادت الرقابة عن قرارها وسمحت بالعرض بعد أسابيع، وذكر كاتب السيناريو وحيد حامد أن الرقابة كتبت أن العمل «يؤلّب الطبقات».</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.aljazeera.net/arts/2023/5/17/%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%b9-%d8%a5%d9%84%d9%89-%d8%a7%d9%84%d8%b3%d9%82%d9%81-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%8a-%d9%83%d9%8a%d9%81-%d8%aa%d8%b7%d9%88%d8%b1%d8%aa" target="_blank" rel="noopener noreferrer">من المنع إلى السقف العالي.. علاقة عادل إمام مع الرقابة</a></li></ul></details>
+    </article>
+    <article class="film" id="embassy" data-year="2005" data-country="مصر" data-reason="إداري" data-text="السفارة في العمارة عمرو عرفة أحالت الرقابة الفيلم إلى مباحث أمن الدولة بسبب حساسية موضوعه، وظلّ معطّلًا حتى تدخّل رئيس الجمهورية آنذاك. أُجيز الفيلم بعد ذلك وعُرض في دور السينما.">
+      <div class="head"><span class="num">27</span><div><h3>السفارة في العمارة</h3><p class="meta">2005 · إخراج عمرو عرفة · مصر</p></div><span class="tag">إحالة إلى أمن الدولة وتعطيل</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>أحالت الرقابة الفيلم إلى مباحث أمن الدولة بسبب حساسية موضوعه، وظلّ معطّلًا حتى تدخّل رئيس الجمهورية آنذاك.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>أُجيز الفيلم بعد ذلك وعُرض في دور السينما.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.aljazeera.net/arts/2023/5/17/%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%b9-%d8%a5%d9%84%d9%89-%d8%a7%d9%84%d8%b3%d9%82%d9%81-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%8a-%d9%83%d9%8a%d9%81-%d8%aa%d8%b7%d9%88%d8%b1%d8%aa" target="_blank" rel="noopener noreferrer">من المنع إلى السقف العالي.. علاقة عادل إمام مع الرقابة</a></li></ul></details>
+    </article>
+    <article class="film" id="d18" data-year="2011" data-country="مصر" data-reason="سياسي" data-text="18 يوم مجموعة مخرجين ضمّ الفيلم عشرة أفلام قصيرة عن أيام ثورة يناير، وعُرض في مهرجان كان. ذكر مخرجوه أن جهاز الرقابة منعه، وأن تضييقات أمنية حالت دون طرحه في دور العرض. عُرض الفيلم في مهرجانات خارج مصر، وتداوله الجمهور عبر نسخ غير رسمية، ولم يُطرح تجاريًا في مصر.">
+      <div class="head"><span class="num">28</span><div><h3>18 يوم</h3><p class="meta">2011 · إخراج مجموعة مخرجين · مصر</p></div><span class="tag">منع من العرض</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>ضمّ الفيلم عشرة أفلام قصيرة عن أيام ثورة يناير، وعُرض في مهرجان كان. ذكر مخرجوه أن جهاز الرقابة منعه، وأن تضييقات أمنية حالت دون طرحه في دور العرض.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>عُرض الفيلم في مهرجانات خارج مصر، وتداوله الجمهور عبر نسخ غير رسمية، ولم يُطرح تجاريًا في مصر.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.masrawy.com/arts/cinema/details/2017/7/4/1114708/%D8%A8%D8%B9%D8%AF-%D8%AA%D8%B3%D8%B1%D9%8A%D8%A8%D9%87-%D8%B5%D9%86%D8%A7%D8%B9-18-%D9%8A%D9%88%D9%85-%D9%8A%D8%B3%D8%B1%D8%AF%D9%88%D9%86-%D9%84%D9%85%D8%B5%D8%B1%D8%A7%D9%88%D9%8A-%D8%A3%D8%B3%D8%A8%D8%A7%D8%A8-%D8%B9%D8%AF%D9%85-%D8%B9%D8%B1%D8%B6%D9%87-%D8%A8%D9%85%D8%B5%D8%B1" target="_blank" rel="noopener noreferrer">بعد تسريبه.. صنّاع «18 يوم» يسردون أسباب عدم عرضه بمصر</a></li></ul></details>
+    </article>
+    <article class="film" id="atheist" data-year="2024" data-country="مصر" data-reason="ديني" data-text="الملحد محمد العدل تعرّض الفيلم لدعاوى قضائية تطالب بمنع عرضه، وتأجّل طرحه أكثر من مرة، قبل أن يحسم القضاء الإداري الدعاوى ويرفضها. أعلنت الشركة المنتجة طرحه في دور العرض المصرية في 31 ديسمبر 2025.">
+      <div class="head"><span class="num">29</span><div><h3>الملحد</h3><p class="meta">2024 · إخراج محمد العدل · مصر</p></div><span class="tag">دعاوى قضائية وتأجيل عرض</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>تعرّض الفيلم لدعاوى قضائية تطالب بمنع عرضه، وتأجّل طرحه أكثر من مرة، قبل أن يحسم القضاء الإداري الدعاوى ويرفضها.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>أعلنت الشركة المنتجة طرحه في دور العرض المصرية في 31 ديسمبر 2025.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://aawsat.com/%D9%8A%D9%88%D9%85%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%82/5216362-%D8%A7%D9%84%D9%85%D9%84%D8%AD%D8%AF-%D9%84%D9%84%D8%B9%D8%B1%D8%B6-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A8%D8%B9%D8%AF-%D9%85%D8%B9%D8%B1%D9%83%D8%A9-%D9%85%D8%B9-%D8%A7%D9%84%D8%AF%D8%B9%D8%A7%D9%88%D9%89-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A6%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer">«الملحد» للعرض في السينمات المصرية بعد معركة مع الدعاوى القضائية</a></li></ul></details>
+    </article>
+    <article class="film" id="safah" data-year="2025" data-country="مصر" data-reason="أخلاقي" data-text="سفاح التجمع — سُحب الفيلم من دور العرض بعد يوم واحد من انطلاقه، في واقعة أثارت جدلًا داخل الوسط الفني. ظلّ الفيلم خارج دور العرض بعد القرار، بحسب التغطية الصحفية.">
+      <div class="head"><span class="num">30</span><div><h3>سفاح التجمع</h3><p class="meta">2025 · إخراج — · مصر</p></div><span class="tag">سحب بعد يوم من العرض</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>سُحب الفيلم من دور العرض بعد يوم واحد من انطلاقه، في واقعة أثارت جدلًا داخل الوسط الفني.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>ظلّ الفيلم خارج دور العرض بعد القرار، بحسب التغطية الصحفية.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.alarabiya.net/culture-and-art/2026/03/23/%D8%A7%D8%AE%D8%B1%D9%87%D8%A7-%D8%B3%D9%81%D8%A7%D8%AD-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9-%D8%A7%D9%81%D9%84%D8%A7%D9%85-%D9%85%D9%86%D8%B9%D8%AA-%D9%88%D8%AA%D9%85-%D8%B3%D8%AD%D8%A8%D9%87%D8%A7-%D9%85%D9%86-%D8%AF%D9%88%D8%B1-%D8%A7%D9%84%D8%B9%D8%B1%D8%B6-" target="_blank" rel="noopener noreferrer">آخرها سفاح التجمع.. أفلام مُنعت بمصر</a></li></ul></details>
+    </article>
+    <article class="film" id="mawlana" data-year="2016" data-country="لبنان" data-reason="ديني" data-text="مولانا مجدي أحمد علي قررت لجنة مراقبة الأفلام في لبنان عدم السماح بعرض الفيلم بعد اعتراضات دينية، على الرغم من عرضه في مصر بتصريح من الأزهر. لم يُعرض الفيلم في لبنان، واستمر عرضه في بلدان أخرى.">
+      <div class="head"><span class="num">31</span><div><h3>مولانا</h3><p class="meta">2016 · إخراج مجدي أحمد علي · لبنان</p></div><span class="tag">منع عرض محلي</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>قررت لجنة مراقبة الأفلام في لبنان عدم السماح بعرض الفيلم بعد اعتراضات دينية، على الرغم من عرضه في مصر بتصريح من الأزهر.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>لم يُعرض الفيلم في لبنان، واستمر عرضه في بلدان أخرى.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.alqabas.com/article/355921-%D8%A7%D9%84%D8%B1%D9%82%D8%A7%D8%A8%D8%A9-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D8%AA%D9%85%D9%86%D8%B9-%D8%B9%D8%B1%D8%B6-%D9%85%D9%88%D9%84%D8%A7%D9%86%D8%A7/" target="_blank" rel="noopener noreferrer">الرقابة في لبنان تمنع عرض «مولانا»</a></li></ul></details>
+    </article>
+    <article class="film" id="insult" data-year="2017" data-country="لبنان" data-reason="سياسي" data-text="قضية رقم 23 زياد دويري تعرّض الفيلم لمحاولة منع في لبنان بسبب فيلم سابق لمخرجه صُوّر جزئيًا في تل أبيب، وتدخّلت جهات قضائية وعسكرية في الأمر قبل عرضه. عُرض الفيلم في لبنان، ورُشّح للأوسكار، ثم أُوقف عرضه في مهرجان فلسطيني لأسباب تتعلق بالمخرج لا بالفيلم.">
+      <div class="head"><span class="num">32</span><div><h3>قضية رقم 23</h3><p class="meta">2017 · إخراج زياد دويري · لبنان</p></div><span class="tag">كاد يُمنع من العرض</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>تعرّض الفيلم لمحاولة منع في لبنان بسبب فيلم سابق لمخرجه صُوّر جزئيًا في تل أبيب، وتدخّلت جهات قضائية وعسكرية في الأمر قبل عرضه.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>عُرض الفيلم في لبنان، ورُشّح للأوسكار، ثم أُوقف عرضه في مهرجان فلسطيني لأسباب تتعلق بالمخرج لا بالفيلم.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.hollywoodreporter.com/movies/movie-news/how-lebanons-oscar-nominee-insult-was-blocked-theaters-1087212/" target="_blank" rel="noopener noreferrer">How Lebanon’s Oscar Nominee ‘The Insult’ Was Nearly Blocked From Theaters</a></li></ul></details>
+    </article>
+    <article class="film" id="babicha" data-year="2019" data-country="الجزائر" data-reason="سياسي" data-text="بابيشا مونيا مدور مُنع عرض الفيلم في الجزائر بعد جدل حول تناوله العشرية السوداء، في حين رشّحته وزارة الثقافة الجزائرية للأوسكار. عُرض الفيلم في مهرجان كان ونال جوائز خارج الجزائر، وظلّ ممنوعًا محليًا.">
+      <div class="head"><span class="num">33</span><div><h3>بابيشا</h3><p class="meta">2019 · إخراج مونيا مدور · الجزائر</p></div><span class="tag">منع عرض محلي</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>مُنع عرض الفيلم في الجزائر بعد جدل حول تناوله العشرية السوداء، في حين رشّحته وزارة الثقافة الجزائرية للأوسكار.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>عُرض الفيلم في مهرجان كان ونال جوائز خارج الجزائر، وظلّ ممنوعًا محليًا.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AA%D9%82%D8%A7%D8%B1%D9%8A%D8%B1/%D8%A8%D8%A7%D8%A8%D9%8A%D8%B4%D8%A7-%D9%85%D9%85%D9%86%D9%88%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1-%D9%88%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9-%D8%AA%D8%B1%D8%B4%D8%AD%D9%87-%D9%84%D9%84%D8%A3%D9%88%D8%B3%D9%83%D8%A7%D8%B1%D9%91-%D8%AA%D9%82%D8%B1%D9%8A%D8%B1/1627425" target="_blank" rel="noopener noreferrer">«بابيشا».. ممنوع في الجزائر ووزارة الثقافة ترشحه للأوسكار</a></li></ul></details>
+    </article>
+    <article class="film" id="temptation" data-year="1988" data-country="جنوب أفريقيا" data-reason="ديني" data-text="الإغراء الأخير للمسيح مارتن سكورسيزي أعلنت لجنة رقابة حكومية في جنوب أفريقيا منع عرض الفيلم، ضمن موجة اعتراضات دينية واسعة رافقته في بلدان عدة. سُمح بعرضه لاحقًا في صالات صغيرة بعد سنوات من المنع.">
+      <div class="head"><span class="num">34</span><div><h3>الإغراء الأخير للمسيح</h3><p class="meta">1988 · إخراج مارتن سكورسيزي · جنوب أفريقيا</p></div><span class="tag">منع عرض</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>أعلنت لجنة رقابة حكومية في جنوب أفريقيا منع عرض الفيلم، ضمن موجة اعتراضات دينية واسعة رافقته في بلدان عدة.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>سُمح بعرضه لاحقًا في صالات صغيرة بعد سنوات من المنع.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.upi.com/Archives/1988/10/25/South-Africa-bans-screening-of-Last-Temptation/8356593755200/" target="_blank" rel="noopener noreferrer">South Africa bans screening of ‘Last Temptation’</a></li></ul></details>
+    </article>
+    <article class="film" id="salo" data-year="1975" data-country="إيطاليا" data-reason="أخلاقي" data-text="سالو، أو 120 يومًا في سدوم بيير باولو بازوليني صودر الفيلم بعد عرضه الأول، وواجه إجراءات قضائية في إيطاليا بسبب مشاهد العنف والتعذيب. أُجيز عرضه بعد سنوات، ويُعرض اليوم في المهرجانات ودور السينما المتخصصة.">
+      <div class="head"><span class="num">35</span><div><h3>سالو، أو 120 يومًا في سدوم</h3><p class="meta">1975 · إخراج بيير باولو بازوليني · إيطاليا</p></div><span class="tag">مصادرة ومنع عرض</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>صودر الفيلم بعد عرضه الأول، وواجه إجراءات قضائية في إيطاليا بسبب مشاهد العنف والتعذيب.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>أُجيز عرضه بعد سنوات، ويُعرض اليوم في المهرجانات ودور السينما المتخصصة.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://cinetecadibologna.it/distribuzione/approfondimento/la-censura-salo-o-le-120-giornate-di-sodoma/" target="_blank" rel="noopener noreferrer">La censura – Salò o le 120 giornate di Sodoma (Cineteca di Bologna)</a></li></ul></details>
+    </article>
+    <article class="film" id="brian" data-year="1979" data-country="بريطانيا" data-reason="ديني" data-text="حياة برايان كما رآها مونتي بايثون تيري جونز صُنّف الفيلم بدرجة X عند صدوره، ومنعته مجالس محلية في عدد من المدن البريطانية، كما مُنع في بلدان أخرى. أُعيد تصنيفه لاحقًا، ويُعرض اليوم بدرجة 12A في بريطانيا.">
+      <div class="head"><span class="num">36</span><div><h3>حياة برايان كما رآها مونتي بايثون</h3><p class="meta">1979 · إخراج تيري جونز · بريطانيا</p></div><span class="tag">منع في دور عرض ومدن</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>صُنّف الفيلم بدرجة X عند صدوره، ومنعته مجالس محلية في عدد من المدن البريطانية، كما مُنع في بلدان أخرى.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>أُعيد تصنيفه لاحقًا، ويُعرض اليوم بدرجة 12A في بريطانيا.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.bbc.co.uk/news/entertainment-arts-53441499" target="_blank" rel="noopener noreferrer">Why Monty Python’s Life of Brian, once rated X, is now a 12A</a></li></ul></details>
+    </article>
+    <article class="film" id="texas" data-year="1974" data-country="بريطانيا" data-reason="أخلاقي" data-text="مذبحة منشار تكساس توبي هوبر رفض المجلس البريطاني لتصنيف الأفلام منحه ترخيصًا عام 1975، وسمحت به مجالس محلية في لندن بينما منعته أخرى. ظلّ الفيلم ممنوعًا رسميًا في بريطانيا سنوات، ثم أُجيز لاحقًا وأُعيد تقييمه.">
+      <div class="head"><span class="num">37</span><div><h3>مذبحة منشار تكساس</h3><p class="meta">1974 · إخراج توبي هوبر · بريطانيا</p></div><span class="tag">رفض الترخيص</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>رفض المجلس البريطاني لتصنيف الأفلام منحه ترخيصًا عام 1975، وسمحت به مجالس محلية في لندن بينما منعته أخرى.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>ظلّ الفيلم ممنوعًا رسميًا في بريطانيا سنوات، ثم أُجيز لاحقًا وأُعيد تقييمه.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.bbfc.co.uk/case-studies/the-texas-chain-saw-massacre" target="_blank" rel="noopener noreferrer">The Texas Chainsaw Massacre (1974) — BBFC case study</a></li></ul></details>
+    </article>
+    <article class="film" id="chile" data-year="1975" data-country="تشيلي" data-reason="سياسي" data-text="معركة تشيلي باتريسيو غوزمان صُوّر الفيلم سرًّا في تشيلي قبل انقلاب 1973، ومُنع تداوله في ظل حكم بينوشيه. ومُنع فريق العمل من إخراج النسخ، فنُقلت المواد إلى السويد ثم كوبا حيث اكتمل المونتاج. عُرض الفيلم في المنفى ومهرجانات العالم، ويُعدّ وثيقة أساسية عن الانقلاب.">
+      <div class="head"><span class="num">38</span><div><h3>معركة تشيلي</h3><p class="meta">1975 · إخراج باتريسيو غوزمان · تشيلي</p></div><span class="tag">منع عرض ومنع تداول</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>صُوّر الفيلم سرًّا في تشيلي قبل انقلاب 1973، ومُنع تداوله في ظل حكم بينوشيه. ومُنع فريق العمل من إخراج النسخ، فنُقلت المواد إلى السويد ثم كوبا حيث اكتمل المونتاج.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>عُرض الفيلم في المنفى ومهرجانات العالم، ويُعدّ وثيقة أساسية عن الانقلاب.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.patricioguzman.com/en/filmography/the-battle-of-chile" target="_blank" rel="noopener noreferrer">The Battle of Chile (1975–1979) — Patricio Guzmán</a></li></ul></details>
+    </article>
+    <article class="film" id="interview" data-year="2014" data-country="الولايات المتحدة" data-reason="سياسي" data-text="المقابلة سيث روغن ألغت شركة سوني الطرح السينمائي للفيلم بعد تهديدات إلكترونية، في واقعة نادرة تتعلق بفيلم أمريكي يُمنع من العرض داخل الولايات المتحدة. أُعيد طرح الفيلم لاحقًا في عدد محدود من الصالات وعلى منصات رقمية.">
+      <div class="head"><span class="num">39</span><div><h3>المقابلة</h3><p class="meta">2014 · إخراج سيث روغن · الولايات المتحدة</p></div><span class="tag">إلغاء الطرح بعد تهديدات</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>ألغت شركة سوني الطرح السينمائي للفيلم بعد تهديدات إلكترونية، في واقعة نادرة تتعلق بفيلم أمريكي يُمنع من العرض داخل الولايات المتحدة.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>أُعيد طرح الفيلم لاحقًا في عدد محدود من الصالات وعلى منصات رقمية.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.reuters.com/article/lifestyle/sony-cancels-north-korea-movie-in-apparent-win-for-pyongyang-hackers-idUSKBN0JV2MA/" target="_blank" rel="noopener noreferrer">Sony cancels North Korea movie in apparent win for Pyongyang hackers</a></li></ul></details>
+    </article>
+    <article class="film" id="salt" data-year="1954" data-country="الولايات المتحدة" data-reason="سياسي" data-text="ملح الأرض هربرت ببرمان واجه الفيلم مقاطعة من صناعة السينما الأمريكية بسبب مضمونه العمالي وانتماءات صنّاعه، وواجه إجراءات رسمية حالت دون إكمال تصويره وتوزيعه. عُرض الفيلم في دور محدودة، ثم أُعيد اكتشافه لاحقًا بوصفه من أوائل الأفلام التي واجهت المقاطعة السياسية في هوليوود.">
+      <div class="head"><span class="num">40</span><div><h3>ملح الأرض</h3><p class="meta">1954 · إخراج هربرت ببرمان · الولايات المتحدة</p></div><span class="tag">منع ومقاطعة</span></div>
+      <div class="block"><h4>سبب المنع</h4><p>واجه الفيلم مقاطعة من صناعة السينما الأمريكية بسبب مضمونه العمالي وانتماءات صنّاعه، وواجه إجراءات رسمية حالت دون إكمال تصويره وتوزيعه.</p></div>
+      <div class="block"><h4>ما حدث بعد ذلك</h4><p>عُرض الفيلم في دور محدودة، ثم أُعيد اكتشافه لاحقًا بوصفه من أوائل الأفلام التي واجهت المقاطعة السياسية في هوليوود.</p></div>
+      <div class="block"><h4>المشاهدة القانونية</h4><p class="none">غير متاح قانونيًا للجمهور حاليًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://collider.com/blacklisted-salt-of-the-earth/" target="_blank" rel="noopener noreferrer">What Is the Only Movie to Be Blacklisted?</a></li></ul></details>
+    </article>
+  </div>
+  <p class="empty" id="empty" hidden>لا يوجد فيلم يطابق هذا البحث.</p>
+  <h2 class="sec">مشاريع اتمنعت قبل ما تخلص <small>أفلام توقفت في النصف، وسيناريوهات لم تُنتج</small></h2>
+  <div id="projs">
+    <article class="film proj" id="akhenaten" data-year="0" data-country="—" data-reason="مشروع" data-text="مأساة البيت الكبير (أخناتون) شادي عبد السلام عمل شادي عبد السلام على مشروع فيلم عن أخناتون سنوات طويلة، وأعدّ له تصميمات وسيناريو، وعُرضت عليه جهات إنتاج أجنبية وعربية، لكن العروض كلها فشلت، ورحل قبل تنفيذه.">
+      <div class="head"><span class="num">•</span><div><h3>مأساة البيت الكبير (أخناتون)</h3><p class="meta">شادي عبد السلام · مشروع من السبعينيات حتى 1986</p></div><span class="tag warn">لم يُنتج</span></div>
+      <div class="block"><h4>الحكاية</h4><p>عمل شادي عبد السلام على مشروع فيلم عن أخناتون سنوات طويلة، وأعدّ له تصميمات وسيناريو، وعُرضت عليه جهات إنتاج أجنبية وعربية، لكن العروض كلها فشلت، ورحل قبل تنفيذه.</p></div>
+      <div class="block"><h4>ما بقي منها</h4><p>طُبع السيناريو لاحقًا، وتُعرض تصميمات الفيلم في المعارض بوصفها عملًا فنيًا مستقلًا.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.aljazeera.net/arts/2021/3/28/%d8%a3%d8%ae%d9%86%d8%a7%d8%aa%d9%88%d9%86-%d9%88%d8%b4%d8%b1%d8%a7%d9%82%d9%8a-%d8%a3%d9%81%d9%84%d8%a7%d9%85-%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%b9%d8%b8%d9%8a%d9%85%d8%a9-%d9%84%d9%85" target="_blank" rel="noopener noreferrer">«أخناتون» و«شراقي».. أفلام مصرية عظيمة لم تر النور</a></li></ul></details>
+    </article>
+    <article class="film proj" id="sharaqi" data-year="0" data-country="—" data-reason="مشروع" data-text="شراقي إنتاج مصري فيلم شاركت في تمثيله فاتن حمامة، ولم يُعرض قط، ويُذكر في المقال نفسه مع مشروع أخناتون بوصفه من الأفلام المصرية التي لم ترَ النور.">
+      <div class="head"><span class="num">•</span><div><h3>شراقي</h3><p class="meta">إنتاج مصري · الستينيات</p></div><span class="tag warn">صُوّر ولم يُعرض</span></div>
+      <div class="block"><h4>الحكاية</h4><p>فيلم شاركت في تمثيله فاتن حمامة، ولم يُعرض قط، ويُذكر في المقال نفسه مع مشروع أخناتون بوصفه من الأفلام المصرية التي لم ترَ النور.</p></div>
+      <div class="block"><h4>ما بقي منها</h4><p>لا توجد نسخة متاحة للجمهور، ويُعدّ من الأفلام المفقودة من ذاكرة السينما المصرية.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.aljazeera.net/arts/2021/3/28/%d8%a3%d8%ae%d9%86%d8%a7%d8%aa%d9%88%d9%86-%d9%88%d8%b4%d8%b1%d8%a7%d9%82%d9%8a-%d8%a3%d9%81%d9%84%d8%a7%d9%85-%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%b9%d8%b8%d9%8a%d9%85%d8%a9-%d9%84%d9%85" target="_blank" rel="noopener noreferrer">«أخناتون» و«شراقي».. أفلام مصرية عظيمة لم تر النور</a></li></ul></details>
+    </article>
+    <article class="film proj" id="haretna" data-year="0" data-country="—" data-reason="مشروع" data-text="أولاد حارتنا نجيب محفوظ / وحيد حامد مُنعت رواية نجيب محفوظ من النشر في مصر عقودًا، وتعرّضت لمحاولات تحويل سينمائي تعطّلت، منها سيناريو كتبه وحيد حامد ولم يُنتج.">
+      <div class="head"><span class="num">•</span><div><h3>أولاد حارتنا</h3><p class="meta">نجيب محفوظ / وحيد حامد · رواية 1959، سيناريو لاحق</p></div><span class="tag warn">لم يُنتج</span></div>
+      <div class="block"><h4>الحكاية</h4><p>مُنعت رواية نجيب محفوظ من النشر في مصر عقودًا، وتعرّضت لمحاولات تحويل سينمائي تعطّلت، منها سيناريو كتبه وحيد حامد ولم يُنتج.</p></div>
+      <div class="block"><h4>ما بقي منها</h4><p>نُشرت الرواية في مصر في 2006، وظلّت النسخة السينمائية غير منفّذة.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.youm7.com/story/2021/1/6/%D8%A3%D9%88%D9%84%D8%A7%D8%AF-%D8%AD%D8%A7%D8%B1%D8%AA%D9%86%D8%A7-%D8%A7%D9%84%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%B1%D9%85%D8%A9-%D9%85%D8%B3%D9%84%D8%B3%D9%84-%D8%A5%D8%B0%D8%A7%D8%B9%D9%89-%D9%88%D9%85%D8%AD%D8%A7%D9%88%D9%84%D8%A7%D8%AA-%D9%84%D8%AA%D8%AD%D9%88%D9%8A%D9%84%D9%87%D8%A7-%D9%81%D9%8A%D9%84%D9%85%D8%A7/5144778" target="_blank" rel="noopener noreferrer">أولاد حارتنا الرواية المحرمة.. محاولات لتحويلها فيلمًا</a></li></ul></details>
+    </article>
+    <article class="film proj" id="dune" data-year="0" data-country="—" data-reason="مشروع" data-text="Dune (مشروع خلدوني) أليخاندرو خودوروفسكي بدأ المخرج خودوروفسكي تحضير فيلم عن رواية «الكثيب» بميزانية كبيرة وفريق تصميم ضخم، وتوقف المشروع قبل التصوير.">
+      <div class="head"><span class="num">•</span><div><h3>Dune (مشروع خلدوني)</h3><p class="meta">أليخاندرو خودوروفسكي · 1974–1975</p></div><span class="tag warn">لم يُنتج</span></div>
+      <div class="block"><h4>الحكاية</h4><p>بدأ المخرج خودوروفسكي تحضير فيلم عن رواية «الكثيب» بميزانية كبيرة وفريق تصميم ضخم، وتوقف المشروع قبل التصوير.</p></div>
+      <div class="block"><h4>ما بقي منها</h4><p>انتقل جزء من فريق العمل إلى أفلام أخرى، وبقيت التصميمات والمعالجة البصرية أثرًا في سينما الخيال العلمي.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.bbc.com/culture/article/20190312-is-jodorowskys-dune-the-greatest-film-never-made" target="_blank" rel="noopener noreferrer">Is Jodorowsky’s Dune the greatest film never made?</a></li></ul></details>
+    </article>
+    <article class="film proj" id="napoleon" data-year="0" data-country="—" data-reason="مشروع" data-text="Napoleon ستانلي كوبريك حضّر كوبريك مشروعًا ضخمًا عن نابليون مع استوديو MGM، ووصل إلى مرحلة متقدمة من البحث والتصميم، ثم توقف المشروع.">
+      <div class="head"><span class="num">•</span><div><h3>Napoleon</h3><p class="meta">ستانلي كوبريك · 1969–1970</p></div><span class="tag warn">لم يُنتج</span></div>
+      <div class="block"><h4>الحكاية</h4><p>حضّر كوبريك مشروعًا ضخمًا عن نابليون مع استوديو MGM، ووصل إلى مرحلة متقدمة من البحث والتصميم، ثم توقف المشروع.</p></div>
+      <div class="block"><h4>ما بقي منها</h4><p>بقي السيناريو والملفات ضمن أرشيف كوبريك، ويُذكر المشروع نموذجًا للفيلم الذي لم يُنتج.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.theguardian.com/film/2008/nov/02/gilliam-lynch-kubrick" target="_blank" rel="noopener noreferrer">From Napoleon to Night Skies: the ones that got away</a></li></ul></details>
+    </article>
+    <article class="film proj" id="quixote" data-year="0" data-country="—" data-reason="مشروع" data-text="الرجل الذي قتل دون كيخوته تيري غيليام بدأ غيليام تصوير الفيلم عام 1999، وتوقّف الإنتاج بعد أيام بسبب مشكلات التمويل والمواقع وصحة البطل، في واقعة وُثّقت في فيلم تسجيلي.">
+      <div class="head"><span class="num">•</span><div><h3>الرجل الذي قتل دون كيخوته</h3><p class="meta">تيري غيليام · بدأ التصوير 1999</p></div><span class="tag warn">توقف التصوير</span></div>
+      <div class="block"><h4>الحكاية</h4><p>بدأ غيليام تصوير الفيلم عام 1999، وتوقّف الإنتاج بعد أيام بسبب مشكلات التمويل والمواقع وصحة البطل، في واقعة وُثّقت في فيلم تسجيلي.</p></div>
+      <div class="block"><h4>ما بقي منها</h4><p>أعاد غيليام إنجاز الفيلم بعد سنوات طويلة، وعُرض في 2018.</p></div>
+      <details><summary>المصادر</summary><ul class="src"><li><a href="https://www.theguardian.com/film/2008/nov/02/gilliam-lynch-kubrick" target="_blank" rel="noopener noreferrer">From Napoleon to Night Skies: the ones that got away</a></li></ul></details>
+    </article>
+  </div>
   <footer>© جمال أيمن · صفحة توثيقية · المحتوى مبني على مصادر صحفية وأرشيفية منشورة</footer>
 </div>
+<script>
+(function(){
+  var q=document.getElementById('q'),fy=document.getElementById('fy'),fc=document.getElementById('fc'),fr=document.getElementById('fr');
+  var cards=[].slice.call(document.querySelectorAll('#list .film'));
+  var projs=[].slice.call(document.querySelectorAll('#projs .film'));
+  var count=document.getElementById('count'),empty=document.getElementById('empty');
+  var pcount=projs.length;
+  function norm(s){return (s||'').toLowerCase();}
+  function apply(){
+    var term=norm(q.value.trim()),y=fy.value,c=fc.value,r=fr.value,shown=0;
+    cards.forEach(function(el){
+      var ok=true;
+      if(term && norm(el.dataset.text).indexOf(term)<0) ok=false;
+      if(ok && y){
+        var yr=parseInt(el.dataset.year,10);
+        if(!(yr>=parseInt(y,10) && yr<=parseInt(y,10)+9)) ok=false;
+      }
+      if(ok && c && el.dataset.country!==c) ok=false;
+      if(ok && r && el.dataset.reason!==r) ok=false;
+      el.hidden=!ok; if(ok) shown++;
+    });
+    projs.forEach(function(el){ el.hidden = !!(term||y||c||r); });
+    count.textContent = shown + ' فيلمًا مطابقًا من أصل ' + cards.length + (term||y||c||r ? ' · المشاريع مخفية أثناء التصفية' : '');
+    empty.hidden = shown>0;
+  }
+  [q,fy,fc,fr].forEach(function(el){ el.addEventListener('input',apply); el.addEventListener('change',apply); });
+  apply();
+})();
+</script>
 </body>
 </html>
