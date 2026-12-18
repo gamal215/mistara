@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; connect-src 'self' https://www.gamerpower.com https://www.freetogame.com https://itunes.apple.com https://remotive.com https://codeforces.com https://ar.wikisource.org https://openlibrary.org https://archive.org https://covers.openlibrary.org; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; frame-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; connect-src 'self' https://www.gamerpower.com https://www.freetogame.com https://itunes.apple.com https://remotive.com https://codeforces.com https://ar.wikisource.org https://openlibrary.org https://archive.org https://covers.openlibrary.org; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; frame-src 'self' blob: data: https://www.youtube-nocookie.com">
 <title>مجاني · ألعاب وكتب وبرامج وعروض مجانية</title>
-<meta name="description" content="كل حاجة مجانية في مكان واحد: ألعاب مجانية، كتب وروايات، برامج كاملة، وكورسات — من غير تسجيل دخول ومن غير فلوس.">
+<meta name="description" content="ألعاب وكتب وبرامج ودورات مجانية في مكان واحد.">
 <style>
   :root{
     --bg:#0c1014; --bg2:#11171d; --card:#161e26; --card2:#1b252f;
@@ -89,6 +89,25 @@
   .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;flex-wrap:wrap}
   .sec-head h2{font-size:17.5px;margin:0}
   .sec-head .note{font-size:12px;color:var(--muted)}
+  .game-facts{font-size:12.5px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere;margin:.2rem 0 .55rem}
+  .game-facts a{color:#8ee2cf;text-decoration:underline;text-underline-offset:2px}
+  .game-facts p,.game-description p{margin:.25rem 0}
+  #official-games .game-description{display:block;overflow:visible;font-size:13px;line-height:1.6}
+  #official-games .card h3{font-size:15px;overflow-wrap:anywhere}
+  @media(max-width:360px){#official-games .grid{grid-template-columns:minmax(0,1fr)}}
+  #official-games{scroll-margin-top:1rem}
+  #sections{scroll-margin-top:1rem}
+  #platforms[hidden]{display:none!important}
+  .film-card .body{gap:9px}.film-card .film-summary{font-size:13px;color:var(--muted);line-height:1.63;margin:0}
+  .film-art{display:flex;min-height:76px;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(135deg,#233b3c,#284e5a);color:#ddf3eb;font-size:12px;font-weight:700;gap:8px}
+  .film-world .film-art{background:linear-gradient(135deg,#392a3d,#5c4258)}.film-doc .film-art{background:linear-gradient(135deg,#393323,#5b4d35)}.film-anime .film-art{background:linear-gradient(135deg,#26314b,#384d6c)}
+  .film-icon{border:1px solid #d8eceb80;border-radius:50%;width:33px;height:33px;display:grid;place-items:center;flex-shrink:0}
+  .film-facts{font-size:12px;color:var(--muted);line-height:1.6;margin:0;overflow-wrap:anywhere}.film-facts a{color:#8ee2cf;text-decoration:underline;text-underline-offset:2px}
+  .film-card button.cta{margin-top:auto;cursor:pointer;width:100%;font:inherit;font-size:13px;margin-bottom:0;background:#193a34;color:#cef5e6;border:1px solid #5c9b8c}
+  #film-dialog{padding:12px;background:#101920;color:var(--text,#ecf5fc);border:1px solid var(--line);width:min(calc(100% - 24px),780px);max-width:none;border-radius:17px;max-height:90dvh}
+  #film-dialog::backdrop{background:#05090ce0}.film-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}.film-dialog-head h2{font-size:1.05rem;margin:0}.film-dialog-head button{flex-shrink:0}
+  #film-frame{aspect-ratio:16/9;background:#05080a;border-radius:10px;overflow:hidden;margin-bottom:8px}#film-frame iframe{width:100%;height:100%;border:0;display:block}
+  @media(max-width:350px){.film-art{padding-inline:9px}.film-card .body{gap:7px}}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:11px}
   .card{
     display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
@@ -233,28 +252,31 @@
 <div class="wrap">
 
   <header class="top">
-    <h1>كل حاجة <span>مجانية</span> في مكان واحد</h1>
-    <p class="lead">ألعاب، كتب وروايات، برامج كاملة، وكورسات — من غير تسجيل دخول ومن غير فلوس. اللي بيتغير كل يوم بيتحدّث لوحده.</p>
+    <h1>كل ما هو <span>مجاني</span> في مكان واحد</h1>
+    <p class="lead">ألعاب وكتب وأفلام ومسلسلات وبرامج ودورات مجانية، وأفلام ممنوعة في كتالوج تاريخي. تُحدَّث القوائم من مصادرها.</p>
     <div class="bar">
-      <span><span class="dot" id="dot"></span> <span id="stamp">بيحمّل…</span></span>
+      <span><span class="dot" id="dot"></span> <span id="stamp">جارٍ التحميل…</span></span>
       <span id="total"></span>
-      <button class="ghost" id="refresh" type="button">حدّث دلوقتي</button>
-      <button class="ghost add" id="addBtn" type="button">أضف حاجة مجانية</button>
+      <button class="ghost" id="refresh" type="button">حدِّث الآن</button>
+      <button class="ghost" id="jump-games" type="button">مكتبة الألعاب</button>
+      <button class="ghost" id="jump-films" type="button">الأفلام والمسلسلات</button>
+      <a class="ghost" id="banned-link" href="banned-films.html" style="text-decoration:none;display:inline-block">أفلام ممنوعة</a>
+      <button class="ghost add" id="addBtn" type="button">اقترح إضافة مجانية</button>
     </div>
   </header>
 
   <div class="featured" id="featuredBlock">
     <div class="head">
-      <h2>شغلي</h2>
-      <p>شغل جمال أيمن الأول — الأدوات والمذكرات والروايات والألعاب، فوق أي حاجة تانية في الصفحة</p>
+      <h2>أعمالي</h2>
+      <p>أبرز أعمال جمال أيمن: الأدوات والمذكّرات والروايات والألعاب.</p>
     </div>
     <div class="fgrid" id="featured"></div>
   </div>
 
   <div class="controls">
     <div class="searchrow">
-      <input id="q" type="search" placeholder="دوّر على لعبة أو كتاب أو برنامج…" autocomplete="off">
-      <button class="chip" id="drawerBtn" type="button" aria-expanded="false" aria-controls="drawer">فلاتر <b id="fcount"></b></button>
+      <input id="q" type="search" placeholder="ابحث عن لعبة أو كتاب أو فيلم…" autocomplete="off">
+      <button class="chip" id="drawerBtn" type="button" aria-expanded="false" aria-controls="drawer">تصفية <b id="fcount"></b></button>
     </div>
     <div class="row tabs" id="tabs"></div>
     <div class="row tabs" id="sorts"></div>
@@ -264,19 +286,24 @@
     </div>
   </div>
 
-  <div id="sections"></div>
+  <div id="sections" tabindex="-1"></div>
+  <dialog id="film-dialog" aria-labelledby="film-dialog-title">
+    <div class="film-dialog-head"><h2 id="film-dialog-title"></h2><button class="ghost" id="film-close" type="button">إغلاق</button></div>
+    <div id="film-frame"></div>
+    <p class="film-facts">يعمل الفيديو من خلال مشغّل الناشر. قد تختلف الإتاحة بحسب البلد. <a id="film-source" target="_blank" rel="noopener noreferrer">افتح صفحة الناشر</a>.</p>
+  </dialog>
 
 
   <section id="libsec">
     <div class="sec-head">
-      <h2>مكتبة الصفحة — نسخ محفوظة عندنا</h2>
-      <span class="note">نصوص وألعاب محفوظة على الموقع نفسه، بتشتغل من غير نت · بنحفظ بس اللي مسموح بإعادة توزيعه</span>
+      <h2>مكتبة الصفحة: نسخ محفوظة</h2>
+      <span class="note">نصوص وألعاب محفوظة على الموقع. يمكن استخدامها دون اتصال بعد تنزيلها، ولا نحفظ إلا ما يُسمح بإعادة توزيعه.</span>
       <span class="cnt" id="libcnt"></span>
     </div>
     <div class="grid" id="lib"></div>
     <p class="note" style="margin-top:8px;font-size:11.5px">
-      سياسة النسخ: بنحفظ بس النصوص اللي ملكية عامة أو مسموح بإعادة توزيعها، أو شغلنا إحنا — مع اسم المؤلف والمصدر ورخصة النص.
-      أي لعبة أو كتاب مدفوع أو مش مسموح بنسخه بيفضل لينك لصفحته الرسمية بس.
+      سياسة النسخ: نحفظ فقط أعمالنا أو النصوص التي أصبحت ضمن الملكية العامة أو يُسمح بإعادة توزيعها، مع ذكر المؤلف والمصدر والرخصة.
+      نكتفي بالرابط الرسمي لأي لعبة أو كتاب مدفوع أو لا يُسمح بإعادة توزيعه.
     </p>
   </section>
 
@@ -285,7 +312,7 @@
       <div class="rhead"><h2 id="rtitle">…</h2><button class="ghost" id="rclose" type="button">إغلاق</button></div>
       <p class="rhint" id="rmeta"></p>
       <div class="rbody" id="rtext" dir="auto"></div>
-      <a id="rdl" href="#" download>نزّل النص كامل</a>
+      <a id="rdl" href="#" download>نزِّل النص كاملًا</a>
     </div>
   </div>
 
@@ -305,7 +332,7 @@ h2{font-size:15px;margin:0 0 8px;color:#e8c07d;text-align:center}
 .c.open{background:#1f3a3a;color:#e8eef4}
 .c.done{background:#15332c;border-color:#2f6f61;color:#a9f0d9;opacity:.75}
 #s{margin-top:8px;font-size:12px;color:#8fa3b3;text-align:center}</style></head><body>
-<h2>لعبة الذاكرة — طابق الحروف</h2><div id="g"></div><div id="s">دوس على كرتين متشابهين</div>
+<h2>لعبة الذاكرة — طابق الحروف</h2><div id="g"></div><div id="s">اضغط على بطاقتين متطابقتين</div>
 <script>
 var L=['ا','ب','ت','ث','ج','ح'],cards=[],open=[],done=0,moves=0,lock=false;
 L.forEach(function(c){cards.push(c,c)});cards.sort(function(){return Math.random()-.5});
@@ -315,7 +342,7 @@ cards.forEach(function(c){var d=document.createElement('div');d.className='c';d.
   d.classList.add('open');d.textContent=c;open.push({d:d,c:c});
   if(open.length===2){moves++;st.textContent='حركات: '+moves;
    if(open[0].c===open[1].c){open.forEach(function(o){o.d.classList.add('done');o.d.classList.remove('open')});done++;open=[];
-     if(done===L.length)st.textContent='خلصت في '+moves+' حركة ✓';}
+     if(done===L.length)st.textContent='أنهيت اللعبة في '+moves+' حركة ✓';}
    else{lock=true;var o=open;open=[];setTimeout(function(){o.forEach(function(x){x.d.classList.remove('open');x.d.textContent='?'});lock=false;},700);}
   }};g.appendChild(d);});
 </script></body></html></template>
@@ -328,7 +355,7 @@ canvas{background:#0e151b;border:1px solid #26323d;border-radius:10px;touch-acti
 .btns{display:grid;grid-template-columns:repeat(3,54px);gap:6px;justify-content:center;margin-top:4px}
 .btns button{background:#1b252f;border:1px solid #26323d;color:#e8eef4;border-radius:10px;height:42px;font-size:16px}
 .sp{width:54px;height:42px}</style></head><body>
-<h2>الثعبان — من صنعنا</h2><div id="s">النقط: 0</div>
+<h2>الثعبان — من صنعنا</h2><div id="s">النقاط: 0</div>
 <canvas id="c" width="300" height="300"></canvas>
 <div class="btns"><span class="sp"></span><button data-d="u">↑</button><span class="sp"></span>
 <button data-d="l">←</button><button data-d="d">↓</button><button data-d="r">→</button></div>
@@ -342,12 +369,12 @@ function draw(){x.fillStyle='#0e151b';x.fillRect(0,0,300,300);
 function tick(){if(dead)return;
  dir=nd;var h={x:sn[0].x+dir.x,y:sn[0].y+dir.y};
  if(h.x<0||h.y<0||h.x>=N||h.y>=N||sn.some(function(p){return p.x===h.x&&p.y===h.y})){
-  dead=true;document.getElementById('s').textContent='خسرت — النقط: '+pts+' · دوس على أي سهم تاني للعب من جديد';return;}
+  dead=true;document.getElementById('s').textContent='خسرت. النقاط: '+pts+'. اضغط على أي سهم لتلعب من جديد.';return;}
  sn.unshift(h);
- if(h.x===food.x&&h.y===food.y){pts++;document.getElementById('s').textContent='النقط: '+pts;place();}
+ if(h.x===food.x&&h.y===food.y){pts++;document.getElementById('s').textContent='النقاط: '+pts;place();}
  else sn.pop();
  draw();}
-function reset(){sn=[{x:7,y:7}];dir={x:1,y:0};nd={x:1,y:0};pts=0;dead=false;place();document.getElementById('s').textContent='النقط: 0';draw();}
+function reset(){sn=[{x:7,y:7}];dir={x:1,y:0};nd={x:1,y:0};pts=0;dead=false;place();document.getElementById('s').textContent='النقاط: 0';draw();}
 document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){
  if(dead){reset();return;}
  var d=b.getAttribute('data-d');
@@ -367,16 +394,16 @@ place();draw();timer=setInterval(tick,150);
 </script></body></html></template>
 
 
-  <button id="top" type="button" aria-label="لفوق">↑</button>
+  <button id="top" type="button" aria-label="العودة إلى أعلى الصفحة">↑</button>
 
   <div class="modal" id="modal" hidden>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mtitle">
-      <h2 id="mtitle">أضف حاجة مجانية</h2>
-      <p class="hint">اكتب الاسم واللينك والمصدر. بنفتح اللينك ونتأكد إنه مجاني فعلًا قبل ما ينشر.</p>
+      <h2 id="mtitle">اقترح إضافة مجانية</h2>
+      <p class="hint">أدخل الاسم والرابط والمصدر. نتحقّق من أن المحتوى مجاني قبل إدراجه في الصفحة.</p>
       <label>الاسم
         <input id="f_name" type="text" maxlength="90" placeholder="اسم اللعبة أو الكتاب أو البرنامج">
       </label>
-      <label>اللينك
+      <label>الرابط
         <input id="f_url" type="url" inputmode="url" dir="ltr" placeholder="https://...">
       </label>
       <label>المصدر أو الشركة
@@ -390,21 +417,21 @@ place();draw();timer=setInterval(tick,150);
           <option value="عرض أو هدية">عرض أو هدية</option>
         </select>
       </label>
-      <label>ملاحظة (اختياري)
-        <input id="f_note" type="text" maxlength="140" placeholder="مجانية ليه؟ محتاجة تسجيل؟">
+      <label>ملاحظة (اختيارية)
+        <input id="f_note" type="text" maxlength="140" placeholder="لماذا هو مجاني؟ وهل يتطلب التسجيل؟">
       </label>
       <p class="err2" id="ferr" hidden></p>
       <div class="actions">
-        <button class="primary" id="f_send" type="button">ابعتها للمراجعة</button>
+        <button class="primary" id="f_send" type="button">أرسل للمراجعة</button>
         <button class="ghost" id="f_cancel" type="button">إلغاء</button>
       </div>
-      <p class="fine">الطريق: الفورم بيفتح «Issue» على جيت هاب بالمعلومات، والإضافة بتراجع قبل النشر. محتوى جمال أيمن نفسه بيتضاف على طول من غير مراجعة.</p>
+      <p class="fine">يفتح النموذج طلبًا على GitHub بالمعلومات المدخلة. نراجع الإضافة قبل نشرها.</p>
     </div>
   </div>
 
   <footer>
-    مجاني — صفحة بيجمعها <a href="https://gamal215.github.io/start/">جمال أيمن</a> · © جمال أيمن<br>
-    المصادر بتتحدّث تلقائيًا من GamerPower و CheapShark و FreeToGame وويكي مصدر وأرشيف الإنترنت و Open Library.
+    مجاني: صفحة من إعداد <a href="https://gamal215.github.io/start/">جمال أيمن</a> · © جمال أيمن<br>
+    الألعاب المجانية من المتاجر والمشاريع الرسمية. مصادر الكتب مستقلة عن الألعاب.
   </footer>
 </div>
 
@@ -414,29 +441,29 @@ place();draw();timer=setInterval(tick,150);
 
   // ---------- المميز: شغل جمال أيمن ----------
   var FEATURED = [
-    { kind:'رواية', title:'ختم الغسق', sub:'ليث يفتح كتابًا بلا اسم، فيبدأ العالم ينسى. ٣٣ جزء منشور على واتباد، وبيتحدّث.',
-      url:'https://www.wattpad.com/story/420937524', meta:'عربي · واتباد', cta:'اقرا الرواية' },
-    { kind:'رواية', title:'The Dusk Seal', sub:'نفس الرواية بالإنجليزي للقارئ الأجنبي. ٣٢ جزء وبتزيد.',
+    { kind:'رواية', title:'ختم الغسق', sub:'يفتح ليث كتابًا بلا اسم، فيبدأ العالم بالنسيان. نُشر 33 جزءًا على واتباد، والنشر مستمرّ.',
+      url:'https://www.wattpad.com/story/420937524', meta:'عربي · واتباد', cta:'اقرأ الرواية' },
+    { kind:'رواية', title:'The Dusk Seal', sub:'النسخة الإنجليزية من الرواية. نُشر 32 جزءًا حتى الآن.',
       url:'https://www.wattpad.com/story/420930466', meta:'English · Wattpad', cta:'Read in English' },
-    { kind:'كتاب', title:'ختم الغسق — نسخة كاملة', sub:'PDF و EPUB تنزّلها وتقراها على أي جهاز، من غير حساب.',
-      url:'https://gamal-ayman.itch.io/', meta:'PDF + EPUB', cta:'نزّل النسخة' },
+    { kind:'كتاب', title:'ختم الغسق — نسخة كاملة', sub:'نسختان بصيغتَي PDF وEPUB. يمكنك تنزيلهما للقراءة دون حساب.',
+      url:'https://gamal-ayman.itch.io/', meta:'PDF + EPUB', cta:'نزِّل النسخة' },
     { kind:'منصة', title:'منصة نور', sub:'منهج الابتدائي المصري: دروس وألعاب للطالب، ومتابعة واضحة لولي الأمر.',
       url:'https://noor-platform-19f.pages.dev/', meta:'عربي · مجاني', cta:'افتح المنصة' },
     { kind:'أدوات', title:'أدوات جمال — ٢١ أداة', sub:'ورقة عمل، أسئلة اختيار من متعدد، تحضير درس، شهادات، جدول حصص، ودمج PDF.',
       url:'https://gamal215.github.io/tools/', meta:'للمدرسين · في المتصفح', cta:'افتح الأدوات' },
-    { kind:'مذكرات', title:'مذكرات جاهزة للطبع', sub:'عربي وتربية إسلامية، بصفحات وأسعار وأكواد QR. في منها عينة مجانية.',
-      url:'https://gamal215.github.io/noor-packs/', meta:'عربي ودين', cta:'شوف المذكرات' },
-    { kind:'كل الشغل', title:'صفحة واحدة لكل شغلي', sub:'الأدوات والألعاب والمذكرات في مكان واحد، كلها من غير تسجيل.',
+    { kind:'مذكرات', title:'مذكرات جاهزة للطبع', sub:'مذكّرات في اللغة العربية والتربية الإسلامية، مع تفاصيل الصفحات والأسعار ورموز QR، وعينة مجانية.',
+      url:'https://gamal215.github.io/noor-packs/', meta:'عربي ودين', cta:'اطّلع على المذكرات' },
+    { kind:'جميع الأعمال', title:'صفحة تجمع كل أعمالي', sub:'الأدوات والألعاب والمذكّرات في مكان واحد، دون تسجيل.',
       url:'https://gamal215.github.io/start/', meta:'كل المشاريع', cta:'افتح الصفحة' },
-    { kind:'لعبة', title:'حارس المسلّة', sub:'دفاع ثلاثي الأبعاد: حصن صغير في الصحرا وعصابات بتتقدّم على البوابة. باللمس.',
-      url:'https://gamal215.github.io/hares-almasalla/', meta:'٣دي · موبايل', cta:'العب' },
-    { kind:'لعبة', title:'لعبة الصيد', sub:'اقعد على الرصيف، اختار الطُعم، واصطاد في مية فيروزية هادية.',
+    { kind:'لعبة', title:'حارس المسلّة', sub:'دافع عن حصن صحراوي صغير أمام موجات من المهاجمين. تدعم اللعبة التحكّم باللمس.',
+      url:'https://gamal215.github.io/hares-almasalla/', meta:'ثلاثية الأبعاد · هاتف محمول', cta:'العب' },
+    { kind:'لعبة', title:'لعبة الصيد', sub:'اجلس على الرصيف، واختر الطُّعم، واصطد في مياه فيروزية هادئة.',
       url:'https://gamal215.github.io/mistara/fish/', meta:'في المتصفح', cta:'العب' },
-    { kind:'لعبة', title:'لعبة المشاعل', sub:'مغامرة بمشاعل وألغاز، كل ما تنوّر حاجة الطريق يفتح.',
+    { kind:'لعبة', title:'لعبة المشاعل', sub:'استكشف المكان بالمشاعل وحلّ الألغاز. تساعدك الإضاءة على فتح طرق جديدة.',
       url:'https://gamal215.github.io/mistara/myth/', meta:'في المتصفح', cta:'العب' },
-    { kind:'مجسمات', title:'مجسمات علمية ٣دي', sub:'الذرة والمجموعة الشمسية وعالم الكم، بتلف بإيدك وتتفرج عليها من أي ناحية.',
-      url:'https://gamal215.github.io/science-3d/', meta:'٣دي · تعليمي', cta:'جرّب' },
-    { kind:'قيد الكتابة', title:'الخزانة', sub:'رواية تاريخية في زمن الشدة المستنصرية. لسه بتتكتب، وهنعلن أول جزء هنا.',
+    { kind:'مجسمات', title:'مجسّمات علمية ثلاثية الأبعاد', sub:'تأمّل الذرّة والمجموعة الشمسية وعالم الكمّ، وحرّك المجسّمات لتراها من زوايا مختلفة.',
+      url:'https://gamal215.github.io/science-3d/', meta:'ثلاثية الأبعاد · تعليمي', cta:'جرّب' },
+    { kind:'قيد الكتابة', title:'الخزانة', sub:'رواية تاريخية تدور أحداثها في زمن الشدّة المستنصرية. يجري العمل عليها، وسنعلن عن جزئها الأول هنا.',
       url:'', meta:'قريبًا', cta:'قريبًا', soon:true }
   ];
 
@@ -458,145 +485,140 @@ place();draw();timer=setInterval(tick,150);
   // ---------- منتجات وبرامج مجانية دايمًا (مراجعة يدويًا) ----------
   var STATIC = [
     // برامج كاملة مجانية
-    { section:'برامج كاملة مجانية', note:'من شركات ومشاريع عالمية · مجاني للأبد',
+    { section:'برامج كاملة مجانية', note:'من شركات ومشاريع عالمية · مجاني دائمًا',
       items:[
-        { t:'Free Game Claimer — Epic, Steam, GOG, Prime', s:'إضافة للمتصفح بتطالب بالألعاب المجانية لوحدها من Epic وSteam وGOG وIndieGala وPrime Gaming وانت مسجل دخول. للكمبيوتر بس، مش للموبايل.', u:'https://chromewebstore.google.com/detail/free-game-claimer-epic-st/mndghaafpgiinfecbbbcppppiblmjepk', tag:'إضافة متصفح · كمبيوتر', k:'برنامج' },
+        { t:'Free Game Claimer — Epic, Steam, GOG, Prime', s:'إضافة للمتصفح تطالب بالألعاب المجانية تلقائيًا من Epic وSteam وGOG وIndieGala وPrime Gaming عند تسجيل الدخول. تعمل على الحاسوب فقط.', u:'https://chromewebstore.google.com/detail/free-game-claimer-epic-st/mndghaafpgiinfecbbbcppppiblmjepk', tag:'إضافة متصفح · كمبيوتر', k:'برنامج' },
         { t:'Visual Studio Code', s:'محرر كود من مايكروسوفت، مجاني بالكامل.', u:'https://code.visualstudio.com/', tag:'مايكروسوفت', k:'برنامج' },
         { t:'PowerToys', s:'حزمة أدوات ويندوز من مايكروسوفت: تقسيم الشاشة، تغيير أسماء، ألوان.', u:'https://github.com/microsoft/PowerToys', tag:'مايكروسوفت', k:'برنامج' },
-        { t:'LibreOffice', s:'حزمة مكتبية كاملة بديل أوفيس: وورد وإكسيل وبوربوينت.', u:'https://www.libreoffice.org/download/', tag:'مكتبي', k:'برنامج' },
+        { t:'LibreOffice', s:'حزمة مكتبية كاملة بديلة لأوفيس، تتضمّن أدوات للمستندات والجداول والعروض التقديمية.', u:'https://www.libreoffice.org/download/', tag:'مكتبي', k:'برنامج' },
         { t:'GIMP', s:'تحرير صور احترافي، بديل فوتوشوب.', u:'https://www.gimp.org/downloads/', tag:'صور', k:'برنامج' },
-        { t:'Krita', s:'رسم رقمي ومانجا، مبني للرسامين.', u:'https://krita.org/en/download/', tag:'رسم', k:'برنامج' },
-        { t:'Inkscape', s:'رسم فيكتور و SVG، بديل إليستريتور.', u:'https://inkscape.org/release/', tag:'فيكتور', k:'برنامج' },
+        { t:'Krita', s:'برنامج للرسم الرقمي ورسم المانغا.', u:'https://krita.org/en/download/', tag:'رسم', k:'برنامج' },
+        { t:'Inkscape', s:'رسم متّجهي وتحرير ملفات SVG، بديل لإليستريتور.', u:'https://inkscape.org/release/', tag:'فيكتور', k:'برنامج' },
         { t:'OBS Studio', s:'تسجيل الشاشة وبث مباشر.', u:'https://obsproject.com/download', tag:'فيديو', k:'برنامج' },
-        { t:'DaVinci Resolve', s:'مونتاج وتصحيح ألوان بمستوى استوديوهات، فيه نسخة مجانية كاملة.', u:'https://www.blackmagicdesign.com/products/davinciresolve', tag:'مونتاج', k:'برنامج' },
+        { t:'DaVinci Resolve', s:'تحرير الفيديو وتصحيح الألوان، مع إصدار مجاني.', u:'https://www.blackmagicdesign.com/products/davinciresolve', tag:'مونتاج', k:'برنامج' },
         { t:'Audacity', s:'تسجيل وتنقية صوت.', u:'https://www.audacityteam.org/download/', tag:'صوت', k:'برنامج' },
         { t:'Shotcut', s:'مونتاج فيديو خفيف على الأجهزة الضعيفة.', u:'https://shotcut.org/download/', tag:'مونتاج', k:'برنامج' }
       ]},
     // خطوط وأيقونات
-    { section:'خطوط وأيقونات مجانية', note:'تنزّل وتستخدم من غير حساب',
+    { section:'خطوط وأيقونات مجانية', note:'متاحة للتنزيل والاستخدام دون حساب',
       items:[
         { t:'Google Fonts', s:'أكثر من ١٦٠٠ خط عربي ولاتيني، مجاني للاستخدام التجاري.', u:'https://fonts.google.com/', tag:'خطوط', k:'أصول' },
         { t:'Iconify', s:'أكثر من ٢٠٠ ألف أيقونة في مجموعات جاهزة.', u:'https://icon-sets.iconify.design/', tag:'أيقونات', k:'أصول' }
       ]},
     // مسابقات وجوايز
-    { section:'مسابقات وجوايز مجانية', note:'التقديم مجاني — راجع الشروط والتواريخ في موقع كل جائزة',
+    { section:'مسابقات وجوائز مجانية', note:'التقديم مجاني — راجع الشروط والتواريخ في موقع كل جائزة',
       items:[
         { t:'جائزة كتارا للرواية العربية', s:'أكبر جائزة للرواية العربية: فئات للروايات المنشورة وغير المنشورة، والتقديم مجاني.', u:'https://www.katara.net/', tag:'رواية', k:'مسابقة' },
         { t:'جائزة ساويرس الثقافية', s:'للأعمال الأدبية المصرية: رواية وقصة قصيرة وسيناريو، وفئات للمبدعين الشباب.', u:'https://www.sawirisfoundation.org/', tag:'أدب مصري', k:'مسابقة' },
-        { t:'جائزة سلطان العويس', s:'جوايز أدبية وثقافية عربية في الشعر والقصة والنقد.', u:'https://www.alowaisnet.org/', tag:'أدب عربي', k:'مسابقة' },
+        { t:'جائزة سلطان العويس', s:'جوائز أدبية وثقافية عربية في الشعر والقصة والنقد.', u:'https://www.alowaisnet.org/', tag:'أدب عربي', k:'مسابقة' },
         { t:'جائزة الملتقى للقصة القصيرة', s:'مسابقة سنوية للقصة القصيرة العربية من الكويت.', u:'https://www.almultaqa.net/', tag:'قصة قصيرة', k:'مسابقة' }
       ]},
     // فرص ومنح
-    { section:'فرص ومنح ووظايف', note:'المواعيد بتتغير كل سنة — راجع صفحة كل برنامج قبل ما تقدّم',
+    { section:'فرص ومنح ووظائف', note:'تتغيّر المواعيد سنويًا. راجع صفحة البرنامج قبل التقديم.',
       items:[
         { t:'إيراسموس مونديوس (منح دراسية)', s:'منح ماجستير ودكتوراه ممولة بالكامل في أوروبا، والتقديم مجاني.', u:'https://erasmus-plus.ec.europa.eu/', tag:'منح', k:'فرصة' },
         { t:'منح DAAD الألمانية', s:'منح دراسة وبحث في ألمانيا للطلاب والباحثين من كل الدول.', u:'https://www.daad.de/en/', tag:'منح', k:'فرصة' },
         { t:'فولبرايت', s:'برامج تبادل دراسي وبحثي ممولة بين أمريكا ودول العالم.', u:'https://foreign.fulbrightonline.org/', tag:'منح', k:'فرصة' },
-        { t:'وظايف الأمم المتحدة', s:'الوظايف والتدريب في منظمات الأمم المتحدة، بتتحدّث باستمرار.', u:'https://careers.un.org/', tag:'وظايف', k:'فرصة' },
-        { t:'Melbourne Research Scholarship — أستراليا', s:'منحة بحثية كاملة (ماجستير بحثي أو دكتوراه) في جامعة ملبورن: إعفاء كامل من الرسوم + بدل معيشة لحد ١٣٨ ألف دولار أسترالي. مفيش تقديم منفصل — بتتحط في الاعتبار أوتوماتيك مع طلب الالتحاق. مفتوحة للمصريين (دولية). اتأكدت ١٧ ديسمبر ٢٠٢٦.', u:'https://scholarships.unimelb.edu.au/awards/melbourne-research-scholarship', tag:'منحة كاملة · أستراليا', k:'فرصة' },
-        { t:'Rick A. Ruth — سفر وعمل في أمريكا (CIEE)', s:'منحة برنامج BridgeUSA للسفر والعمل في أمريكا: ١٠ طلاب من ٥٠ دولة فيها جاليات مسلمة كبيرة، والبلاد بتتغيّر كل سنة. نسخة ٢٠٢٦ مخصصة لبلغاريا وتركيا وتايلاند — مصر مش في قايمة ٢٠٢٦، فتابع الصفحة لسنة ٢٠٢٧. اتأكدت ١٧ ديسمبر ٢٠٢٦.', u:'https://www.ciee.org/about/blog/ciee-announces-rick-ruth-bridgeusa-summer-work-travel-scholarship', tag:'سفر · أمريكا', k:'فرصة' }
+        { t:'وظائف الأمم المتحدة', s:'فرص عمل وتدريب في منظمات الأمم المتحدة، وتُحدَّث باستمرار.', u:'https://careers.un.org/', tag:'وظائف', k:'فرصة' },
+        { t:'Melbourne Research Scholarship — أستراليا', s:'منحة بحثية كاملة (ماجستير بحثي أو دكتوراه) في جامعة ملبورن: إعفاء كامل من الرسوم وبدل معيشة يصل إلى 138 ألف دولار أسترالي. يُنظر في أهلية المتقدّم تلقائيًا عند طلب الالتحاق، ولا يلزم طلب منفصل. المنحة دولية ومتاحة للمصريين. روجعت في 17 ديسمبر ٢٠٢٦.', u:'https://scholarships.unimelb.edu.au/awards/melbourne-research-scholarship', tag:'منحة كاملة · أستراليا', k:'فرصة' },
+        { t:'Rick A. Ruth — سفر وعمل في أمريكا (CIEE)', s:'منحة برنامج BridgeUSA للسفر والعمل في أمريكا: ١٠ طلاب من ٥٠ دولة فيها جاليات مسلمة كبيرة، وتتغيّر الدول المؤهّلة سنويًا. دورة 2026 مخصّصة لبلغاريا وتركيا وتايلاند، ولا تشمل مصر. تابع الصفحة لمعرفة شروط دورة 2027. روجعت في 17 ديسمبر ٢٠٢٦.', u:'https://www.ciee.org/about/blog/ciee-announces-rick-ruth-bridgeusa-summer-work-travel-scholarship', tag:'سفر · أمريكا', k:'فرصة' }
       ]},
     // عروض فنادق وسياحة
-    { section:'عروض فنادق وسياحة', note:'عروض حقيقية من المتاجر نفسها — مش كلها مجانية، والأسعار بتتغير كل يوم',
+    { section:'عروض فنادق وسياحة', note:'عروض من مقدّميها مباشرةً. بعضها مدفوع، والأسعار قابلة للتغيّر.',
       items:[
-        { t:'أسعار الفنادق ومقارنتها', s:'Google Hotels: يقارن أسعار الفنادق من كل المواقع ويوريك الأرخص.', u:'https://www.google.com/travel/hotels', tag:'فنادق', k:'فندق' },
-        { t:'إقامة عند الناس', s:'Airbnb: شقق وغرف بسعر أقل من الفنادق، وتقدر تفلتر بالميزانية.', u:'https://www.airbnb.com/', tag:'إقامة', k:'فندق' }
+        { t:'أسعار الفنادق ومقارنتها', s:'Google Hotels: قارن أسعار الفنادق لدى مواقع حجز متعددة وابحث عن السعر الأقل.', u:'https://www.google.com/travel/hotels', tag:'فنادق', k:'فندق' },
+        { t:'الإقامة لدى مضيفين', s:'Airbnb: ابحث عن شقق وغرف، وصفِّ النتائج بحسب ميزانيتك.', u:'https://www.airbnb.com/', tag:'إقامة', k:'فندق' }
       ]},
     // بنوك مصر
-    { section:'خدمات وعروض بنوك — مصر', note:'لينكات رسمية للبنوك بس · مفيش أرقام أو أسعار من عندنا · اتأكدت ١٤ ديسمبر ٢٠٢٦',
+    { section:'خدمات وعروض بنوك — مصر', note:'روابط البنوك الرسمية فقط. راجع أسعارها وشروطها على مواقعها. روجعت الروابط في 14 ديسمبر 2026.',
       items:[
-        { t:'بنك مصر — العروض والخدمات', s:'الصفحة الرسمية للبنك: الحسابات والبطاقات وعروض الشركاء. فتح حساب بيحتاج فرع ومستندات.', u:'https://www.banquemisr.com/', tag:'مصر', k:'بنك' },
-        { t:'CIB — التجاري الدولي', s:'الصفحة الرسمية: حسابات وبطاقات وعروض. أي منتج ائتماني بيخضع لموافقة البنك وفحص الائتمان.', u:'https://www.cibeg.com/', tag:'مصر', k:'بنك' },
-        { t:'HSBC مصر', s:'الصفحة الرسمية للفروع والخدمات والعروض. بعض المنتجات للعملاء الحاليين بس.', u:'https://www.hsbc.com.eg/', tag:'مصر', k:'بنك' },
-        { t:'البنك العربي الأفريقي الدولي', s:'الصفحة الرسمية: حسابات وبطاقات وتمويل. الشروط والفوايد بتتحدد في الفرع.', u:'https://www.aaib.com/', tag:'مصر', k:'بنك' }
+        { t:'بنك مصر — العروض والخدمات', s:'الصفحة الرسمية للبنك: الحسابات والبطاقات وعروض الشركاء. راجع متطلّبات فتح الحساب والمستندات لدى البنك.', u:'https://www.banquemisr.com/', tag:'مصر', k:'بنك' },
+        { t:'CIB — التجاري الدولي', s:'الصفحة الرسمية: حسابات وبطاقات وعروض. يخضع أي منتج ائتماني لموافقة البنك وفحص الائتمان.', u:'https://www.cibeg.com/', tag:'مصر', k:'بنك' },
+        { t:'HSBC مصر', s:'الصفحة الرسمية للفروع والخدمات والعروض. بعض المنتجات مخصّصة للعملاء الحاليين فقط.', u:'https://www.hsbc.com.eg/', tag:'مصر', k:'بنك' },
+        { t:'البنك العربي الأفريقي الدولي', s:'الصفحة الرسمية: حسابات وبطاقات وتمويل. يحدّد الفرع الشروط والفوائد.', u:'https://www.aaib.com/', tag:'مصر', k:'بنك' }
       ]},
     // بنوك وعروض عالمية
-    { section:'بنوك وعروض — أوروبا والعالم', note:'لينكات رسمية · الشروط والأسعار على موقع البنك نفسه · اتأكدت ١٤ ديسمبر ٢٠٢٦',
+    { section:'بنوك وعروض — أوروبا والعالم', note:'روابط رسمية. راجع الشروط والأسعار على موقع البنك. روجعت الروابط في 14 ديسمبر 2026.',
       items:[
-        { t:'N26 — بنك أونلاين (أوروبا)', s:'حساب بنكي أونلاين لمن يقيم في دول أوروبية محددة. التسجيل مجاني، وفيه خطط مدفوعة.', u:'https://n26.com/', tag:'أوروبا', k:'بنك عالمي' },
-        { t:'Wise — تحويل فلوس للخارج', s:'الصفحة الرسمية لأسعار التحويل والرسوم. بتحتاج حساب وتوثيق هوية.', u:'https://wise.com/', tag:'عالمي', k:'بنك عالمي' },
+        { t:'N26 — بنك عبر الإنترنت (أوروبا)', s:'حساب مصرفي عبر الإنترنت للمقيمين في دول أوروبية محدّدة. التسجيل مجاني، وتتوفر خطط مدفوعة.', u:'https://n26.com/', tag:'أوروبا', k:'بنك عالمي' },
+        { t:'Wise — تحويل الأموال إلى الخارج', s:'الصفحة الرسمية لأسعار التحويل والرسوم. تتطلب الخدمة حسابًا والتحقّق من الهوية.', u:'https://wise.com/', tag:'عالمي', k:'بنك عالمي' },
         { t:'Google Store مصر — عروض', s:'صفحة عروض جوجل الرسمية على أجهزتها في مصر.', u:'https://store.google.com/eg?hl=ar', tag:'مصر', k:'عرض شركة' }
       ]},
     // متاجر التطبيقات
-    { section:'متاجر التطبيقات — روابط رسمية', note:'جوجل بلاي مش بيدي API عام، فدي اللينكات الرسمية بتتحدّث من عندهم',
+    { section:'متاجر التطبيقات — روابط رسمية', note:'القوائم محدّثة على صفحات المتاجر الرسمية.',
       items:[
         { t:'ألعاب جوجل بلاي المجانية', s:'قائمة جوجل بلاي الرسمية لأكثر الألعاب المجانية تحميلًا في مصر.', u:'https://play.google.com/store/apps/collection/topselling_free?hl=ar&gl=EG', tag:'أندرويد', k:'تطبيق' },
         { t:'أكثر التطبيقات المجانية', s:'قائمة جوجل بلاي الرسمية للتطبيقات المجانية الأعلى تحميلًا.', u:'https://play.google.com/store/apps/top?hl=ar&gl=EG', tag:'أندرويد', k:'تطبيق' },
         { t:'ألعاب آيفون المجانية', s:'قائمة آب ستور الرسمية لأكثر الألعاب المجانية في مصر.', u:'https://apps.apple.com/eg/charts/iphone/free-games/6014', tag:'آيفون', k:'تطبيق' }
       ]},
     // رحلات وسفر
-    { section:'رحلات وسفر', note:'أدلة وخرايط مجانية — من غير فلوس ومن غير اشتراك',
+    { section:'رحلات وسفر', note:'أدلة وخرائط مجانية دون اشتراك.',
       items:[
-        { t:'دليل سفر عربي مجاني', s:'ويكي الرحلات: أدلة مدن وبلدان بالعربي، مكتوبة من مسافرين ومجانية بالكامل.', u:'https://ar.wikivoyage.org/', tag:'ويكي الرحلات', k:'سفر' },
-        { t:'خرايط أوفلاين من غير نت', s:'Organic Maps: خرايط العالم كله تنزّلها وتشتغل بدون إنترنت ولا حساب.', u:'https://www.organicmaps.app/', tag:'خرايط', k:'سفر' },
-        { t:'الخريطة المفتوحة', s:'OpenStreetMap: الخريطة الحرة اللي أي حد يقدر يستخدمها ويعدّل فيها.', u:'https://www.openstreetmap.org/', tag:'خرايط', k:'سفر' },
-        { t:'نوم مجاني عند مضيفين', s:'BeWelcome: شبكة غير ربحية للسفر والمبيت عند ناس من البلد، بحساب مجاني.', u:'https://www.bewelcome.org/', tag:'إقامة', k:'سفر' },
-        { t:'أرخص تذاكر طيران', s:'Google Flights: تقارن الأسعار والتواريخ من غير تسجيل ولا عمولة.', u:'https://www.google.com/travel/flights', tag:'طيران', k:'سفر' }
+        { t:'دليل سفر عربي مجاني', s:'ويكي الرحلات: أدلّة مجانية بالعربية لمدن وبلدان كتبها مسافرون.', u:'https://ar.wikivoyage.org/', tag:'ويكي الرحلات', k:'سفر' },
+        { t:'خرائط تعمل دون اتصال', s:'Organic Maps: نزِّل خرائط المناطق التي تريدها لاستخدامها دون اتصال أو حساب.', u:'https://www.organicmaps.app/', tag:'خرائط', k:'سفر' },
+        { t:'الخريطة المفتوحة', s:'OpenStreetMap: خريطة حرّة يمكن للجميع استخدامها والمساهمة في تحديثها.', u:'https://www.openstreetmap.org/', tag:'خرائط', k:'سفر' },
+        { t:'مبيت مجاني لدى مضيفين', s:'BeWelcome: شبكة غير ربحية للسفر والمبيت لدى مضيفين محليين، بحساب مجاني.', u:'https://www.bewelcome.org/', tag:'إقامة', k:'سفر' },
+        { t:'أرخص تذاكر طيران', s:'Google Flights: قارن أسعار الرحلات وتواريخها دون تسجيل أو عمولة.', u:'https://www.google.com/travel/flights', tag:'طيران', k:'سفر' }
       ]},
     // كورسات
-    { section:'كورسات مجانية', note:'بتتفرج وتتعلم من غير تسجيل ولا فلوس',
+    { section:'دورات مجانية', note:'مواد تعليمية مجانية دون تسجيل.',
       items:[
-        { t:'خان أكاديمي بالعربي', s:'رياضيات وعلوم ولغة عربية من الابتدائي للثانوي، بالعربي.', u:'https://ar.khanacademy.org/', tag:'مدرسة', k:'كورس' },
+        { t:'خان أكاديمي بالعربية', s:'رياضيات وعلوم ولغة عربية للمراحل من الابتدائية إلى الثانوية.', u:'https://ar.khanacademy.org/', tag:'مدرسة', k:'كورس' },
         { t:'MIT OpenCourseWare', s:'محاضرات وملاحظات معهد ماساتشوستس كاملة ومفتوحة.', u:'https://ocw.mit.edu/', tag:'جامعة', k:'كورس' },
-        { t:'freeCodeCamp', s:'تعلم برمجة من الصفر بشهادات مجانية.', u:'https://www.freecodecamp.org/', tag:'برمجة', k:'كورس' },
-        { t:'freeCodeCamp بالعربي', s:'نفس المنهج بالعربي: صفحات الويب والجافاسكريبت من الصفر.', u:'https://www.freecodecamp.org/arabic/', tag:'برمجة · عربي', k:'كورس' },
-        { t:'إدراك', s:'دورات عربية أونلاين مجانية من مبادرة إدراك.', u:'https://www.edraak.org/', tag:'عربي', k:'كورس' },
-        { t:'CS50 من هارفارد', s:'أشهر كورس مقدمة في علوم الحاسب. المحاضرات والواجبات مجانية أونلاين بالكامل، والشهادة الرسمية بفلوس.', u:'https://cs50.harvard.edu/x/', tag:'جامعة · إنجليزي', k:'كورس' },
-        { t:'OpenStax', s:'كتب جامعية كاملة مجانية بصيغة PDF وأونلاين.', u:'https://openstax.org/', tag:'كتب دراسية', k:'كورس' },
-        { t:'roadmap.sh', s:'خرايط طريق مجانية تقولك تتعلم إيه بالترتيب لكل مجال برمجة.', u:'https://roadmap.sh/', tag:'برمجة', k:'كورس' },
-        { t:'The Odin Project', s:'منهج ويب كامل مجاني بمشاريع عملية من أول يوم.', u:'https://www.theodinproject.com/', tag:'برمجة', k:'كورس' }
-      ]},
-    // عوالم مفتوحة مجانية
-    { section:'عوالم مفتوحة مجانية', note:'اللعب مجاني بالكامل · الدفع اختياري جوّه اللعبة · اتأكدت ١٨ ديسمبر ٢٠٢٦',
-      items:[
-        { t:'Where Winds Meet — عالم مفتوح ووشيا', s:'عالم مفتوح ضخم بأسلوب الووشيا: استكشاف حر، قتال سيوف، وقصة. مجاني على الموبايل والكمبيوتر، واخد Best Mobile Game في The Game Awards ٢٠٢٦. اللعب مجاني، والمشتريات جوّه اللعبة اختيارية.', u:'https://www.wherewindsmeetgame.com/', tag:'مجاني للعب · موبايل وكمبيوتر', k:'لعبة مجانية' }
+        { t:'freeCodeCamp', s:'تعلّم البرمجة من البداية واحصل على شهادات مجانية.', u:'https://www.freecodecamp.org/', tag:'برمجة', k:'كورس' },
+        { t:'freeCodeCamp بالعربية', s:'المنهج نفسه بالعربية: تعلّم تطوير صفحات الويب ولغة JavaScript من البداية.', u:'https://www.freecodecamp.org/arabic/', tag:'برمجة · عربي', k:'كورس' },
+        { t:'إدراك', s:'دورات مجانية باللغة العربية عبر الإنترنت من مبادرة إدراك.', u:'https://www.edraak.org/', tag:'عربي', k:'كورس' },
+        { t:'CS50 من هارفارد', s:'دورة تمهيدية في علوم الحاسوب. المحاضرات والواجبات مجانية عبر الإنترنت، والشهادة الرسمية مدفوعة.', u:'https://cs50.harvard.edu/x/', tag:'جامعة · إنجليزي', k:'كورس' },
+        { t:'OpenStax', s:'كتب جامعية كاملة ومجانية بصيغة PDF وللقراءة عبر الإنترنت.', u:'https://openstax.org/', tag:'كتب دراسية', k:'كورس' },
+        { t:'roadmap.sh', s:'مسارات تعليمية مجانية توضّح ترتيب المهارات اللازمة لكل مجال من مجالات البرمجة.', u:'https://roadmap.sh/', tag:'برمجة', k:'كورس' },
+        { t:'The Odin Project', s:'منهج مجاني متكامل لتطوير الويب، يبدأ بمشروعات عملية.', u:'https://www.theodinproject.com/', tag:'برمجة', k:'كورس' }
       ]},
     // أدوات AI بخطة مجانية حقيقية
-    { section:'أدوات AI ليها خطة مجانية حقيقية', note:'مش «تجربة مجانية» — الخطة المجانية الدائمة نفسها · اتأكدت من صفحة الأسعار ١٧ ديسمبر ٢٠٢٦',
+    { section:'أدوات ذكاء اصطناعي بخطط مجانية', note:'خطط مجانية وليست تجارب محدودة المدة. روجعت صفحات الأسعار في 17 ديسمبر 2026.',
       items:[
-        { t:'Venice AI — بديل ChatGPT Plus', s:'١٠ رسائل و١٥ صورة في اليوم مجانًا، ومحادثاتك مش بتتخزن عندهم. بلا كارت.', u:'https://venice.ai/pricing', tag:'نصوص وصور · ١٠/يوم', k:'أداة' },
-        { t:'Trae — بديل Cursor Pro', s:'محرر كود بـAI. المجاني: وضع Auto بس واستخدام محدود — للتعلم مش لشغل كبير.', u:'https://www.trae.ai/pricing', tag:'برمجة · محدودة', k:'أداة' },
-        { t:'Vidu — فيديو AI', s:'١٠ مراجع في الشهر وفيديو ٥٤٠p باستهلاك كريدت، بلا فلوس.', u:'https://www.vidu.com/pricing', tag:'فيديو · ١٠/شهر', k:'أداة' },
-        { t:'Fish Audio — بديل ElevenLabs', s:'٨٠٠٠ كريدت شهريًا (٧ دقايق صوت) و٣ خانات صوت، بلا كارت.', u:'https://fish.audio/pricing', tag:'صوت · ٧ دقايق/شهر', k:'أداة' },
-        { t:'Fathom — تفريغ وملخص اجتماعات', s:'تسجيل بلا حد أقصى + ملخص وأفعال بعد كل مكالمة. بديل Otter Pro.', u:'https://fathom.video/pricing', tag:'اجتماعات · بلا حد', k:'أداة' },
-        { t:'انتبه: اللي بيتباع على أنه «مجاني»', s:'Tripo مجاني للموديلات العامة وغير تجاري بس — والباقي مفيش خطة مجانية متأكد منها.', u:'https://www.tripo3d.ai/pricing', tag:'تحذير · اتأكد بنفسك', k:'أداة' }
+        { t:'Venice AI — بديل ChatGPT Plus', s:'١٠ رسائل و١٥ صورة في اليوم مجانًا، ولا تُخزَّن المحادثات وفق وصف الخدمة. لا يلزم تقديم بطاقة دفع.', u:'https://venice.ai/pricing', tag:'نصوص وصور · ١٠/يوم', k:'أداة' },
+        { t:'Trae — بديل Cursor Pro', s:'محرّر برمجيات بالذكاء الاصطناعي. تقتصر الخطة المجانية على وضع Auto بحدود استخدام؛ وهي أنسب للتعلّم من العمل المكثّف.', u:'https://www.trae.ai/pricing', tag:'برمجة · محدودة', k:'أداة' },
+        { t:'Vidu — فيديو AI', s:'10 مراجع شهريًا، وفيديو بدقّة 540p يُحتسب من رصيد الخطة المجانية.', u:'https://www.vidu.com/pricing', tag:'فيديو · ١٠/شهر', k:'أداة' },
+        { t:'Fish Audio — بديل ElevenLabs', s:'8,000 وحدة رصيد شهريًا (نحو 7 دقائق صوتية)، و3 خانات صوت، دون بطاقة دفع.', u:'https://fish.audio/pricing', tag:'صوت · 7 دقائق شهريًا', k:'أداة' },
+        { t:'Fathom — تفريغ وملخص اجتماعات', s:'تسجيل دون حدّ أقصى، مع ملخّص ومهامّ مقترحة لكل مكالمة. بديل لـ Otter Pro.', u:'https://fathom.video/pricing', tag:'اجتماعات · بلا حد', k:'أداة' },
+        { t:'تحقّق من شروط الخطة المجانية', s:'خطة Tripo المجانية تقتصر على النماذج العامّة وللاستخدام غير التجاري. تحقّق من خطط الأدوات الأخرى قبل استخدامها.', u:'https://www.tripo3d.ai/pricing', tag:'تنبيه · راجع الشروط', k:'أداة' }
       ]},
-    { section:'ألعاب الكمبيوتر على الموبايل', note:'بورتات ومحركات مفتوحة المصدر · مفيش أي ملفات ألعاب مدفوعة هنا · اتأكدت من اللينكات ١٤ ديسمبر ٢٠٢٦',
+    { section:'ألعاب الكمبيوتر على الهاتف محمول', note:'نسخ للأجهزة المحمولة ومحرّكات مفتوحة المصدر. لا تستضيف الصفحة ملفات ألعاب مدفوعة. روجعت الروابط في 14 ديسمبر 2026.',
       items:[
-        { t:'DroidPorts — كتالوج البورتات', s:'فهرس بيتابع ١٢١ بورت للكمبيوتر على أندرويد، وبيقول لكل واحد: حالته، وهل محتاج ملفات نسختك، والتحكم. ٥١٪ منهم متأكدين شغالين و٧٦٪ محتاجين ملفات نسختك.', u:'https://droidports.com/platforms/pc/', tag:'فهرس · مرجع', k:'لعبة موبايل' },
-        { t:'OpenTTD — مجاني بالكامل', s:'نقل بالسكك والقطارات، مفتوح المصدر، وفيه جرافيكس وصوت مجاني جوّاه فمش محتاج ملفات اللعبة الأصلية.', u:'https://github.com/OpenTTD/OpenTTD', tag:'مجاني بالكامل', k:'لعبة موبايل' },
-        { t:'OpenRA — مجاني بالكامل', s:'إعادة بناء مفتوحة المصدر لألعاب Westwood الاستراتيجية، بأصول مجانية مرفقة مع المشروع.', u:'https://github.com/OpenRA/OpenRA', tag:'مجاني بالكامل', k:'لعبة موبايل' },
-        { t:'Freedoom — أصول مجانية لمحركات Doom', s:'جرافيكس وأصوات وأسلحة مجانية بالكامل (رخصة حرة) تشتغل مع محركات Doom، فتلعب من غير ما تشتري اللعبة الأصلية.', u:'https://freedoom.github.io/', tag:'مجاني بالكامل', k:'لعبة موبايل' },
-        { t:'fheroes2 — Heroes of Might and Magic II', s:'محرك مفتوح المصدر بيقرا ملفات Heroes II. محتاج ملفات نسختك من اللعبة الأصلية، ومفيش أي ملفات لعبة عندنا.', u:'https://github.com/ihhub/fheroes2', tag:'محتاج ملفات نسختك', k:'لعبة موبايل' },
-        { t:'VCMI — Heroes of Might and Magic III', s:'محرك مفتوح المصدر لـ Heroes III، وليه نسخة أندرويد. محتاج ملفات نسختك من اللعبة.', u:'https://github.com/vcmi/vcmi', tag:'محتاج ملفات نسختك', k:'لعبة موبايل' },
-        { t:'Julius — Caesar III', s:'إعادة بناء دقيقة لمحرك Caesar III على أندرويد. محتاج ملفات نسختك.', u:'https://github.com/bvschaik/julius', tag:'محتاج ملفات نسختك', k:'لعبة موبايل' },
-        { t:'OpenRCT2 — RollerCoaster Tycoon 2', s:'محرك مفتوح المصدر لـ RCT2 بتحسينات كتير. محتاج ملفات نسختك.', u:'https://github.com/OpenRCT2/OpenRCT2', tag:'محتاج ملفات نسختك', k:'لعبة موبايل' },
-        { t:'OpenMW — Morrowind', s:'محرك مفتوح المصدر بيشغّل Morrowind وبيحسّن الأداء. محتاج ملفات نسختك من اللعبة.', u:'https://github.com/OpenMW/openmw', tag:'محتاج ملفات نسختك', k:'لعبة موبايل' },
-        { t:'GameNative — مكتبة Steam وEpic وGOG على أندرويد', s:'بيشغّل ألعاب الكمبيوتر اللي عندك على الموبايل من غير streaming. مش بيبيع ولا بيوزّع ألعاب — بتحتاج حسابك ومكتبتك.', u:'https://github.com/utkarshdalal/GameNative', tag:'محتاج مكتبتك', k:'لعبة موبايل' }
+        { t:'DroidPorts: دليل النسخ المخصّصة للأجهزة المحمولة', s:'فهرس لنسخ ألعاب الحاسوب على أندرويد. يوضّح حالة كل نسخة وطريقة التحكّم وما إذا كانت تتطلب ملفات اللعبة الأصلية.', u:'https://droidports.com/platforms/pc/', tag:'فهرس · مرجع', k:'لعبة للهاتف المحمول' },
+        { t:'OpenTTD — مجاني بالكامل', s:'لعبة محاكاة نقل مفتوحة المصدر. يمكنك تنزيل حِزم الرسوم والأصوات المجانية دون شراء اللعبة الأصلية.', u:'https://github.com/OpenTTD/OpenTTD', tag:'مجاني بالكامل', k:'لعبة للهاتف المحمول' },
+        { t:'OpenRA — مجاني بالكامل', s:'محرّك مفتوح المصدر لألعاب Westwood الاستراتيجية. ينزّل الملفات الأصلية اللازمة عند بدء التشغيل وفق شروط صاحب الحقوق.', u:'https://github.com/OpenRA/OpenRA', tag:'مجاني بالكامل', k:'لعبة للهاتف المحمول' },
+        { t:'Freedoom — أصول مجانية لمحركات Doom', s:'حزمة رسوم وأصوات ومحتوى برخصة حرّة تعمل مع محرّكات Doom المتوافقة. لا يلزم شراء اللعبة الأصلية.', u:'https://freedoom.github.io/', tag:'مجاني بالكامل', k:'لعبة للهاتف المحمول' },
+        { t:'fheroes2 — Heroes of Might and Magic II', s:'محرّك مفتوح المصدر يقرأ ملفات Heroes II. تحتاج إلى ملفات نسختك الأصلية، فالصفحة لا تستضيفها.', u:'https://github.com/ihhub/fheroes2', tag:'يتطلب ملفات اللعبة الأصلية', k:'لعبة للهاتف المحمول' },
+        { t:'VCMI — Heroes of Might and Magic III', s:'محرّك مفتوح المصدر لـ Heroes III، وله نسخة لأندرويد. تحتاج إلى ملفات نسختك الأصلية من اللعبة.', u:'https://github.com/vcmi/vcmi', tag:'يتطلب ملفات اللعبة الأصلية', k:'لعبة للهاتف المحمول' },
+        { t:'Julius — Caesar III', s:'إعادة بناء لمحرّك Caesar III على أندرويد. تحتاج إلى ملفات نسختك الأصلية.', u:'https://github.com/bvschaik/julius', tag:'يتطلب ملفات اللعبة الأصلية', k:'لعبة للهاتف المحمول' },
+        { t:'OpenRCT2 — RollerCoaster Tycoon 2', s:'محرّك مفتوح المصدر لـ RCT2 يضيف تحسينات عديدة. تحتاج إلى ملفات نسختك الأصلية.', u:'https://github.com/OpenRCT2/OpenRCT2', tag:'يتطلب ملفات اللعبة الأصلية', k:'لعبة للهاتف المحمول' },
+        { t:'OpenMW — Morrowind', s:'محرّك مفتوح المصدر لتشغيل Morrowind وتحسين أدائها. تحتاج إلى ملفات نسختك الأصلية من اللعبة.', u:'https://github.com/OpenMW/openmw', tag:'يتطلب ملفات اللعبة الأصلية', k:'لعبة للهاتف المحمول' },
+        { t:'GameNative — مكتبة Steam وEpic وGOG على أندرويد', s:'يشغّل ألعاب حاسوبك على الهاتف دون بث. لا يبيع الألعاب أو يوزّعها، ويتطلب حسابك ومكتبة ألعابك.', u:'https://github.com/utkarshdalal/GameNative', tag:'يتطلب مكتبة ألعابك', k:'لعبة للهاتف المحمول' }
       ]},
-    { section:'عروض شركات — اليابان', note:'لينكات رسمية من الشركات نفسها · الأهلية على صفحتهم · اتأكدت ١٤ ديسمبر ٢٠٢٦',
+    { section:'عروض شركات — اليابان', note:'روابط رسمية للشركات. راجع شروط الأهلية على مواقعها. روجعت الروابط في 14 ديسمبر 2026.',
       items:[
-        { t:'MANGA Plus by SHUEISHA', s:'مانجا رسمية من شويشا: أول وآخر فصل من كل عمل مجاني بالكامل، وأغلب الفصول الوسطى بفلوس.', u:'https://mangaplus.shueisha.co.jp/', tag:'يابان · مانجا رسمية', k:'برنامج' },
-        { t:'青空文庫 Aozora Bunko', s:'مكتبة إلكترونية يابانية للأعمال اللي انتهت حقوقها: تقراها مجانًا، والملفات نفسها مسموح تتنسخ وتتوزع.', u:'https://www.aozora.gr.jp/', tag:'يابان · ملكية عامة', k:'برنامج' },
+        { t:'MANGA Plus by SHUEISHA', s:'مانغا رسمية من شويشا. تتوفر الفصول الأولى والأخيرة مجانًا، وتكون فصول كثيرة بينهما مدفوعة.', u:'https://mangaplus.shueisha.co.jp/', tag:'يابان · مانجا رسمية', k:'برنامج' },
+        { t:'青空文庫 Aozora Bunko', s:'مكتبة إلكترونية يابانية لأعمال أصبحت ضمن الملكية العامة. يمكن قراءتها مجانًا ونسخ الملفات وتوزيعها وفق شروط المصدر.', u:'https://www.aozora.gr.jp/', tag:'يابان · ملكية عامة', k:'برنامج' },
         { t:'J-STAGE', s:'بوابة الأوراق العلمية اليابانية من منظمة JST: أبحاث كاملة مفتوحة للقراءة.', u:'https://www.jstage.jst.go.jp/', tag:'يابان · أبحاث', k:'برنامج' },
         { t:'Rakuten Viki', s:'دراما كورية ويابانية وصينية بترجمة، بمشاهدة مجانية بإعلانات.', u:'https://www.viki.com/', tag:'يابان · فيديو', k:'برنامج' }
       ]},
-    { section:'عروض شركات — أمريكا', note:'لينكات رسمية · الشروط والأرقام على صفحة كل شركة · اتأكدت ١٤ ديسمبر ٢٠٢٦',
+    { section:'عروض شركات — أمريكا', note:'روابط رسمية. تجد الشروط والأرقام على موقع كل شركة. روجعت الروابط في 14 ديسمبر 2026.',
       items:[
-        { t:'Microsoft Azure — حساب مجاني', s:'خدمات مجانية دائمة + رصيد تجربة للحساب الجديد. التسجيل بيطلب بيانات دفع للتحقق.', u:'https://azure.microsoft.com/en-us/free/', tag:'أمريكا · كلاود', k:'برنامج' },
-        { t:'AWS Free Tier', s:'طبقة مجانية دائمة، وللعملاء الجداد لحد ٢٠٠ دولار كريدت (١٠٠ أول ما تسجل و١٠٠ كمان).', u:'https://aws.amazon.com/free/', tag:'أمريكا · كلاود', k:'برنامج' },
-        { t:'Google Cloud — تجربة مجانية', s:'استخدام مجاني شهري لخدمات كتير، ورصيد تجربة للحسابات الجديدة.', u:'https://cloud.google.com/free', tag:'أمريكا · كلاود', k:'برنامج' },
-        { t:'Oracle Cloud Free Tier', s:'سيرفرات وقواعد بيانات مجانية من غير حد زمني، على طول.', u:'https://www.oracle.com/cloud/free/', tag:'أمريكا · سيرفرات', k:'برنامج' },
-        { t:'GitHub Student Developer Pack', s:'حزمة أدوات وخدمات مجانية للطلاب (١٨ سنة أو أكتر) بعد التحقق من صفة الطالب.', u:'https://education.github.com/pack', tag:'أمريكا · طلاب', k:'برنامج' },
+        { t:'Microsoft Azure — حساب مجاني', s:'خدمات مجانية دائمة + رصيد تجربة للحساب الجديد. يتطلب التسجيل بيانات دفع للتحقّق.', u:'https://azure.microsoft.com/en-us/free/', tag:'أمريكا · كلاود', k:'برنامج' },
+        { t:'AWS Free Tier', s:'خدمات مجانية، ورصيد تجريبي للعملاء الجدد يصل إلى 200 دولار: 100 عند التسجيل، و100 إضافية وفق شروط الخدمة.', u:'https://aws.amazon.com/free/', tag:'أمريكا · كلاود', k:'برنامج' },
+        { t:'Google Cloud — تجربة مجانية', s:'استخدام شهري مجاني لعدة خدمات، ورصيد تجريبي للحسابات الجديدة.', u:'https://cloud.google.com/free', tag:'أمريكا · كلاود', k:'برنامج' },
+        { t:'Oracle Cloud Free Tier', s:'خوادم وقواعد بيانات مجانية دون حدّ زمني.', u:'https://www.oracle.com/cloud/free/', tag:'أمريكا · سيرفرات', k:'برنامج' },
+        { t:'GitHub Student Developer Pack', s:'حزمة أدوات وخدمات مجانية للطلاب (18 عامًا أو أكثر) بعد التحقق من صفة الطالب.', u:'https://education.github.com/pack', tag:'أمريكا · طلاب', k:'برنامج' },
         { t:'Microsoft 365 Education', s:'أوفيس مجاني للمدارس والطلبة عن طريق المدرسة أو الجامعة.', u:'https://www.microsoft.com/en-us/education/products/office', tag:'أمريكا · طلاب', k:'برنامج' },
         { t:'Figma for Education', s:'أدوات تصميم مجانية للطلبة والمدرسين بعد التحقق.', u:'https://www.figma.com/education/', tag:'أمريكا · تصميم', k:'برنامج' },
         { t:'Notion for Education', s:'خطة شخصية مجانية للطلبة والمدرسين.', u:'https://www.notion.com/product/notion-for-education', tag:'أمريكا · إنتاجية', k:'برنامج' }
       ]},
-    { section:'عروض شركات — الصين', note:'لينكات رسمية · الأهلية والشروط على صفحتهم · اتأكدت ١٤ ديسمبر ٢٠٢٦',
+    { section:'عروض شركات — الصين', note:'روابط رسمية. تجد شروط الأهلية على مواقع الشركات. روجعت الروابط في 14 ديسمبر 2026.',
       items:[
         { t:'Alibaba Cloud — Free Trial', s:'تجربة مجانية لمنتجات كلاود للحسابات الجديدة، بشروط على صفحتهم.', u:'https://www.alibabacloud.com/campaign/free-trial', tag:'صين · كلاود', k:'برنامج' },
         { t:'Huawei Cloud', s:'خدمات مجانية وتجارب للمطورين، وبرامج للطلاب، من صفحتهم الدولية.', u:'https://www.huaweicloud.com/intl/en-us/', tag:'صين · كلاود', k:'برنامج' },
-        { t:'DeepSeek', s:'شات ذكاء اصطناعي مجاني على الويب من شركة صينية.', u:'https://www.deepseek.com/', tag:'صين · أداة مجانية', k:'برنامج' }
+        { t:'DeepSeek', s:'خدمة محادثة مجانية بالذكاء الاصطناعي على الويب من شركة صينية.', u:'https://www.deepseek.com/', tag:'صين · أداة مجانية', k:'برنامج' }
       ]},
   ];
 
@@ -623,7 +645,7 @@ place();draw();timer=setInterval(tick,150);
     gamerpower:'GamerPower', loot:'GamerPower', freetogame:'FreeToGame', appstore:'App Store',
     remotive:'Remotive', codeforces:'Codeforces', wikisource:'ويكي مصدر',
     openlibrary:'Open Library', iaar:'أرشيف الإنترنت', static:'الصفحة الرسمية', popular:'الموقع الرسمي',
-    mobile:'GamerPower · موبايل'
+    epic:'Epic Games Store', official:'الناشر أو المشروع الرسمي'
   };
   function sourceName(it){ return SRC_NAME[it.src] || 'المصدر'; }
   function snapshotOf(it){
@@ -666,7 +688,9 @@ place();draw();timer=setInterval(tick,150);
       var done = false;
       var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       var timer = setTimeout(function(){ done = true; if(ctl) ctl.abort(); reject(new Error('timeout')); }, ms);
-      fetch(url, ctl ? {signal: ctl.signal} : {}).then(function(r){
+      var options = ctl ? {signal: ctl.signal} : {};
+      if(url === 'data/live.json' || url === 'data/catalog.json' || url === 'data/films.json') options.cache = 'no-cache';
+      fetch(url, options).then(function(r){
         if(!r.ok) throw new Error('HTTP '+r.status);
         return r.json();
       }).then(function(j){
@@ -695,34 +719,6 @@ place();draw();timer=setInterval(tick,150);
   }
   function num(s){ return parseFloat(String(s||'').replace(/[^0-9.]/g,'')) || 0; }
 
-  function normGiveaway(g){
-    return { id:'gp'+g.id, kind:'game', type:'giveaway', src:'gamerpower',
-      title:g.title, sub:g.description || '', img:g.image || g.thumbnail || '',
-      url:g.open_giveaway_url || g.gamerpower_url || '', end:endTime(g.end_date),
-      value:num(g.worth), published:endTime(g.published_date) || 0,
-      plats:platList(g.platforms), tags:[g.platforms||'', g.type||''].filter(Boolean), cta:'خد الهدية' };
-  }
-  function normLoot(g){
-    var it = normGiveaway(g);
-    it.id = 'loot'+g.id; it.type = 'loot'; it.src = 'loot';
-    it.tags = ['جوه اللعبة', g.platforms||''].filter(Boolean); it.cta = 'خد الكود';
-    return it;
-  }
-  function normDeal(d){
-    var store = STORES[d.storeID] || 'متجر';
-    if(Math.abs(parseFloat(d.salePrice) || 0) > 0.001) return null;   // لازم يكون مجاني فعلًا
-    return { id:'cs'+d.dealID, kind:'game', type:'deal', src:'cheapshark',
-      title:d.title, sub:store, img:d.thumb || '',
-      url:'https://www.cheapshark.com/redirect?dealID='+encodeURIComponent(d.dealID),
-      end:null, value:num(d.normalPrice), published:0, plats:['pc'],
-      tags:[store, 'كان $'+d.normalPrice], cta:'خد العرض' };
-  }
-  function normF2P(g){
-    return { id:'ftg'+g.id, kind:'game', type:'f2p', src:'freetogame',
-      title:g.title, sub:g.short_description || '', img:g.thumbnail || '',
-      url:g.freetogame_profile_url || g.game_url || '', end:null, value:0, published:0,
-      plats:['pc'], tags:[g.genre||'', 'مجاني للأبد'].filter(Boolean), cta:'شوف اللعبة' };
-  }
   function normWiki(j, label){
     var pages = (j && j.query && j.query.pages) ? j.query.pages : {}, out = [];
     Object.keys(pages).forEach(function(k){
@@ -734,7 +730,7 @@ place();draw();timer=setInterval(tick,150);
         title:p.title, sub:label, img:(p.thumbnail && p.thumbnail.source) || '',
         url:p.fullurl || ('https://ar.wikisource.org/wiki/'+encodeURIComponent(p.title)),
         end:null, value:0, published:0, plats:[],
-        tags:['عربي','ويكي مصدر'], cta:'اقرا' });
+        tags:['عربي','ويكي مصدر'], cta:'اقرأ' });
     });
     return out;
   }
@@ -745,7 +741,7 @@ place();draw();timer=setInterval(tick,150);
       img:d.cover_i ? ('https://covers.openlibrary.org/b/id/'+d.cover_i+'-M.jpg') : '',
       url: ia ? ('https://archive.org/details/'+encodeURIComponent(ia)) : ('https://openlibrary.org'+(d.key||'')),
       end:null, value:0, published:(d.first_publish_year||0)*1e10, plats:[],
-      tags:['إنجليزي','ملكية عامة'], cta:'اقرا' };
+      tags:['إنجليزي','ملكية عامة'], cta:'اقرأ' };
   }
   function normIA(d, src, tags){
     return { id:src+d.identifier, kind:'book', type:'book', src:src,
@@ -757,70 +753,65 @@ place();draw();timer=setInterval(tick,150);
   }
 
   // ---------- المصادر اللي بتتحدّث لوحدها ----------
-  var SOURCES = [
-    { key:'gp', section:'هدايا مجانية دلوقتي', note:'كل المنصات · GamerPower', kind:'game',
-      load:function(){ return fetchJSON('https://www.gamerpower.com/api/giveaways?type=game&sort-by=value')
-        .then(function(j){ return (j||[]).map(normGiveaway); }); } },
-
-    { key:'mobile', section:'ألعاب مجانية على الموبايل', note:'أندرويد وآيفون · هدايا بتخلص بسرعة · GamerPower', kind:'game',
-      load:function(){
-        var urls = ['https://www.gamerpower.com/api/giveaways?platform=android',
-                    'https://www.gamerpower.com/api/giveaways?platform=ios'];
-        return Promise.all(urls.map(function(u){
-          return fetchJSON(u).then(function(j){ return j || []; }).catch(function(){ return []; });
-        })).then(function(parts){
-          var out = [], seen = {};
-          parts.forEach(function(arr){
-            arr.forEach(function(g){
-              if(!g || seen[g.id]) return; seen[g.id] = 1;
-              var it = normGiveaway(g);
-              it.id = 'mob' + g.id; it.src = 'mobile';
-              it.tags = ['موبايل', g.platforms || ''].filter(Boolean);
-              out.push(it);
-            });
-          });
-          return out;
+  var filmGroups = [
+    ['eg','كلاسيكيات مصرية'], ['world','عالمية'], ['doc','وثائقيات'], ['anime','أنيمي']
+  ];
+  var filmPromise = null;
+  function getFilms(){
+    if(!filmPromise) filmPromise = fetchJSON('data/films.json').catch(function(error){filmPromise=null;throw error;});
+    return filmPromise;
+  }
+  var filmSources = filmGroups.map(function(group){
+    return {key:'films-'+group[0]+'-v1',section:group[1],kind:'film',note:'مشاهدة مجانية من الناشر',load:function(){
+      return getFilms().then(function(data){
+        return ((data && data.items) || []).filter(function(f){
+          return f && f.genre===group[1] && /^[A-Za-z0-9_-]{11}$/.test(f.id) && /^https:\/\//.test(f.rights_url);
+        }).map(function(f){
+          return {id:'film:'+f.id,videoId:f.id,filmGroup:group[0],kind:'film',type:'film-'+group[0],
+            title:f.title,sub:f.summary,year:f.year,duration:f.duration,publisher:f.publisher,rights:f.rights,
+            rightsUrl:f.rights_url,url:'https://www.youtube.com/watch?v='+f.id,tags:[f.genre,'مجاني',f.publisher,String(f.year)],published:Date.UTC(f.year,0,1)};
         });
-      } },
+      });
+    }};
+  });
+  var SOURCES = [
+    { key:'official-library-v2', section:'مكتبة الألعاب المجانية', note:'مصادر رسمية · الحجم للنسخة المذكورة في البطاقة', kind:'game',
+      load:function(){ return fetchJSON('data/catalog.json').then(function(data){
+        return ((data && data.items) || []).filter(function(g){
+          return g && /^https:\/\//.test(g.url) && /^https:\/\//.test(g.license_url) &&
+            Array.isArray(g.description) && g.description.length === 2 && g.size && g.variant && g.genre && g.license;
+        }).map(function(g){
+          return {id:'catalog:'+g.id,kind:'game',type:'f2p',src:'official',title:g.title,sub:g.description.join(' '),
+            description:g.description,img:'',url:g.url,genre:g.genre,license:g.license,licenseUrl:g.license_url,
+            size:g.size,variant:g.variant,plats:/Android/.test(g.variant)?['mobile']:['pc'],tags:['مجاني',g.genre],
+            cta:'صفحة التنزيل الرسمية'};
+        });
+      }); } },
 
-    { key:'loot', section:'أكواد ومكافآت جوه الألعاب', note:'أكواد تفعيل وعناصر مجانية · الأكواد بتنتهي بسرعة، والتاريخ اللي على الكارت هو تاريخ نزول الكود · GamerPower', kind:'product',
-      load:function(){ return fetchJSON('https://www.gamerpower.com/api/giveaways?type=loot')
-        .then(function(j){ return (j||[]).slice(0,30).map(function(g){
-          var it = normLoot(g);
-          if(g.published_date){
-            var d = new Date(String(g.published_date).replace(' ','T'));
-            if(!isNaN(d.getTime())){
-              it.tags = ['نزل ' + d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})].concat(it.tags || []);
-            }
-          }
-          return it;
-        }); }); } },
+    { key:'epic-offers-v1', section:'ألعاب مجانية لفترة محدودة', note:'تختفي العروض المؤقتة عند انتهائها', kind:'game',
+      load:function(){ return fetchJSON('data/live.json').then(function(data){
+        return ((data && data.publishable) || []).filter(function(g){
+          return g.store === 'Epic Games Store' && g.free_now === true && Date.parse(g.ends) > Date.now() &&
+            /^https:\/\/store\.epicgames\.com\/ar\/p\/[A-Za-z0-9._-]+$/.test(g.url);
+        }).map(function(g){
+          return {id:'official:'+g.url,kind:'game',type:'giveaway',src:'epic',title:g.title,sub:'عرض مجاني مؤقتًا من Epic Games Store',
+            img:'',url:g.url,end:Date.parse(g.ends),value:0,plats:['pc'],tags:['مجاني مؤقتًا'],cta:'افتح المصدر الرسمي'};
+        });
+      }); } },
 
-    { key:'popular', section:'الأكثر شعبية دلوقتي', note:'قوايم رسمية بتتحدّث من عندهم — مش تخمين', kind:'game',
+    { key:'popular', section:'الأكثر رواجًا الآن', note:'قوائم تحدّثها المتاجر الرسمية', kind:'game',
       load:function(){ return Promise.resolve([
-        { id:'pop1', kind:'game', type:'pop', src:'popular', title:'الأكثر لعبًا على Steam',
-          sub:'ستيم بيعرض أكتر الألعاب لعبًا في آخر ساعة، مباشرة من عندهم.',
-          img:'', url:'https://store.steampowered.com/charts/mostplayed',
-          end:null, value:0, published:0, plats:['pc'], tags:['Steam','كمبيوتر'], cta:'شوف القائمة' },
-        { id:'pop2', kind:'game', type:'pop', src:'popular', title:'الأكثر بيعًا على Steam',
-          sub:'قائمة ستيم الرسمية للألعاب الأعلى مبيعًا دلوقتي.',
-          img:'', url:'https://store.steampowered.com/search/?filter=topsellers',
-          end:null, value:0, published:0, plats:['pc'], tags:['Steam','كمبيوتر'], cta:'شوف القائمة' },
-        { id:'pop3', kind:'game', type:'pop', src:'popular', title:'أشهر ألعاب الموبايل المجانية',
-          sub:'أكواد وألعاب الموبايل الأعلى تحميلًا على آب ستور مصر — فوق في قسم آيفون، وده لينك القائمة الرسمية.',
+        { id:'pop3', kind:'game', type:'pop', src:'popular', title:'أبرز الألعاب المجانية على iPhone',
+          sub:'القائمة الرسمية لأكثر الألعاب المجانية تنزيلًا على App Store في مصر.',
           img:'', url:'https://apps.apple.com/eg/charts/iphone/free-games/6014',
-          end:null, value:0, published:0, plats:['mobile'], tags:['آيفون','موبايل'], cta:'شوف القائمة' },
+          end:null, value:0, published:0, plats:['mobile'], tags:['آيفون','هاتف محمول'], cta:'عرض القائمة' },
         { id:'pop4', kind:'game', type:'pop', src:'popular', title:'أشهر ألعاب أندرويد المجانية',
           sub:'قائمة جوجل بلاي الرسمية للألعاب المجانية الأعلى تحميلًا في مصر.',
           img:'', url:'https://play.google.com/store/apps/collection/topselling_free?hl=ar&gl=EG',
-          end:null, value:0, published:0, plats:['mobile'], tags:['أندرويد','موبايل'], cta:'شوف القائمة' }
+          end:null, value:0, published:0, plats:['mobile'], tags:['أندرويد','هاتف محمول'], cta:'عرض القائمة' }
       ]); } },
 
-    { key:'ftg', section:'ألعاب مجانية للأبد', note:'تلعبها من غير ما تدفع · FreeToGame', kind:'game',
-      load:function(){ return fetchJSON('https://www.freetogame.com/api/games?sort-by=popularity')
-        .then(function(j){ return (j||[]).slice(0,48).map(normF2P); }); } },
-
-    { key:'codeforces', section:'مسابقات برمجة مفتوحة', note:'مسابقات أونلاين مجانية لأي حد · Codeforces', kind:'compete',
+    { key:'codeforces', section:'مسابقات برمجة مفتوحة', note:'مسابقات مجانية على الإنترنت ومفتوحة للجميع · Codeforces', kind:'compete',
       load:function(){
         return fetchJSON('https://codeforces.com/api/contest.list?gym=false').then(function(j){
           var now = Date.now()/1000;
@@ -832,10 +823,10 @@ place();draw();timer=setInterval(tick,150);
               var st = new Date(c.startTimeSeconds*1000);
               var hrs = Math.round((c.durationSeconds||0)/3600*10)/10;
               return { id:'cf'+c.id, kind:'compete', type:'contest', src:'codeforces',
-                title:c.name, sub:'بيبدأ ' + st.toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}) + ' · مدته ' + hrs + ' ساعة',
+                title:c.name, sub:'يبدأ في ' + st.toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}) + ' · المدة ' + hrs + ' ساعة',
                 img:'', url:'https://codeforces.com/contest/'+c.id,
                 end:c.startTimeSeconds*1000, value:0, published:c.startTimeSeconds*1000,
-                plats:[], tags:['برمجة','أونلاين','مجاني'], cta:'سجّل' };
+                plats:[], tags:['برمجة','عبر الإنترنت','مجاني'], cta:'سجّل' };
             });
         });
       } },
@@ -858,7 +849,7 @@ place();draw();timer=setInterval(tick,150);
               var img  = imgs.length ? imgs[imgs.length-1].label : '';
               var id   = (x.id && x.id.attributes && x.id.attributes['im:id']) || name;
               return { id:'ios'+id, kind:'app', type:'app', src:'appstore',
-                title:name, sub:cat + ' · مجاني على آب ستور', img:img, url:link,
+                title:name, sub:cat + ' · مجاني على App Store', img:img, url:link,
                 end:null, value:0, published:0, plats:['mobile'],
                 tags:['آيفون', f[1], 'مجاني'], cta:'افتح في المتجر' };
             });
@@ -872,7 +863,7 @@ place();draw();timer=setInterval(tick,150);
         });
       } },
 
-    { key:'jobs', section:'وظايف وشغل عن بعد', note:'وظايف معلنة دلوقتي · Remotive', kind:'opp',
+    { key:'jobs', section:'وظائف وعمل عن بُعد', note:'وظائف متاحة حاليًا · Remotive', kind:'opp',
       load:function(){
         return fetchJSON('https://remotive.com/api/remote-jobs?limit=24').then(function(j){
           return ((j && j.jobs) || []).slice(0,20).map(function(x){
@@ -881,8 +872,8 @@ place();draw();timer=setInterval(tick,150);
               title:x.title, sub:(x.company_name||'') + ' · ' + (x.candidate_required_location || 'عن بعد'),
               img:x.company_logo || '', url:x.url,
               end:null, value:0, published:d && !isNaN(d.getTime()) ? d.getTime() : 0,
-              plats:[], tags:['شغل عن بعد'].concat(d && !isNaN(d.getTime()) ? ['نُشرت ' + d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})] : []),
-              cta:'شوف الوظيفة' };
+              plats:[], tags:['عمل عن بُعد'].concat(d && !isNaN(d.getTime()) ? ['نُشرت ' + d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})] : []),
+              cta:'عرض الوظيفة' };
           });
         });
       } },
@@ -916,7 +907,7 @@ place();draw();timer=setInterval(tick,150);
           return all;
         });
       } }
-  ];
+  ].concat(filmSources);
 
   // ---------- المميز ----------
   function renderFeatured(){
@@ -939,13 +930,14 @@ place();draw();timer=setInterval(tick,150);
   // ---------- أدوات ----------
   function setStatus(){
     var t = $('stamp');
-    if(state.loading > 0){ t.textContent = 'بيحدّث… (' + state.loading + ')'; $('dot').className = 'dot'; }
+    if(state.loading > 0){ t.textContent = 'جارٍ التحديث… (' + state.loading + ')'; $('dot').className = 'dot'; }
     else { t.textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
       $('dot').className = 'dot live'; }
     $('refresh').disabled = state.loading > 0;
   }
 
   function loadAll(force){
+    if(force) filmPromise=null;
     var jobs = [];
     SOURCES.forEach(function(src){
       if(!force){
@@ -983,30 +975,35 @@ place();draw();timer=setInterval(tick,150);
   var TABS = [
     {k:'all',  n:'الكل'},
     {k:'game', n:'ألعاب'},
+    {k:'film', n:'أفلام ومسلسلات'},
     {k:'book', n:'كتب'},
     {k:'product', n:'عروض'},
     {k:'soft', n:'برامج'},
     {k:'compete', n:'مسابقات'},
     {k:'travel', n:'سفر'},
-    {k:'app', n:'موبايل'},
+    {k:'app', n:'الهاتف'},
     {k:'opp', n:'فرص'},
     {k:'money', n:'بنوك'},
     {k:'saved', n:'محفوظاتي'},
     {k:'archive', n:'نسخ محفوظة'},
-    {k:'lib', n:'مكتبتنا'}
+    {k:'lib', n:'المكتبة'}
   ];
   var TYPES = [
     {k:'',        n:'كل الأنواع'},
     {k:'giveaway',n:'هدية مجانية'},
-    {k:'loot',    n:'مكافأة جوه اللعبة'},
-    {k:'f2p',     n:'مجاني للأبد'},
+    {k:'loot',    n:'مكافأة داخل اللعبة'},
+    {k:'f2p',     n:'مجاني دائمًا'},
+    {k:'film-eg', n:'كلاسيكيات مصرية'},
+    {k:'film-world', n:'عالمية'},
+    {k:'film-doc', n:'وثائقيات'},
+    {k:'film-anime', n:'أنيمي'},
     {k:'book',    n:'كتب وروايات'},
-    {k:'soft',    n:'برامج وكورسات'},
+    {k:'soft',    n:'برامج ودورات'},
     {k:'contest', n:'مسابقات برمجة'},
-    {k:'comp',    n:'جوايز أدبية'},
+    {k:'comp',    n:'جوائز أدبية'},
     {k:'trip',    n:'سفر'},
-    {k:'app',     n:'تطبيقات موبايل'},
-    {k:'job',     n:'وظايف'},
+    {k:'app',     n:'تطبيقات الهاتف'},
+    {k:'job',     n:'وظائف'},
     {k:'grant',   n:'منح'},
     {k:'hotel',   n:'فنادق'},
     {k:'bank',    n:'بنوك وعروض شركات'}
@@ -1015,11 +1012,11 @@ place();draw();timer=setInterval(tick,150);
     {k:'end',   n:'الأقرب للانتهاء'},
     {k:'new',   n:'الأحدث'},
     {k:'value', n:'الأعلى قيمة'},
-    {k:'alpha', n:'أبجدي'}
+    {k:'alpha', n:'أبجديًا'}
   ];
   var PLATS = [
-    {k:'',n:'كل المنصات'},{k:'pc',n:'كمبيوتر'},{k:'playstation',n:'PlayStation'},
-    {k:'xbox',n:'Xbox'},{k:'switch',n:'Switch'},{k:'mobile',n:'موبايل'}
+    {k:'',n:'كل المنصات'},{k:'pc',n:'الحاسوب'},{k:'playstation',n:'PlayStation'},
+    {k:'xbox',n:'Xbox'},{k:'switch',n:'Switch'},{k:'mobile',n:'الهاتف'}
   ];
 
   function chips(el, list, cur, onPick, label){
@@ -1036,8 +1033,8 @@ place();draw();timer=setInterval(tick,150);
     var out = [];
     STATIC.forEach(function(g){
       g.items.forEach(function(it, i){
-        var kk = it.k === 'لعبة مجانية' ? 'game' : it.k === 'لعبة موبايل' ? 'game' : it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'opp' : it.k === 'فندق' ? 'travel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'money' : 'soft';
-        var tt = it.k === 'لعبة مجانية' ? 'f2p' : it.k === 'لعبة موبايل' ? 'port' : it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'grant' : it.k === 'فندق' ? 'hotel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'bank' : 'soft';
+        var kk = it.k === 'لعبة للهاتف المحمول' ? 'game' : it.k === 'مسابقة' ? 'compete' : it.k === 'سفر' ? 'travel' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'opp' : it.k === 'فندق' ? 'travel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'money' : 'soft';
+        var tt = it.k === 'لعبة للهاتف المحمول' ? 'port' : it.k === 'مسابقة' ? 'comp' : it.k === 'سفر' ? 'trip' : it.k === 'تطبيق' ? 'app' : it.k === 'فرصة' ? 'grant' : it.k === 'فندق' ? 'hotel' : (it.k === 'بنك' || it.k === 'بنك عالمي' || it.k === 'عرض شركة') ? 'bank' : 'soft';
         out.push({ id:'st'+g.section+i, kind:kk, type:tt, src:'static',
           section:g.section, sectionNote:g.note,
           title:it.t, sub:it.s, img:'', url:it.u, end:null, value:0, published:0,
@@ -1057,6 +1054,7 @@ place();draw();timer=setInterval(tick,150);
   function match(it){
     if(state.tab === 'saved' || state.tab === 'archive'){ return true; }
     if(state.tab === 'game' && it.kind !== 'game') return false;
+    if(state.tab === 'film' && it.kind !== 'film') return false;
     if(state.tab === 'money' && it.kind !== 'money') return false;
     if(state.tab === 'book' && it.kind !== 'book') return false;
     if(state.tab === 'product' && it.kind !== 'product') return false;
@@ -1128,12 +1126,24 @@ place();draw();timer=setInterval(tick,150);
         '<rect x="184" y="24" width="64" height="64" rx="10"/><rect x="264" y="24" width="64" height="64" rx="10"/>' +
         '<rect x="344" y="24" width="64" height="64" rx="10"/></g>';
     }
+    if(it.genre){
+      var glyphs = {
+        race:'<circle cx="240" cy="132" r="48"/><circle cx="240" cy="132" r="17"/><path d="M198 112h84m-42 37v29"/>',
+        strategy:'<path d="M154 167h172v26H154zM170 167v-58h35v-35h34v35h38V74h33v93M202 167v-30h76v30"/>',
+        arcade:'<path d="M192 103h96l27 53-16 20-32-24h-55l-32 24-16-20zM199 124v25m-12-12h24m62-4h1m16 12h1"/>',
+        sim:'<circle cx="240" cy="131" r="45"/><path d="M240 62v24m0 90v24M171 131h24m90 0h24m-101-34 27 26 47-38"/>',
+        explore:'<circle cx="240" cy="131" r="57"/><path d="m264 104-14 42-36 16 13-39zM240 52v14m0 130v14m-79-79h14m130 0h14"/>',
+        story:'<path d="M240 109q-30-28-67-14v80q37-13 67 13 30-26 67-13V95q-37-14-67 14v79m-52-62 32 7m38 0 32-7"/>'
+      };
+      var g = /سباق|قيادة/.test(it.genre)?'race': /ste|استراتيجية|حضارات|بناء|مصانع/.test(it.genre)?'strategy':
+        /محاكاة/.test(it.genre)?'sim': /رواية/.test(it.genre)?'story': /منصات|مهارة|حركة في/.test(it.genre)?'arcade':'explore';
+      art += '<g stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".74">'+glyphs[g]+'</g>';
+    }
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">' +
       '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs>' +
       '<rect width="480" height="270" fill="url(#g)"/>' + art +
-      '<text x="240" y="176" text-anchor="middle" font-family="Georgia,Times,serif" font-size="104" ' +
-      'fill="#ffffff" opacity="0.16">' + letter.replace(/[<&>]/g,'') + '</text></svg>';
+      (it.genre ? '' : '<text x="240" y="176" text-anchor="middle" font-family="Georgia,Times,serif" font-size="104" fill="#ffffff" opacity="0.16">' + letter.replace(/[<&>]/g,'') + '</text>') + '</svg>';
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
   // غلاف مش لائق لجمهور مدرسين وأطفال: بنشيل الصورة ونحط الغلاف المولّد، واللعبة تفضل زي ما هي
@@ -1142,7 +1152,17 @@ place();draw();timer=setInterval(tick,150);
     if(!it.img) return false;
     return NSFW_RE.test(String(it.title || '') + ' ' + (it.tags || []).join(' '));
   }
+  function filmCard(it){
+    return '<article class="card film-card film-'+esc(it.filmGroup)+'">' +
+      '<div class="film-art"><span>'+esc(it.tags[0])+'</span><span class="film-icon" aria-hidden="true">▶</span></div>' +
+      '<div class="body"><h3 dir="auto">'+esc(it.title)+'</h3><p class="film-facts">سنة العرض: <bdi dir="ltr">'+esc(it.year)+'</bdi> · المدّة: <bdi>'+esc(it.duration)+'</bdi></p>' +
+      '<p class="film-summary" dir="auto">'+esc(it.sub)+'</p>' +
+      '<p class="film-facts">المصدر: <a href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer">'+esc(it.publisher)+'</a></p>' +
+      '<p class="film-facts">'+esc(it.rights)+' <a href="'+esc(it.rightsUrl)+'" target="_blank" rel="noopener noreferrer">بيان المصدر أو الرخصة</a></p>' +
+      '<button class="cta" type="button" data-watch="'+esc(it.videoId)+'">شاهد هنا</button></div></article>';
+  }
   function card(it, i){
+    if(it.kind === 'film' && it.videoId) return filmCard(it);
     var letter = esc(String(it.title).slice(0,1));
     var stored = '';
     if(!it.img || isNsfw(it)){
@@ -1150,11 +1170,11 @@ place();draw();timer=setInterval(tick,150);
         if(String(it.title).indexOf(BOOK_COVERS[bi].m) > -1){ stored = BOOK_COVERS[bi].src; break; }
       }
     }
-    var imgSrc = (it.img && !isNsfw(it)) ? it.img : (stored || coverFor(it));
+    var imgSrc = it.genre ? coverFor(it) : (it.img && !isNsfw(it)) ? it.img : (stored || coverFor(it));
     var thumb = '<div class="thumb"><img loading="lazy" src="'+esc(imgSrc)+'" alt="" ' +
       'onerror="this.parentNode.textContent=\''+letter+'\'"></div>';
     var tags = (it.tags||[]).slice(0,3).map(function(t){
-      var cls = /مجاني|ملكية|مجاني للأبد/.test(t) ? ' free' : '';
+      var cls = /مجاني|ملكية|مجاني دائمًا/.test(t) ? ' free' : '';
       return '<span class="tag'+cls+'">'+esc(t)+'</span>';
     }).join('');
     if(it.end){
@@ -1170,11 +1190,15 @@ place();draw();timer=setInterval(tick,150);
         (it.url ? '<a class="snap-src" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">صفحة المصدر الأصلية</a>' : '') +
         '</div>';
     }
+    var details = it.license ? '<div class="game-facts"><p>حجم التنزيل: <bdi>'+esc(it.size)+'</bdi> · <bdi>'+esc(it.variant)+'</bdi></p>' +
+      '<p>الرخصة: <a href="'+esc(it.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(it.license)+'</a></p></div>' : '';
+    var description = it.description ? '<div class="sub game-description">'+it.description.map(function(line){
+      return '<p dir="auto">'+esc(line)+'</p>';
+    }).join('')+'</div>' : (it.sub ? '<p class="sub" dir="auto">'+esc(it.sub)+'</p>' : '');
     var dl = ((i || 0) % 6) * 45;
     return '<article class="card reveal" style="--d:'+dl+'ms">' + thumb +
       '<div class="body"><h3 dir="auto">'+esc(it.title)+'</h3>' +
-      (it.sub ? '<p class="sub" dir="auto">'+esc(it.sub)+'</p>' : '') +
-      '<div class="tags">'+tags+'</div>' + snap +
+      description + '<div class="tags">'+tags+'</div>' + details + snap +
       (it.url ? '<a class="cta" href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer">'+esc(it.cta||'افتح')+'</a>' : '') +
       '<button class="savebtn'+(isSaved(it.id)?' on':'')+'" type="button" data-id="'+esc(it.id)+'" aria-pressed="'+(isSaved(it.id)?'true':'false')+'">'+(isSaved(it.id)?'✓ محفوظ':'احفظ')+'</button>' +
       '</div></article>';
@@ -1184,10 +1208,13 @@ place();draw();timer=setInterval(tick,150);
     // شرائح
     chips($('tabs'), TABS, state.tab, function(k){
       if(k === 'lib'){ var lb = $('libsec'); if(lb && lb.scrollIntoView) lb.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+      if(k==='film'||state.tab==='film'){state.type='';state.plat='';}
       state.tab = k; render();
     });
     chips($('sorts'), SORTS, state.sort, function(k){ state.sort = k; render(); }, 'ترتيب');
-    chips($('types'), TYPES, state.type, function(k){ state.type = k; render(); }, 'النوع');
+    var types=state.tab==='film'?TYPES.filter(function(t){return !t.k||t.k.indexOf('film-')===0;}):TYPES;
+    chips($('types'), types, state.type, function(k){ state.type = k; render(); }, 'النوع');
+    $('platforms').hidden=state.tab==='film';
     chips($('platforms'), PLATS, state.plat, function(k){ state.plat = k; render(); }, 'المنصة');
     $('fcount').textContent = (state.type || state.plat) ? '•' : '';
 
@@ -1197,14 +1224,14 @@ place();draw();timer=setInterval(tick,150);
       if(!groups[s.section]){ groups[s.section] = {note:s.note, items:[]}; order.push(s.section); }
     });
     items.forEach(function(it){
-      var sec = it.section || 'حاجات تانية';
+      var sec = it.section || 'أقسام أخرى';
       if(!groups[sec]){ groups[sec] = {note:it.sectionNote||'', items:[]}; order.push(sec); }
       groups[sec].items.push(it);
     });
 
     var html = '';
     if(state.errors.length){
-      html += '<p class="err">القسم ده مش راضي يحدّث دلوقتي (' + esc(state.errors.join('، ')) + '). باقي الأقسام شغالة، جرّب «حدّث دلوقتي» بعد شوية.</p>';
+      html += '<p class="err">تعذّر تحديث الأقسام التالية (' + esc(state.errors.join('، ')) + '). يمكنك تصفّح سائر الأقسام أو إعادة المحاولة لاحقًا.</p>';
     }
     var shown = 0;
     order.forEach(function(sec){
@@ -1215,22 +1242,22 @@ place();draw();timer=setInterval(tick,150);
       var capped = noCap ? list : list.slice(0, 8);
       shown += capped.length;
       var more = (!noCap && list.length > capped.length)
-        ? '<button class="morebtn" type="button" data-more="'+esc(sec)+'">شوف الـ' + list.length + ' كلهم ↓</button>'
+        ? '<button class="morebtn" type="button" data-more="'+esc(sec)+'">اعرض الكل (' + list.length + ') ↓</button>'
         : '';
-      html += '<section class="reveal"><div class="sec-head"><h2>'+esc(sec)+'</h2>' +
+      html += '<section class="reveal"'+(sec === 'مكتبة الألعاب المجانية' ? ' id="official-games"' : (sec === 'كلاسيكيات مصرية' ? ' id="films-anchor"' : ''))+'><div class="sec-head"><h2>'+esc(sec)+'</h2>' +
         (g.note ? '<span class="note">'+esc(g.note)+'</span>' : '') +
         '<span class="cnt" data-n="'+list.length+'">'+list.length+'</span>' +
-        (more ? '' : (list.length > capped.length ? '<span class="note">· بيظهر '+capped.length+'</span>' : '')) +
+        (more ? '' : (list.length > capped.length ? '<span class="note">· عدد العناصر الظاهرة: '+capped.length+'</span>' : '')) +
         '</div><div class="grid">' + capped.map(function(it, ci){ return card(it, ci); }).join('') + '</div>' + more + '</section>';
     });
     if(!shown && state.loading > 0 && !state.q){
       html = '<div class="grid">' + new Array(9).join('<div class="skel"></div>') + '</div>';
     } else if(!shown){
       html += '<p class="empty">' + (state.tab === 'saved'
-        ? 'لسه مفيش حاجة محفوظة. دوس «احفظ» على أي كارت، وهتلاقيه هنا في أي وقت من نفس الجهاز.'
+        ? 'لا توجد عناصر محفوظة. اضغط «احفظ» على أي بطاقة لتجدها هنا على الجهاز نفسه.'
         : state.tab === 'archive'
-          ? 'لسه مفيش نسخ محفوظة على الجهاز ده. الصفحة بتحفظ نسخة من نص كل عرض مع تاريخ الحفظ والمصدر، وبتنقل هنا أي عرض بيخلص.'
-          : 'مفيش نتايج للبحث ده. جرّب كلمة تانية أو شيل الفلاتر.') + '</p>';
+          ? 'لا توجد نسخ محفوظة على هذا الجهاز. نعرض هنا العروض المنتهية التي سبق حفظها مع تاريخ الحفظ والمصدر.'
+          : 'لا توجد نتائج لهذا البحث. جرّب كلمة أخرى أو أزِل عوامل التصفية.') + '</p>';
     }
     paint(html, shown);
   }
@@ -1246,17 +1273,17 @@ place();draw();timer=setInterval(tick,150);
     var kind = $('f_kind').value;
     var note = $('f_note').value.trim();
     var err  = '';
-    if(name.length < 2) err = 'اكتب اسم الحاجة.';
-    else if(!/^https?:\/\/[^\s/]+\.[^\s]{2,}/i.test(url)) err = 'اللينك لازم يبدأ بـhttps:// ويكون عنوان كامل.';
-    else if(src.length < 2) err = 'اكتب المصدر أو الشركة.';
+    if(name.length < 2) err = 'أدخل اسم العنصر.';
+    else if(!/^https?:\/\/[^\s/]+\.[^\s]{2,}/i.test(url)) err = 'أدخل رابطًا كاملًا يبدأ بـ https://.';
+    else if(src.length < 2) err = 'أدخل اسم المصدر أو الشركة.';
     if(err){ $('ferr').textContent = err; $('ferr').hidden = false; return; }
-    var body = 'طلب إضافة حاجة مجانية\n\n' +
+    var body = 'طلب إضافة عنصر مجاني\n\n' +
       '- الاسم: ' + name + '\n' +
-      '- اللينك: ' + url + '\n' +
+      '- الرابط: ' + url + '\n' +
       '- المصدر/الشركة: ' + src + '\n' +
       '- النوع: ' + kind + '\n' +
       (note ? '- ملاحظة: ' + note + '\n' : '') +
-      '\n—\nمبعوتة من صفحة «مجاني».';
+      '\n—\nأُرسل من صفحة «مجاني».';
     var link = 'https://github.com/' + ISSUE_REPO + '/issues/new?title=' +
       encodeURIComponent('[إضافة] ' + name) + '&body=' + encodeURIComponent(body);
     window.open(link, '_blank', 'noopener');
@@ -1269,7 +1296,28 @@ place();draw();timer=setInterval(tick,150);
     var d = $('drawer'), open = d.classList.toggle('open');
     this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
-  $('refresh').addEventListener('click', function(){ loadAll(true); });
+  $('refresh').addEventListener('click', function(){ filmPromise=null; loadAll(true); });
+  $('jump-films').addEventListener('click', function(){
+    state.tab='film'; state.q=''; state.type=''; state.plat=''; $('q').value=''; render(); $('sections').scrollIntoView({block:'start'});
+  });
+  var filmDialog=$('film-dialog');
+  $('film-close').addEventListener('click',function(){filmDialog.close();});
+  filmDialog.addEventListener('close',function(){$('film-frame').replaceChildren();});
+  $('sections').addEventListener('click',function(e){
+    var trigger=e.target.closest('button[data-watch]'); if(!trigger) return;
+    var v=state.items.find(function(row){return row.videoId===trigger.dataset.watch;});
+    if(!v||!/^[A-Za-z0-9_-]{11}$/.test(v.videoId)) return;
+    if(!filmDialog.showModal){window.location.assign(v.url);return;}
+    $('film-dialog-title').textContent=v.title; $('film-source').href=v.url;
+    var frame=document.createElement('iframe'); frame.title=v.title; frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.allow='encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen=true;
+    frame.src='https://www.youtube-nocookie.com/embed/'+v.videoId;
+    $('film-frame').replaceChildren(frame); filmDialog.showModal();
+  });
+  $('jump-games').addEventListener('click', function(){
+    state.tab='game'; state.q=''; state.type=''; state.plat=''; $('q').value=''; render();
+    var library=$('official-games'); if(library) library.scrollIntoView({block:'start'});
+  });
   document.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.savebtn') : null;
     if(!b) return;
@@ -1326,13 +1374,13 @@ place();draw();timer=setInterval(tick,150);
   }
 
   function buildWorkbar(){
-    var picks = ['أدوات جمال', 'مذكرات جاهزة', 'صفحة واحدة لكل شغلي', 'منصة نور', 'ختم الغسق', 'حارس المسلّة'];
-    var out = ['<span class="lbl">شغلي</span>'];
+    var picks = ['أدوات جمال', 'مذكرات جاهزة', 'صفحة تجمع كل أعمالي', 'منصة نور', 'ختم الغسق', 'حارس المسلّة'];
+    var out = ['<span class="lbl">أعمالي</span>'];
     picks.forEach(function(p){
       var f = FEATURED.filter(function(x){ return x.url && String(x.title).indexOf(p) === 0; })[0];
       if(f) out.push('<a href="'+esc(f.url)+'" target="_blank" rel="noopener noreferrer">'+esc(String(f.title).split('—')[0].trim())+'</a>');
     });
-    out.push('<a href="#featuredBlock">كل شغلي ↑</a>');
+    out.push('<a href="#featuredBlock">جميع أعمالي ↑</a>');
     $('wbInner').innerHTML = out.join('');
   }
 
@@ -1370,20 +1418,20 @@ place();draw();timer=setInterval(tick,150);
   // ---------- مكتبة الصفحة (نسخ محفوظة عندنا) ----------
   var LIB = [
     { id:'hayy', kind:'book', emoji:'📖', title:'حي بن يقظان', author:'ابن طفيل',
-      note:'رواية فلسفية كاملة من القرن السادس الهجري، من غير أي اختصار.',
-      lic:'ملكية عامة (المؤلف متوفى ١١٨٥م)', src:'ويكي مصدر',
+      note:'رواية فلسفية كاملة من القرن السادس الهجري، دون اختصار.',
+      lic:'ملكية عامة (تُوفّي المؤلف سنة 1185م)', src:'ويكي مصدر',
       url:'https://ar.wikisource.org/wiki/%D8%AD%D9%8A_%D8%A8%D9%86_%D9%8A%D9%82%D8%B8%D8%A7%D9%86',
-      captured:'١٤ ديسمبر ٢٠٢٦', cta:'اقرا هنا' },
-    { id:'g-2048', kind:'game', emoji:'🔢', title:'2048 — نسخة كاملة عندنا',
-      author:'Gabriele Cirulli', note:'اللعبة الأصلية كاملة (٤٥ كيلو، ملف واحد) بتلعب هنا من غير نت، وممكن تنزّلها وتلعبها أوفلاين.',
+      captured:'١٤ ديسمبر ٢٠٢٦', cta:'اقرأ هنا' },
+    { id:'g-2048', kind:'game', emoji:'🔢', title:'2048: نسخة كاملة على الموقع',
+      author:'Gabriele Cirulli', note:'اللعبة الأصلية كاملة في ملف واحد بحجم 45 كيلوبايت. يمكنك تنزيلها وتشغيلها دون اتصال.',
       lic:'MIT — مسموح بإعادة التوزيع', src:'GitHub', file:'play/2048.html',
       url:'https://github.com/gabrielecirulli/2048', captured:'١٤ ديسمبر ٢٠٢٦', cta:'العب' },
     { id:'g-memory', kind:'game', emoji:'🃏', title:'لعبة الذاكرة — طابق الحروف',
-      author:'من صنعنا', note:'١٢ كارت، طابق كل حرفين. بتشتغل على الموبايل باللمس.',
-      lic:'شغلنا — مجاني للاستخدام', src:'الصفحة', url:'', captured:'١٤ ديسمبر ٢٠٢٦', cta:'العب' },
+      author:'من صنعنا', note:'طابق الحروف المتشابهة على 12 بطاقة. تدعم اللعبة التحكّم باللمس على الهاتف.',
+      lic:'من إعدادنا، مجاني للاستخدام', src:'الصفحة', url:'', captured:'١٤ ديسمبر ٢٠٢٦', cta:'العب' },
     { id:'g-snake', kind:'game', emoji:'🐍', title:'الثعبان',
-      author:'من صنعنا', note:'بالأسهم أو بالسحب على الموبايل. كل نقطة بتطوّل الثعبان.',
-      lic:'شغلنا — مجاني للاستخدام', src:'الصفحة', url:'', captured:'١٤ ديسمبر ٢٠٢٦', cta:'العب' }
+      author:'من صنعنا', note:'تحكّم بالأسهم أو بالسحب على الهاتف. يزداد طول الثعبان مع كل نقطة.',
+      lic:'من إعدادنا، مجاني للاستخدام', src:'الصفحة', url:'', captured:'١٤ ديسمبر ٢٠٢٦', cta:'العب' }
   ];
   var BOOKS = null, booksBusy = false;
 
@@ -1394,13 +1442,13 @@ place();draw();timer=setInterval(tick,150);
         ? '<button class="cta" type="button" data-game="'+esc(x.id)+'">'+esc(x.cta)+'</button>'
         : '<button class="cta" type="button" data-book="'+esc(x.id)+'">'+esc(x.cta)+'</button>';
       var dl = x.kind === 'game'
-        ? '<button class="dlbtn" type="button" data-dlgame="'+esc(x.id)+'">نزّل اللعبة كملف تلعبها أوفلاين</button>'
+        ? '<button class="dlbtn" type="button" data-dlgame="'+esc(x.id)+'">نزِّل اللعبة لتشغيلها دون اتصال</button>'
         : '';
       return '<article class="card lib reveal" style="--d:'+((i%6)*50)+'ms">' +
         '<div class="thumb libthumb">'+x.emoji+'</div>' +
         '<div class="body"><h3 dir="auto">'+esc(x.title)+'</h3>' +
         '<p class="sub" dir="auto">'+esc(x.note)+'</p>' +
-        '<div class="tags"><span class="tag free">محفوظ عندنا</span>' +
+        '<div class="tags"><span class="tag free">محفوظ على الموقع</span>' +
         '<span class="tag">'+esc(x.author)+'</span></div>' +
         '<div class="snap"><div class="snap-h">نسخة محفوظة · '+esc(x.captured)+' · '+esc(x.lic)+'</div>' +
         '<p class="snap-b" dir="auto">المصدر: '+esc(x.src)+'</p>' +
@@ -1427,12 +1475,12 @@ place();draw();timer=setInterval(tick,150);
     $('reader').hidden = false;
     $('rtitle').textContent = meta.title;
     $('rmeta').textContent = meta.author + ' · ' + meta.lic + ' · نسخة محفوظة ' + meta.captured + ' من ' + meta.src;
-    $('rtext').textContent = 'بيحمّل النص…';
+    $('rtext').textContent = 'جارٍ تحميل النص…';
     $('rdl').style.display = 'none';
     loadBooks().then(function(list){
       var b = list && list.filter ? list.filter(function(x){ return x.id === id; })[0] : null;
       if(!b || !b.text){
-        $('rtext').textContent = 'النص مش متاح دلوقتي (محتاج نت). افتح صفحة المصدر من الكارت.';
+        $('rtext').textContent = 'النص غير متاح الآن. تحقّق من اتصالك بالإنترنت أو افتح صفحة المصدر من البطاقة.';
         return;
       }
       $('rtext').textContent = b.text;
@@ -1530,4 +1578,4 @@ place();draw();timer=setInterval(tick,150);
 })();
 </script>
 </body>
-</html>
+      </html>
