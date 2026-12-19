@@ -2,6 +2,24 @@
   "verified_on": "2026-12-18",
   "items": [
     {
+      "id": "ibsa-ala-al-harf",
+      "title": "إصبع على الحرف",
+      "genre": "إيقاع ومهارة",
+      "description": [
+        "اسحب إصبعك على حرف السلم الكهربائي وتجنّب الحواجز التي تمرّ عليك.",
+        "كلما مررت قريبًا من الحاجز تضاعفت نقاطك، والمشهد يتبدّل بين مول ومحطة مترو."
+      ],
+      "license": "لعبة من إنتاجنا؛ © جمال أيمن",
+      "license_url": "https://gamal215.github.io/mistara/free-games/harf.html",
+      "url": "https://gamal215.github.io/mistara/free-games/harf.html",
+      "size": "تعمل في المتصفح",
+      "variant": "المتصفح، بدون تثبيت",
+      "asset_url": "https://gamal215.github.io/mistara/free-games/harf.html",
+      "size_source": "https://gamal215.github.io/mistara/free-games/harf.html",
+      "cover": "original-abstract",
+      "own": true
+    },
+    {
       "id": "supertuxkart",
       "title": "SuperTuxKart",
       "genre": "سباقات",
