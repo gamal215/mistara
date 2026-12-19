@@ -783,8 +783,8 @@ place();draw();timer=setInterval(tick,150);
         }).map(function(g){
           return {id:'catalog:'+g.id,kind:'game',type:'f2p',src:'official',title:g.title,sub:g.description.join(' '),
             description:g.description,img:'',url:g.url,genre:g.genre,license:g.license,licenseUrl:g.license_url,
-            size:g.size,variant:g.variant,plats:/Android/.test(g.variant)?['mobile']:['pc'],tags:['مجاني',g.genre],
-            cta:'صفحة التنزيل الرسمية'};
+            size:g.size,variant:g.variant,plats:/Android|المتصفح/.test(g.variant)?['mobile','pc']:['pc'],tags:['مجاني',g.genre],
+            cta:g.own?'العب الآن':'صفحة التنزيل الرسمية',own:!!g.own};
         });
       }); } },
 
