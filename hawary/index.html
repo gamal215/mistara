@@ -4044,6 +4044,7 @@ function frame(ts){
   drawLight();
   drawSkyLife();
   drawGrade();
+  gfxPost();
   drawHUD();
 
   requestAnimationFrame(frame);
@@ -5131,6 +5132,161 @@ trackInit();
   }
 })();
 netInit();
+/* ---------- gfx layer (bloom / material / grade) ---------- */
+var GFX = {pbr:true, bloom:true, grade:true, auto:true, lite:false, on:true};
+var GKEY = 'haw_gfx_v1';
+try{ var _gs = JSON.parse(localStorage.getItem(GKEY)||'null'); if(_gs) for(var _k in _gs) if(_k in GFX) GFX[_k]=_gs[_k]; }catch(e){}
+try{
+  var _touch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+  var _small = Math.min(window.innerWidth, window.innerHeight) < 820;
+  if (GFX.auto && (_touch || _small)) GFX.lite = true;
+}catch(e){}
+function gfxSave(){ try{ localStorage.setItem(GKEY, JSON.stringify({pbr:GFX.pbr,bloom:GFX.bloom,grade:GFX.grade,auto:GFX.auto,lite:GFX.lite})); }catch(e){} }
+
+var SAND = null;
+function makeSand(){
+  var n = 128, c = document.createElement('canvas');
+  c.width = c.height = n;
+  var q = c.getContext('2d');
+  var im = q.createImageData(n, n), d = im.data;
+  var seed = 1337;
+  function rnd2(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  for (var i = 0; i < d.length; i += 4){
+    var v = 128 + (rnd2() - .5) * 86;
+    var w = (rnd2() - .5) * 22;
+    d[i] = Math.max(0, Math.min(255, v + w));
+    d[i+1] = Math.max(0, Math.min(255, v + w * .4));
+    d[i+2] = Math.max(0, Math.min(255, v - w * .6));
+    d[i+3] = 255;
+  }
+  q.putImageData(im, 0, 0);
+  for (var j = 0; j < 220; j++){
+    q.globalAlpha = .05 + rnd2() * .10;
+    q.fillStyle = rnd2() > .5 ? '#fff' : '#000';
+    q.beginPath(); q.arc(rnd2()*n, rnd2()*n, .6 + rnd2()*1.6, 0, 6.283); q.fill();
+  }
+  q.globalAlpha = 1;
+  SAND = c;
+}
+makeSand();
+
+var gb1 = null, gb1c = null, gb2 = null, gb2c = null, gbw = 0, gbh = 0, gKey2 = '';
+function gfxMake(W, H){
+  var k = W + 'x' + H + (GFX.lite ? 'L' : '');
+  if (k === gKey2 && gb1) return;
+  gKey2 = k;
+  var div = GFX.lite ? 5 : 4;
+  gbw = Math.max(24, Math.round(W / div)); gbh = Math.max(24, Math.round(H / div));
+  if (!gb1){ gb1 = document.createElement('canvas'); gb2 = document.createElement('canvas'); }
+  gb1.width = gbw; gb1.height = gbh; gb1c = gb1.getContext('2d', {willReadFrequently:true});
+  gb2.width = Math.max(12, gbw >> 1); gb2.height = Math.max(12, gbh >> 1); gb2c = gb2.getContext('2d', {willReadFrequently:true});
+}
+
+function gfxPost(){
+  if (!GFX.on || (!GFX.pbr && !GFX.bloom && !GFX.grade)) return;
+  gfxMake(W, H);
+  if (GFX.pbr && SAND){
+    ctx.save();
+    ctx.globalCompositeOperation = 'soft-light';
+    var y0 = H * 0.45, tile = Math.max(140, W * 0.6);
+    for (var ty = y0; ty < H; ty += tile){
+      for (var tx = -tile * .5; tx < W + tile; tx += tile){
+        ctx.globalAlpha = 0.30 * Math.min(1, (ty - y0) / (H * 0.25));
+        ctx.drawImage(SAND, tx, ty, tile, tile);
+      }
+    }
+    ctx.restore();
+  }
+  if (GFX.bloom){
+    gb1c.globalCompositeOperation = 'copy';
+    gb1c.drawImage(cv, 0, 0, gbw, gbh);
+    var img = gb1c.getImageData(0, 0, gbw, gbh), d = img.data;
+    var th = GFX.lite ? 208 : 198;
+    for (var i = 0; i < d.length; i += 4){
+      var l = d[i]*.30 + d[i+1]*.59 + d[i+2]*.11;
+      if (l < th) d[i+3] = 0;
+      else d[i+3] = Math.round(255 * Math.min(1, (l - th) / (255 - th)));
+    }
+    gb1c.putImageData(img, 0, 0);
+    gb2c.globalCompositeOperation = 'copy';
+    gb2c.drawImage(gb1, 0, 0, gb2.width, gb2.height);
+    gb2c.globalCompositeOperation = 'lighter';
+    for (var p = 0; p < 2; p++){
+      var r = 1 + p * 1.6;
+      gb2c.globalAlpha = .34;
+      gb2c.drawImage(gb2, -r, 0); gb2c.drawImage(gb2, r, 0);
+      gb2c.drawImage(gb2, 0, -r); gb2c.drawImage(gb2, 0, r);
+    }
+    gb2c.globalAlpha = 1; gb2c.globalCompositeOperation = 'source-over';
+    gb2c.globalCompositeOperation = 'lighter'; gb2c.globalAlpha = .45;
+    gb2c.drawImage(gb1, 0, 0, gb2.width, gb2.height);
+    gb2c.globalAlpha = 1; gb2c.globalCompositeOperation = 'source-over';
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = GFX.lite ? .16 : .24;
+    ctx.drawImage(gb2, 0, 0, W, H);
+    ctx.restore();
+  }
+  if (GFX.grade){
+    ctx.save();
+    ctx.globalCompositeOperation = 'soft-light';
+    var g1 = ctx.createLinearGradient(0, H * .40, 0, H);
+    g1.addColorStop(0, 'rgba(96,70,40,0)');
+    g1.addColorStop(1, 'rgba(118,76,36,' + (GFX.lite ? .10 : .16) + ')');
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'overlay';
+    var g3 = ctx.createLinearGradient(0, H * .30, 0, H * .95);
+    g3.addColorStop(0, 'rgba(180,160,130,' + (GFX.lite ? .05 : .09) + ')');
+    g3.addColorStop(1, 'rgba(60,44,28,0)');
+    ctx.fillStyle = g3; ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+}
+
+/* ---- panel ---- */
+(function(){
+  var css = document.createElement('style');
+  css.textContent = '#gfxb{position:fixed;z-index:99;left:10px;top:10px;width:40px;height:40px;border-radius:12px;'+
+    'background:rgba(28,22,16,.72);color:#f0d9a8;border:1px solid rgba(240,217,168,.28);font:20px/38px system-ui;text-align:center;cursor:pointer;backdrop-filter:blur(6px)}'+
+    '#gfxp{position:fixed;z-index:99;left:10px;top:56px;width:210px;padding:10px 12px;border-radius:14px;background:rgba(24,19,14,.9);'+
+    'border:1px solid rgba(240,217,168,.22);color:#f2e6cf;font:13px/1.6 system-ui;display:none;backdrop-filter:blur(8px)}'+
+    '#gfxp.show{display:block}#gfxp label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0;cursor:pointer}'+
+    '#gfxp input{width:16px;height:16px;accent-color:#e9b949}#gfxp .fh{font-weight:700;color:#e9b949;margin-bottom:6px}'+
+    '#gfxp .fs{font-size:11px;opacity:.72;margin-top:6px}';
+  document.head.appendChild(css);
+  var b = document.createElement('div'); b.id = 'gfxb'; b.textContent = '⚙';
+  var p = document.createElement('div'); p.id = 'gfxp';
+  p.innerHTML = '<div class="fh">تحسينات الرسم</div>'+
+    '<label>ملمس الأرض <input type="checkbox" id="sw-pbr"></label>'+
+    '<label>توهج الإضاءة <input type="checkbox" id="sw-bloom"></label>'+
+    '<label>تدريج الألوان <input type="checkbox" id="sw-grade"></label>'+
+    '<label>وضع خفيف <input type="checkbox" id="sw-lite"></label>'+
+    '<label>تلقائي <input type="checkbox" id="sw-auto"></label>'+
+    '<div class="fs" id="gfx-fps">—</div>';
+  document.body.appendChild(b); document.body.appendChild(p);
+  var map = {pbr:'sw-pbr', bloom:'sw-bloom', grade:'sw-grade', lite:'sw-lite', auto:'sw-auto'};
+  function sync(){ for (var k in map){ var el = document.getElementById(map[k]); if (el) el.checked = !!GFX[k]; } }
+  b.addEventListener('click', function(){ p.classList.toggle('show'); });
+  for (var k in map)(function(k){
+    var el = document.getElementById(map[k]);
+    if (el) el.addEventListener('change', function(){ GFX[k] = el.checked; gfxSave(); gKey2 = ''; sync(); });
+  })(k);
+  sync();
+  var fEl = document.getElementById('gfx-fps'), acc = 0, cnt = 0;
+  setInterval(function(){
+    if (window.__fps) fEl.textContent = window.__fps + ' fps · ' + (GFX.lite ? 'خفيف' : 'كامل');
+  }, 900);
+  window.__gfx = GFX;
+  window.__benchPost = function(n){
+    var keep = {p:GFX.pbr,b:GFX.bloom,g:GFX.grade,on:GFX.on};
+    function run(a,c,d){ GFX.on=true; GFX.pbr=a; GFX.bloom=c; GFX.grade=d;
+      var t0 = performance.now(); for (var i=0;i<n;i++) gfxPost(); return +((performance.now()-t0)/n).toFixed(2); }
+    var out = {pbr:run(1,0,0), bloom:run(0,1,0), grade:run(0,0,1), all:run(1,1,1)};
+    GFX.pbr=keep.p; GFX.bloom=keep.b; GFX.grade=keep.g; GFX.on=keep.on;
+    return out;
+  };
+})();
+
 requestAnimationFrame(frame);
 
 /* fps probe for testing */
